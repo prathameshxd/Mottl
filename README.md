@@ -38,6 +38,10 @@ npm run dev
 
 Only `site` needs an install. It imports the packages straight from their folders. Each push to `main` builds the site and puts it on GitHub Pages.
 
+## Security
+
+Please report holes in private. [SECURITY.md](SECURITY.md) says how, and how the site is kept safe.
+
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The sample photos are from Unsplash and keep the [Unsplash licence](https://unsplash.com/license), with every photographer named in the [photo credits](cards-carousels/src/photos/CREDITS.md). The fonts are Funnel Display, Hanken Grotesk and Geist Mono. They load from Google Fonts and keep their own licences.
+The code is under the [MIT licence](LICENSE). The sample photos are from Unsplash and keep the [Unsplash licence](https://unsplash.com/license), with every photographer named in the [photo credits](cards-carousels/src/photos/CREDITS.md). The fonts are Funnel Display, Hanken Grotesk and Geist Mono. They come with the site and keep the SIL Open Font License.

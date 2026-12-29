@@ -43,6 +43,8 @@ export function Flight() {
   const door = React.useRef<HTMLDivElement>(null)
   const pupils = React.useRef<HTMLDivElement>(null)
   const [near, setNear] = React.useState(0)
+  // The components and their photos load when you get close, not with the first screen.
+  const [close, setClose] = React.useState(false)
   const [calm] = React.useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches)
 
   React.useEffect(() => {
@@ -158,11 +160,14 @@ export function Flight() {
       if (e.isIntersecting) { size(); frame = requestAnimationFrame(loop) }
     }, { rootMargin: "200px" })
     watch.observe(track.current!)
+    const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setClose(true); soon.disconnect() } }, { rootMargin: "1200px" })
+    soon.observe(track.current!)
     addEventListener("pointermove", move, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
       fit.disconnect()
       watch.disconnect()
+      soon.disconnect()
       removeEventListener("pointermove", move)
     }
   }, [calm])
@@ -192,7 +197,7 @@ export function Flight() {
         ))}
         {tiles.map((t, i) => (
           <div key={t.item.id} ref={(el) => { things.current[i] = el }} style={{ visibility: "hidden" }} className="absolute left-1/2 top-1/2 w-[min(27rem,80vw)] will-change-transform">
-            {i >= near && i <= near + 4 && <Tile {...t} />}
+            {close && i >= near && i <= near + 4 && <Tile {...t} />}
           </div>
         ))}
       </div>

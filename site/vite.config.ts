@@ -5,7 +5,31 @@ import { defineConfig, type Plugin } from "vite"
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
-// Puts the script and styles inside index.html, so the site is one file.
+/**
+ * What the page may load: its own files and nothing else. Code that gets in some other way
+ * can't run and can't send anything out. A new outside service has to be added here first.
+ */
+const policy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  // Some components carry their own <style>, so styles may be inline.
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "upgrade-insecure-requests",
+].join("; ")
+
+// Only in the build that goes live: the dev server needs inline scripts.
+const contentPolicy = (): Plugin => ({
+  name: "content-policy",
+  apply: "build",
+  transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: policy }, injectTo: "head-prepend" }],
+})
+
+// `npm run build:one` puts everything inside index.html, for a preview that is a single file.
 const singleFile = (): Plugin => ({
   name: "single-file",
   enforce: "post",
@@ -29,10 +53,12 @@ const singleFile = (): Plugin => ({
   },
 })
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: "./",
-  plugins: [react(), tailwindcss(), singleFile()],
-  build: { assetsInlineLimit: 20_000_000, chunkSizeWarningLimit: 20_000 },
+  plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile()] : [contentPolicy()])],
+  build: { assetsInlineLimit: mode === "one" ? 20_000_000 : 0, chunkSizeWarningLimit: 20_000,
+    // React and the like change rarely, so returning visitors keep them.
+    ...(mode === "one" ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
   server: { fs: { allow: [".."] } },
   resolve: {
     // Packages live beside the site and use the site's copy of these.
@@ -49,4 +75,4 @@ export default defineConfig({
       { find: /^@\//, replacement: at("./") },
     ],
   },
-})
+}))

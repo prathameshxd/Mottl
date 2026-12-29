@@ -26,7 +26,7 @@ function DotName() {
       gap = Math.max(5, wide / 150)
       const sheet = document.createElement("canvas")
       const ink = sheet.getContext("2d", { willReadFrequently: true })!
-      const set = (size: number) => { ink.font = `700 ${size}px "Funnel Display", "Hanken Grotesk", sans-serif`; ink.letterSpacing = `${-size * 0.035}px` }
+      const set = (size: number) => { ink.font = `700 ${size}px "Funnel Display Variable", "Hanken Grotesk Variable", sans-serif`; ink.letterSpacing = `${-size * 0.035}px` }
       set(100)
       const size = (100 * wide * 0.985) / ink.measureText("Mottl").width
       tall = Math.round(size * 0.86)
@@ -110,7 +110,7 @@ function DotName() {
     }
     const size = new ResizeObserver(build)
     size.observe(el.parentElement!)
-    document.fonts.load('700 40px "Funnel Display"').then(build, build)
+    document.fonts.load('700 40px "Funnel Display Variable"').then(build, build)
     const watch = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting
       if (!seen || frame || calm()) return

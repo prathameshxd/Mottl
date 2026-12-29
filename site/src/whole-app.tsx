@@ -20,7 +20,7 @@ const move = "transition-transform duration-[1100ms] ease-agent motion-reduce:tr
 
 const Apart = React.createContext(false)
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
-const Img = ({ id }: { id: PhotoId }) => <img src={photo(id).src} alt="" draggable={false} style={{ objectPosition: photo(id).focus }} />
+const Img = ({ id }: { id: PhotoId }) => <img src={photo(id).src} alt="" loading="lazy" draggable={false} style={{ objectPosition: photo(id).focus }} />
 
 /** One component in the app. Apart, it floats over the place it came from and opens its package. */
 function Piece({ id, pack, lift, wait = 0, round = "rounded-[1.75rem]", tag = "left-0 top-0", className, children }: { id: string; pack: string; lift: number; wait?: number; round?: string; tag?: string; className?: string; children: React.ReactNode }) {
