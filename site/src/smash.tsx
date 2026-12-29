@@ -337,7 +337,7 @@ export function Smash({ headClass }: { headClass: string }) {
           )}
         </div>
         <div ref={slots} className="grid w-full max-w-[38rem] grid-cols-2 gap-2.5 justify-self-center sm:gap-3 lg:col-span-7 lg:justify-self-end">
-          {tile(0, "row-span-2 min-h-[17rem] sm:min-h-[18.5rem]", "", <img src={pic.src} alt="" draggable={false} style={{ objectPosition: pic.focus }} className="absolute inset-0 size-full rounded-[1.75rem] object-cover" />)}
+          {tile(0, "row-span-2 min-h-[17rem] sm:min-h-[18.5rem]", "", <img src={pic.src} alt="" loading="lazy" draggable={false} style={{ objectPosition: pic.focus }} className="absolute inset-0 size-full rounded-[1.75rem] object-cover" />)}
           {tile(1, "", "flex flex-col justify-between gap-3 p-4 sm:p-5", <><p className="font-display text-[1.7rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[2.6rem]">{at(1).name}</p><p className="text-[15px] leading-snug sm:text-[17px]">{at(1).note}</p></>)}
           {tile(2, "", "grid place-items-center gap-1 p-3 max-sm:[zoom:0.8]", <><p className="text-[15px] font-medium sm:text-[17px]">{guests === 1 ? "Just me" : `${guests} of us`}</p><QuantityButton value={guests} onValueChange={(v) => setGuests(Math.max(1, v))} label="Add a guest" itemName="guests" max={9} /></>)}
           {tile(3, "col-span-2 sm:col-span-1", "grid min-h-32 place-items-center p-4 sm:[zoom:0.86] lg:max-xl:[zoom:0.7]", <StarRating label="Rate the stay" value={stars} onValueChange={setStars} words={["Hm", "Fine", "Nice", at(3).stars, "Moving in"]} />)}

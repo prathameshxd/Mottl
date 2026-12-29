@@ -22,4 +22,6 @@ It needs `src/catalog.tsx` (exports `items`), `src/tokens.css` and `registry/<na
 
 ## Commands
 
-`npm install`, `npm run dev`, `npm run typecheck` and `npm run build`, which puts the whole site in `dist/index.html`.
+`npm install`, `npm run dev`, `npm run typecheck` and `npm run build`, which puts the site in `dist/`. `npm run build:one` makes a single `dist-one/index.html` for a preview.
+
+The page may only load its own files. To use an outside service, add it to `policy` in `vite.config.ts` first.
