@@ -190,7 +190,7 @@ await test("time slots: choose, change day", pc, async (page, at) => {
   assert.equal(await s.getByRole("radio", { name: /^2:30/ }).isDisabled(), true)
 })
 for (const [kind, options] of kinds) {
-  await test(`sliders ${kind}: price, slider, mood, stars, hue`, options, async (page, at) => {
+  await test(`sliders ${kind}: price, slider, stars`, options, async (page, at) => {
     const go = async (id, from, to, y = 0.5, before) => {
       const el = typeof id === "string" ? at(id).getByRole("slider").first() : id
       const b = await boxOf(el)
@@ -199,12 +199,7 @@ for (const [kind, options] of kinds) {
       return Number(await el.getAttribute("aria-valuenow"))
     }
     assert.equal(await go("slider", 0.8, 0.5, 0.7), 80)
-    assert.ok(Math.abs((await go("mood-slider", 0.7, 0.1)) - 10) <= 1)
-    await shot(at("mood-slider"), `mood-low-${kind}`)
     assert.equal(await go("star-rating", 0.3, 0.95), 5)
-    const hue = at("color-picker").getByRole("slider", { name: "Hue" })
-    assert.ok(Math.abs((await go(hue, 0.1, 0.6)) - 216) < 4)
-    await go(at("color-picker").getByRole("slider", { name: "Shade" }), 0.2, 0.6, 0.4, () => shot(at("color-picker"), `colour-${kind}`))
     const low = at("price-range").getByRole("slider", { name: "Lowest price" })
     const [x, y] = await middle(low)
     const wide = (await at("price-range").locator("[data-slot=price-range]").boundingBox()).width
@@ -230,13 +225,14 @@ for (const [kind, options] of kinds) {
   })
 }
 await test("touch: a finger moving down a slider scrolls the page instead", phone, async (page, at) => {
-  const el = at("mood-slider").getByRole("slider")
+  const el = at("slider").getByRole("slider").first()
+  const was = await el.getAttribute("aria-valuenow")
   const [x, y] = await middle(el)
   const top = await page.evaluate(() => scrollY)
   await drag(page, "touch", [x - 60, y], [x - 55, y - 200])
   await wait(page, 300)
   assert.ok((await page.evaluate(() => scrollY)) > top + 80)
-  assert.equal(await el.getAttribute("aria-valuenow"), "72")
+  assert.equal(await el.getAttribute("aria-valuenow"), was)
 })
 await test("file drop: sample, real file, wrong kind, remove", pc, async (page, at) => {
   const s = at("file-drop")

@@ -7,10 +7,8 @@ import { CardDetails, type CardDetailsValue } from "@/registry/inputs/ui/card-de
 import { Checkbox } from "@/registry/inputs/ui/checkbox"
 import { ChoiceCards } from "@/registry/inputs/ui/choice-cards"
 import { CodeField, type CodeFieldProps } from "@/registry/inputs/ui/code-field"
-import { ColorPicker } from "@/registry/inputs/ui/color-picker"
 import { DateRange, nightsIn, type DateRangeValue } from "@/registry/inputs/ui/date-range"
 import { FileDrop, type DroppedFile } from "@/registry/inputs/ui/file-drop"
-import { MoodSlider } from "@/registry/inputs/ui/mood-slider"
 import { PasswordField } from "@/registry/inputs/ui/password-field"
 import { PriceRange } from "@/registry/inputs/ui/price-range"
 import { Select } from "@/registry/inputs/ui/select"
@@ -71,32 +69,6 @@ export function DateRangeDemo() {
       </div>
     </Stage>
   )
-}
-
-export function ColorPickerDemo() {
-  const [colour, setColour] = React.useState("#e4572e")
-  return (
-    <Stage>
-      <div className="grid w-full max-w-2xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_9.5rem]">
-        <ColorPicker label="Chair colour" value={colour} onValueChange={setColour} swatches={["#e4572e", "#f2b705", "#2f7d5b", "#2b50d8"]} />
-        {/* The chair takes the colour, so there is something to choose it for. */}
-        <svg viewBox="0 0 160 210" role="img" aria-label="A chair in the colour you picked" className="mx-auto w-32 md:w-full">
-          <ellipse cx="80" cy="199" rx="62" ry="7" className="fill-black/15 dark:fill-black/50" />
-          <g strokeLinecap="round" fill="none" stroke="#c79a62" strokeWidth="7"><path d="M42 128 30 196M118 128l12 68M58 128l-6 58M102 128l6 58" /></g>
-          <path d="M36 22Q38 8 54 8h52q16 0 18 14l6 78q1 14-14 14H44q-15 0-14-14Z" fill={colour} />
-          <path d="M36 22Q38 8 54 8h52q16 0 18 14l6 78q1 14-14 14H44q-15 0-14-14Z" fill="url(#chair)" />
-          <path d="M22 116q0-14 16-14h84q16 0 16 14 0 18-18 18H40q-18 0-18-18Z" fill={colour} />
-          <path d="M22 116q0-14 16-14h84q16 0 16 14 0 3-1 5-6-7-17-7H40q-11 0-17 7-1-2-1-5Z" fill="#fff" opacity=".28" />
-          <defs><linearGradient id="chair" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff" stopOpacity=".3" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopOpacity=".28" /></linearGradient></defs>
-        </svg>
-      </div>
-    </Stage>
-  )
-}
-
-export function MoodSliderDemo() {
-  const [mood, setMood] = React.useState(72)
-  return <Stage><MoodSlider label="How was your day?" value={mood} onValueChange={setMood} /></Stage>
 }
 
 const stays = [2, 4, 7, 12, 18, 26, 33, 41, 46, 44, 38, 35, 39, 42, 36, 29, 24, 21, 17, 19, 15, 11, 9, 7, 8, 5, 4, 3, 2, 3, 1, 1]

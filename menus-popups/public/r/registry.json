@@ -440,29 +440,6 @@
       ]
     },
     {
-      "name": "sidebar",
-      "type": "registry:ui",
-      "title": "Sidebar",
-      "description": "App navigation that folds to icons.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/menus/ui/sidebar.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/menus/hooks/use-glide.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -499,46 +476,6 @@
       ]
     },
     {
-      "name": "tour",
-      "type": "registry:ui",
-      "title": "Tour",
-      "description": "A spotlight that shows people around.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/menus/ui/tour.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/menus/hooks/use-glide.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "contents-rail",
-      "type": "registry:ui",
-      "title": "Contents rail",
-      "description": "A table of contents like a ruler.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/menus/ui/contents-rail.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "cookie-notice",
       "type": "registry:ui",
       "title": "Cookie notice",
@@ -570,11 +507,8 @@
         "@mottl/peek-menu",
         "@mottl/hang-tag",
         "@mottl/dock",
-        "@mottl/sidebar",
         "@mottl/dialog",
         "@mottl/toast",
-        "@mottl/tour",
-        "@mottl/contents-rail",
         "@mottl/cookie-notice"
       ]
     }

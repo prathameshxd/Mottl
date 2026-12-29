@@ -20,17 +20,11 @@ import instantphotoSrc from "@/registry/cards/ui/instant-photo.tsx?raw"
 import recordSrc from "@/registry/cards/ui/record.tsx?raw"
 import badgeSrc from "@/registry/cards/ui/badge.tsx?raw"
 import daylightSrc from "@/registry/cards/ui/daylight.tsx?raw"
-import productcardSrc from "@/registry/cards/ui/product-card.tsx?raw"
 import profilecardSrc from "@/registry/cards/ui/profile-card.tsx?raw"
-import articlecardSrc from "@/registry/cards/ui/article-card.tsx?raw"
 import pricingcardSrc from "@/registry/cards/ui/pricing-card.tsx?raw"
-import quotecardSrc from "@/registry/cards/ui/quote-card.tsx?raw"
 import eventcardSrc from "@/registry/cards/ui/event-card.tsx?raw"
-import placecardSrc from "@/registry/cards/ui/place-card.tsx?raw"
-import ordercardSrc from "@/registry/cards/ui/order-card.tsx?raw"
 import beforeafterSrc from "@/registry/cards/ui/before-after.tsx?raw"
 import statcardSrc from "@/registry/cards/ui/stat-card.tsx?raw"
-import recipecardSrc from "@/registry/cards/ui/recipe-card.tsx?raw"
 import foldercardSrc from "@/registry/cards/ui/folder-card.tsx?raw"
 import * as Demo from "./demos"
 
@@ -48,18 +42,12 @@ export interface CatalogItem {
 const installed = (src: string) => src.replaceAll("@/registry/cards/ui/", "@/components/ui/").replaceAll("@/registry/cards/hooks/", "@/hooks/")
 
 export const items: CatalogItem[] = [
-  { id: "product-card", name: "Product card", text: "Pick a colour and it floods the card from its swatch. Add it, and the product drops into the button.", src: installed(productcardSrc), span: "lg:col-span-4", Demo: Demo.ProductCardDemo },
   { id: "profile-card", name: "Profile card", text: "Tap the round picture and it grows until the whole card is the portrait.", src: installed(profilecardSrc), span: "lg:col-span-4", Demo: Demo.ProfileCardDemo },
-  { id: "article-card", name: "Article card", text: "The picture is a window blind. Pull the ring and the opening lines are behind it.", src: installed(articlecardSrc), span: "lg:col-span-4", Demo: Demo.ArticleCardDemo },
-  { id: "pricing-card", name: "Pricing card", text: "A price tag on a string. Slide the seats and the digits roll.", src: installed(pricingcardSrc), span: "lg:col-span-5", Demo: Demo.PricingCardDemo },
-  { id: "quote-card", name: "Quote card", text: "What people say. Tap a face and the words are set again, one by one.", src: installed(quotecardSrc), span: "lg:col-span-7", Demo: Demo.QuoteCardDemo },
+  { id: "pricing-card", name: "Pricing card", text: "A price tag on a string. Slide the seats and the digits roll.", src: installed(pricingcardSrc), span: "lg:col-span-4", Demo: Demo.PricingCardDemo },
   { id: "event-card", name: "Event card", text: "A ticket. Say you are going and it gets stamped, hard.", src: installed(eventcardSrc), span: "lg:col-span-4", Demo: Demo.EventCardDemo },
-  { id: "place-card", name: "Place card", text: "Somewhere to stay. Swipe the photos and the view moves behind the frame.", src: installed(placecardSrc), span: "lg:col-span-4", Demo: Demo.PlaceCardDemo },
-  { id: "order-card", name: "Order card", text: "Where is my parcel? A van drives along the map to the step it has reached.", src: installed(ordercardSrc), span: "lg:col-span-4", Demo: Demo.OrderCardDemo },
   { id: "before-after", name: "Before and after", text: "Two versions of one picture. The edge leans and swings as you pull it.", src: installed(beforeafterSrc), span: "lg:col-span-12", Demo: Demo.BeforeAfterDemo },
-  { id: "stat-card", name: "Stat card", text: "One number and how it got there. Run a finger along the line to go back in time.", src: installed(statcardSrc), span: "lg:col-span-4", Demo: Demo.StatCardDemo },
-  { id: "recipe-card", name: "Recipe card", text: "Change how many are eating and every amount follows. Cross things off as you go.", src: installed(recipecardSrc), span: "lg:col-span-4", Demo: Demo.RecipeCardDemo },
-  { id: "folder-card", name: "Folder card", text: "A folder with something in it. Point and it peeks. Tap, and the papers fan out.", src: installed(foldercardSrc), span: "lg:col-span-4", Demo: Demo.FolderCardDemo },
+  { id: "stat-card", name: "Stat card", text: "One number and how it got there. Run a finger along the line to go back in time.", src: installed(statcardSrc), span: "lg:col-span-6", Demo: Demo.StatCardDemo },
+  { id: "folder-card", name: "Folder card", text: "A folder with something in it. Point and it peeks. Tap, and the papers fan out.", src: installed(foldercardSrc), span: "lg:col-span-6", Demo: Demo.FolderCardDemo },
   { id: "projector", name: "Projector", text: "A slide projector. Turn the tray and the next slide drops into the light, then the lens finds its focus.", src: installed(projectorSrc), span: "lg:col-span-12", Demo: Demo.ProjectorDemo },
   { id: "pop-up", name: "Pop-up", text: "A greeting card with a paper scene folded inside. Tap it and every layer stands up.", src: installed(popupSrc), span: "lg:col-span-6", Demo: Demo.PopUpDemo },
   { id: "letter", name: "Letter", text: "A sealed envelope. Break the wax, the flap folds back and the letter comes up to be read.", src: installed(letterSrc), span: "lg:col-span-6", Demo: Demo.LetterDemo },
