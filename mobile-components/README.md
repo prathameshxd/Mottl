@@ -1,13 +1,16 @@
 # Mottl mobile
 
-Eight touch components for React 19 and Tailwind 4: Liquid sheet, Drip tabs, Slingshot refresh, Tear ticket, Rotary dial, Marbles, Peel and Tape measure. No animation library. Each one also works with a mouse and from the keyboard.
+Twelve components that phone apps are built from, for React 19 and Tailwind 4: Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header and Pull refresh. No animation library. Each one also works with a mouse and from the keyboard.
 
 - `registry/mobile/ui`: the components
-- `registry/mobile/hooks/use-spring.ts`: the spring five of them share. It paints straight to the page, so React doesn't render on every frame
+- `registry/mobile/hooks/use-drag.ts`: a drag that shares the finger with scrolling. It takes over only once the direction is clear
+- `registry/mobile/hooks/use-spring.ts`: a spring that paints straight to the page, so React doesn't render on every frame
+- `registry/mobile/hooks/haptics.ts`: small taps in the hand, on phones whose browser allows it (Android, not iPhone)
 - `src/catalog.tsx`: every component with its name, text, source and demo, for the website
-- `src/demos.tsx`: the demos. They borrow the sample photos in `../cards-carousels/src/photos`
+- `src/demos.tsx`: a small app around each component. They borrow the sample photos in `../cards-carousels/src/photos`
+- `src/phone.tsx`: the phone they are shown in. It isn't part of the package
 - `scripts/tokens.mjs`: the same file as in the cards package. `npm run tokens` writes `src/tokens.css`
 
-Marbles rolls with the phone's tilt. Browsers only share tilt on https, and iPhones ask first, after a tap.
+Bottom sheet, Mini player and Photo viewer fill the nearest positioned parent. Pass `className="fixed"` to cover the whole screen.
 
 `npm install`, then `npm run dev`. `npm run registry` writes the installable files to `public/r`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.

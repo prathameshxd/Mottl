@@ -4,14 +4,18 @@
   "title": "Mobile",
   "description": "Every component in the set.",
   "registryDependencies": [
-    "@mottl/liquid-sheet",
-    "@mottl/drip-tabs",
-    "@mottl/slingshot-refresh",
-    "@mottl/tear-ticket",
-    "@mottl/rotary-dial",
-    "@mottl/marbles",
-    "@mottl/peel",
-    "@mottl/tape-measure"
+    "@mottl/mini-player",
+    "@mottl/wheel-picker",
+    "@mottl/press-menu",
+    "@mottl/level-slider",
+    "@mottl/bottom-sheet",
+    "@mottl/amount-pad",
+    "@mottl/photo-viewer",
+    "@mottl/day-picker",
+    "@mottl/tab-bar",
+    "@mottl/swipe-row",
+    "@mottl/stretch-header",
+    "@mottl/pull-refresh"
   ],
   "files": [],
   "type": "registry:block"

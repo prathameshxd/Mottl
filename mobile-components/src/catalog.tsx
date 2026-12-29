@@ -1,13 +1,17 @@
 import type { ComponentType } from "react"
 
-import liquidSheetSrc from "@/registry/mobile/ui/liquid-sheet.tsx?raw"
-import dripTabsSrc from "@/registry/mobile/ui/drip-tabs.tsx?raw"
-import slingshotRefreshSrc from "@/registry/mobile/ui/slingshot-refresh.tsx?raw"
-import tearTicketSrc from "@/registry/mobile/ui/tear-ticket.tsx?raw"
-import rotaryDialSrc from "@/registry/mobile/ui/rotary-dial.tsx?raw"
-import marblesSrc from "@/registry/mobile/ui/marbles.tsx?raw"
-import peelSrc from "@/registry/mobile/ui/peel.tsx?raw"
-import tapeMeasureSrc from "@/registry/mobile/ui/tape-measure.tsx?raw"
+import miniPlayerSrc from "@/registry/mobile/ui/mini-player.tsx?raw"
+import wheelPickerSrc from "@/registry/mobile/ui/wheel-picker.tsx?raw"
+import pressMenuSrc from "@/registry/mobile/ui/press-menu.tsx?raw"
+import levelSliderSrc from "@/registry/mobile/ui/level-slider.tsx?raw"
+import bottomSheetSrc from "@/registry/mobile/ui/bottom-sheet.tsx?raw"
+import amountPadSrc from "@/registry/mobile/ui/amount-pad.tsx?raw"
+import photoViewerSrc from "@/registry/mobile/ui/photo-viewer.tsx?raw"
+import dayPickerSrc from "@/registry/mobile/ui/day-picker.tsx?raw"
+import tabBarSrc from "@/registry/mobile/ui/tab-bar.tsx?raw"
+import swipeRowSrc from "@/registry/mobile/ui/swipe-row.tsx?raw"
+import stretchHeaderSrc from "@/registry/mobile/ui/stretch-header.tsx?raw"
+import pullRefreshSrc from "@/registry/mobile/ui/pull-refresh.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -22,14 +26,19 @@ export interface CatalogItem {
 }
 
 const installed = (src: string) => src.replaceAll("@/registry/mobile/ui/", "@/components/ui/").replaceAll("@/registry/mobile/hooks/", "@/hooks/")
+const half = "lg:col-span-6"
 
 export const items: CatalogItem[] = [
-  { id: "liquid-sheet", name: "Liquid sheet", text: "A sheet with a runny edge. It gives under your thumb and slops back when you let go.", src: installed(liquidSheetSrc), span: "lg:col-span-4", Demo: Demo.LiquidSheetDemo },
-  { id: "drip-tabs", name: "Drip tabs", text: "A drop of ink marks the tab. It stretches, thins and snaps as it moves, or follows your thumb.", src: installed(dripTabsSrc), span: "lg:col-span-4", Demo: Demo.DripTabsDemo },
-  { id: "slingshot-refresh", name: "Slingshot refresh", text: "Pull the list to load a slingshot. The ball flies off, then bounces until the news is in.", src: installed(slingshotRefreshSrc), span: "lg:col-span-4", Demo: Demo.SlingshotRefreshDemo },
-  { id: "tear-ticket", name: "Tear ticket", text: "Pull the stub and the perforation gives, tooth by tooth. What is torn stays torn.", src: installed(tearTicketSrc), span: "lg:col-span-6", Demo: Demo.TearTicketDemo },
-  { id: "rotary-dial", name: "Rotary dial", text: "A passcode you dial. Take a hole round to the stop and let it whirr home.", src: installed(rotaryDialSrc), span: "lg:col-span-6", Demo: Demo.RotaryDialDemo },
-  { id: "marbles", name: "Marbles", text: "Choices with weight. Tap one and it swells, throw it, or tilt your phone and they all roll.", src: installed(marblesSrc), span: "lg:col-span-7", Demo: Demo.MarblesDemo },
-  { id: "peel", name: "Peel", text: "Take the corner and peel. It folds where paper would, right off the page.", src: installed(peelSrc), span: "lg:col-span-5", Demo: Demo.PeelDemo },
-  { id: "tape-measure", name: "Tape measure", text: "Pull steel tape to pick a number. Press the case and it whips back in.", src: installed(tapeMeasureSrc), span: "lg:col-span-12", Demo: Demo.TapeMeasureDemo },
+  { id: "mini-player", name: "Mini player", text: "A small player you pull up into a full one. The cover travels under your thumb.", src: installed(miniPlayerSrc), span: half, Demo: Demo.MiniPlayerDemo },
+  { id: "wheel-picker", name: "Wheel picker", text: "A drum for times and dates. It spins with real weight and ticks past each choice.", src: installed(wheelPickerSrc), span: half, Demo: Demo.WheelPickerDemo },
+  { id: "press-menu", name: "Press menu", text: "Hold anything to lift it off the page, with reactions above and actions below.", src: installed(pressMenuSrc), span: half, Demo: Demo.PressMenuDemo },
+  { id: "level-slider", name: "Level slider", text: "A slider big enough to use without looking. It stretches when you push past the end.", src: installed(levelSliderSrc), span: half, Demo: Demo.LevelSliderDemo },
+  { id: "bottom-sheet", name: "Bottom sheet", text: "A sheet with stops. It lands where you throw it, and its list scrolls at the top.", src: installed(bottomSheetSrc), span: half, Demo: Demo.BottomSheetDemo },
+  { id: "amount-pad", name: "Amount pad", text: "A keypad for money. Digits drop in, shrink to fit, and shake when it’s too much.", src: installed(amountPadSrc), span: half, Demo: Demo.AmountPadDemo },
+  { id: "photo-viewer", name: "Photo viewer", text: "Photos grow out of their thumbnail, zoom under two fingers, and drop back into place.", src: installed(photoViewerSrc), span: half, Demo: Demo.PhotoViewerDemo },
+  { id: "day-picker", name: "Day picker", text: "One week that opens into the month. Swipe through time, or pull the handle down.", src: installed(dayPickerSrc), span: half, Demo: Demo.DayPickerDemo },
+  { id: "tab-bar", name: "Tab bar", text: "The current tab opens to show its name, and the bar folds away while people read.", src: installed(tabBarSrc), span: half, Demo: Demo.TabBarDemo },
+  { id: "swipe-row", name: "Swipe row", text: "Actions behind a list row. Swipe a little to see them, or all the way to finish.", src: installed(swipeRowSrc), span: half, Demo: Demo.SwipeRowDemo },
+  { id: "stretch-header", name: "Stretch header", text: "A big photo that stretches when pulled and folds into a slim bar as you scroll.", src: installed(stretchHeaderSrc), span: half, Demo: Demo.StretchHeaderDemo },
+  { id: "pull-refresh", name: "Pull refresh", text: "A string of dots sags as you pull, snaps tight, then ripples until the news is in.", src: installed(pullRefreshSrc), span: half, Demo: Demo.PullRefreshDemo },
 ]

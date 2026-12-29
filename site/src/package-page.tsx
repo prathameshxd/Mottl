@@ -17,7 +17,8 @@ export function PackagePage({ pack }: { pack: Package }) {
 
   React.useEffect(() => {
     const seen = new IntersectionObserver(
-      (all) => all.forEach((e) => e.isIntersecting && setHere((e.target as HTMLElement).dataset.item!)),
+      // Two can share a row. The first one counts.
+      (all) => all.reverse().forEach((e) => e.isIntersecting && setHere((e.target as HTMLElement).dataset.item!)),
       { rootMargin: "-25% 0px -65% 0px" },
     )
     document.querySelectorAll("[data-item]").forEach((e) => seen.observe(e))
