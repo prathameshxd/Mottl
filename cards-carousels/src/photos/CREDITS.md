@@ -18,3 +18,10 @@ All from Unsplash, under the [Unsplash License](https://unsplash.com/license): f
 - Late grapes: Nastia Petruk, https://unsplash.com/photos/grapes-in-a-vase-with-two-apples-YKDBj-ewtJk
 - Brown wall: Ron McClenny, https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-white-pants-standing-beside-brown-wall-UpL2_sNSgHg
 - Blurred step: Karsten Winegeart, https://unsplash.com/photos/man-in-motion-with-blurred-limbs-against-white-background-1_CTzm6i1a8
+- Blue stairs: Anthony DEVEL, https://unsplash.com/photos/a-blue-room-with-stairs-and-a-door-aDP_RyloUW8
+- Dune line: Alexander Psiuk, https://unsplash.com/photos/curving-sand-dunes-are-cast-with-shadow-and-light-jFBGkC4aye8
+- Flamingo: Robin Teng, https://unsplash.com/photos/a-pink-flamingo-swimming-in-a-body-of-water-KjRq3Ue3n_A
+- Still lake: Jonny Gios, https://unsplash.com/photos/misty-lake-reflects-sunlit-mountains-at-dawn-cpAxb1E57zE
+- Red fortress: Lena Polishko, https://unsplash.com/photos/a-pink-building-with-a-mountain-in-the-background-UYfVMKnrD9I
+- One swimmer: Jonny Clow, https://unsplash.com/photos/aerial-photo-of-person-swimming-on-body-of-water-during-daytime-g0n0FLM3UTg
+- Black tulip: insung yoon, https://unsplash.com/photos/a-single-red-tulip-against-a-black-background-YfK_MjirDNs

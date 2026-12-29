@@ -19,6 +19,13 @@ import greenSatin from "./photos/green-satin.webp"
 import lateGrapes from "./photos/late-grapes.webp"
 import brownWall from "./photos/brown-wall.webp"
 import blurredStep from "./photos/blurred-step.webp"
+import blueStairs from "./photos/blue-stairs.webp"
+import duneLine from "./photos/dune-line.webp"
+import flamingo from "./photos/flamingo.webp"
+import stillLake from "./photos/still-lake.webp"
+import redFortress from "./photos/red-fortress.webp"
+import oneSwimmer from "./photos/one-swimmer.webp"
+import blackTulip from "./photos/black-tulip.webp"
 
 export interface Photo {
   src: string
@@ -51,6 +58,13 @@ const all = {
   "late-grapes": { src: lateGrapes, title: "Late grapes", text: "The last warm light of the day.", read: "", long: "", by: "Nastia Petruk", link: "https://unsplash.com/photos/grapes-in-a-vase-with-two-apples-YKDBj-ewtJk", focus: "40% 50%" },
   "brown-wall": { src: brownWall, title: "Brown wall", text: "White linen against rust.", read: "", long: "", by: "Ron McClenny", link: "https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-white-pants-standing-beside-brown-wall-UpL2_sNSgHg", focus: "42% 40%" },
   "blurred-step": { src: blurredStep, title: "Blurred step", text: "Half a second is a long time.", read: "", long: "", by: "Karsten Winegeart", link: "https://unsplash.com/photos/man-in-motion-with-blurred-limbs-against-white-background-1_CTzm6i1a8", focus: "55% 20%" },
+  "blue-stairs": { src: blueStairs, title: "Blue stairs", text: "", read: "", long: "", by: "Anthony DEVEL", link: "https://unsplash.com/photos/a-blue-room-with-stairs-and-a-door-aDP_RyloUW8", focus: "center" },
+  "dune-line": { src: duneLine, title: "Dune line", text: "", read: "", long: "", by: "Alexander Psiuk", link: "https://unsplash.com/photos/curving-sand-dunes-are-cast-with-shadow-and-light-jFBGkC4aye8", focus: "center" },
+  "flamingo": { src: flamingo, title: "Flamingo", text: "", read: "", long: "", by: "Robin Teng", link: "https://unsplash.com/photos/a-pink-flamingo-swimming-in-a-body-of-water-KjRq3Ue3n_A", focus: "50% 50%" },
+  "still-lake": { src: stillLake, title: "Still lake", text: "", read: "", long: "", by: "Jonny Gios", link: "https://unsplash.com/photos/misty-lake-reflects-sunlit-mountains-at-dawn-cpAxb1E57zE", focus: "center" },
+  "red-fortress": { src: redFortress, title: "Red fortress", text: "", read: "", long: "", by: "Lena Polishko", link: "https://unsplash.com/photos/a-pink-building-with-a-mountain-in-the-background-UYfVMKnrD9I", focus: "50% 60%" },
+  "one-swimmer": { src: oneSwimmer, title: "One swimmer", text: "", read: "", long: "", by: "Jonny Clow", link: "https://unsplash.com/photos/aerial-photo-of-person-swimming-on-body-of-water-during-daytime-g0n0FLM3UTg", focus: "center" },
+  "black-tulip": { src: blackTulip, title: "Black tulip", text: "", read: "", long: "", by: "insung yoon", link: "https://unsplash.com/photos/a-single-red-tulip-against-a-black-background-YfK_MjirDNs", focus: "center" },
 } satisfies Record<string, Photo>
 
 export type PhotoId = keyof typeof all
@@ -62,4 +76,9 @@ export const photos = {
   expand: ["red-wall", "small-in-the-frame", "dark-oranges"],
   deck: ["wide-stripes", "tomatoes-uncut", "white-circle", "yellow-knit", "long-coat"],
   spread: ["warm-spiral", "blurred-step", "green-satin", "late-grapes", "brown-wall"],
+  projector: ["flamingo", "warm-spiral", "still-lake", "green-satin", "one-swimmer", "late-grapes"],
+  billboard: ["one-swimmer", "red-fortress", "flamingo", "warm-spiral", "still-lake"],
+  darkroom: ["shadow-play", "red-fortress", "white-circle", "wide-stripes", "one-pomegranate", "yellow-knit", "noon-stairs"],
+  halftone: ["red-wall", "flamingo", "yellow-knit", "dark-oranges", "green-satin"],
+  helix: ["red-fortress", "long-coat", "flamingo", "blue-stairs", "tomatoes-uncut", "red-wall", "dune-line", "wide-stripes", "small-in-the-frame"],
 } satisfies Record<string, PhotoId[]>

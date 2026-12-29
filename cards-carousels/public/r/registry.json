@@ -168,6 +168,55 @@
             "transform": "translateY(100%)"
           }
         },
+        "@keyframes ui-photo-out": {
+          "0%, 16%": {
+            "transform": "translateY(-104%)"
+          },
+          "50%": {
+            "transform": "translateY(-52%)"
+          },
+          "58%": {
+            "transform": "translateY(-52%)"
+          },
+          "92%": {
+            "transform": "translateY(1.5%)"
+          },
+          "to": {
+            "transform": "none"
+          }
+        },
+        "@keyframes ui-photo-away": {
+          "from": {
+            "transform": "none"
+          },
+          "to": {
+            "transform": "translateY(240%) rotate(18deg)"
+          }
+        },
+        "@keyframes ui-stamp": {
+          "from": {
+            "transform": "scale(2.6) rotate(14deg)",
+            "opacity": "0"
+          },
+          "55%": {
+            "transform": "scale(0.94)",
+            "opacity": "1"
+          },
+          "to": {
+            "transform": "none",
+            "opacity": "1"
+          }
+        },
+        "@keyframes ui-word": {
+          "from": {
+            "transform": "translateY(0.7em) rotate(var(--tilt, 0deg))",
+            "opacity": "0"
+          },
+          "to": {
+            "transform": "none",
+            "opacity": "1"
+          }
+        },
         "@keyframes ui-strip-out": {
           "from": {
             "transform": "translateY(-100%)"
@@ -239,6 +288,531 @@
           "ring": "oklch(0.7 0.165 262)"
         }
       }
+    },
+    {
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "Product card",
+      "description": "Pick a colour and it floods the card from its swatch. Add it, and the product drops into the button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/product-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "profile-card",
+      "type": "registry:ui",
+      "title": "Profile card",
+      "description": "Tap the round picture and it grows until the whole card is the portrait.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/profile-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "article-card",
+      "type": "registry:ui",
+      "title": "Article card",
+      "description": "The picture is a window blind. Pull the ring and the opening lines are behind it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/article-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pricing-card",
+      "type": "registry:ui",
+      "title": "Pricing card",
+      "description": "A price tag on a string. Slide the seats and the digits roll.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/pricing-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quote-card",
+      "type": "registry:ui",
+      "title": "Quote card",
+      "description": "What people say. Tap a face and the words are set again, one by one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/quote-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-card",
+      "type": "registry:ui",
+      "title": "Event card",
+      "description": "A ticket. Say you are going and it gets stamped, hard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/event-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "place-card",
+      "type": "registry:ui",
+      "title": "Place card",
+      "description": "Somewhere to stay. Swipe the photos and the view moves behind the frame.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/place-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "order-card",
+      "type": "registry:ui",
+      "title": "Order card",
+      "description": "Where is my parcel? A van drives along the map to the step it has reached.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/order-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "before-after",
+      "type": "registry:ui",
+      "title": "Before and after",
+      "description": "Two versions of one picture. The edge leans and swings as you pull it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/before-after.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat card",
+      "description": "One number and how it got there. Run a finger along the line to go back in time.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/stat-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "recipe-card",
+      "type": "registry:ui",
+      "title": "Recipe card",
+      "description": "Change how many are eating and every amount follows. Cross things off as you go.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/recipe-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "folder-card",
+      "type": "registry:ui",
+      "title": "Folder card",
+      "description": "A folder with something in it. Point and it peeks. Tap, and the papers fan out.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/folder-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "projector",
+      "type": "registry:ui",
+      "title": "Projector",
+      "description": "A slide projector with a tray that turns.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/projector.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "magazine",
+      "type": "registry:ui",
+      "title": "Magazine",
+      "description": "Pages that bend like paper.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/magazine.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "darkroom",
+      "type": "registry:ui",
+      "title": "Darkroom",
+      "description": "Prints that swing on a line under a red light.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/darkroom.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:ui",
+      "title": "Halftone",
+      "description": "Pictures made of dots, which change in a wave.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/halftone.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "helix",
+      "type": "registry:ui",
+      "title": "Helix",
+      "description": "Curved prints on a spiral that never ends.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/helix.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "billboard",
+      "type": "registry:ui",
+      "title": "Billboard",
+      "description": "A roadside sign with slats that turn.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/billboard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pop-up",
+      "type": "registry:ui",
+      "title": "Pop-up",
+      "description": "A greeting card with a paper scene folded inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/pop-up.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "letter",
+      "type": "registry:ui",
+      "title": "Letter",
+      "description": "An envelope with a wax seal and a letter inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/letter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fogged-glass",
+      "type": "registry:ui",
+      "title": "Fogged glass",
+      "description": "A misted window you can wipe clear.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/fogged-glass.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "instant-photo",
+      "type": "registry:ui",
+      "title": "Instant photo",
+      "description": "A camera that prints a photo, which develops slowly.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/instant-photo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "type": "registry:ui",
+      "title": "Record",
+      "description": "A record that slides out of its sleeve and spins.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/record.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A pass that swings on a strap.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "daylight",
+      "type": "registry:ui",
+      "title": "Daylight",
+      "description": "A whole day in one card. Drag the sun.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/daylight.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
     },
     {
       "name": "card",
@@ -370,6 +944,31 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
+        "@mottl/product-card",
+        "@mottl/profile-card",
+        "@mottl/article-card",
+        "@mottl/pricing-card",
+        "@mottl/quote-card",
+        "@mottl/event-card",
+        "@mottl/place-card",
+        "@mottl/order-card",
+        "@mottl/before-after",
+        "@mottl/stat-card",
+        "@mottl/recipe-card",
+        "@mottl/folder-card",
+        "@mottl/projector",
+        "@mottl/magazine",
+        "@mottl/darkroom",
+        "@mottl/halftone",
+        "@mottl/helix",
+        "@mottl/billboard",
+        "@mottl/pop-up",
+        "@mottl/letter",
+        "@mottl/fogged-glass",
+        "@mottl/instant-photo",
+        "@mottl/record",
+        "@mottl/badge",
+        "@mottl/daylight",
         "@mottl/card",
         "@mottl/expand-card",
         "@mottl/swipe-deck",
