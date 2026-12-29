@@ -6,6 +6,8 @@ import { items as buttons } from "../../buttons/src/catalog"
 import buttonsCss from "../../buttons/src/tokens.css?raw"
 import { items as cards } from "../../cards-carousels/src/catalog"
 import cardsCss from "../../cards-carousels/src/tokens.css?raw"
+import { items as inputs } from "../../inputs/src/catalog"
+import inputsCss from "../../inputs/src/tokens.css?raw"
 import { items as mobile } from "../../mobile-components/src/catalog"
 import mobileCss from "../../mobile-components/src/tokens.css?raw"
 
@@ -56,6 +58,16 @@ export const packages: Package[] = [
     items: own(buttons),
     css: buttonsCss,
     hooks: raw(import.meta.glob("../../buttons/registry/buttons/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "inputs",
+    name: "Inputs",
+    short: "Inputs",
+    text: "Everything people type, pick, slide, drop or sign. Fill them in and see what they do.",
+    cover: "mood-slider",
+    items: own(inputs),
+    css: inputsCss,
+    hooks: raw(import.meta.glob("../../inputs/registry/inputs/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "cards",
