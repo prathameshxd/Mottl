@@ -4,6 +4,11 @@
   "title": "Mottl Lab",
   "description": "Every component in the set.",
   "registryDependencies": [
+    "@mottl/holo-card",
+    "@mottl/unbox-card",
+    "@mottl/cloth-ticket",
+    "@mottl/liquid-text",
+    "@mottl/crumble-text",
     "@mottl/ribbon-carousel",
     "@mottl/pillow-carousel",
     "@mottl/shatter-carousel",

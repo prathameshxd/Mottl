@@ -4,6 +4,9 @@ React components that need real 3D or physics. This is a trial: the package is n
 
 | Component | What it is for | Needs |
 | --- | --- | --- |
+| Holo card, Unbox card, Cloth ticket | Collectibles, products, events | `three` |
+| Liquid text | Headlines | `three` |
+| Crumble text | Headlines | `three`, `@dimforge/rapier3d-compat` |
 | Ribbon, Pillow, Shatter and Cube carousel | Showing pictures | `three` |
 | Domino, Twist, Stairs, Mercury and Jelly loader | Waiting | `three` |
 | Fill loader | Waiting with a real percentage | `three` |
@@ -20,6 +23,7 @@ Every other Mottl package has no animation library. Keep it that way: nothing ou
 - `registry/lab/hooks/use-glass.ts`: the glass. One renderer draws every piece on the page, so you can use as many as you like
 - `registry/lab/hooks/use-stage.ts`: one shared renderer for all 3D pieces, lamps, size and pointer. It starts when the component comes near the screen and stops drawing when nothing moves
 - `registry/lab/hooks/use-carousel.tsx` and `use-loader.tsx`: what all carousels and all loaders share
+- `registry/lab/hooks/headline.ts`: breaks a headline into lines
 - `registry/lab/hooks/physics.ts`: loads Rapier the first time something needs to fall
 - `src/things.ts`, `src/lens.ts`: the sample objects, all made in code. Use your own GLB files in the same places
 

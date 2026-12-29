@@ -141,6 +141,94 @@ const all = [
     await tab("Day").press("ArrowRight")
     assert.equal(await tab("Week").isChecked(), true)
   }],
+  ["holo-card", "tap, flick and Enter turn it over", pc, async (page) => {
+    const card = page.getByRole("button", { name: /Turn the card over/ })
+    const back = () => card.getAttribute("aria-pressed")
+    const b = await page.locator("canvas").boundingBox()
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2)
+    await until(page, async () => (await back()) === "true", "a tap does nothing")
+    await card.press("Enter")
+    assert.equal(await back(), "false")
+    await page.waitForTimeout(1500)
+    await page.mouse.move(b.x + b.width * 0.3, b.y + b.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(b.x + b.width * 0.3 + 270, b.y + b.height / 2, { steps: 8 })
+    await page.waitForTimeout(600)
+    await page.mouse.up()
+    assert.equal(await back(), "true")
+  }],
+  ["unbox-card", "opens and closes, by keyboard too", pc, async (page) => {
+    const box = page.getByRole("button", { name: /in its box/ })
+    const b = await page.locator("canvas").boundingBox()
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2)
+    await until(page, async () => (await box.getAttribute("aria-expanded")) === "true", "a tap does nothing")
+    assert.equal(await page.getByRole("listitem").count(), 4)
+    await box.press("Enter")
+    assert.equal(await box.getAttribute("aria-expanded"), "false")
+    // Pulling turns it round and does not open it.
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(b.x + b.width / 2 + 120, b.y + b.height / 2, { steps: 5 })
+    await page.mouse.up()
+    assert.equal(await box.getAttribute("aria-expanded"), "false")
+  }],
+  ["cloth-ticket", "tears by hand and by keyboard", pc, async (page) => {
+    const torn = () => page.locator("[data-slot=cloth-ticket]").getAttribute("data-torn")
+    const b = await page.locator("canvas").boundingBox()
+    const at = [b.x + b.width / 2 + 80, b.y + b.height * 0.86]
+    // A light touch must not rip it.
+    await page.mouse.move(...at)
+    await page.mouse.down()
+    await page.mouse.move(at[0] - 12, at[1] + 4, { steps: 3 })
+    await page.waitForTimeout(500)
+    await page.mouse.up()
+    await page.waitForTimeout(800)
+    assert.equal(await torn(), "false")
+    await page.mouse.move(...at)
+    await page.mouse.down()
+    for (let i = 1; i <= 30; i++) {
+      await page.mouse.move(at[0] - i * 11, at[1] + i * 3)
+      await page.waitForTimeout(80)
+    }
+    await until(page, async () => (await torn()) === "true", "does not tear")
+    await page.mouse.up()
+    await page.getByRole("button", { name: "New ticket" }).click()
+    assert.equal(await torn(), "false")
+    await page.getByRole("button", { name: "Tear off the stub" }).press("Enter")
+    await until(page, async () => (await torn()) === "true", "the keyboard does not tear it", 200)
+  }],
+  ["liquid-text", "is a real heading, and moves", pc, async (page) => {
+    assert.equal(await page.getByRole("heading", { name: "Stay liquid" }).count(), 1)
+    const look = () => page.locator("canvas").evaluate((c) => c.toDataURL().length)
+    const first = await look()
+    await page.locator("canvas").click()
+    await until(page, async () => (await look()) !== first, "stands still")
+  }],
+  ["crumble-text", "breaks where you poke it and comes back", pc, async (page) => {
+    assert.equal(await page.getByRole("heading", { name: "Fragile" }).count(), 1)
+    const look = () => page.locator("canvas").evaluate((c) => c.toDataURL())
+    const rests = async () => {
+      const a = await look()
+      await page.waitForTimeout(700)
+      return a === (await look())
+    }
+    await until(page, rests, "never finishes building", 30)
+    const whole = await look()
+    const host = page.locator("canvas").locator("..")
+    const b = await page.locator("canvas").boundingBox()
+    let hit = false
+    for (let y = 0.3; y < 0.8 && !hit; y += 0.06) {
+      await page.mouse.move(b.x + b.width * 0.18, b.y + b.height * y)
+      await page.waitForTimeout(60)
+      hit = (await host.evaluate((e) => e.style.cursor)) === "pointer"
+    }
+    assert.equal(hit, true, "no letter found")
+    await page.mouse.down()
+    await page.mouse.up()
+    await until(page, async () => (await look()) !== whole, "does not break")
+    await until(page, rests, "never comes back", 30)
+    assert.equal(await look(), whole)
+  }],
   ...["ribbon", "pillow", "shatter", "cube"].map((n) => [`${n}-carousel`, "swipe, keys, and round the end", pc, async (page) => {
     const now = () => page.locator("section[aria-roledescription] [aria-hidden=true].text-lg").innerText()
     const last = (await now()).split("/")[1]
@@ -174,7 +262,7 @@ const all = [
     await until(page, async () => (await bar.getAttribute("aria-valuenow")) !== first, "never moves on")
   }],
 ]
-for (const id of ["ribbon-carousel", "pillow-carousel", "shatter-carousel", "cube-carousel", "domino-loader", "twist-loader", "stairs-loader", "mercury-loader", "jelly-loader", "fill-loader", "glass-tabs", "glass-switch", "glass-slider", "basket", "take-apart", "balloon-text"]) {
+for (const id of ["holo-card", "unbox-card", "cloth-ticket", "liquid-text", "crumble-text", "ribbon-carousel", "pillow-carousel", "shatter-carousel", "cube-carousel", "domino-loader", "twist-loader", "stairs-loader", "mercury-loader", "jelly-loader", "fill-loader", "glass-tabs", "glass-switch", "glass-slider", "basket", "take-apart", "balloon-text"]) {
   all.push([id, "small phone and reduced motion", { ...phone, viewport: { width: 360, height: 700 }, reducedMotion: "reduce" }, async () => {}])
   all.push([id, "a finger moving down over it scrolls the page", phone, async (page) => {
     await page.evaluate(() => document.body.style.setProperty("padding-bottom", "900px"))

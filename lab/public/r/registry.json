@@ -290,6 +290,149 @@
       }
     },
     {
+      "name": "holo-card",
+      "type": "registry:ui",
+      "title": "Holo card",
+      "description": "A trading card with a real room inside it.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/holo-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "unbox-card",
+      "type": "registry:ui",
+      "title": "Unbox card",
+      "description": "A box that falls open, with the product and its facts inside.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/unbox-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "cloth-ticket",
+      "type": "registry:ui",
+      "title": "Cloth ticket",
+      "description": "A cloth ticket with a stub you tear off by hand.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/cloth-ticket.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "liquid-text",
+      "type": "registry:ui",
+      "title": "Liquid text",
+      "description": "A headline of liquid metal that drips and heals.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/liquid-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/headline.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "crumble-text",
+      "type": "registry:ui",
+      "title": "Crumble text",
+      "description": "A headline that breaks into rubble and rebuilds itself.",
+      "dependencies": [
+        "three",
+        "@dimforge/rapier3d-compat"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/crumble-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/headline.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/physics.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "ribbon-carousel",
       "type": "registry:ui",
       "title": "Ribbon carousel",
@@ -763,6 +906,11 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
+        "@mottl/holo-card",
+        "@mottl/unbox-card",
+        "@mottl/cloth-ticket",
+        "@mottl/liquid-text",
+        "@mottl/crumble-text",
         "@mottl/ribbon-carousel",
         "@mottl/pillow-carousel",
         "@mottl/shatter-carousel",

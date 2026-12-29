@@ -40,6 +40,13 @@ import tulip from "../../cards-carousels/src/photos/black-tulip.webp"
 import stairs from "../../cards-carousels/src/photos/blue-stairs.webp"
 import spiral from "../../cards-carousels/src/photos/warm-spiral.webp"
 import * as things from "./things"
+import { headphones } from "./headphones"
+import { octopus } from "./octopus"
+import { ClothTicket } from "@/registry/lab/ui/cloth-ticket"
+import { CrumbleText } from "@/registry/lab/ui/crumble-text"
+import { HoloCard } from "@/registry/lab/ui/holo-card"
+import { LiquidText } from "@/registry/lab/ui/liquid-text"
+import { UnboxCard } from "@/registry/lab/ui/unbox-card"
 
 const prices: Record<string, number> = { milk: 62, orange: 24, tin: 95, bread: 140, jam: 210, cheese: 320 }
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
@@ -196,3 +203,14 @@ export function FillLoaderDemo() {
     </div>
   )
 }
+
+export const HoloCardDemo = () => <HoloCard name="Octavia" kind="Deep water, level 8" number="07/40" note="Hugs for 80" object={octopus} />
+
+const facts = [{ big: "₹9,990", small: "with free delivery" }, { big: "40 h", small: "on one charge" }, { big: "180 g", small: "light as an apple" }, { big: "3 min", small: "charge plays all evening" }]
+export const UnboxCardDemo = () => <UnboxCard name="Hum" facts={facts} object={headphones} />
+
+export const ClothTicketDemo = () => (
+  <ClothTicket image={step} title="Night Shift" lines={["Friday 8 January, 9 pm", "Old Print Hall, Pune"]} stub="Row C 14" note="Tear here" />
+)
+export const LiquidTextDemo = () => <LiquidText as="h3" text="Stay liquid" weight={900} />
+export const CrumbleTextDemo = () => <CrumbleText as="h3" text="Fragile" weight={900} />

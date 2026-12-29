@@ -14,6 +14,11 @@ export interface CatalogItem {
 }
 
 export const items: CatalogItem[] = [
+  { id: "holo-card", name: "Holo card", text: "A trading card with a real room inside. What lives there reaches out over the edge. Tilt it, or flick it to see the back.", uses: ["Three.js"], Demo: Demo.HoloCardDemo },
+  { id: "unbox-card", name: "Unbox card", text: "Tap the box and it falls open like a flower. The product floats up and the facts are printed inside.", uses: ["Three.js"], Demo: Demo.UnboxCardDemo },
+  { id: "cloth-ticket", name: "Cloth ticket", text: "A ticket made of real cloth. Take the stub in your hand and rip it off, thread by thread.", uses: ["Three.js"], Demo: Demo.ClothTicketDemo },
+  { id: "liquid-text", name: "Liquid text", text: "A headline of liquid metal. It drips, it follows your finger, and it closes up again when you poke a hole in it.", uses: ["Three.js"], Demo: Demo.LiquidTextDemo },
+  { id: "crumble-text", name: "Crumble text", text: "Poke a letter and it breaks into rubble. Leave it alone and it puts itself back together.", uses: ["Three.js", "Rapier"], Demo: Demo.CrumbleTextDemo },
   { id: "ribbon-carousel", name: "Ribbon", text: "All the pictures are printed on one ribbon that winds through the room. Pull it and it runs.", uses: ["Three.js"], Demo: Demo.RibbonCarouselDemo },
   { id: "pillow-carousel", name: "Pillows", text: "Pictures on fat cushions. Push the row and they squash into each other. Poke the one in front.", uses: ["Three.js"], Demo: Demo.PillowCarouselDemo },
   { id: "shatter-carousel", name: "Shatter", text: "The picture bursts from where you touch it, and the next one puts itself together. Pull slowly to hold the pieces in the air.", uses: ["Three.js"], Demo: Demo.ShatterCarouselDemo },

@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")!).render(
       {only ? null : (
         <header className="pb-10 pt-12 sm:pb-14 sm:pt-20">
           <h1 className="font-[Funnel_Display] text-5xl font-semibold tracking-[-0.02em] sm:text-7xl">Mottl Lab</h1>
-          <p className="mt-4 max-w-[36rem] text-lg text-muted-foreground">Carousels, loaders and controls in real 3D. Pull them, poke them, throw them.</p>
+          <p className="mt-4 max-w-[36rem] text-lg text-muted-foreground">Cards, headlines, carousels, loaders and controls in real 3D. Pull them, poke them, throw them.</p>
         </header>
       )}
       <div className="grid gap-x-5 gap-y-16 sm:gap-y-24 lg:grid-cols-2">
