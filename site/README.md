@@ -4,6 +4,8 @@ One site for every package. It imports the real components from the package fold
 
 - `src/home.tsx`: the landing page. `shown` lists the components on the first screen
 - `src/example-run.tsx`: the example of an agent adding a component
+- `src/about.tsx`: what Mottl is, in a sentence with working components in it
+- `src/whole-app.tsx`: a small app built only from Mottl, which comes apart into its pieces
 - `src/doors.tsx`: the packages, each shown by its own components
 - `src/browse.tsx`: the page for picking a package
 - `src/search.tsx`: search, over any page. `uses` holds extra search words, one entry per component

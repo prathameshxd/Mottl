@@ -5,11 +5,12 @@ import { cn } from "@/lib/utils"
 import { DotField } from "@/registry/agentic/ui/dot-field"
 import { VoicePill, type VoicePillState } from "@/registry/agentic/ui/voice-pill"
 import { usePretendVoice } from "../../agentic-components/src/demos"
-import { Doors } from "./doors"
+import { About } from "./about"
 import { ExampleRun } from "./example-run"
 import { packages, total, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { CopyButton } from "./site"
+import { WholeApp } from "./whole-app"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
@@ -49,15 +50,16 @@ export function Home() {
           {shown.map(({ span, ...entry }) => <Tile key={entry.item.id} {...entry} className={span} onPick={() => setPicked(entry)} />)}
         </ul>
       </section>
+      <About />
       <section aria-labelledby="run" className={section}>
         <h2 id="run" className={cn(head, "max-w-[16ch]")}>One prompt, and it’s in your app</h2>
         <p className={cn(lead, "mb-8 lg:mb-12")}>The prompt carries every file, the colours and the steps, so your agent has nothing to look up. This is an example of what it does with one.</p>
         <ExampleRun />
       </section>
-      <section aria-labelledby="packages" className={section}>
-        <h2 id="packages" className={head}>Pick a package</h2>
-        <p className={cn(lead, "mb-8 lg:mb-12")}>Take one component or all of them. They share the same springs, colours and dots, so they look right together.</p>
-        <Doors />
+      <section aria-labelledby="whole" className={section}>
+        <h2 id="whole" className={cn(head, "max-w-[15ch]")}>This whole app is Mottl</h2>
+        <p className={cn(lead, "mb-6")}>The listening bar is made up, but every piece in it works. Use it, then take it apart and open any one of them.</p>
+        <WholeApp />
       </section>
       <Included />
       <YourTurn />

@@ -10,42 +10,61 @@ import { MagneticButton } from "@/registry/buttons/ui/magnetic-button"
 import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
-import { ColorPicker } from "@/registry/inputs/ui/color-picker"
-import { MoodSlider } from "@/registry/inputs/ui/mood-slider"
-import { Select } from "@/registry/inputs/ui/select"
+import { Slider } from "@/registry/inputs/ui/slider"
+import { StarRating } from "@/registry/inputs/ui/star-rating"
 import { Switch } from "@/registry/inputs/ui/switch"
-import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
-import { SentenceHeroDemo } from "../../landing-sections/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 const surface = "flex min-w-0 flex-1 overflow-hidden rounded-[2rem] bg-muted dark:bg-card"
 
-/** Every package, shown by a few of its own components. With names, each component is one tap away. */
-export function Doors({ names }: { names?: boolean }) {
+/** Every package has a door: a few of its parts to play with, and one way in. */
+const covers: { id: string; className: string; Cover: React.ComponentType }[] = [
+  { id: "mobile", className: "lg:col-span-7", Cover: Thumbs },
+  { id: "buttons", className: "lg:col-span-5", Cover: ButtonPile },
+  { id: "inputs", className: "lg:col-span-5", Cover: Desk },
+  { id: "cards", className: "lg:col-span-7", Cover: CardFan },
+  { id: "charts", className: "lg:col-span-12", Cover: Dials },
+  { id: "menus", className: "lg:col-span-12", Cover: Around },
+  { id: "agentic", className: "lg:col-span-12", Cover: Team },
+]
+
+export function Doors() {
   return (
-    <ul className="grid gap-x-4 gap-y-12 lg:grid-cols-12 lg:gap-y-16">
-      <Door id="mobile" names={names} className="lg:col-span-12"><Thumbs /></Door>
-      <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
-      <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
-      <Door id="charts" names={names} className="lg:col-span-12"><Dials /></Door>
-      <Door id="sections" names={names} className="lg:col-span-12"><SentenceHeroDemo /></Door>
-      <Door id="inputs" names={names} className="lg:col-span-12"><Desk /></Door>
-      <Door id="menus" names={names} className="lg:col-span-12"><Around /></Door>
-      <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
+    <ul className="grid gap-x-4 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
+      {covers.map(({ id, className, Cover }) => <Door key={id} id={id} className={className}><Cover /></Door>)}
     </ul>
   )
 }
 
-/** Three phones standing on the edge of the tile, each one live. */
+function Door({ id, className, children }: { id: string; className: string; children: React.ReactNode }) {
+  const pack = packages.find((p) => p.id === id)!
+  return (
+    <li className={cn("flex min-w-0 flex-col", className)}>
+      {children}
+      <a href={`#${id}`} className={cn("group mt-4 flex items-end gap-x-6 gap-y-4 rounded-2xl p-2 max-sm:flex-col max-sm:items-stretch", ring)}>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[2rem] font-semibold leading-none tracking-[-0.035em] lg:text-[2.5rem]">{pack.name}</span>
+          <span className="mt-2.5 block max-w-[46ch] text-pretty text-[17px] leading-snug text-muted-foreground">{pack.text}</span>
+        </span>
+        <span className="inline-flex h-13 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-6 text-[17px] font-semibold text-primary-foreground transition-[scale] duration-500 ease-bounce group-hover:scale-[1.04] group-active:scale-95 motion-reduce:transition-none">
+          Open all {pack.items.length}
+          <ArrowRight aria-hidden="true" className="size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" />
+        </span>
+      </a>
+    </li>
+  )
+}
+
+/** Two phones standing on the edge of the tile, both live. */
 function Thumbs() {
   return (
-    <div className="flex justify-center gap-4 overflow-hidden rounded-[2rem] bg-muted px-4 pt-10 sm:gap-8 lg:gap-12 lg:pt-16 dark:bg-card">
-      <div className="-mb-36 hidden min-w-0 shrink-0 basis-[21.5rem] translate-y-14 lg:block"><WheelPickerPhone start="17" /></div>
-      <div className="-mb-36 min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
-      <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><LevelSliderPhone /></div>
+    <div className="flex h-[30rem] justify-center gap-4 overflow-hidden rounded-[2rem] bg-[#ffc22e] px-4 pt-10 sm:gap-8 lg:pt-14">
+      <div className="min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
+      <div className="hidden min-w-0 basis-[21.5rem] translate-y-14 sm:block"><WheelPickerPhone start="17" /></div>
     </div>
   )
 }
@@ -61,51 +80,29 @@ function Dials() {
   )
 }
 
-function Door({ id, names, className, children }: { id: string; names?: boolean; className: string; children: React.ReactNode }) {
-  const pack = packages.find((p) => p.id === id)!
-  return (
-    <li className={cn("flex min-w-0 flex-col", className)}>
-      {children}
-      <a href={`#${id}`} className={cn("group mt-3 flex items-center gap-4 rounded-2xl p-2", ring)}>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[1.7rem] font-semibold leading-tight tracking-[-0.035em]">{pack.name}</span>
-          <span className="mt-0.5 block text-[17px] text-muted-foreground">{pack.items.length} components</span>
-        </span>
-        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 ease-spring group-hover:translate-x-1 group-active:scale-90 motion-reduce:transition-none"><ArrowRight className="size-5" /></span>
-      </a>
-      {names ? (
-        <ul aria-label={`${pack.name} list`} className="flex flex-wrap gap-x-5 px-2">
-          {pack.items.map((i) => <li key={i.id}><a href={`#${id}-${i.id}`} className={cn("inline-flex min-h-11 items-center rounded-lg text-[17px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline lg:min-h-9", ring)}>{i.name}</a></li>)}
-        </ul>
-      ) : null}
-    </li>
-  )
-}
-
-/** A few inputs side by side, all of them live. */
+/** A switch that changes the time of day for everything around it. */
 function Desk() {
-  const [colour, setColour] = React.useState("#2b50d8")
-  const [mood, setMood] = React.useState(86)
-  const [brew, setBrew] = React.useState("Filter")
-  const [night, setNight] = React.useState(true)
+  const [night, setNight] = React.useState(false)
+  const [stars, setStars] = React.useState(4)
+  const [heat, setHeat] = React.useState(64)
+  const [paper, ink] = night ? ["#141a3c", "#eef1ff"] : ["#cfe8f8", "#0b2540"]
   return (
-    <div className="grid gap-10 rounded-[2rem] bg-muted px-5 py-10 sm:p-10 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr] lg:items-center lg:gap-14 lg:p-14 dark:bg-card">
-      <ColorPicker label="Colour" value={colour} onValueChange={setColour} className="max-md:hidden" />
-      <MoodSlider label="How are you?" value={mood} onValueChange={setMood} />
-      <div className="grid justify-items-center gap-12 md:max-lg:col-span-2 md:max-lg:grid-cols-2 md:max-lg:items-center">
-        <Switch look="sky" aria-label="Night" checked={night} onCheckedChange={setNight} className="my-6 scale-[1.9]" />
-        <Select label="Coffee" value={brew} onValueChange={setBrew} options={["Espresso", "Moka pot", "Filter", "French press"].map((l) => ({ value: l, label: l }))} />
-      </div>
+    <div style={{ background: paper, color: ink, "--background": paper, "--foreground": ink, "--muted-foreground": ink } as React.CSSProperties} className="flex min-h-[30rem] flex-col items-center justify-between gap-8 rounded-[2rem] px-6 py-12 transition-colors duration-700 sm:px-12 sm:py-14">
+      <Switch look="sky" aria-label="Night" checked={night} onCheckedChange={setNight} className="my-6 scale-[1.9]" />
+      <StarRating label="Rate the view" value={stars} onValueChange={setStars} words={["Clouds", "More clouds", "Some sky", "Lovely", "Cancel everything"]} />
+      <Slider label="Blinds" value={heat} onValueChange={setHeat} ticks={45} format={(v) => `${v}%`} className="max-w-md" />
     </div>
   )
 }
 /** Folders to pull out, and a dock to run a pointer over. */
-const Around = () => (
+function Around() {
+  return (
   <div className="grid gap-4 lg:grid-cols-12">
     <div className="hidden min-w-0 lg:col-span-7 lg:flex"><FolderTabsDemo /></div>
     <div className="flex min-w-0 lg:col-span-5"><DockDemo /></div>
   </div>
-)
+  )
+}
 
 function ButtonPile() {
   const [liked, setLiked] = React.useState(true)
@@ -113,7 +110,7 @@ function ButtonPile() {
   const [bag, setBag] = React.useState(2)
   const [saved, setSaved] = React.useState(false)
   return (
-    <div className={cn(surface, "min-h-[24rem] flex-wrap content-center items-center justify-center gap-x-3 gap-y-4 p-6")}>
+    <div className={cn(surface, "min-h-[30rem] flex-wrap content-center items-center justify-center gap-x-3 gap-y-4 p-6")}>
       <LikeButton liked={liked} onLikedChange={setLiked} count={128 + Number(liked)} />
       <FlipButton on={follow} onChange={setFollow} offLabel={<><Bell aria-hidden="true" />Follow</>} onLabel={<><Check aria-hidden="true" />Following</>} />
       <RollButton label="Start a project" hoverLabel="Let’s make it" icon={<ArrowRight aria-hidden="true" />} />
@@ -132,7 +129,7 @@ const fan = [
 
 function CardFan() {
   return (
-    <div className={cn(surface, "group/fan min-h-[24rem] items-center justify-center")}>
+    <div className={cn(surface, "group/fan min-h-[30rem] items-center justify-center")}>
       <div className="-mt-[4%] grid w-[52%] max-w-[23rem] place-items-center sm:w-[58%]">
         {fan.map(({ at, ...card }) => (
           <div key={card.bank} className={cn("w-full transition-transform duration-[900ms] ease-spring [grid-area:1/1] motion-reduce:transition-none", at)}><BankCard {...card} holder="Asha Rao" /></div>
@@ -148,4 +145,6 @@ const team: CrewMember[] = [
   { id: "3", name: "Quill", task: "Which headline should I use?", status: "waiting" },
   { id: "4", name: "Pixel", task: "Checks every screen once Mason is done", status: "queued" },
 ]
-const Team = () => <div className={cn(surface, "p-4 sm:p-10 lg:p-14")}><Crew members={team} className="w-full" /></div>
+function Team() {
+  return <div className={cn(surface, "p-4 sm:p-10 lg:p-14")}><Crew members={team} className="w-full" /></div>
+}
