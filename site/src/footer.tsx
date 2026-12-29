@@ -142,8 +142,8 @@ export function Footer() {
     <footer className="mt-8 overflow-hidden rounded-t-[2.5rem] bg-signal-solid text-white lg:rounded-t-[4rem]">
       <div className="mx-auto grid max-w-[84rem] gap-x-10 gap-y-14 px-4 pb-12 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:pb-20 lg:pt-28">
         <div className="lg:col-span-7">
-          <h2 className="font-display text-[4rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[5.5rem] lg:text-[6rem]">Your turn</h2>
-          <p className="mt-5 max-w-[30ch] text-balance text-lg leading-snug sm:text-xl sm:leading-snug">Find a component you like and give its prompt to your agent.</p>
+          <h2 className="max-w-[11ch] font-display text-[3.5rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[5.5rem] lg:text-[6rem]">Go make something weird</h2>
+          <p className="mt-5 max-w-[30ch] text-balance text-lg leading-snug sm:text-xl sm:leading-snug">Every component is free, and the code is yours to keep.</p>
           <a href="#components" className="group mt-8 inline-flex min-h-14 items-center gap-2.5 whitespace-nowrap max-[340px]:px-5 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-500 ease-bounce active:scale-95 active:duration-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">
             Browse all {total} components
             <ArrowRight aria-hidden="true" className="size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" />
