@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Moon, Search, Sun } from "lucide-react"
+import { Moon, Search, Star, Sun } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Browse } from "./browse"
@@ -12,6 +12,8 @@ import { readRoute, stay, to, type Route } from "./go"
 import { PackagePage } from "./package-page"
 import { packages } from "./packages"
 import { SearchBox } from "./search"
+import { count } from "./site"
+import { REPO } from "./star"
 
 /** The library’s name, beside the face. */
 const NAME = "Mottl"
@@ -118,6 +120,9 @@ export function App({ at }: { at?: Route }) {
               <a key={p.id} href={to(p.id)} aria-current={route.pack === p ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-lg:hidden", ring, route.pack === p ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>{p.short}</a>
             ))}
           </nav>
+          <a href={REPO} target="_blank" rel="noopener" onClick={() => count("GitHub star", "Top bar")} className={cn("group ml-2 flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground max-md:hidden", ring)}>
+            <Star aria-hidden="true" className="size-[18px] transition-[rotate,fill,color] duration-700 ease-spring group-hover:rotate-[144deg] group-hover:fill-[#ffc22e] group-hover:text-[#c98a00] motion-reduce:transition-none" />Star
+          </a>
           <button type="button" aria-label="Search the components" onClick={search} className={cn("grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:ml-2", ring)}>
             <Search className="size-[18px]" />
           </button>

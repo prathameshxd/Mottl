@@ -11,6 +11,7 @@ import { packages, total, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { CopyButton } from "./site"
 import { Smash } from "./smash"
+import { GiveStar } from "./star"
 import { WholeApp } from "./whole-app"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -63,6 +64,7 @@ export function Home() {
         <WholeApp />
       </section>
       <section aria-labelledby="smash" className="mx-auto max-w-[84rem] px-4 pb-24 pt-24 sm:px-6 lg:pb-36 lg:pt-40"><Smash headClass={head} /></section>
+      <GiveStar headClass={head} />
     </>
   )
 }
