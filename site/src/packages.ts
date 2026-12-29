@@ -61,7 +61,7 @@ export const packages: Package[] = [
     id: "cards",
     name: "Cards and carousels",
     short: "Cards",
-    text: "A pile of bank cards, and photo cards you can throw, open and spread.",
+    text: "Paper that bends, prints that swing, a day you can drag. Every one behaves like the real thing.",
     cover: "wallet",
     items: own(cards),
     css: cardsCss,

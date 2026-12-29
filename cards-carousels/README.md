@@ -1,8 +1,14 @@
 # Mottl cards and carousels
 
-Seven React components: Wallet, Bank card, Tilt card, Card, Expand card, Swipe deck and Spread. React 19, Tailwind 4, no animation library.
+Twenty React components.
+
+- Carousels: Projector, Magazine, Darkroom, Helix, Halftone, Billboard, Spread and Swipe deck
+- Cards: Pop-up, Letter, Record, Instant photo, Fogged glass, Badge, Daylight, Wallet, Tilt card, Bank card, Card and Expand card
+
+ React 19, Tailwind 4, no animation library.
 
 - `registry/cards/ui`: the components
+- `registry/cards/hooks`: the drag and the spring that some of them share, the same files as in the mobile package
 - `src/catalog.tsx`: every component with its name, text, source and demo, for the website
 - `src/demos.tsx`: the demos. Card and Expand card show a few buttons, so keep the `buttons` folder beside this one. The components themselves don't need it
 - `scripts/tokens.mjs`: colours, springs and surfaces, the same file in both packages. `npm run tokens` writes `src/tokens.css`

@@ -20,7 +20,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 | --- | --- |
 | [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header, Pull refresh |
 | [Buttons](buttons) | 15 buttons, among them Jelly, Shred, Flap, Dust, Hold and Magnetic |
-| [Cards and carousels](cards-carousels) | Wallet, Tilt card, Bank card, Card, Expand card, Swipe deck, Spread |
+| [Cards and carousels](cards-carousels) | 20 cards and carousels, among them Projector, Magazine, Darkroom, Pop-up, Letter, Badge and Spread |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 
 They use the same colour names as shadcn, so they take on a theme you already have. Each works from the keyboard and respects the reduced motion setting.

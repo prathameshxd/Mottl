@@ -141,6 +141,15 @@ export const css = {
   "@keyframes ui-flap-down": { from: { transform: "none" }, to: { transform: "rotateX(-90deg)" } },
   "@keyframes ui-flap-up": { from: { transform: "rotateX(90deg)" }, to: { transform: "none" } },
   "@keyframes ui-feed": { from: { transform: "none" }, to: { transform: "translateY(100%)" } },
+  // A print pushed out by a small motor, in two goes, and the old one let go.
+  "@keyframes ui-photo-out": {
+    "0%, 16%": { transform: "translateY(-104%)" },
+    "50%": { transform: "translateY(-52%)" },
+    "58%": { transform: "translateY(-52%)" },
+    "92%": { transform: "translateY(1.5%)" },
+    to: { transform: "none" },
+  },
+  "@keyframes ui-photo-away": { from: { transform: "none" }, to: { transform: "translateY(240%) rotate(18deg)" } },
   "@keyframes ui-strip-out": { from: { transform: "translateY(-100%)" }, to: { transform: "none" } },
   "@keyframes ui-strip-drop": {
     from: { transform: "none", opacity: "1" },
