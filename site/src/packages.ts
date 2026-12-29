@@ -36,10 +36,11 @@ export interface Package {
   hooks: Record<string, string>
 }
 
+/** People keep the files in components/ui and hooks, so the imports point there. */
+export const portable = (code: string) => code.replace(/@\/registry\/[\w-]+\/ui\//g, "@/components/ui/").replace(/@\/registry\/[\w-]+\/hooks\//g, "@/hooks/")
 const raw = (files: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(files).map(([path, code]) => [path.split("/").pop()!.replace(/\.tsx?$/, ""), String(code)]))
-const own = (items: Item[]) =>
-  items.map((i) => ({ ...i, src: i.src.replace(/@\/registry\/[\w-]+\/ui\//g, "@/components/ui/").replace(/@\/registry\/[\w-]+\/hooks\//g, "@/hooks/") }))
+  Object.fromEntries(Object.entries(files).map(([path, code]) => [path.split("/").pop()!.replace(/\.tsx?$/, ""), portable(String(code))]))
+const own = (items: Item[]) => items.map((i) => ({ ...i, src: portable(i.src) }))
 
 /** To add a package: one entry here, one alias in vite.config.ts and tsconfig.json, three lines in index.css. */
 export const packages: Package[] = [
@@ -47,8 +48,8 @@ export const packages: Package[] = [
     id: "mobile",
     name: "Mobile",
     short: "Mobile",
-    text: "The parts every phone app needs, made to feel good under a thumb. Try them in the phones.",
-    cover: "mini-player",
+    text: "The parts every phone app needs, made to feel good under a thumb. Tap them, pull them, flick them.",
+    cover: "tab-bar",
     items: own(mobile),
     css: mobileCss,
     hooks: raw(import.meta.glob("../../mobile-components/registry/mobile/hooks/*", { query: "?raw", import: "default", eager: true })),
@@ -77,7 +78,7 @@ export const packages: Package[] = [
     id: "cards",
     name: "Cards and carousels",
     short: "Cards",
-    text: "Paper that bends, prints that swing, a day you can drag. Every one behaves like the real thing.",
+    text: "Cards that ride a roller coaster, paper that bends, prints that swing. Every one behaves like the real thing.",
     cover: "wallet",
     items: own(cards),
     css: cardsCss,
@@ -115,4 +116,5 @@ export const packages: Package[] = [
   },
 ]
 
-export const total = packages.reduce((n, p) => n + p.items.length, 0)
+/** Said as "140+". It counts itself, and moves up at each ten. */
+export const total = `${Math.floor(packages.reduce((n, p) => n + p.items.length, 0) / 10) * 10}+`

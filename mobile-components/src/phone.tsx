@@ -53,9 +53,9 @@ export const Phone = React.forwardRef<HTMLDivElement, PhoneProps>(function Phone
           <div ref={ref} className={cn("relative isolate h-[43rem] overflow-hidden bg-background text-left text-foreground", island ? "rounded-[2.92rem]" : "rounded-[2.22rem]", className)}>
             {children}
             {veil ? <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-linear-to-b from-background from-55% to-transparent" /> : null}
-            <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 z-[60] flex h-12 items-center justify-between pt-1 text-[15px] font-semibold tabular-nums transition-colors duration-500", island ? "px-7" : "px-6", ink[bar])}>
-              <span className={island ? "w-16 text-center" : ""}>{now}</span>
-              <span className={cn("absolute left-1/2 -translate-x-1/2 bg-black", island ? "top-2.5 h-[1.85rem] w-[6.2rem] rounded-full" : "top-3.5 size-[1.15rem] rounded-full")}>
+            <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 z-[60] flex h-12 items-center justify-between pt-1 text-[15px] font-semibold tabular-nums transition-colors duration-500", island ? "px-4 min-[380px]:px-7" : "px-6", ink[bar])}>
+              <span className={island ? "w-14 text-center min-[380px]:w-16" : ""}>{now}</span>
+              <span className={cn("absolute left-1/2 -translate-x-1/2 bg-black", island ? "top-2.5 h-[1.85rem] w-[5.6rem] rounded-full min-[380px]:w-[6.2rem]" : "top-3.5 size-[1.15rem] rounded-full")}>
                 <span className={cn("absolute rounded-full bg-[radial-gradient(circle_at_38%_35%,#3d4b77,#0b0d16_58%)]", island ? "right-2 top-1/2 size-3 -translate-y-1/2" : "inset-[4px]")} />
               </span>
               <span className="flex items-center gap-1.5">

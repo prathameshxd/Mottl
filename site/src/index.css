@@ -29,6 +29,8 @@
 }
 /* The little bars beside the playing song, in the Mini player demo. */
 @keyframes demo-bars { from { transform: scaleY(0.3); } }
+/* The eyes in the light at the end of the tunnel. */
+@keyframes site-blink { 0%, 95%, 100% { scale: 1 1; } 97.5% { scale: 1 0.08; } }
 @layer base {
   *, ::before, ::after { border-color: var(--border); }
   html { color-scheme: light; scroll-padding-top: 5rem; scrollbar-color: var(--input) transparent; }

@@ -2,14 +2,15 @@ import * as React from "react"
 import { ArrowRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { DotField } from "@/registry/agentic/ui/dot-field"
 import { VoicePill, type VoicePillState } from "@/registry/agentic/ui/voice-pill"
 import { usePretendVoice } from "../../agentic-components/src/demos"
-import { Doors } from "./doors"
 import { ExampleRun } from "./example-run"
+import { Flight } from "./flight"
 import { packages, total, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { CopyButton } from "./site"
+import { Smash } from "./smash"
+import { WholeApp } from "./whole-app"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
@@ -49,18 +50,18 @@ export function Home() {
           {shown.map(({ span, ...entry }) => <Tile key={entry.item.id} {...entry} className={span} onPick={() => setPicked(entry)} />)}
         </ul>
       </section>
-      <section aria-labelledby="run" className={section}>
+      <Flight />
+      <section aria-labelledby="run" className={cn(section, "relative z-10 !pt-0")}>
         <h2 id="run" className={cn(head, "max-w-[16ch]")}>One prompt, and it’s in your app</h2>
         <p className={cn(lead, "mb-8 lg:mb-12")}>The prompt carries every file, the colours and the steps, so your agent has nothing to look up. This is an example of what it does with one.</p>
         <ExampleRun />
       </section>
-      <section aria-labelledby="packages" className={section}>
-        <h2 id="packages" className={head}>Pick a package</h2>
-        <p className={cn(lead, "mb-8 lg:mb-12")}>Take one component or all of them. They share the same springs, colours and dots, so they look right together.</p>
-        <Doors />
+      <section aria-labelledby="whole" className={section}>
+        <h2 id="whole" className={cn(head, "max-w-[15ch]")}>This whole app is Mottl</h2>
+        <p className={cn(lead, "mb-6")}>The listening bar is made up, but every piece in it works. Use it, then take it apart and open any one of them.</p>
+        <WholeApp />
       </section>
-      <Included />
-      <YourTurn />
+      <section aria-labelledby="smash" className="mx-auto max-w-[84rem] px-4 pb-24 pt-24 sm:px-6 lg:pb-36 lg:pt-40"><Smash headClass={head} /></section>
     </>
   )
 }
@@ -115,52 +116,6 @@ function VoicePillLoop() {
       </div>
       {state === "closed" ? <p className="ui-rise min-h-14 max-w-xs text-balance text-center text-[15px] text-muted-foreground">{words ? `“${SAID.slice(0, words).join(" ")}”` : "Tap it. The voice is a sample."}</p> : null}
     </div>
-  )
-}
-
-/* What is true of every component. */
-
-const facts = [
-  ["The whole source", "It becomes a file in your project. Change anything you like, and use it in paid work too. The licence is MIT."],
-  ["No animation library", "The springs are plain CSS and a little React. The only extras are Lucide icons and two small tools for class names."],
-  ["Works from the keyboard", "Everything can be reached, pressed and closed without a mouse, and shows a clear focus ring."],
-  ["Knows when to be still", "For people who turn animations off, everything still works, without the movement."],
-  ["Light and dark", "Colours use the same names as shadcn, so components take on the theme you already have."],
-]
-
-function Included() {
-  return (
-    <section aria-labelledby="included" className={cn(section, "grid gap-10 lg:grid-cols-12 lg:gap-4")}>
-      <div className="lg:col-span-5">
-        <h2 id="included" className={cn(head, "max-w-[11ch] lg:sticky lg:top-24")}>In every component</h2>
-      </div>
-      <dl className="divide-y divide-border border-y border-border lg:col-span-7">
-        {facts.map(([name, text]) => (
-          <div key={name} className="grid gap-x-6 gap-y-1 py-6 sm:grid-cols-[14rem_minmax(0,1fr)] lg:py-7">
-            <dt className="text-xl font-semibold tracking-[-0.02em]">{name}</dt>
-            <dd className="text-pretty text-lg leading-snug text-muted-foreground">{text}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  )
-}
-
-/* Mottl turns blue when it needs you. So does the end of the page. */
-
-function YourTurn() {
-  return (
-    <section aria-labelledby="turn" className="mx-auto max-w-[84rem] px-4 pb-16 pt-24 sm:px-6 lg:pb-24 lg:pt-40">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-signal-solid px-6 py-20 text-center text-white sm:py-28 lg:py-36">
-        <DotField mode="waiting" gap={16} className="absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(60%_70%_at_50%_50%,transparent_35%,#000)]" />
-        <h2 id="turn" className="font-display text-6xl font-semibold leading-none tracking-[-0.035em] sm:text-7xl lg:text-[6rem]">Your turn</h2>
-        <p className="mx-auto mt-5 max-w-[34ch] text-balance text-lg leading-snug sm:text-xl">Find a component you like and give its prompt to your agent.</p>
-        <a href="#components" className="group mt-8 inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">
-          Browse all {total} components
-          <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 ease-agent group-hover:translate-x-1 motion-reduce:transition-none" />
-        </a>
-      </div>
-    </section>
   )
 }
 

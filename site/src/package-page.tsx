@@ -6,6 +6,7 @@ import utilsSrc from "@/lib/utils.ts?raw"
 import { ComponentCode } from "./component-code"
 import { packages, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
+import { Request } from "./request"
 import { CopyButton, SmallButton } from "./site"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -98,6 +99,8 @@ export function PackagePage({ pack }: { pack: Package }) {
           </ol>
         </div>
       </section>
+
+      <Request pack={pack} />
 
       <nav aria-label="Other packages" className="mx-auto grid max-w-[84rem] gap-4 px-4 pb-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:pb-24">
         {packages.filter((p) => p !== pack).map((p) => (

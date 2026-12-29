@@ -1,11 +1,17 @@
 import utilsSrc from "@/lib/utils.ts?raw"
-import { packages, type Item, type Package } from "./packages"
+import { packages, portable, type Item, type Package } from "./packages"
 
 export interface NeededFile {
   name: string
   path: string
   code: string
 }
+
+// Parts that others are drawn with but have no page of their own, such as Bank card.
+const parts = Object.fromEntries(
+  Object.entries(import.meta.glob("../../*/registry/*/ui/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>)
+    .map(([path, code]) => [path.split("/").pop()!.replace(".tsx", ""), portable(code)]),
+)
 
 /** The other files a component imports, so nobody has to read the code to find out. */
 export function needs(pack: Package, src: string) {
@@ -18,7 +24,7 @@ export function needs(pack: Package, src: string) {
       if (seen.has(id)) continue
       seen.add(id)
       const part = all.flatMap((p) => p.items).find((i) => i.id === id)
-      const found = kind === "hooks" ? all.find((p) => p.hooks[id])?.hooks[id] : part?.src
+      const found = kind === "hooks" ? all.find((p) => p.hooks[id])?.hooks[id] : (part?.src ?? parts[id])
       if (!found) continue
       list.push({ name: part?.name ?? id, path: `${kind}/${id}.${kind === "hooks" ? "ts" : "tsx"}`, code: found })
       read(found)

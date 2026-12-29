@@ -4,6 +4,7 @@ import { Moon, Search, Sun } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Browse } from "./browse"
+import { Footer } from "./footer"
 import { Mark } from "./mark"
 import { Home } from "./home"
 import "./index.css"
@@ -121,20 +122,6 @@ function App() {
       <Footer />
       <SearchBox open={searching} onOpenChange={setSearching} />
     </>
-  )
-}
-
-function Footer() {
-  const link = cn("inline-flex min-h-11 items-center rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground", ring)
-  return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-[84rem] flex-wrap items-center gap-x-6 px-4 py-6 sm:px-6">
-        <a href="#home" className={cn("flex min-h-11 items-center gap-2.5 rounded-lg text-xl font-bold tracking-[-0.035em] max-sm:w-full sm:mr-auto", ring)}><Mark className="size-8" />{NAME}</a>
-        <a href="#components" className={link}>All packages</a>
-        {packages.map((p) => <a key={p.id} href={`#${p.id}`} className={link}>{p.name}</a>)}
-        <a href="https://github.com/prathameshxd/Mottl" className={link}>Code on GitHub</a>
-      </div>
-    </footer>
   )
 }
 

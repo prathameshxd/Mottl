@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-bar",
+  "title": "Split bar",
+  "description": "A tab bar whose current tab breaks off from the rest.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/mobile/ui/split-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { tick } from \"@/registry/mobile/hooks/haptics\"\n\nexport interface SplitBarItem {\n  id: string\n  label: string\n  icon: React.ReactNode\n  /** A small number, such as unread messages. */\n  count?: number\n}\n\nexport interface SplitBarProps {\n  tabs: SplitBarItem[]\n  value: string\n  onValueChange: (id: string) => void\n  /** Colours of the current piece, as classes. */\n  active?: string\n  label?: string\n  className?: string\n}\n\nconst ROUND = 32\nconst TIGHT = 8\n\n/** One solid bar until you touch it. The current tab breaks off, and the pieces beside it round over and close up again. */\nexport function SplitBar({ tabs, value, onValueChange, active = \"bg-primary text-primary-foreground\", label = \"Main\", className }: SplitBarProps) {\n  const at = Math.max(0, tabs.findIndex((t) => t.id === value))\n  return (\n    <nav data-slot=\"split-bar\" aria-label={label} className={cn(\"flex h-16 w-full select-none drop-shadow-[0_14px_18px_rgb(0_0_0/0.16)]\", className)}>\n      {tabs.map((tab, i) => {\n        const on = i === at\n        const left = i === 0 || on || i - 1 === at ? ROUND : TIGHT\n        const right = i === tabs.length - 1 || on || i + 1 === at ? ROUND : TIGHT\n        return (\n          <button\n            key={tab.id}\n            type=\"button\"\n            aria-label={tab.count ? `${tab.label}, ${tab.count} new` : tab.label}\n            aria-current={on ? \"page\" : undefined}\n            onClick={() => {\n              if (on) return\n              tick()\n              onValueChange(tab.id)\n            }}\n            style={{ flexGrow: on ? 2.3 : 1, borderRadius: `${left}px ${right}px ${right}px ${left}px`, marginLeft: i === 0 ? 0 : on || i - 1 === at ? 8 : 2 }}\n            className={cn(\n              \"group relative flex min-w-0 basis-0 items-center justify-center overflow-hidden text-[15px] font-semibold outline-none transition-[flex-grow,border-radius,margin,background-color,color] duration-[520ms] ease-spring focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none [&_svg]:size-6\",\n              on ? active : \"bg-popover text-popover-foreground/70 hover:text-popover-foreground\",\n            )}\n          >\n            <span className=\"relative transition-[rotate,scale] duration-500 ease-bounce group-active:-rotate-12 group-active:scale-75 group-active:duration-100 motion-reduce:transition-none\">\n              {tab.icon}\n              {tab.count && !on ? <span className=\"absolute -right-2 -top-1.5 grid h-[1.15rem] min-w-[1.15rem] place-items-center rounded-full bg-destructive-solid px-1 text-[11px] font-bold text-destructive-foreground\">{tab.count}</span> : null}\n            </span>\n            <span className={cn(\"grid transition-[grid-template-columns,opacity,margin] duration-[520ms] ease-spring motion-reduce:transition-none\", on ? \"ml-2 grid-cols-[1fr] opacity-100\" : \"ml-0 grid-cols-[0fr] opacity-0\")}>\n              <span className=\"overflow-hidden whitespace-nowrap\">{tab.label}</span>\n            </span>\n          </button>\n        )\n      })}\n    </nav>\n  )\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/mobile/hooks/haptics.ts",
+      "content": "/** A small tap in the hand. Android phones play it, everything else ignores it. */\nexport function tick(length = 8) {\n  if (typeof navigator !== \"undefined\" && \"vibrate\" in navigator) navigator.vibrate(length)\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:ui"
+}

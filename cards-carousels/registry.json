@@ -290,6 +290,77 @@
       }
     },
     {
+      "name": "coaster",
+      "type": "registry:ui",
+      "title": "Coaster",
+      "description": "Big cards on a roller coaster that goes round a loop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/coaster.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "slinky",
+      "type": "registry:ui",
+      "title": "Slinky",
+      "description": "A spring with a picture on each end, which walks end over end.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/slinky.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "juggle",
+      "type": "registry:ui",
+      "title": "Juggle",
+      "description": "One card in hand and the rest in the air.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/juggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-drag.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "profile-card",
       "type": "registry:ui",
       "title": "Profile card",
@@ -611,48 +682,6 @@
       ]
     },
     {
-      "name": "instant-photo",
-      "type": "registry:ui",
-      "title": "Instant photo",
-      "description": "A camera that prints a photo, which develops slowly.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/instant-photo.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "record",
-      "type": "registry:ui",
-      "title": "Record",
-      "description": "A record that slides out of its sleeve and spins.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/record.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -669,31 +698,6 @@
         },
         {
           "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "daylight",
-      "type": "registry:ui",
-      "title": "Daylight",
-      "description": "A whole day in one card. Drag the sun.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/daylight.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/cards/hooks/use-spring.ts",
           "type": "registry:hook"
         }
       ]
@@ -730,25 +734,6 @@
       "files": [
         {
           "path": "registry/cards/ui/expand-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "swipe-deck",
-      "type": "registry:ui",
-      "title": "Swipe deck",
-      "description": "Throw cards left or right, with undo.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/swipe-deck.tsx",
           "type": "registry:ui"
         }
       ]
@@ -828,6 +813,9 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
+        "@mottl/coaster",
+        "@mottl/slinky",
+        "@mottl/juggle",
         "@mottl/profile-card",
         "@mottl/pricing-card",
         "@mottl/event-card",
@@ -843,13 +831,9 @@
         "@mottl/pop-up",
         "@mottl/letter",
         "@mottl/fogged-glass",
-        "@mottl/instant-photo",
-        "@mottl/record",
         "@mottl/badge",
-        "@mottl/daylight",
         "@mottl/card",
         "@mottl/expand-card",
-        "@mottl/swipe-deck",
         "@mottl/spread",
         "@mottl/bank-card",
         "@mottl/tilt-card",
