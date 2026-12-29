@@ -220,12 +220,14 @@ void main() {
   vec3 lp = turn * p;
   float face = clamp(-dot(v, n), 0.0, 1.0);
   vec3 shine = room(normalize(reflect(v, n)));
+  // The outermost pixel fades into the page, or the outline looks like stairs.
+  float whole = clamp(dim[0].z * 90.0 * face * face, 0.0, 1.0);
 
   if (metal > 0.5) {
     vec3 c = chrome(normalize(reflect(v, n) + vec3(0.0, 0.3, 0.0)));
     vec4 mark = look(ink, lp.xy);
     c = c * (1.0 - mark.a) + mark.rgb;
-    gl_FragColor = vec4(min(c, vec3(1.0)), 1.0);
+    gl_FragColor = mix(page(own, xy), vec4(min(c, vec3(1.0)), 1.0), whole);
     return;
   }
 
@@ -300,8 +302,16 @@ void main() {
   float glint = max(0.0, max(shine.r, max(shine.g, shine.b)) - 1.4);
   c += glint * 0.32;
   float a = clamp(cover * (1.0 - f) + f + glint * 0.32, 0.0, 1.0);
+  // The rim catches the light on two sides and splits it into colours.
+  float edge = smoothstep(0.8, 0.35, face) * smoothstep(0.02, 0.22, face);
+  float side = pow(abs(dot(normalize(n.xy + 1e-4), vec2(-0.55, 0.835))), 2.5);
+  vec3 rim = (0.72 + 0.28 * cos(6.283 * (face * 1.5 + vec3(0.0, 0.33, 0.67)))) * edge * (0.12 + 0.75 * side);
+  if (dye[0].w > 0.5) rim *= 0.0;
+  c += rim * (1.0 - c);
+  a = max(a, min(1.0, a + max(rim.r, max(rim.g, rim.b)) * 0.9));
   c = min(c, vec3(1.0));
   gl_FragColor = vec4(min(c, vec3(a)), a);
+  if (whole < 1.0) gl_FragColor = mix(page(own, xy), gl_FragColor, whole);
 }
 `
 
