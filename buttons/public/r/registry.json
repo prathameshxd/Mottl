@@ -497,6 +497,261 @@
       ]
     },
     {
+      "name": "plane-button",
+      "type": "registry:ui",
+      "title": "Plane button",
+      "description": "Folds into a paper plane and flies off.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/plane-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fingerprint-button",
+      "type": "registry:ui",
+      "title": "Fingerprint button",
+      "description": "Reads your finger while you hold.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/fingerprint-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "receipt-button",
+      "type": "registry:ui",
+      "title": "Receipt button",
+      "description": "Pays, then prints its own receipt.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/receipt-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-button",
+      "type": "registry:ui",
+      "title": "Glass button",
+      "description": "Cracks where you hit it, then shatters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/glass-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pour-button",
+      "type": "registry:ui",
+      "title": "Pour button",
+      "description": "Fills with sloshing water to show progress.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/pour-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "zip-button",
+      "type": "registry:ui",
+      "title": "Zip button",
+      "description": "Cloth with a working zip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/zip-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heat-button",
+      "type": "registry:ui",
+      "title": "Heat button",
+      "description": "A thermal surface that remembers your touch.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/heat-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vinyl-button",
+      "type": "registry:ui",
+      "title": "Vinyl button",
+      "description": "Play and pause with a record in its sleeve.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/vinyl-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fuse-button",
+      "type": "registry:ui",
+      "title": "Fuse button",
+      "description": "Undo with a burning fuse.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/fuse-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "guard-button",
+      "type": "registry:ui",
+      "title": "Guard button",
+      "description": "A red button under a clear cover.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/guard-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "needle-button",
+      "type": "registry:ui",
+      "title": "Needle button",
+      "description": "Compass needles that turn to the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/needle-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "peel-button",
+      "type": "registry:ui",
+      "title": "Peel button",
+      "description": "A sticker that peels off.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/peel-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shutter-button",
+      "type": "registry:ui",
+      "title": "Shutter button",
+      "description": "Camera blades between two states.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/shutter-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coin-button",
+      "type": "registry:ui",
+      "title": "Coin button",
+      "description": "Flips a coin into its slot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/coin-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scratch-button",
+      "type": "registry:ui",
+      "title": "Scratch button",
+      "description": "Silver foil you scratch off.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/scratch-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "flip-button",
       "type": "registry:ui",
       "title": "Flip button",
@@ -538,6 +793,21 @@
         "@mottl/dust-button",
         "@mottl/ripple-button",
         "@mottl/roll-button",
+        "@mottl/plane-button",
+        "@mottl/fingerprint-button",
+        "@mottl/receipt-button",
+        "@mottl/glass-button",
+        "@mottl/pour-button",
+        "@mottl/zip-button",
+        "@mottl/heat-button",
+        "@mottl/vinyl-button",
+        "@mottl/fuse-button",
+        "@mottl/guard-button",
+        "@mottl/needle-button",
+        "@mottl/peel-button",
+        "@mottl/shutter-button",
+        "@mottl/coin-button",
+        "@mottl/scratch-button",
         "@mottl/flip-button"
       ]
     }

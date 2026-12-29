@@ -15,6 +15,21 @@ import quantitybuttonSrc from "@/registry/buttons/ui/quantity-button.tsx?raw"
 import holdbuttonSrc from "@/registry/buttons/ui/hold-button.tsx?raw"
 import rollingnumberSrc from "@/registry/buttons/ui/rolling-number.tsx?raw"
 import buttonSrc from "@/registry/buttons/ui/button.tsx?raw"
+import planebuttonSrc from "@/registry/buttons/ui/plane-button.tsx?raw"
+import fingerprintbuttonSrc from "@/registry/buttons/ui/fingerprint-button.tsx?raw"
+import receiptbuttonSrc from "@/registry/buttons/ui/receipt-button.tsx?raw"
+import glassbuttonSrc from "@/registry/buttons/ui/glass-button.tsx?raw"
+import pourbuttonSrc from "@/registry/buttons/ui/pour-button.tsx?raw"
+import zipbuttonSrc from "@/registry/buttons/ui/zip-button.tsx?raw"
+import heatbuttonSrc from "@/registry/buttons/ui/heat-button.tsx?raw"
+import vinylbuttonSrc from "@/registry/buttons/ui/vinyl-button.tsx?raw"
+import fusebuttonSrc from "@/registry/buttons/ui/fuse-button.tsx?raw"
+import guardbuttonSrc from "@/registry/buttons/ui/guard-button.tsx?raw"
+import needlebuttonSrc from "@/registry/buttons/ui/needle-button.tsx?raw"
+import peelbuttonSrc from "@/registry/buttons/ui/peel-button.tsx?raw"
+import shutterbuttonSrc from "@/registry/buttons/ui/shutter-button.tsx?raw"
+import coinbuttonSrc from "@/registry/buttons/ui/coin-button.tsx?raw"
+import scratchbuttonSrc from "@/registry/buttons/ui/scratch-button.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -36,6 +51,21 @@ export const items: CatalogItem[] = [
   { id: "flap-button", name: "Flap button", text: "An old departure board you can press. Letters rattle past until the right one lands.", src: installed(flapbuttonSrc), span: "lg:col-span-7", Demo: Demo.FlapButtonDemo },
   { id: "dust-button", name: "Dust button", text: "Blows apart into grains, then gathers into its next state.", src: installed(dustbuttonSrc), span: "lg:col-span-5", Demo: Demo.DustButtonDemo },
   { id: "ripple-button", name: "Ripple button", text: "The surface is a sheet of dots. Each press sends a wave out from your finger.", src: installed(ripplebuttonSrc), span: "lg:col-span-12", Demo: Demo.RippleButtonDemo },
+  { id: "plane-button", name: "Plane button", text: "Folds itself into a paper plane and flies off with your message.", src: installed(planebuttonSrc), span: "lg:col-span-7", Demo: Demo.PlaneButtonDemo },
+  { id: "fingerprint-button", name: "Fingerprint button", text: "Hold your finger on it. The ridges light up one by one until it knows you.", src: installed(fingerprintbuttonSrc), span: "lg:col-span-5", Demo: Demo.FingerprintButtonDemo },
+  { id: "receipt-button", name: "Receipt button", text: "Pays, then prints the receipt from its own bottom edge. Press again to tear it off.", src: installed(receiptbuttonSrc), span: "lg:col-span-5", Demo: Demo.ReceiptButtonDemo },
+  { id: "glass-button", name: "Glass button", text: "Real glass. It cracks where you hit it, and the third hit brings it down.", src: installed(glassbuttonSrc), span: "lg:col-span-7", Demo: Demo.GlassButtonDemo },
+  { id: "pour-button", name: "Pour button", text: "Fills with water as the download runs. Run a finger over it and the surface sloshes.", src: installed(pourbuttonSrc), span: "lg:col-span-7", Demo: Demo.PourButtonDemo },
+  { id: "zip-button", name: "Zip button", text: "Cloth with a working zip. Press it, or drag the puller across.", src: installed(zipbuttonSrc), span: "lg:col-span-5", Demo: Demo.ZipButtonDemo },
+  { id: "heat-button", name: "Heat button", text: "Remembers your touch. Every finger leaves a warm trail that slowly cools.", src: installed(heatbuttonSrc), span: "lg:col-span-5", Demo: Demo.HeatButtonDemo },
+  { id: "vinyl-button", name: "Vinyl button", text: "Play slides the record out of its sleeve and brings it up to speed.", src: installed(vinylbuttonSrc), span: "lg:col-span-7", Demo: Demo.VinylButtonDemo },
+  { id: "fuse-button", name: "Fuse button", text: "Delete with time to think. Call it off before the fuse burns all the way round.", src: installed(fusebuttonSrc), span: "lg:col-span-6", Demo: Demo.FuseButtonDemo },
+  { id: "guard-button", name: "Guard button", text: "A red button under a clear cover. Lift the cover first, then press.", src: installed(guardbuttonSrc), span: "lg:col-span-6", Demo: Demo.GuardButtonDemo },
+  { id: "needle-button", name: "Needle button", text: "Hundreds of compass needles that all turn to you. A press sends them spinning.", src: installed(needlebuttonSrc), span: "lg:col-span-12", Demo: Demo.NeedleButtonDemo },
+  { id: "peel-button", name: "Peel button", text: "A sticker. The corner lifts as you come near, and a press peels it off.", src: installed(peelbuttonSrc), span: "lg:col-span-5", Demo: Demo.PeelButtonDemo },
+  { id: "shutter-button", name: "Shutter button", text: "Steel blades close like a camera shutter and open on the other state.", src: installed(shutterbuttonSrc), span: "lg:col-span-7", Demo: Demo.ShutterButtonDemo },
+  { id: "coin-button", name: "Coin button", text: "Every press flips a coin into the slot. Tap fast and they pile up in the air.", src: installed(coinbuttonSrc), span: "lg:col-span-7", Demo: Demo.CoinButtonDemo },
+  { id: "scratch-button", name: "Scratch button", text: "Silver foil over a secret. Scratch it off with a finger, or press once.", src: installed(scratchbuttonSrc), span: "lg:col-span-5", Demo: Demo.ScratchButtonDemo },
   { id: "magnetic-button", name: "Magnetic button", text: "Leaves its place to meet your pointer, then snaps home.", src: installed(magneticbuttonSrc), span: "lg:col-span-4", Demo: Demo.MagneticButtonDemo },
   { id: "flip-button", name: "Flip button", text: "A solid block with an answer on each side. Press to roll it over.", src: installed(flipbuttonSrc), span: "lg:col-span-4", Demo: Demo.FlipButtonDemo },
   { id: "roll-button", name: "Roll button", text: "Letters roll over one after another, like a barrel lock.", src: installed(rollbuttonSrc), span: "lg:col-span-4", Demo: Demo.RollButtonDemo },
