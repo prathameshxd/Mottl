@@ -4,7 +4,12 @@ React components your coding agent can add from one pasted prompt. Built for Rea
 
 **[See them live](https://mottl.js.org/)**
 
-![The Mottl home page](site/public/preview.png)
+<a href="https://mottl.js.org/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/public/preview.png">
+    <img src=".github/mottl.webp" width="100%" alt="A tour of the Mottl home page: photos that unfold, a star that bursts into dots, a flight past the components, an app that puts itself together, and a card you can smash">
+  </picture>
+</a>
 
 ## Give one to your coding agent
 
