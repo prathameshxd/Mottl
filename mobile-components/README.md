@@ -1,6 +1,6 @@
 # Mottl mobile
 
-Twelve components that phone apps are built from, for React 19 and Tailwind 4: Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header and Pull refresh. No animation library. Each one also works with a mouse and from the keyboard.
+Seven components that phone apps are built from, for React 19 and Tailwind 4: Mini player, Wheel picker, Press menu, Amount pad, Tab bar, Stretch header and Pull refresh. No animation library. Each one also works with a mouse and from the keyboard.
 
 - `registry/mobile/ui`: the components
 - `registry/mobile/hooks/use-drag.ts`: a drag that shares the finger with scrolling. It takes over only once the direction is clear
@@ -11,6 +11,6 @@ Twelve components that phone apps are built from, for React 19 and Tailwind 4: M
 - `src/phone.tsx`: the phone they are shown in. It isn't part of the package
 - `scripts/tokens.mjs`: the same file as in the cards package. `npm run tokens` writes `src/tokens.css`
 
-Bottom sheet, Mini player and Photo viewer fill the nearest positioned parent. Pass `className="fixed"` to cover the whole screen.
+Mini player fills the nearest positioned parent. Pass `className="fixed"` to cover the whole screen.
 
 `npm install`, then `npm run dev`. `npm run registry` writes the installable files to `public/r`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.

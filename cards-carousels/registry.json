@@ -290,25 +290,6 @@
       }
     },
     {
-      "name": "product-card",
-      "type": "registry:ui",
-      "title": "Product card",
-      "description": "Pick a colour and it floods the card from its swatch. Add it, and the product drops into the button.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/product-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "profile-card",
       "type": "registry:ui",
       "title": "Profile card",
@@ -324,27 +305,6 @@
         {
           "path": "registry/cards/ui/profile-card.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "article-card",
-      "type": "registry:ui",
-      "title": "Article card",
-      "description": "The picture is a window blind. Pull the ring and the opening lines are behind it.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/article-card.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-spring.ts",
-          "type": "registry:hook"
         }
       ]
     },
@@ -368,23 +328,6 @@
       ]
     },
     {
-      "name": "quote-card",
-      "type": "registry:ui",
-      "title": "Quote card",
-      "description": "What people say. Tap a face and the words are set again, one by one.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/quote-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "event-card",
       "type": "registry:ui",
       "title": "Event card",
@@ -398,46 +341,6 @@
         {
           "path": "registry/cards/ui/event-card.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "place-card",
-      "type": "registry:ui",
-      "title": "Place card",
-      "description": "Somewhere to stay. Swipe the photos and the view moves behind the frame.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/place-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "order-card",
-      "type": "registry:ui",
-      "title": "Order card",
-      "description": "Where is my parcel? A van drives along the map to the step it has reached.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/order-card.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-spring.ts",
-          "type": "registry:hook"
         }
       ]
     },
@@ -490,25 +393,6 @@
         {
           "path": "registry/cards/hooks/use-spring.ts",
           "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "recipe-card",
-      "type": "registry:ui",
-      "title": "Recipe card",
-      "description": "Change how many are eating and every amount follows. Cross things off as you go.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/recipe-card.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -944,17 +828,11 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
-        "@mottl/product-card",
         "@mottl/profile-card",
-        "@mottl/article-card",
         "@mottl/pricing-card",
-        "@mottl/quote-card",
         "@mottl/event-card",
-        "@mottl/place-card",
-        "@mottl/order-card",
         "@mottl/before-after",
         "@mottl/stat-card",
-        "@mottl/recipe-card",
         "@mottl/folder-card",
         "@mottl/projector",
         "@mottl/magazine",

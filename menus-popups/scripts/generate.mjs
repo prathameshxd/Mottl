@@ -63,11 +63,8 @@ const items = [
   ui("peek-menu", "Peek menu", "A whole-page menu that previews each page."),
   ui("hang-tag", "Hang tag", "A tooltip that swings on a string.", { hooks: ["use-spring"] }),
   ui("dock", "Dock", "A dock with a shelf that swells under the pointer."),
-  ui("sidebar", "Sidebar", "App navigation that folds to icons.", { hooks: ["use-glide"], icons: true }),
   ui("dialog", "Dialog", "A dialog that grows out of its button."),
   ui("toast", "Toast", "Messages that drip from the top edge.", { icons: true }),
-  ui("tour", "Tour", "A spotlight that shows people around.", { hooks: ["use-glide"], icons: true }),
-  ui("contents-rail", "Contents rail", "A table of contents like a ruler."),
   ui("cookie-notice", "Cookie notice", "Cookie consent with a real cookie."),
 ]
 items.push({

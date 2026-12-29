@@ -318,64 +318,6 @@
       ]
     },
     {
-      "name": "level-slider",
-      "type": "registry:ui",
-      "title": "Level slider",
-      "description": "A big vertical slider that stretches past its ends.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/level-slider.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "bottom-sheet",
-      "type": "registry:ui",
-      "title": "Bottom sheet",
-      "description": "A draggable sheet with stops, modal or not.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/bottom-sheet.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "amount-pad",
       "type": "registry:ui",
       "title": "Amount pad",
@@ -394,64 +336,6 @@
         },
         {
           "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "photo-viewer",
-      "type": "registry:ui",
-      "title": "Photo viewer",
-      "description": "Full screen photos with swipe, zoom and pull to close.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/photo-viewer.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "day-picker",
-      "type": "registry:ui",
-      "title": "Day picker",
-      "description": "A week strip that opens into a month.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/day-picker.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
           "type": "registry:hook"
         }
       ]
@@ -477,35 +361,6 @@
         },
         {
           "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "swipe-row",
-      "type": "registry:ui",
-      "title": "Swipe row",
-      "description": "A list row with swipe actions and a full swipe.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/swipe-row.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
           "type": "registry:hook"
         }
       ]
@@ -574,13 +429,8 @@
         "@mottl/mini-player",
         "@mottl/wheel-picker",
         "@mottl/press-menu",
-        "@mottl/level-slider",
-        "@mottl/bottom-sheet",
         "@mottl/amount-pad",
-        "@mottl/photo-viewer",
-        "@mottl/day-picker",
         "@mottl/tab-bar",
-        "@mottl/swipe-row",
         "@mottl/stretch-header",
         "@mottl/pull-refresh"
       ]

@@ -279,54 +279,6 @@
       ]
     },
     {
-      "name": "color-picker",
-      "type": "registry:ui",
-      "title": "Colour picker",
-      "description": "A field of coloured dots that swell under your finger.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/inputs/ui/color-picker.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/inputs/hooks/use-slide.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "mood-slider",
-      "type": "registry:ui",
-      "title": "Mood slider",
-      "description": "One springy face, from awful to brilliant.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/inputs/ui/mood-slider.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/inputs/hooks/use-slide.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/inputs/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "price-range",
       "type": "registry:ui",
       "title": "Price range",
@@ -635,8 +587,6 @@
       "registryDependencies": [
         "@mottl/card-details",
         "@mottl/date-range",
-        "@mottl/color-picker",
-        "@mottl/mood-slider",
         "@mottl/price-range",
         "@mottl/file-drop",
         "@mottl/step-form",

@@ -7,13 +7,8 @@
     "@mottl/mini-player",
     "@mottl/wheel-picker",
     "@mottl/press-menu",
-    "@mottl/level-slider",
-    "@mottl/bottom-sheet",
     "@mottl/amount-pad",
-    "@mottl/photo-viewer",
-    "@mottl/day-picker",
     "@mottl/tab-bar",
-    "@mottl/swipe-row",
     "@mottl/stretch-header",
     "@mottl/pull-refresh"
   ],

@@ -1,9 +1,9 @@
 # Mottl cards and carousels
 
-Thirty-two React components.
+Twenty-six React components.
 
 - Carousels: Projector, Magazine, Darkroom, Helix, Halftone, Billboard, Spread and Swipe deck
-- Cards for real pages: Product, Profile, Pricing, Article, Event, Quote, Stat, Place, Order, Recipe, Folder, Before and after
+- Cards for real pages: Profile, Pricing, Event, Stat, Folder, Before and after
 - Cards that copy an object: Pop-up, Letter, Record, Instant photo, Fogged glass, Badge, Daylight, Wallet, Tilt card, Bank card, Card and Expand card
 
 React 19, Tailwind 4, no animation library.
