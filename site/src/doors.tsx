@@ -9,13 +9,13 @@ import { LikeButton } from "@/registry/buttons/ui/like-button"
 import { MagneticButton } from "@/registry/buttons/ui/magnetic-button"
 import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
-import { BankCard } from "@/registry/cards/ui/bank-card"
+import { Signature } from "@/registry/inputs/ui/signature"
 import { Slider } from "@/registry/inputs/ui/slider"
 import { StarRating } from "@/registry/inputs/ui/star-rating"
-import { Switch } from "@/registry/inputs/ui/switch"
 import { PaidDots } from "@/registry/mobile/ui/paid-dots"
 import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
 import { Phone } from "../../mobile-components/src/phone"
+import { JuggleDemo } from "../../cards-carousels/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
@@ -28,7 +28,7 @@ const covers: { id: string; className: string; Cover: React.ComponentType }[] = 
   { id: "mobile", className: "lg:col-span-7", Cover: Thumbs },
   { id: "buttons", className: "lg:col-span-5", Cover: ButtonPile },
   { id: "inputs", className: "lg:col-span-5", Cover: Desk },
-  { id: "cards", className: "lg:col-span-7", Cover: CardFan },
+  { id: "cards", className: "lg:col-span-7", Cover: Prints },
   { id: "charts", className: "lg:col-span-12", Cover: Dials },
   { id: "menus", className: "lg:col-span-12", Cover: Around },
   { id: "agentic", className: "lg:col-span-12", Cover: Team },
@@ -82,17 +82,15 @@ function Dials() {
   )
 }
 
-/** A switch that changes the time of day for everything around it. */
+/** A card for a guest book: rate it, turn it up, sign it. */
 function Desk() {
-  const [night, setNight] = React.useState(false)
   const [stars, setStars] = React.useState(4)
   const [heat, setHeat] = React.useState(64)
-  const [paper, ink] = night ? ["#141a3c", "#eef1ff"] : ["#cfe8f8", "#0b2540"]
   return (
-    <div style={{ background: paper, color: ink, "--background": paper, "--foreground": ink, "--muted-foreground": ink } as React.CSSProperties} className="flex min-h-[30rem] flex-col items-center justify-between gap-8 rounded-[2rem] px-6 py-12 transition-colors duration-700 sm:px-12 sm:py-14">
-      <Switch look="sky" aria-label="Night" checked={night} onCheckedChange={setNight} className="my-6 scale-[1.9]" />
+    <div style={{ background: "#cfe8f8", color: "#0b2540", "--background": "#cfe8f8", "--foreground": "#0b2540", "--muted-foreground": "#0b2540" } as React.CSSProperties} className="flex min-h-[30rem] flex-1 flex-col items-center justify-between gap-6 rounded-[2rem] px-6 pb-8 pt-12 sm:px-12">
       <StarRating label="Rate the view" value={stars} onValueChange={setStars} words={["Clouds", "More clouds", "Some sky", "Lovely", "Cancel everything"]} />
       <Slider label="Blinds" value={heat} onValueChange={setHeat} ticks={45} format={(v) => `${v}%`} className="max-w-md" />
+      <Signature label="Sign the guest book" ink="#1b2a9b" className="w-full max-w-md" />
     </div>
   )
 }
@@ -123,22 +121,8 @@ function ButtonPile() {
   )
 }
 
-const fan = [
-  { material: "titanium", bank: "Halden", number: "5310 4427 0918 6620", expires: "09/31", kind: "debit", at: "-translate-x-[36%] translate-y-[12%] -rotate-[14deg] group-hover/fan:-translate-x-[52%] group-hover/fan:-rotate-[18deg]" },
-  { material: "foil", bank: "Opaline", number: "3790 5562 1084 7731", expires: "06/32", kind: "travel", at: "-translate-y-[4%] -rotate-[2deg] group-hover/fan:-translate-y-[14%]" },
-  { material: "gloss", bank: "Ember", number: "6218 0043 9571 2286", expires: "11/29", kind: "debit", at: "translate-x-[36%] translate-y-[12%] rotate-[11deg] group-hover/fan:translate-x-[52%] group-hover/fan:rotate-[15deg]" },
-] as const
-
-function CardFan() {
-  return (
-    <div className={cn(surface, "group/fan min-h-[30rem] items-center justify-center")}>
-      <div className="-mt-[4%] grid w-[52%] max-w-[23rem] place-items-center sm:w-[58%]">
-        {fan.map(({ at, ...card }) => (
-          <div key={card.bank} className={cn("w-full transition-transform duration-[900ms] ease-spring [grid-area:1/1] motion-reduce:transition-none", at)}><BankCard {...card} holder="Asha Rao" /></div>
-        ))}
-      </div>
-    </div>
-  )
+function Prints() {
+  return <div className="flex min-w-0 flex-1"><JuggleDemo /></div>
 }
 
 const team: CrewMember[] = [
