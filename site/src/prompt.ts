@@ -1,5 +1,5 @@
 import utilsSrc from "@/lib/utils.ts?raw"
-import { packages, type Item, type Package } from "./packages"
+import { packages, portable, type Item, type Package } from "./packages"
 
 export interface NeededFile {
   name: string
@@ -10,7 +10,7 @@ export interface NeededFile {
 // Parts that others are drawn with but have no page of their own, such as Bank card.
 const parts = Object.fromEntries(
   Object.entries(import.meta.glob("../../*/registry/*/ui/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>)
-    .map(([path, code]) => [path.split("/").pop()!.replace(".tsx", ""), code.replace(/@\/registry\/[\w-]+\/(ui|hooks)\//g, (_, kind) => (kind === "ui" ? "@/components/ui/" : "@/hooks/"))]),
+    .map(([path, code]) => [path.split("/").pop()!.replace(".tsx", ""), portable(code)]),
 )
 
 /** The other files a component imports, so nobody has to read the code to find out. */

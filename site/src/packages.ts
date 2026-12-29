@@ -36,10 +36,11 @@ export interface Package {
   hooks: Record<string, string>
 }
 
+/** People keep the files in components/ui and hooks, so the imports point there. */
+export const portable = (code: string) => code.replace(/@\/registry\/[\w-]+\/ui\//g, "@/components/ui/").replace(/@\/registry\/[\w-]+\/hooks\//g, "@/hooks/")
 const raw = (files: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(files).map(([path, code]) => [path.split("/").pop()!.replace(/\.tsx?$/, ""), String(code)]))
-const own = (items: Item[]) =>
-  items.map((i) => ({ ...i, src: i.src.replace(/@\/registry\/[\w-]+\/ui\//g, "@/components/ui/").replace(/@\/registry\/[\w-]+\/hooks\//g, "@/hooks/") }))
+  Object.fromEntries(Object.entries(files).map(([path, code]) => [path.split("/").pop()!.replace(/\.tsx?$/, ""), portable(String(code))]))
+const own = (items: Item[]) => items.map((i) => ({ ...i, src: portable(i.src) }))
 
 /** To add a package: one entry here, one alias in vite.config.ts and tsconfig.json, three lines in index.css. */
 export const packages: Package[] = [
