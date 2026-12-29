@@ -24,7 +24,7 @@ export interface Item {
   Demo: React.ComponentType
 }
 export interface Package {
-  /** Used in the address: #buttons, #buttons-hold-button. */
+  /** Used in the address: /buttons/, /buttons/hold-button/. */
   id: string
   name: string
   short: string

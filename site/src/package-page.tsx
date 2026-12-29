@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react"
 import { cn } from "@/lib/utils"
 import utilsSrc from "@/lib/utils.ts?raw"
 import { ComponentCode } from "./component-code"
+import { to, toItem } from "./go"
 import { packages, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { Request } from "./request"
@@ -41,7 +42,7 @@ export function PackagePage({ pack }: { pack: Package }) {
   return (
     <>
       <section>
-        <div className="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12"><a href="#components" className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground", ring)}><ArrowLeft aria-hidden="true" className="size-4" />All packages</a></div>
+        <div className="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12"><a href={to("components")} className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground", ring)}><ArrowLeft aria-hidden="true" className="size-4" />All packages</a></div>
         <div className="mx-auto flex max-w-[84rem] flex-wrap items-end justify-between gap-x-12 gap-y-4 px-4 pb-6 pt-3 sm:px-6 lg:pb-6">
           <h1 className="max-w-[11ch] text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">{pack.name}</h1>
           <p className="max-w-[38ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl">{pack.text}</p>
@@ -54,7 +55,7 @@ export function PackagePage({ pack }: { pack: Package }) {
             {pack.items.map((i) => (
               <li key={i.id} className="shrink-0">
                 <a
-                  href={`#${pack.id}-${i.id}`}
+                  href={to(`${pack.id}-${i.id}`)}
                   aria-current={here === i.id || undefined}
                   className={cn("flex min-h-11 items-center gap-2 rounded-full px-3.5 text-[15px] transition-colors lg:min-h-9 lg:rounded-lg lg:px-0", ring, here === i.id ? "bg-muted font-semibold lg:bg-transparent" : "text-muted-foreground hover:text-foreground")}
                 >
@@ -72,7 +73,7 @@ export function PackagePage({ pack }: { pack: Package }) {
               <s.Demo />
               <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-3">
                 <div className="min-w-[14rem] flex-1">
-                  <h2 id={`${s.id}-name`} className="text-2xl font-semibold tracking-[-0.025em]">{s.name}</h2>
+                  <h2 id={`${s.id}-name`} className="text-2xl font-semibold tracking-[-0.025em]"><a href={toItem(pack, s)} className={cn("rounded-lg underline-offset-4 hover:underline", ring)}>{s.name}</a></h2>
                   <p className="mt-1 max-w-[56ch] text-pretty text-muted-foreground lg:min-h-12">{s.text}</p>
                 </div>
                 <div className="flex shrink-0 gap-2">
@@ -104,7 +105,7 @@ export function PackagePage({ pack }: { pack: Package }) {
 
       <nav aria-label="Other packages" className="mx-auto grid max-w-[84rem] gap-4 px-4 pb-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:pb-24">
         {packages.filter((p) => p !== pack).map((p) => (
-          <a key={p.id} href={`#${p.id}`} className="group rounded-[2rem] bg-muted px-6 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-card lg:px-8 lg:py-12">
+          <a key={p.id} href={to(p.id)} className="group rounded-[2rem] bg-muted px-6 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-card lg:px-8 lg:py-12">
             <span className="block max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-0.04em] transition-transform duration-500 ease-spring group-hover:translate-x-2 motion-reduce:transition-none">{p.name}</span>
             <span className="mt-3 block text-lg text-muted-foreground">{p.items.length} components</span>
           </a>

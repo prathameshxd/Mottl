@@ -53,12 +53,12 @@ const singleFile = (): Plugin => ({
   },
 })
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   base: "./",
   plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile()] : [contentPolicy()])],
   build: { assetsInlineLimit: mode === "one" ? 20_000_000 : 0, chunkSizeWarningLimit: 20_000,
     // React and the like change rarely, so returning visitors keep them.
-    ...(mode === "one" ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
+    ...(mode === "one" || isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
   server: { fs: { allow: [".."] } },
   resolve: {
     // Packages live beside the site and use the site's copy of these.

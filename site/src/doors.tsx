@@ -18,6 +18,7 @@ import { Phone } from "../../mobile-components/src/phone"
 import { JuggleDemo } from "../../cards-carousels/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
+import { to } from "./go"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -47,7 +48,7 @@ function Door({ id, className, children }: { id: string; className: string; chil
   return (
     <li className={cn("flex min-w-0 flex-col", className)}>
       {children}
-      <a href={`#${id}`} className={cn("group mt-4 flex items-end gap-x-6 gap-y-4 rounded-2xl p-2 max-sm:flex-col max-sm:items-stretch", ring)}>
+      <a href={to(id)} className={cn("group mt-4 flex items-end gap-x-6 gap-y-4 rounded-2xl p-2 max-sm:flex-col max-sm:items-stretch", ring)}>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-[2rem] font-semibold leading-none tracking-[-0.035em] lg:text-[2.5rem]">{pack.name}</span>
           <span className="mt-2.5 block max-w-[46ch] text-pretty text-[17px] leading-snug text-muted-foreground">{pack.text}</span>

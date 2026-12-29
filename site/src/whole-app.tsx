@@ -11,6 +11,7 @@ import { Dropdown } from "@/registry/menus/ui/dropdown"
 import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
 import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 import { Phone } from "../../mobile-components/src/phone"
+import { to } from "./go"
 import { packages } from "./packages"
 
 /** How the whole app leans once it is apart. The labels turn back by the same amount, so they face you. */
@@ -37,7 +38,7 @@ function Piece({ id, pack, lift, wait = 0, round = "rounded-[1.75rem]", tag = "l
         <div inert={apart} className="flex min-w-0 flex-1 flex-col">{children}</div>
         {apart ? (
           <a
-            href={`#${pack}-${id}`}
+            href={to(`${pack}-${id}`)}
             aria-label={`${name}, from ${from.name}`}
             onPointerEnter={() => setNear(true)}
             onPointerLeave={() => setNear(false)}
