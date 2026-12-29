@@ -77,7 +77,7 @@ export function PackagePage({ pack }: { pack: Package }) {
                   <p className="mt-1 max-w-[56ch] text-pretty text-muted-foreground lg:min-h-12">{s.text}</p>
                 </div>
                 <div className="flex shrink-0 gap-2">
-                  <CopyButton solid text={agentPrompt(pack, s)} aria-label={`Copy a prompt for ${s.name}`} className="rounded-full">Copy prompt</CopyButton>
+                  <CopyButton solid text={agentPrompt(pack, s)} counts={{ what: "Copy prompt", component: s.name }} aria-label={`Copy a prompt for ${s.name}`} className="rounded-full">Copy prompt</CopyButton>
                   <SmallButton aria-label={`Get the ${s.name} code`} className="shrink-0 rounded-full" onClick={() => { setCode(s); setOpen(true) }}>Get code</SmallButton>
                 </div>
               </div>

@@ -127,7 +127,7 @@ function PromptBar({ pack, item }: Entry) {
       <p className="min-w-0 flex-1 px-3 pt-2 text-[17px] text-muted-foreground sm:p-0">
         Add the <span key={item.id} className="ui-rise inline-block font-semibold text-foreground">{item.name}</span> from Mottl to this project.
       </p>
-      <CopyButton solid text={agentPrompt(pack, item)} className="h-12 min-w-[8.5rem] rounded-full px-5 text-base">Copy prompt</CopyButton>
+      <CopyButton solid text={agentPrompt(pack, item)} counts={{ what: "Copy prompt", component: item.name }} className="h-12 min-w-[8.5rem] rounded-full px-5 text-base">Copy prompt</CopyButton>
     </div>
   )
 }
@@ -139,7 +139,7 @@ function Tile({ pack, item, className, onPick }: Entry & { className?: string; o
       <div className="flex min-h-[28rem] flex-1 flex-col"><item.Demo /></div>
       <div className="mt-2 flex items-center justify-between gap-3 pl-2">
         <a href={to(`${pack.id}-${item.id}`)} className={cn("inline-flex min-h-11 items-center rounded-lg text-[17px] font-semibold tracking-[-0.015em] underline-offset-4 hover:underline", ring)}>{item.name}</a>
-        <CopyButton text={agentPrompt(pack, item)} aria-label={`Copy the prompt for ${item.name}`} className="min-w-[7.25rem] rounded-full bg-transparent">Copy prompt</CopyButton>
+        <CopyButton text={agentPrompt(pack, item)} counts={{ what: "Copy prompt", component: item.name }} aria-label={`Copy the prompt for ${item.name}`} className="min-w-[7.25rem] rounded-full bg-transparent">Copy prompt</CopyButton>
       </div>
     </li>
   )

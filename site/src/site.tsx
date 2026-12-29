@@ -34,7 +34,10 @@ export function Choice<T extends string>({ label, options, value, onChange }: { 
   )
 }
 
-export function CopyButton({ text, children, solid, className, ...props }: Omit<React.ComponentProps<"button">, "onClick"> & { text: string; solid?: boolean }) {
+/** Tells Umami what was copied. It does nothing where visitors aren't counted, such as in a preview or behind an ad blocker. */
+const count = (what: string, component: string) => (window as { umami?: { track?: (what: string, about: object) => void } }).umami?.track?.(what, { component })
+
+export function CopyButton({ text, children, solid, className, counts, ...props }: Omit<React.ComponentProps<"button">, "onClick"> & { text: string; solid?: boolean; /** The component this copy is counted for. */ counts?: { what: "Copy prompt" | "Copy code"; component: string } }) {
   const [state, setState] = React.useState<"" | "Copied" | "Couldn’t copy">("")
   React.useEffect(() => {
     if (!state) return
@@ -50,6 +53,7 @@ export function CopyButton({ text, children, solid, className, ...props }: Omit<
         try {
           await navigator.clipboard.writeText(text)
           setState("Copied")
+          if (counts) count(counts.what, counts.component)
         } catch {
           setState("Couldn’t copy")
         }

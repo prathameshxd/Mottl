@@ -26,7 +26,7 @@ export function ComponentPage({ pack, item }: { pack: Package; item: Item }) {
             <p className="mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl">{plain ? <span className="text-foreground">{plain} for React and Tailwind. </span> : null}{item.text}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <CopyButton solid text={agentPrompt(pack, item)} className="h-12 min-w-[8.5rem] rounded-full px-6 text-base">Copy prompt</CopyButton>
+            <CopyButton solid text={agentPrompt(pack, item)} counts={{ what: "Copy prompt", component: item.name }} className="h-12 min-w-[8.5rem] rounded-full px-6 text-base">Copy prompt</CopyButton>
             <SmallButton className="h-12 rounded-full px-6 text-base" onClick={() => setOpen(true)}>Get code</SmallButton>
           </div>
         </div>

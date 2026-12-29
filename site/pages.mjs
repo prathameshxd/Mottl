@@ -15,6 +15,8 @@ const put = (page, find, text) => {
   if (!find.test(page)) throw new Error(`index.html has no ${find}`)
   return page.replace(find, () => text)
 }
+// Counts visitors without cookies, and only on the real address. The id is public, it is not a password.
+const umami = `<script defer src="https://cloud.umami.is/script.js" data-website-id="e3daa8d3-8b74-4035-b01f-2a5fceed163c" data-domains="mottl.js.org" data-exclude-hash="true"></script>`
 const shell = fs.readFileSync(path.join(out, "index.html"), "utf8")
 const write = (file, text) => {
   fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true })
@@ -24,7 +26,7 @@ const write = (file, text) => {
 for (const { title, text, path: at, url, facts, html } of pages()) {
   const up = "../".repeat(at.split("/").length - 1) || "./"
   let page = shell
-  page = put(page, /<title>.*?<\/title>/, `<title>${safe(title)}</title>\n    <link rel="canonical" href="${url}" />\n    <meta name="root" content="${up}" />\n    <script src="./theme.js"></script>${facts ? `\n    <script type="application/ld+json">${facts}</script>` : ""}`)
+  page = put(page, /<title>.*?<\/title>/, `<title>${safe(title)}</title>\n    <link rel="canonical" href="${url}" />\n    <meta name="root" content="${up}" />\n    <script src="./theme.js"></script>\n    ${umami}${facts ? `\n    <script type="application/ld+json">${facts}</script>` : ""}`)
   page = put(page, /(?<=<meta name="description" content=")[^"]*/, safe(text))
   page = put(page, /(?<=<meta property="og:title" content=")[^"]*/, safe(title))
   page = put(page, /(?<=<meta property="og:description" content=")[^"]*/, safe(text))
