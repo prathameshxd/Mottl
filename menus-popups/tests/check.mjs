@@ -265,19 +265,6 @@ await test("dock: grows under the pointer, settles, keyboard", pc, async (page, 
   await page.keyboard.press("ArrowRight")
   assert.equal(await focused(page), "Calendar")
 })
-await test("sidebar: fold, unfold, groups", pc, async (page, at) => {
-  const s = at("sidebar")
-  const nav = s.locator("[data-slot=sidebar]")
-  await s.getByRole("button", { name: "Outdoor" }).click()
-  await s.getByRole("heading", { name: "Outdoor" }).waitFor()
-  await s.getByRole("button", { name: "Only show icons" }).click()
-  await wait(page, 900)
-  assert.ok((await nav.boundingBox()).width < 80)
-  await s.getByRole("button", { name: "Plants" }).click()
-  await wait(page, 900)
-  assert.ok((await nav.boundingBox()).width > 200)
-  assert.equal(await s.getByRole("button", { name: "Seeds" }).isVisible(), true)
-})
 for (const [how, options] of [["moving", pc], ["still", still], ["phone", phone]])
   await test(`dialog ${how}: shake, close, act`, options, async (page, at) => {
     const s = at("dialog")
@@ -322,44 +309,6 @@ await test("toast: undo, spread, swipe, timer", pc, async (page, at) => {
   await page.mouse.move(5, 5)
   await s.locator("ol > li").first().waitFor({ state: "detached", timeout: 9000 })
 })
-for (const [how, options] of [["pc", pc], ["phone", phone]])
-  await test(`tour ${how}: every note stays inside, keyboard`, options, async (page, at) => {
-    const s = at("tour")
-    const stage = await (async () => { await s.scrollIntoViewIfNeeded(); return s.locator("[data-slot=tour]") })()
-    for (let i = 0; i < 4; i++) {
-      await wait(page, 800)
-      const [a, b] = [await s.getByRole("dialog").boundingBox(), await stage.boundingBox()]
-      assert.ok(a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height, `step ${i}`)
-      await shot(s, `tour-${how}-${i}`)
-      await s.getByRole("dialog").getByRole("button", { name: /Next|Got it/ }).click()
-    }
-    await wait(page, 400)
-    assert.equal(await stage.evaluate((e) => e.inert), true)
-    await s.getByRole("button", { name: "Show me around" }).click()
-    await wait(page, 400)
-    await s.getByRole("button", { name: "Next" }).click()
-    await page.keyboard.press("ArrowRight")
-    await s.getByText("Something to look forward to").waitFor()
-    await page.keyboard.press("Escape")
-    assert.equal(await stage.evaluate((e) => e.inert), true)
-  })
-for (const [how, options] of [["mouse", pc], ["touch", phone]])
-  await test(`contents rail ${how}: drag and jump, page stays put`, options, async (page, at) => {
-    const s = at("contents-rail")
-    await s.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }))
-    const read = s.getByRole("region")
-    const r = await s.locator("[data-slot=contents-rail]").boundingBox()
-    const from = await page.evaluate(() => scrollY)
-    if (how === "touch") await (await finger(page)).drag(r.x + 30, r.y + 40, 0, 200)
-    else { await page.mouse.move(r.x + 30, r.y + 40); await page.mouse.down(); await page.mouse.move(r.x + 30, r.y + 240, { steps: 8 }); await page.mouse.up() }
-    assert.ok((await read.evaluate((e) => e.scrollTop)) > 200)
-    await s.getByRole("link", { name: "Forty hands" }).focus()
-    await page.keyboard.press("Enter")
-    await wait(page, 1200)
-    const [head, box] = [await s.getByRole("heading", { name: "Forty hands" }).boundingBox(), await read.boundingBox()]
-    assert.ok(Math.abs(head.y - box.y - 28) < 40, `${head.y - box.y}`)
-    assert.ok(Math.abs((await page.evaluate(() => scrollY)) - from) < 2)
-  })
 await test("cookie notice: no, some, yes", pc, async (page, at) => {
   const s = at("cookie-notice")
   await s.getByRole("button", { name: "No thanks" }).click()
@@ -379,8 +328,6 @@ await test("reduced motion: everything still opens", still, async (page, at) => 
   await at("folder-tabs").getByText("Match it").click()
   await at("cookie-notice").getByRole("button", { name: "Accept all" }).click()
   await at("cookie-notice").getByText("All of them").waitFor()
-  await at("tour").getByRole("button", { name: "Next" }).click()
-  await at("tour").getByText("The week so far").waitFor()
 })
 
 await browser.close()

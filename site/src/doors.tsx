@@ -10,13 +10,9 @@ import { MagneticButton } from "@/registry/buttons/ui/magnetic-button"
 import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
-import { ColorPicker } from "@/registry/inputs/ui/color-picker"
-import { MoodSlider } from "@/registry/inputs/ui/mood-slider"
-import { Select } from "@/registry/inputs/ui/select"
-import { Switch } from "@/registry/inputs/ui/switch"
-import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { SignatureDemo, SwitchDemo } from "../../inputs/src/demos"
+import { MiniPlayerPhone, PullRefreshPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
-import { SentenceHeroDemo } from "../../landing-sections/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
 
@@ -31,7 +27,6 @@ export function Doors({ names }: { names?: boolean }) {
       <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
       <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
       <Door id="charts" names={names} className="lg:col-span-12"><Dials /></Door>
-      <Door id="sections" names={names} className="lg:col-span-12"><SentenceHeroDemo /></Door>
       <Door id="inputs" names={names} className="lg:col-span-12"><Desk /></Door>
       <Door id="menus" names={names} className="lg:col-span-12"><Around /></Door>
       <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
@@ -45,7 +40,7 @@ function Thumbs() {
     <div className="flex justify-center gap-4 overflow-hidden rounded-[2rem] bg-muted px-4 pt-10 sm:gap-8 lg:gap-12 lg:pt-16 dark:bg-card">
       <div className="-mb-36 hidden min-w-0 shrink-0 basis-[21.5rem] translate-y-14 lg:block"><WheelPickerPhone start="17" /></div>
       <div className="-mb-36 min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
-      <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><LevelSliderPhone /></div>
+      <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><PullRefreshPhone /></div>
     </div>
   )
 }
@@ -82,23 +77,14 @@ function Door({ id, names, className, children }: { id: string; names?: boolean;
   )
 }
 
-/** A few inputs side by side, all of them live. */
-function Desk() {
-  const [colour, setColour] = React.useState("#2b50d8")
-  const [mood, setMood] = React.useState(86)
-  const [brew, setBrew] = React.useState("Filter")
-  const [night, setNight] = React.useState(true)
-  return (
-    <div className="grid gap-10 rounded-[2rem] bg-muted px-5 py-10 sm:p-10 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr] lg:items-center lg:gap-14 lg:p-14 dark:bg-card">
-      <ColorPicker label="Colour" value={colour} onValueChange={setColour} className="max-md:hidden" />
-      <MoodSlider label="How are you?" value={mood} onValueChange={setMood} />
-      <div className="grid justify-items-center gap-12 md:max-lg:col-span-2 md:max-lg:grid-cols-2 md:max-lg:items-center">
-        <Switch look="sky" aria-label="Night" checked={night} onCheckedChange={setNight} className="my-6 scale-[1.9]" />
-        <Select label="Coffee" value={brew} onValueChange={setBrew} options={["Espresso", "Moka pot", "Filter", "French press"].map((l) => ({ value: l, label: l }))} />
-      </div>
-    </div>
-  )
-}
+/** Something to sign, and switches to throw. */
+const Desk = () => (
+  <div className="grid gap-4 lg:grid-cols-12">
+    <div className="flex min-w-0 lg:col-span-7"><SignatureDemo /></div>
+    <div className="hidden min-w-0 lg:col-span-5 lg:flex"><SwitchDemo /></div>
+  </div>
+)
+
 /** Folders to pull out, and a dock to run a pointer over. */
 const Around = () => (
   <div className="grid gap-4 lg:grid-cols-12">

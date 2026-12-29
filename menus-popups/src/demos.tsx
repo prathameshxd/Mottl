@@ -1,11 +1,10 @@
 import * as React from "react"
 import {
-  Archive, Bell, BookOpen, Calendar, Contrast, Copy, CreditCard, Crop, Download, Eye, FlipVertical2, Globe, Image, Languages, Leaf, Link2, Lock, Mail, Moon, Move, Package, Palette, PenLine, RotateCw, Search, Send, Settings2, Share2, Sprout, Sun, Trash2, Truck, Undo2, UserPlus, Users, ZoomIn,
+  Archive, Bell, Calendar, Contrast, Copy, Crop, Download, FlipVertical2, Globe, Image, Languages, Link2, Lock, Mail, Moon, Move, Palette, PenLine, RotateCw, Search, Send, Settings2, Share2, Sun, Trash2, Undo2, UserPlus, Users, ZoomIn,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { CommandSearch, type CommandGroup } from "@/registry/menus/ui/command-search"
-import { ContentsRail } from "@/registry/menus/ui/contents-rail"
 import { CookieNotice } from "@/registry/menus/ui/cookie-notice"
 import { Dialog } from "@/registry/menus/ui/dialog"
 import { Dock, type DockItem } from "@/registry/menus/ui/dock"
@@ -14,10 +13,8 @@ import { FolderTabs, type Folder } from "@/registry/menus/ui/folder-tabs"
 import { HangTag } from "@/registry/menus/ui/hang-tag"
 import { PeekMenu } from "@/registry/menus/ui/peek-menu"
 import { RingMenu } from "@/registry/menus/ui/ring-menu"
-import { Sidebar } from "@/registry/menus/ui/sidebar"
 import { SiteMenu } from "@/registry/menus/ui/site-menu"
 import { toast, Toasts } from "@/registry/menus/ui/toast"
-import { Tour } from "@/registry/menus/ui/tour"
 import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 
 /** Each demo is a small app with colours of its own. The components only read the shared names. */
@@ -325,47 +322,6 @@ export function DockDemo() {
   )
 }
 
-/* Sidebar: a plant nursery */
-
-const stock: Record<string, [string, string][]> = {
-  today: [["Water the ferns", "before 9"], ["Van from Pune", "11:30"], ["Repot the figs", "42 pots"], ["Call the school", "after lunch"]],
-  indoor: [["Snake plant", "118"], ["Pothos", "96"], ["Rubber fig", "42"], ["Peace lily", "31"]],
-  outdoor: [["Frangipani", "24"], ["Bougainvillea", "61"], ["Curry leaf", "77"], ["Hibiscus", "18"]],
-  seeds: [["Marigold", "340"], ["Tomato", "210"], ["Coriander", "185"], ["Okra", "96"]],
-  orders: [["Riya Shah", "6 plants"], ["Café Lota", "22 plants"], ["Dev Nair", "1 plant"], ["Hill School", "80 plants"]],
-  vans: [["Van 1", "Kothrud"], ["Van 2", "At the shop"]],
-  journal: [["Rain came early", "Monday"], ["New shade net", "last week"], ["The fig recovered", "12 May"]],
-}
-const names: Record<string, string> = { today: "Today", indoor: "Indoor", outdoor: "Outdoor", seeds: "Seeds", orders: "Orders", vans: "Vans", journal: "Journal" }
-export function SidebarDemo() {
-  const [at, setAt] = React.useState("indoor")
-  const [small, setSmall] = React.useState(() => typeof innerWidth === "number" && innerWidth < 640)
-  return (
-    <Stage colors={{ paper: "#f5f1e6", ink: "#16291f", key: "#14452f", onKey: "#e9f5d8", pop: "#ffffff" }} className="min-h-[38rem] flex-row">
-      <Sidebar
-        value={at}
-        onValueChange={setAt}
-        collapsed={small}
-        onCollapsedChange={setSmall}
-        name="Fernhill"
-        logo={<Leaf aria-hidden="true" className="size-6 fill-[#b9e36b] text-[#14452f]" />}
-        items={[
-          { id: "today", label: "Today", icon: <Sun />, hint: "4" },
-          { id: "plants", label: "Plants", icon: <Sprout />, items: [{ id: "indoor", label: "Indoor" }, { id: "outdoor", label: "Outdoor" }, { id: "seeds", label: "Seeds" }] },
-          { id: "orders", label: "Orders", icon: <Package />, hint: "12" },
-          { id: "vans", label: "Vans", icon: <Truck /> },
-          { id: "journal", label: "Journal", icon: <BookOpen /> },
-        ]}
-        className="self-stretch"
-      />
-      <div key={at} className="min-w-0 flex-1 p-6 ui-rise sm:p-9">
-        <h3 className="text-[2.6rem] font-semibold leading-none tracking-[-0.055em] sm:text-6xl">{names[at]}</h3>
-        <ul className="mt-7">{stock[at].map(([a, b]) => <li key={a} className="flex flex-wrap justify-between gap-x-4 border-t border-border py-3.5 text-[17px]"><span className="font-medium">{a}</span><span className="text-muted-foreground tabular-nums">{b}</span></li>)}</ul>
-      </div>
-    </Stage>
-  )
-}
-
 /* Dialog: a photo album */
 
 export function DialogDemo() {
@@ -444,67 +400,6 @@ export function ToastDemo() {
         <button type="button" onClick={() => toast({ tone: "bad", title: "That didn’t send", text: "Check your connection", action: { label: "Retry", onClick: () => toast({ tone: "good", title: "Sent", text: "Mira has it now" }) } })} className={cn(solid, "w-full")}><Mail aria-hidden="true" />Reply to everyone</button>
       </div>
       <Toasts />
-    </Stage>
-  )
-}
-
-/* Tour: pocket money */
-
-const spent = [38, 62, 45, 88, 30, 71, 54]
-export function TourDemo() {
-  const [step, setStep] = React.useState<number | null>(0)
-  return (
-    <Stage colors={{ paper: "#e4e8ff", ink: "#141a45", key: "#3346e0" }} className="min-h-[38rem] p-5 sm:p-8">
-      <div className="flex items-center justify-between">
-        <h3 className="text-2xl font-semibold tracking-[-0.045em]">Pocket</h3>
-        <button id="pocket-tour" type="button" onClick={() => setStep(0)} className={cn(pill, "h-11 bg-popover")}><Eye aria-hidden="true" />Show me around</button>
-      </div>
-      <div id="pocket-balance" className="mt-6 w-fit rounded-2xl"><p className="font-medium text-muted-foreground">Left this month</p><p className="text-[3.4rem] font-semibold leading-none tracking-[-0.06em] tabular-nums sm:text-7xl">₹18,240</p></div>
-      <div className="mt-7 grid flex-1 grid-cols-2 gap-3 sm:grid-cols-[1.5fr_1fr] sm:gap-4">
-        <div id="pocket-week" className="col-span-2 flex min-h-48 flex-col rounded-[1.6rem] bg-popover p-5 sm:col-span-1">
-          <p className="font-semibold">This week</p>
-          <div className="mt-4 flex flex-1 items-end gap-2">{spent.map((h, i) => <span key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2 text-[13px] text-muted-foreground"><span className={cn("w-full rounded-lg", i === 3 ? "bg-primary" : "bg-[#c3cbff]")} style={{ height: `${h}%` }} />{"MTWTFSS"[i]}</span>)}</div>
-        </div>
-        <div className="contents sm:flex sm:flex-col sm:gap-4">
-          <div id="pocket-goal" className="flex flex-1 flex-col justify-between gap-5 rounded-[1.6rem] bg-[#ffd166] p-5 text-[#2f1d00]"><p className="font-semibold">Lisbon</p><div><p className="text-3xl font-semibold tracking-[-0.045em]">64%</p><div className="mt-2 h-2.5 rounded-full bg-[#2f1d00]/15"><div className="h-full w-[64%] rounded-full bg-[#2f1d00]" /></div></div></div>
-          <button id="pocket-add" type="button" className="flex min-h-20 flex-1 items-center justify-center gap-2.5 rounded-[1.6rem] bg-primary font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:flex-none [&_svg]:size-5"><CreditCard aria-hidden="true" />Add a cost</button>
-        </div>
-      </div>
-      <Tour
-        step={step}
-        onStepChange={setStep}
-        steps={[
-          { target: "#pocket-balance", title: "What you can still spend", text: "Rent and bills are already taken out, so this number is really yours.", pad: 14 },
-          { target: "#pocket-week", title: "The week so far", text: "Thursday was the big one. The bars start again every Monday." },
-          { target: "#pocket-goal", title: "Something to look forward to", text: "Put away a little each week and watch it fill up." },
-          { target: "#pocket-add", title: "Bought something?", text: "Add it here. It takes about four seconds." },
-        ]}
-      />
-    </Stage>
-  )
-}
-
-/* Contents rail: a long read */
-
-const chapters = [
-  { id: "vine-light", label: "The last warm hour", text: ["The growers here pick after four. By then the leaves have gone thin and yellow, and you can see the fruit from the road.", "Nobody owns a clock. You stop when the shadow of the wall touches the third row, and you carry the baskets down in the dark."] },
-  { id: "vine-hands", label: "Forty hands", text: ["Every autumn forty people come up from the coast. Some have been coming since they were small, and know which rows are sweet.", "They work in pairs, one on each side of the vine, and they talk the whole time. It keeps the wasps away, they say."] },
-  { id: "vine-weight", label: "What a basket weighs", text: ["Eleven kilos, if you fill it properly. Nine if you are being kind to your back. The old scale by the gate has never once agreed with either.", "The best ones never reach the scale at all. They are eaten standing up."] },
-  { id: "vine-table", label: "One long table", text: ["At the end there is a table under the fig tree, with bread, oil, and whatever was left in the baskets.", "It goes on until the lamps run out. In the morning the vines look lighter, as if they had put something down."] },
-]
-export function ContentsRailDemo() {
-  const page = React.useRef<HTMLDivElement>(null)
-  return (
-    <Stage colors={{ paper: "#fbf6ee", ink: "#2b120b", key: "#d2401c" }} className="min-h-[38rem]">
-      <div ref={page} tabIndex={0} role="region" aria-label="Late grapes, an article" className="absolute inset-0 overflow-y-auto outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-        <article className="pb-16">
-          <div className="relative mr-20 h-72 overflow-hidden rounded-br-[2rem] sm:mr-24"><Img id="late-grapes" className="size-full" /><h3 className="absolute bottom-5 left-6 text-6xl font-semibold leading-[0.86] tracking-[-0.06em] text-[#ffe9c9] sm:left-10 sm:text-7xl">Late<br />grapes</h3></div>
-          <div className="max-w-[33rem] pl-6 pr-20 sm:pl-10 sm:pr-24">
-            {chapters.map((c) => <section key={c.id}><h4 id={c.id} className="pt-9 text-[1.75rem] font-semibold leading-tight tracking-[-0.04em]">{c.label}</h4>{c.text.map((t) => <p key={t} className="mt-3 text-pretty text-[18px] leading-[1.6]">{t}</p>)}</section>)}
-          </div>
-        </article>
-      </div>
-      <ContentsRail scroller={page} sections={chapters} className="absolute right-4 top-1/2 h-[24rem] -translate-y-1/2 sm:right-6" />
     </Stage>
   )
 }

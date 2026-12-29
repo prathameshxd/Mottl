@@ -12,11 +12,8 @@
     "@mottl/peek-menu",
     "@mottl/hang-tag",
     "@mottl/dock",
-    "@mottl/sidebar",
     "@mottl/dialog",
     "@mottl/toast",
-    "@mottl/tour",
-    "@mottl/contents-rail",
     "@mottl/cookie-notice"
   ],
   "files": [],

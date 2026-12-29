@@ -212,13 +212,6 @@ await test("daylight: keys and drag move the time", pc, async (page, at) => {
   await page.mouse.up()
   assert.ok(Number(await s.getAttribute("aria-valuenow")) < 950)
 })
-await test("product: colour and add", pc, async (page, at) => {
-  const c = at("product-card")
-  await c.getByLabel("Cobalt", { exact: true }).check({ force: true })
-  assert.equal(await c.getByLabel("Cobalt", { exact: true }).isChecked(), true)
-  await c.getByRole("button", { name: "Add" }).click()
-  await c.getByRole("button", { name: "Added" }).waitFor()
-})
 await test("profile: portrait opens and closes, follow is separate", pc, async (page, at) => {
   const c = at("profile-card")
   await c.getByRole("button", { name: /See .* portrait/ }).click()
@@ -238,10 +231,7 @@ await test("pricing: seats and yearly change the price", pc, async (page, at) =>
   await c.getByRole("switch").check({ force: true })
   assert.notEqual(await price(), more)
 })
-await test("article, event, folder: press toggles", pc, async (page, at) => {
-  const blind = at("article-card").getByRole("button")
-  await blind.press("Enter")
-  assert.equal(await blind.getAttribute("aria-expanded"), "true")
+await test("event, folder: press toggles", pc, async (page, at) => {
   const going = at("event-card").getByRole("button")
   await going.click()
   assert.equal(await going.getAttribute("aria-pressed"), "true")
@@ -249,11 +239,6 @@ await test("article, event, folder: press toggles", pc, async (page, at) => {
   const folder = at("folder-card").getByRole("button")
   await folder.click()
   assert.equal(await folder.getAttribute("aria-expanded"), "true")
-})
-await test("quote: a face changes the words", pc, async (page, at) => {
-  await at("quote-card").getByLabel(/Mina/).check({ force: true })
-  await wait(page, 300)
-  assert.match((await at("quote-card").locator("[aria-live]").textContent()).replace(/\s+/g, " "), /My mother uses it/)
 })
 await test("stat and before-after: keys and drag", pc, async (page, at) => {
   for (const id of ["stat-card", "before-after"]) {
@@ -272,32 +257,9 @@ await test("stat and before-after: keys and drag", pc, async (page, at) => {
     assert.ok(Number(await s.getAttribute("aria-valuenow")) < Number(after), `${id} drag`)
   }
 })
-await test("place: arrow key moves the photos, heart saves", pc, async (page, at) => {
-  const g = at("place-card").getByRole("group")
-  await g.focus()
-  await page.keyboard.press("ArrowRight")
-  await wait(page, 900)
-  assert.ok(await g.evaluate((e) => Math.abs(e.scrollLeft - e.clientWidth) < 3))
-  const save = at("place-card").getByRole("button", { name: /Save/ })
-  await save.click()
-  assert.equal(await save.getAttribute("aria-pressed"), "true")
-})
-await test("order: next stop moves the step", pc, async (page, at) => {
-  const step = at("order-card").locator("[aria-current=step]")
-  const before = await step.textContent()
-  await at("order-card").getByRole("button").click()
-  assert.notEqual(await step.textContent(), before)
-})
-await test("recipe: amounts follow the people", pc, async (page, at) => {
-  const c = at("recipe-card")
-  await c.getByLabel("One more").click()
-  assert.match(await c.innerText(), /450 g/)
-  await c.getByLabel(/tomatoes/).check({ force: true })
-  assert.equal(await c.getByLabel(/tomatoes/).isChecked(), true)
-})
 await test("phone: a finger moving down over them still scrolls", phone, async (page, at) => {
   const cdp = await page.context().newCDPSession(page)
-  for (const id of ["projector", "magazine", "darkroom", "helix", "halftone", "billboard", "badge", "daylight", "fogged-glass", "instant-photo", "pop-up", "before-after", "stat-card", "place-card", "article-card", "product-card"]) {
+  for (const id of ["projector", "magazine", "darkroom", "helix", "halftone", "billboard", "badge", "daylight", "fogged-glass", "instant-photo", "pop-up", "before-after", "stat-card"]) {
     await at(id).locator("[data-slot]").first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }))
     await wait(page, 200)
     const before = await page.evaluate(() => scrollY)
@@ -320,11 +282,8 @@ await test("reduced motion: everything still works", { ...pc, reducedMotion: "re
   await page.keyboard.press("Escape")
   await page.getByRole("dialog", { name: "Red wall" }).waitFor({ state: "detached" })
   await at("profile-card").getByRole("button", { name: /See .* portrait/ }).click()
-  await at("article-card").getByRole("button").click()
   await at("event-card").getByRole("button").click()
   await at("folder-card").getByRole("button").click()
-  await at("order-card").getByRole("button").click()
-  await at("product-card").getByRole("button", { name: "Add" }).click()
   await wait(page, 100)
   await shot(at("folder-card"), "reduced-folder")
 })

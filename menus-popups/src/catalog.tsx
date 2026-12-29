@@ -8,11 +8,8 @@ import foldertabsSrc from "@/registry/menus/ui/folder-tabs.tsx?raw"
 import peekmenuSrc from "@/registry/menus/ui/peek-menu.tsx?raw"
 import hangtagSrc from "@/registry/menus/ui/hang-tag.tsx?raw"
 import dockSrc from "@/registry/menus/ui/dock.tsx?raw"
-import sidebarSrc from "@/registry/menus/ui/sidebar.tsx?raw"
 import dialogSrc from "@/registry/menus/ui/dialog.tsx?raw"
 import toastSrc from "@/registry/menus/ui/toast.tsx?raw"
-import tourSrc from "@/registry/menus/ui/tour.tsx?raw"
-import contentsrailSrc from "@/registry/menus/ui/contents-rail.tsx?raw"
 import cookienoticeSrc from "@/registry/menus/ui/cookie-notice.tsx?raw"
 import * as Demo from "./demos"
 
@@ -38,10 +35,7 @@ export const items: CatalogItem[] = [
   { id: "peek-menu", name: "Peek menu", text: "The page steps back, then turns into whichever page you point at.", src: installed(peekmenuSrc), span: "lg:col-span-12", Demo: Demo.PeekMenuDemo },
   { id: "hang-tag", name: "Hang tag", text: "A tooltip on a string. It drops, swings, and gets knocked about by your pointer.", src: installed(hangtagSrc), span: "lg:col-span-5", Demo: Demo.HangTagDemo },
   { id: "dock", name: "Dock", text: "The shelf is soft. It swells under your pointer and carries the icons up with it.", src: installed(dockSrc), span: "lg:col-span-7", Demo: Demo.DockDemo },
-  { id: "sidebar", name: "Sidebar", text: "The current page is cut out of the side, so it runs straight into the content.", src: installed(sidebarSrc), span: "lg:col-span-7", Demo: Demo.SidebarDemo },
-  { id: "dialog", name: "Dialog", text: "The button becomes the dialog, then folds back into the button when you’re done.", src: installed(dialogSrc), span: "lg:col-span-5", Demo: Demo.DialogDemo },
-  { id: "toast", name: "Toast", text: "Messages drip from the top edge, stick together, and pull apart when you reach for them.", src: installed(toastSrc), span: "lg:col-span-5", Demo: Demo.ToastDemo },
-  { id: "tour", name: "Tour", text: "Shows people around. The spotlight stretches from one thing to the next.", src: installed(tourSrc), span: "lg:col-span-7", Demo: Demo.TourDemo },
-  { id: "contents-rail", name: "Contents rail", text: "A table of contents like a ruler. Drag along it to read ahead.", src: installed(contentsrailSrc), span: "lg:col-span-7", Demo: Demo.ContentsRailDemo },
-  { id: "cookie-notice", name: "Cookie notice", text: "Accept, and the cookie gets eaten. Turn a kind off, and its chips fall out.", src: installed(cookienoticeSrc), span: "lg:col-span-5", Demo: Demo.CookieNoticeDemo },
+  { id: "dialog", name: "Dialog", text: "The button becomes the dialog, then folds back into the button when you’re done.", src: installed(dialogSrc), span: "lg:col-span-4", Demo: Demo.DialogDemo },
+  { id: "toast", name: "Toast", text: "Messages drip from the top edge, stick together, and pull apart when you reach for them.", src: installed(toastSrc), span: "lg:col-span-4", Demo: Demo.ToastDemo },
+  { id: "cookie-notice", name: "Cookie notice", text: "Accept, and the cookie gets eaten. Turn a kind off, and its chips fall out.", src: installed(cookienoticeSrc), span: "lg:col-span-4", Demo: Demo.CookieNoticeDemo },
 ]
