@@ -11,6 +11,7 @@ import { packages, total, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { CopyButton } from "./site"
 import { Smash } from "./smash"
+import { GiveStar } from "./star"
 import { WholeApp } from "./whole-app"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -51,6 +52,8 @@ export function Home() {
           {shown.map(({ span, ...entry }) => <Tile key={entry.item.id} {...entry} className={span} onPick={() => setPicked(entry)} />)}
         </ul>
       </section>
+      {/* High up on purpose: not everyone scrolls to the end. */}
+      <div className="pt-20 lg:pt-32"><GiveStar headClass={head} /></div>
       <Flight />
       <section aria-labelledby="run" className={cn(section, "relative z-10 !pt-0")}>
         <h2 id="run" className={cn(head, "max-w-[16ch]")}>One prompt, and it’s in your app</h2>
