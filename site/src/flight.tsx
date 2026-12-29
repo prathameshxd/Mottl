@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { to } from "./go"
 import { packages, total } from "./packages"
 
 /* A flight through the library. Scrolling is the engine: components come at you
@@ -209,7 +210,7 @@ function Tile({ pack, item }: (typeof all)[number]) {
   return (
     <div className="text-foreground">
       <div className="flex h-[28rem] flex-col overflow-hidden rounded-[2rem] [&>*]:flex-1"><item.Demo /></div>
-      <a href={`#${pack.id}-${item.id}`} className={cn("mt-3 inline-flex min-h-11 items-center rounded-full bg-background px-5 text-[17px] font-semibold outline-none transition-[scale] duration-500 ease-bounce hover:scale-105 focus-visible:ring-2 focus-visible:ring-signal-solid motion-reduce:transition-none")}>{item.name}</a>
+      <a href={to(`${pack.id}-${item.id}`)} className={cn("mt-3 inline-flex min-h-11 items-center rounded-full bg-background px-5 text-[17px] font-semibold outline-none transition-[scale] duration-500 ease-bounce hover:scale-105 focus-visible:ring-2 focus-visible:ring-signal-solid motion-reduce:transition-none")}>{item.name}</a>
     </div>
   )
 }

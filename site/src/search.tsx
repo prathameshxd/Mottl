@@ -2,6 +2,7 @@ import * as React from "react"
 import { ArrowRight, Search, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { go, to } from "./go"
 import { packages, type Package } from "./packages"
 
 /** Words people search with that a component's own text doesn't use. */
@@ -85,12 +86,10 @@ export function SearchBox({ open, onOpenChange }: { open: boolean; onOpenChange:
     dialog.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" })
   }, [at, find])
 
-  function go(hit?: Hit) {
+  function pick(hit?: Hit) {
     if (!hit) return
     onOpenChange(false)
-    // The same address twice still has to bring you there.
-    if (location.hash === `#${hit.to}`) dispatchEvent(new HashChangeEvent("hashchange"))
-    else location.hash = hit.to
+    go(to(hit.to))
   }
 
   return (
@@ -119,7 +118,7 @@ export function SearchBox({ open, onOpenChange }: { open: boolean; onOpenChange:
             if (e.nativeEvent.isComposing) return
             const by = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0
             if (by && hits.length) setAt((at + by + hits.length) % hits.length)
-            else if (e.key === "Enter") go(hits[at])
+            else if (e.key === "Enter") pick(hits[at])
             else return
             e.preventDefault()
           }}
@@ -135,7 +134,7 @@ export function SearchBox({ open, onOpenChange }: { open: boolean; onOpenChange:
             role="option"
             aria-selected={i === at}
             onPointerMove={() => at !== i && setAt(i)}
-            onClick={() => go(hit)}
+            onClick={() => pick(hit)}
             className="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"
           >
             <span className="min-w-0 flex-1">

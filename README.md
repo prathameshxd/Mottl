@@ -14,6 +14,10 @@ React components your coding agent can add from one pasted prompt. Built for Rea
 
 The prompt carries every file, the colours and the steps, so your agent has nothing to look up. To do it by hand, press **Get code** instead.
 
+### For agents
+
+[mottl.js.org/llms.txt](https://mottl.js.org/llms.txt) lists every component. Each has a text file with its steps and full code, such as [hold-button.md](https://mottl.js.org/buttons/hold-button.md). You can also just say: "Add the Hold button from https://mottl.js.org/llms.txt to this project."
+
 ## Packages
 
 | Package | Components |
@@ -36,7 +40,9 @@ npm install
 npm run dev
 ```
 
-Only `site` needs an install. It imports the packages straight from their folders. Each push to `main` builds the site and puts it on GitHub Pages.
+Only `site` needs an install. It imports the packages straight from their folders. The build writes every package and component as its own page, with its text in the HTML, plus `sitemap.xml` and `llms.txt` (see `site/pages.mjs`). A new component needs a line in `site/src/called.ts` with the plain name people search for.
+
+Each push to `main` builds the site and puts it on GitHub Pages.
 
 ## Security
 

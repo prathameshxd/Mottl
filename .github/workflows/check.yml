@@ -33,3 +33,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: grep -q "Content-Security-Policy" dist/index.html
+      # Search engines and AI agents read these, so they must hold real text.
+      - run: grep -q "Hold button" dist/buttons/hold-button/index.html && grep -q "hold-button.md" dist/llms.txt && grep -q "buttons/hold-button/" dist/sitemap.xml

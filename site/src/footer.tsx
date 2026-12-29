@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ArrowRight } from "lucide-react"
 
+import { to } from "./go"
 import { Mark } from "./mark"
 import { packages, total } from "./packages"
 
@@ -144,18 +145,18 @@ export function Footer() {
         <div className="lg:col-span-7">
           <h2 className="max-w-[11ch] font-display text-[3.5rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[5.5rem] lg:text-[6rem]">Make the web fun again</h2>
           <p className="mt-5 max-w-[30ch] text-balance text-lg leading-snug sm:text-xl sm:leading-snug">Every component is free, and the code is yours to keep.</p>
-          <a href="#components" className="group mt-8 inline-flex min-h-14 items-center gap-2.5 whitespace-nowrap max-[340px]:px-5 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-500 ease-bounce active:scale-95 active:duration-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">
+          <a href={to("components")} className="group mt-8 inline-flex min-h-14 items-center gap-2.5 whitespace-nowrap max-[340px]:px-5 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-500 ease-bounce active:scale-95 active:duration-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">
             Browse all {total} components
             <ArrowRight aria-hidden="true" className="size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" />
           </a>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-5 lg:pt-4">
           <ul aria-label="Packages">
-            {packages.map((p) => <li key={p.id}><a href={`#${p.id}`} className={link}>{p.name}</a></li>)}
+            {packages.map((p) => <li key={p.id}><a href={to(p.id)} className={link}>{p.name}</a></li>)}
           </ul>
           <ul aria-label="More">
-            <li><a href="#home" className={link}><Mark className="mr-2.5 size-6" />Home</a></li>
-            <li><a href="#mobile-request" className={link}>Ask for a component</a></li>
+            <li><a href={to("home")} className={link}><Mark className="mr-2.5 size-6" />Home</a></li>
+            <li><a href={to("mobile-request")} className={link}>Ask for a component</a></li>
             <li><a href="https://github.com/prathameshxd/Mottl" className={link}>Code on GitHub</a></li>
             <li><a href="https://github.com/prathameshxd/Mottl/blob/main/LICENSE" className={link}>Free, MIT licence</a></li>
             <li><a href="https://github.com/prathameshxd/Mottl/blob/main/cards-carousels/src/photos/CREDITS.md" className={link}>Photo credits</a></li>

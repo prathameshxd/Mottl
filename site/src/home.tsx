@@ -6,6 +6,7 @@ import { VoicePill, type VoicePillState } from "@/registry/agentic/ui/voice-pill
 import { usePretendVoice } from "../../agentic-components/src/demos"
 import { ExampleRun } from "./example-run"
 import { Flight } from "./flight"
+import { to } from "./go"
 import { packages, total, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { CopyButton } from "./site"
@@ -40,7 +41,7 @@ export function Home() {
         <h1 className="mx-auto max-w-[21ch] font-display text-[clamp(1.8rem,8.7vw,2.6rem)] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-[3.5rem] lg:text-[4.75rem]">React components for your coding agent</h1>
         <p className="mx-auto mt-5 max-w-[44ch] text-balance text-lg leading-snug text-muted-foreground sm:text-xl sm:leading-snug">Copy a prompt, paste it into your agent, and it adds the component to your project. The code is yours.</p>
         <PromptBar {...picked} />
-        <a href="#components" className={cn("group mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-medium", ring)}>
+        <a href={to("components")} className={cn("group mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-medium", ring)}>
           Browse all {total} components
           <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 ease-agent group-hover:translate-x-1 motion-reduce:transition-none" />
         </a>
@@ -137,7 +138,7 @@ function Tile({ pack, item, className, onPick }: Entry & { className?: string; o
     <li className={cn("flex min-w-0 flex-col", className)} onPointerEnter={(e) => e.pointerType === "mouse" && onPick()} onFocus={onPick}>
       <div className="flex min-h-[28rem] flex-1 flex-col"><item.Demo /></div>
       <div className="mt-2 flex items-center justify-between gap-3 pl-2">
-        <a href={`#${pack.id}-${item.id}`} className={cn("inline-flex min-h-11 items-center rounded-lg text-[17px] font-semibold tracking-[-0.015em] underline-offset-4 hover:underline", ring)}>{item.name}</a>
+        <a href={to(`${pack.id}-${item.id}`)} className={cn("inline-flex min-h-11 items-center rounded-lg text-[17px] font-semibold tracking-[-0.015em] underline-offset-4 hover:underline", ring)}>{item.name}</a>
         <CopyButton text={agentPrompt(pack, item)} aria-label={`Copy the prompt for ${item.name}`} className="min-w-[7.25rem] rounded-full bg-transparent">Copy prompt</CopyButton>
       </div>
     </li>
