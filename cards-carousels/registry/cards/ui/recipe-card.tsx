@@ -38,10 +38,10 @@ export function RecipeCard({ title, time, media, serves, ingredients, className 
 
   return (
     <article data-slot="recipe-card" className={cn("relative w-full overflow-hidden rounded-[1.75rem] bg-[#fff4e3] text-[#3a1208]", className)}>
-      <div className="relative h-52 bg-[#c62d14]">
-        <h3 className="max-w-[56%] p-6 text-[2rem] font-semibold leading-[0.95] tracking-[-0.05em] text-[#fff4e3]">{title}</h3>
+      <div className="relative h-52 [container-type:inline-size] bg-[#c62d14]">
+        <h3 className="max-w-[56%] p-6 text-[min(2rem,10.5cqw)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#fff4e3]">{title}</h3>
         <p className="absolute bottom-5 left-6 text-[#fff4e3]">{time}</p>
-        <div ref={plate} className="absolute -right-10 top-4 size-52 overflow-hidden rounded-full shadow-[0_16px_26px_-10px_rgb(40_5_0/0.7),0_0_0_7px_#fffaf0] [&>img]:size-full [&>img]:object-cover">{media}</div>
+        <div ref={plate} className="absolute -right-10 top-4 size-[min(13rem,64cqw)] overflow-hidden rounded-full shadow-[0_16px_26px_-10px_rgb(40_5_0/0.7),0_0_0_7px_#fffaf0] [&>img]:size-full [&>img]:object-cover">{media}</div>
       </div>
       <div className="p-6">
         <div className="flex items-center gap-2" role="group" aria-label="How many people">

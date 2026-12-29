@@ -39,8 +39,8 @@ export function ArticleCard({ title, meta, opening, href, media, className }: Ar
 
   return (
     <article data-slot="article-card" className={cn("w-full overflow-hidden rounded-[1.75rem] bg-card text-card-foreground shadow-[0_0_0_1px_var(--border),0_28px_48px_-30px_rgb(0_0_0/0.4)]", className)}>
-      <div className="relative aspect-square overflow-hidden bg-[#efe4d0] text-[#2a2118]">
-        <p id={id} aria-hidden={!up} className="absolute inset-0 overflow-hidden p-6 pt-12 text-pretty text-xl font-medium leading-[1.4] first-letter:float-left first-letter:mr-2 first-letter:text-[4.4rem] first-letter:font-semibold first-letter:leading-[0.8] first-letter:tracking-[-0.05em]">{opening}</p>
+      <div className="relative aspect-square [container-type:size] overflow-hidden bg-[#efe4d0] text-[#2a2118]">
+        <p id={id} aria-hidden={!up} className="absolute inset-0 overflow-hidden p-6 pt-12 text-pretty text-[min(1.25rem,5.9cqw)] font-medium leading-[1.4] first-letter:float-left first-letter:mr-2 first-letter:text-[3.5em] first-letter:font-semibold first-letter:leading-[0.8] first-letter:tracking-[-0.05em]">{opening}</p>
         <div ref={blind} className="absolute inset-x-0 bottom-[4.3rem] top-[-10%] shadow-[0_12px_20px_-8px_rgb(0_0_0/0.45)]">
           <div className="absolute inset-0 overflow-hidden [&>img]:size-full [&>img]:object-cover">{media}</div>
           {/* Cloth has a weave, and creases where it was rolled. */}

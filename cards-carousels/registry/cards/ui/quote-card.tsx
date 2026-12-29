@@ -25,7 +25,7 @@ export interface QuoteCardProps {
 export function QuoteCard({ label, items, value, onValueChange, className }: QuoteCardProps) {
   const group = React.useId()
   const [moved, setMoved] = React.useState(false)
-  const words = "text-pretty text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.035em] @md:text-[2.5rem] @md:leading-[1.06] @xl:text-[3.5rem] @xl:leading-none @xl:tracking-[-0.045em]"
+  const words = "text-pretty text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.035em] @md:text-[2.5rem] @md:leading-[1.06] @lg:text-[3.5rem] @lg:leading-none @lg:tracking-[-0.045em]"
 
   return (
     <figure data-slot="quote-card" className={cn("@container flex w-full flex-col justify-between gap-10 rounded-[2rem] bg-[#0f3d2e] p-6 text-[#f4efdc] sm:p-9", className)}>
