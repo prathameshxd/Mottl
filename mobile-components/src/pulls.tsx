@@ -25,7 +25,7 @@ function Top({ children }: { children: (turn: number, more: () => Promise<void>)
     seen.observe(box.current!)
     return () => seen.disconnect()
   }, [])
-  return <div ref={box} className="h-[27rem] min-w-0 flex-1 cursor-grab overflow-hidden rounded-[2rem] active:cursor-grabbing">{children(turn, more)}</div>
+  return <div ref={box} className="h-[27rem] w-full min-w-0 shrink-0 cursor-grab overflow-hidden rounded-[2rem] active:cursor-grabbing">{children(turn, more)}</div>
 }
 const Page = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div className="mx-auto max-w-[25rem] px-6 pb-10 pt-9">
