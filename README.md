@@ -2,13 +2,13 @@
 
 React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with no animation library.
 
-**[See them live](https://prathameshxd.github.io/Mottl/)**
+**[See them live](https://mottl.js.org/)**
 
 ![The Mottl home page](site/public/preview.png)
 
 ## Give one to your coding agent
 
-1. Open the [site](https://prathameshxd.github.io/Mottl/) and find a component you like.
+1. Open the [site](https://mottl.js.org/) and find a component you like.
 2. Press **Copy prompt**.
 3. Paste it into your agent and say where it should go.
 

@@ -81,7 +81,7 @@ writeFileSync(
     {
       $schema: "https://ui.shadcn.com/schema/registry.json",
       name: "menus",
-      homepage: "https://prathameshxd.github.io/Mottl/",
+      homepage: "https://mottl.js.org/",
       items,
     },
     null,
