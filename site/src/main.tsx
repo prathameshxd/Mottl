@@ -51,6 +51,7 @@ function App() {
   const [dark, setDark] = useTheme()
   const [route, setRoute] = React.useState(readRoute)
   const page = React.useRef(route.page)
+  const arrived = React.useRef(false)
   React.useEffect(() => {
     const on = () => setRoute(readRoute())
     addEventListener("hashchange", on)
@@ -61,8 +62,15 @@ function App() {
     page.current = route.page
     const to = route.pack?.id === route.hash ? null : document.getElementById(route.hash)
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const first = !arrived.current
+    arrived.current = true
     if (to) {
-      to.scrollIntoView({ behavior: same && !calm ? "smooth" : "instant" })
+      to.scrollIntoView({ behavior: same && !calm && !first ? "smooth" : "instant" })
+      // The fonts can still move things on the first visit, so it aims once more when they are in.
+      if (first) {
+        const at = scrollY
+        document.fonts.ready.then(() => requestAnimationFrame(() => Math.abs(scrollY - at) < 300 && to.scrollIntoView({ behavior: "instant" })))
+      }
       // A short ring says "this one" when you arrive from search or another page.
       if (route.pack) to.firstElementChild?.animate([{ boxShadow: "0 0 0 3px var(--ring)" }, { boxShadow: "0 0 0 3px var(--ring)", offset: 0.6 }, { boxShadow: "0 0 0 3px transparent" }], { duration: 1600 })
     }
@@ -90,10 +98,10 @@ function App() {
             <Mark className="size-8" />
             {NAME}
           </a>
-          <nav aria-label="Packages" className="ml-auto flex sm:gap-2">
+          <nav aria-label="Packages" className="ml-auto flex">
             <a href="#components" aria-current={route.page === "components" ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors lg:hidden", ring, route.page === "components" ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>Packages</a>
             {packages.map((p) => (
-              <a key={p.id} href={`#${p.id}`} aria-current={route.pack === p ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-lg:hidden xl:px-4", ring, route.pack === p ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>{p.short}</a>
+              <a key={p.id} href={`#${p.id}`} aria-current={route.pack === p ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-lg:hidden", ring, route.pack === p ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>{p.short}</a>
             ))}
           </nav>
           <button type="button" aria-label="Search the components" onClick={search} className={cn("grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:ml-2", ring)}>

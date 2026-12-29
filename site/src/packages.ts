@@ -8,6 +8,8 @@ import { items as cards } from "../../cards-carousels/src/catalog"
 import cardsCss from "../../cards-carousels/src/tokens.css?raw"
 import { items as charts } from "../../charts-data/src/catalog"
 import chartsCss from "../../charts-data/src/tokens.css?raw"
+import { items as sections } from "../../landing-sections/src/catalog"
+import sectionsCss from "../../landing-sections/src/tokens.css?raw"
 import { items as inputs } from "../../inputs/src/catalog"
 import inputsCss from "../../inputs/src/tokens.css?raw"
 import { items as menus } from "../../menus-popups/src/catalog"
@@ -92,6 +94,16 @@ export const packages: Package[] = [
     items: own(charts),
     css: chartsCss,
     hooks: raw(import.meta.glob("../../charts-data/registry/charts/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "sections",
+    name: "Landing sections",
+    short: "Sections",
+    text: "A whole web page, top to bottom, in pieces that each do something. Bring your own colours and type.",
+    cover: "sentence-hero",
+    items: own(sections),
+    css: sectionsCss,
+    hooks: raw(import.meta.glob("../../landing-sections/registry/sections/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "menus",

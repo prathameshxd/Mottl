@@ -46,6 +46,7 @@ export default defineConfig({
       { find: "@/registry/inputs", replacement: at("../inputs/registry/inputs") },
       { find: "@/registry/menus", replacement: at("../menus-popups/registry/menus") },
       { find: "@/registry/mobile", replacement: at("../mobile-components/registry/mobile") },
+      { find: "@/registry/sections", replacement: at("../landing-sections/registry/sections") },
       { find: /^@\//, replacement: at("./") },
     ],
   },
