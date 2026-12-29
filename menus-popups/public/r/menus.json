@@ -9,7 +9,6 @@
     "@mottl/site-menu",
     "@mottl/ring-menu",
     "@mottl/folder-tabs",
-    "@mottl/peek-menu",
     "@mottl/hang-tag",
     "@mottl/dock",
     "@mottl/dialog",

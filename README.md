@@ -23,7 +23,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 | [Inputs](inputs) | 18 components, among them Card details, Date range, Signature, File drop, Code field, Select and Switch |
 | [Cards and carousels](cards-carousels) | 26 cards and carousels, among them Pricing, Profile, Event, Projector, Magazine and Spread |
 | [Charts and data](charts-data) | Line chart, Live line, Bar chart, Forecast, Donut, Day clock, Activity calendar, Ranking, Bubbles, Money flow, Number tile, Goal rings, Gauge, Funnel, Treemap, Table, Board, Schedule |
-| [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Dock, Dialog, Toast and Cookie notice |
+| [Menus and pop-ups](menus-popups) | 10 components, among them Command search, Dropdown, Site menu, Dock, Dialog, Toast and Cookie notice |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 
 They use the same colour names as shadcn, so they take on a theme you already have. Each works from the keyboard and respects the reduced motion setting.
