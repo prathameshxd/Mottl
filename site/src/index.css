@@ -18,6 +18,8 @@
   --font-display: "Funnel Display", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
+/* The little bars beside the playing song, in the Mini player demo. */
+@keyframes demo-bars { from { transform: scaleY(0.3); } }
 @layer base {
   *, ::before, ::after { border-color: var(--border); }
   html { color-scheme: light; scroll-padding-top: 5rem; scrollbar-color: var(--input) transparent; }

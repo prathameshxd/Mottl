@@ -18,7 +18,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 
 | Package | Components |
 | --- | --- |
-| [Mobile](mobile-components) | Liquid sheet, Drip tabs, Slingshot refresh, Tear ticket, Rotary dial, Marbles, Peel, Tape measure |
+| [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header, Pull refresh |
 | [Buttons](buttons) | 15 buttons, among them Jelly, Shred, Flap, Dust, Hold and Magnetic |
 | [Cards and carousels](cards-carousels) | Wallet, Tilt card, Bank card, Card, Expand card, Swipe deck, Spread |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |

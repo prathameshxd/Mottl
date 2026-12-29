@@ -10,7 +10,7 @@ import { MagneticButton } from "@/registry/buttons/ui/magnetic-button"
 import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
-import { Dial, Likes, Ticket } from "../../mobile-components/src/demos"
+import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -28,12 +28,13 @@ export function Doors({ names }: { names?: boolean }) {
   )
 }
 
+/** Three phones standing on the edge of the tile, each one live. */
 function Thumbs() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <div className="dark grid min-h-[35rem] place-items-center rounded-[2rem] bg-[#0b3b2a] p-5"><Ticket /></div>
-      <div className="dark grid min-h-[35rem] place-items-center rounded-[2rem] bg-[#3a1b52] p-5 max-md:hidden"><Dial /></div>
-      <div className="relative min-h-[35rem] overflow-hidden rounded-[2rem] bg-muted max-lg:hidden dark:bg-card"><p className="absolute inset-x-8 top-8 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">What do you like?</p><Likes className="absolute inset-0 h-full" /></div>
+    <div className="flex justify-center gap-4 overflow-hidden rounded-[2rem] bg-muted px-4 pt-10 sm:gap-8 lg:gap-12 lg:pt-16 dark:bg-card">
+      <div className="-mb-36 hidden min-w-0 shrink-0 basis-[21.5rem] translate-y-14 lg:block"><WheelPickerPhone start="17" /></div>
+      <div className="-mb-36 min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
+      <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><LevelSliderPhone /></div>
     </div>
   )
 }
