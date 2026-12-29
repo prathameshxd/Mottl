@@ -1,0 +1,65 @@
+/**
+ * Sample photos from Unsplash. Their licence allows free use, changes and sharing
+ * without credit. Each photographer is credited anyway. Titles and text are ours.
+ * https://unsplash.com/license
+ */
+import shadowPlay from "./photos/shadow-play.webp"
+import noonStairs from "./photos/noon-stairs.webp"
+import onePomegranate from "./photos/one-pomegranate.webp"
+import redWall from "./photos/red-wall.webp"
+import smallInTheFrame from "./photos/small-in-the-frame.webp"
+import darkOranges from "./photos/dark-oranges.webp"
+import wideStripes from "./photos/wide-stripes.webp"
+import tomatoesUncut from "./photos/tomatoes-uncut.webp"
+import whiteCircle from "./photos/white-circle.webp"
+import yellowKnit from "./photos/yellow-knit.webp"
+import longCoat from "./photos/long-coat.webp"
+import warmSpiral from "./photos/warm-spiral.webp"
+import greenSatin from "./photos/green-satin.webp"
+import lateGrapes from "./photos/late-grapes.webp"
+import brownWall from "./photos/brown-wall.webp"
+import blurredStep from "./photos/blurred-step.webp"
+
+export interface Photo {
+  src: string
+  title: string
+  text: string
+  read: string
+  long: string
+  /** The photographer. */
+  by: string
+  /** Its page on Unsplash. */
+  link: string
+  /** The part to keep in view when it is cropped. */
+  focus: string
+}
+
+const all = {
+  "shadow-play": { src: shadowPlay, title: "Shadow play", text: "Hands up, eyes shut, four in the afternoon.", read: "4 min read", long: "", by: "Dominik kielbasa", link: "https://unsplash.com/photos/woman-in-black-blazer-and-pearls-ssnCzNayHC4", focus: "50% 60%" },
+  "noon-stairs": { src: noonStairs, title: "Noon stairs", text: "One hard shadow does all the drawing.", read: "6 min read", long: "", by: "Eduardo Gorghetto", link: "https://unsplash.com/photos/white-architectural-structure-with-stairs-and-blue-sky-Y9uYq6aDHAU", focus: "center" },
+  "one-pomegranate": { src: onePomegranate, title: "One pomegranate", text: "A still life with almost nothing in it.", read: "3 min read", long: "", by: "Mykola Kolya Korzh", link: "https://unsplash.com/photos/red-apple-fruit-on-clear-glass-vase-WWeOJfeH00U", focus: "50% 80%" },
+  "red-wall": { src: redWall, title: "Red wall", text: "A black suit and one colour.", read: "5 min read", long: "Pick one colour and let it fill the frame. The suit goes quiet, the shadow turns into a second figure, and there is nowhere else to look.", by: "Nicolas Ladino Silva", link: "https://unsplash.com/photos/man-in-black-suit-and-sunglasses-holds-a-bag-etgBglCmpg8", focus: "50% 25%" },
+  "small-in-the-frame": { src: smallInTheFrame, title: "Small in the frame", text: "A lot of wall, a little person.", read: "7 min read", long: "Step back until the building stops being a background. The person is only a few pixels tall here, and still the first thing you find.", by: "Leo Manjarrez", link: "https://unsplash.com/photos/woman-standing-in-front-of-white-building--vygi0Cvz_c", focus: "50% 100%" },
+  "dark-oranges": { src: darkOranges, title: "Dark oranges", text: "Fruit, lit like a painting.", read: "4 min read", long: "One window, one bowl, and everything else left in the dark. The drops of water catch the light and do the rest.", by: "Jasper Gribble", link: "https://unsplash.com/photos/a-bowl-of-oranges-and-avocados-on-a-table-O16nxcK44ac", focus: "50% 60%" },
+  "wide-stripes": { src: wideStripes, title: "Wide stripes", text: "", read: "", long: "", by: "Ahmed Carter", link: "https://unsplash.com/photos/posing-woman-in-white-sleeveless-top-tiWcNvpQF4E", focus: "center" },
+  "tomatoes-uncut": { src: tomatoesUncut, title: "Tomatoes, uncut", text: "", read: "", long: "", by: "Kate Laine", link: "https://unsplash.com/photos/a-plate-of-tomatoes-and-a-knife-on-a-table-VeBWHbC27Kk", focus: "center" },
+  "white-circle": { src: whiteCircle, title: "White circle", text: "", read: "", long: "", by: "Dynamic Wang", link: "https://unsplash.com/photos/a-woman-standing-in-a-white-circle-with-her-back-to-the-camera-QPBjyyNk_4w", focus: "center" },
+  "yellow-knit": { src: yellowKnit, title: "Yellow knit", text: "", read: "", long: "", by: "GN Group", link: "https://unsplash.com/photos/back-of-mans-head-wearing-a-yellow-sweater-1FvgDPKNOUw", focus: "center" },
+  "long-coat": { src: longCoat, title: "Long coat", text: "", read: "", long: "", by: "Onur Senay", link: "https://unsplash.com/photos/a-woman-in-a-long-coat-Qy8IEssqkYU", focus: "center" },
+  "warm-spiral": { src: warmSpiral, title: "Warm spiral", text: "Wood that moves like water.", read: "", long: "", by: "Declan Sun", link: "https://unsplash.com/photos/modern-spiral-staircase-with-warm-wood-accents-ZavISko7NyY", focus: "center" },
+  "green-satin": { src: greenSatin, title: "Green satin", text: "Two lights, two colours, one apple.", read: "", long: "", by: "Igor Rand", link: "https://unsplash.com/photos/a-woman-in-a-green-dress-holding-an-apple--vwhsEcOYD8", focus: "50% 30%" },
+  "late-grapes": { src: lateGrapes, title: "Late grapes", text: "The last warm light of the day.", read: "", long: "", by: "Nastia Petruk", link: "https://unsplash.com/photos/grapes-in-a-vase-with-two-apples-YKDBj-ewtJk", focus: "40% 50%" },
+  "brown-wall": { src: brownWall, title: "Brown wall", text: "White linen against rust.", read: "", long: "", by: "Ron McClenny", link: "https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-and-white-pants-standing-beside-brown-wall-UpL2_sNSgHg", focus: "42% 40%" },
+  "blurred-step": { src: blurredStep, title: "Blurred step", text: "Half a second is a long time.", read: "", long: "", by: "Karsten Winegeart", link: "https://unsplash.com/photos/man-in-motion-with-blurred-limbs-against-white-background-1_CTzm6i1a8", focus: "55% 20%" },
+} satisfies Record<string, Photo>
+
+export type PhotoId = keyof typeof all
+export const photo = (id: PhotoId): Photo => all[id]
+
+/** Which photos each demo shows. */
+export const photos = {
+  card: ["shadow-play", "noon-stairs"],
+  expand: ["red-wall", "small-in-the-frame", "dark-oranges"],
+  deck: ["wide-stripes", "tomatoes-uncut", "white-circle", "yellow-knit", "long-coat"],
+  spread: ["warm-spiral", "blurred-step", "green-satin", "late-grapes", "brown-wall"],
+} satisfies Record<string, PhotoId[]>

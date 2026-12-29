@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cards",
+  "title": "Cards and carousels",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@mottl/card",
+    "@mottl/expand-card",
+    "@mottl/swipe-deck",
+    "@mottl/spread",
+    "@mottl/bank-card",
+    "@mottl/tilt-card",
+    "@mottl/wallet"
+  ],
+  "files": [],
+  "type": "registry:block"
+}

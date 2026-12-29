@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quantity-button",
+  "title": "Quantity button",
+  "description": "An add button that opens into a counter.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base",
+    "@mottl/rolling-number"
+  ],
+  "files": [
+    {
+      "path": "registry/buttons/ui/quantity-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Minus, Plus } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { useWidth } from \"@/registry/buttons/hooks/use-width\"\nimport { RollingNumber } from \"@/registry/buttons/ui/rolling-number\"\n\nexport interface QuantityButtonProps {\n  value: number\n  onValueChange: (value: number) => void\n  /** Shown at zero: \"Add to bag\". */\n  label?: string\n  /** What is being counted, for screen readers. */\n  itemName?: string\n  max?: number\n  className?: string\n}\n\n/** A button at zero, a counter after that. Going back to zero folds it up again. */\nexport function QuantityButton({ value, onValueChange, label = \"Add\", itemName = \"items\", max = 99, className }: QuantityButtonProps) {\n  const open = value > 0\n  const [small, smallWidth] = useWidth<HTMLButtonElement>()\n  const [large, largeWidth] = useWidth<HTMLDivElement>()\n  const more = React.useRef<HTMLButtonElement>(null)\n  const was = React.useRef(open)\n\n  // Focus follows the shape, but only if it was inside to begin with.\n  React.useEffect(() => {\n    if (was.current === open) return\n    was.current = open\n    const from = open ? small.current : large.current\n    if (from?.parentElement?.contains(document.activeElement) || document.activeElement === document.body)\n      (open ? more : small).current?.focus({ preventScroll: true })\n  }, [open, small, large])\n\n  const layer = \"absolute left-1/2 top-0 -translate-x-1/2 transition-[opacity,scale,filter] duration-300 ease-agent motion-reduce:transition-none\"\n  const away = \"pointer-events-none scale-75 opacity-0 blur-[4px]\"\n  const round =\n    \"grid size-12 place-items-center rounded-full outline-none transition-[scale,background-color] duration-500 ease-bounce hover:bg-current/15 active:scale-[0.82] active:duration-100 focus-visible:ring-2 focus-visible:ring-current disabled:opacity-35 motion-reduce:transition-none [&_svg]:size-5\"\n\n  return (\n    <div\n      data-slot=\"quantity-button\"\n      data-open={open}\n      role=\"group\"\n      aria-label={`Number of ${itemName}`}\n      style={{ width: open ? largeWidth : smallWidth }}\n      className={cn(\"relative h-14 shrink-0 overflow-hidden rounded-full bg-primary text-[17px] font-medium text-primary-foreground transition-[width] duration-[600ms] ease-spring motion-reduce:transition-none\", className)}\n    >\n      <button\n        ref={small}\n        type=\"button\"\n        inert={open}\n        onClick={() => onValueChange(1)}\n        className={cn(layer, \"flex h-14 w-max items-center gap-2 rounded-full pl-5 pr-7 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\", open && away)}\n      >\n        <Plus aria-hidden=\"true\" className=\"size-5\" />\n        {label}\n      </button>\n      <div ref={large} inert={!open} className={cn(layer, \"flex h-14 w-max items-center gap-1 px-1\", !open && away)}>\n        <button type=\"button\" aria-label={value === 1 ? `Remove ${itemName}` : \"One less\"} onClick={() => onValueChange(value - 1)} className={round}><Minus aria-hidden=\"true\" /></button>\n        <span role=\"status\" className=\"flex min-w-12 justify-center text-xl\"><RollingNumber value={Math.max(1, value)} /></span>\n        <button ref={more} type=\"button\" aria-label=\"One more\" disabled={value >= max} onClick={() => onValueChange(value + 1)} className={round}><Plus aria-hidden=\"true\" /></button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/buttons/hooks/use-width.ts",
+      "content": "import * as React from \"react\"\n\n/** Follows an element's natural width, so its parent can spring to it. */\nexport function useWidth<T extends HTMLElement>() {\n  const ref = React.useRef<T>(null)\n  const [width, setWidth] = React.useState<number>()\n  React.useLayoutEffect(() => {\n    const el = ref.current\n    if (!el) return\n    // Zero means it is hidden, such as inside a closed dialog.\n    const measure = () => setWidth(el.offsetWidth || undefined)\n    measure()\n    const watch = new ResizeObserver(measure)\n    watch.observe(el)\n    return () => watch.disconnect()\n  }, [])\n  return [ref, width] as const\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:ui"
+}

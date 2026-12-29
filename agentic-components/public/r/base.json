@@ -1,0 +1,133 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "base",
+  "title": "Agentic base",
+  "description": "Signal and positive colour roles plus the shared motion. Keeps your existing theme.",
+  "cssVars": {
+    "theme": {
+      "ease-spring": "linear(0, 0.025, 0.09, 0.18, 0.285, 0.397, 0.507, 0.611, 0.705, 0.789, 0.86, 0.919, 0.966, 1.002, 1.028, 1.046, 1.057, 1.062, 1.063, 1.061, 1.056, 1.05, 1.043, 1.036, 1.03, 1.023, 1.017, 1.012, 1.008, 1.004, 1.002, 0.999, 0.998, 0.997, 0.996, 0.996, 0.996, 0.996, 0.997, 0.997, 1)",
+      "ease-bounce": "linear(0, 0.04, 0.145, 0.291, 0.457, 0.625, 0.781, 0.917, 1.027, 1.108, 1.161, 1.19, 1.196, 1.186, 1.164, 1.135, 1.102, 1.069, 1.039, 1.013, 0.992, 0.977, 0.967, 0.962, 0.962, 0.964, 0.969, 0.974, 0.981, 0.987, 0.993, 0.998, 1.002, 1.005, 1.007, 1.007, 1.008, 1.007, 1.006, 1.005, 1)",
+      "ease-agent": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "light": {
+      "signal": "oklch(0.53 0.225 262)",
+      "signal-solid": "oklch(0.53 0.225 262)",
+      "signal-foreground": "oklch(0.99 0.003 262)",
+      "signal-soft": "oklch(0.965 0.017 262)",
+      "positive": "oklch(0.52 0.13 155)",
+      "destructive-solid": "oklch(0.53 0.2 25)",
+      "destructive-foreground": "oklch(0.99 0.003 25)"
+    },
+    "dark": {
+      "signal": "oklch(0.7 0.165 262)",
+      "signal-solid": "oklch(0.53 0.225 262)",
+      "signal-foreground": "oklch(0.99 0.003 262)",
+      "signal-soft": "oklch(0.255 0.045 262)",
+      "positive": "oklch(0.77 0.14 155)",
+      "destructive-solid": "oklch(0.53 0.2 25)",
+      "destructive-foreground": "oklch(0.99 0.003 25)"
+    }
+  },
+  "css": {
+    "@keyframes agent-sweep": {
+      "from": {
+        "mask-position": "150% 0"
+      },
+      "to": {
+        "mask-position": "-50% 0"
+      }
+    },
+    "@keyframes agent-word": {
+      "from": {
+        "opacity": "0",
+        "filter": "blur(3px)"
+      },
+      "to": {
+        "opacity": "1",
+        "filter": "blur(0)"
+      }
+    },
+    "@keyframes agent-rise": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(6px)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "none"
+      }
+    },
+    "@keyframes agent-chase": {
+      "0%": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      },
+      "70%, 100%": {
+        "opacity": "0.16",
+        "transform": "scale(0.55)"
+      }
+    },
+    "@keyframes agent-beat": {
+      "0%, 100%": {
+        "transform": "scale(1)"
+      },
+      "50%": {
+        "transform": "scale(0.7)"
+      }
+    },
+    "@keyframes agent-dots": {
+      "from": {
+        "mask-position": "-80% 0"
+      },
+      "to": {
+        "mask-position": "180% 0"
+      }
+    },
+    "@utility agent-dots": {
+      "background-image": "radial-gradient(circle, currentColor 1.1px, transparent 1.5px)",
+      "background-size": "5px 5px",
+      "background-position": "0 0"
+    },
+    "@utility agent-dots-moving": {
+      "mask-image": "linear-gradient(90deg, transparent, #000 50%, transparent)",
+      "mask-size": "55% 100%",
+      "mask-repeat": "no-repeat",
+      "animation": "agent-dots 1.5s linear infinite",
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none",
+        "mask-image": "none"
+      }
+    },
+    "@keyframes agent-hum": {
+      "0%, 100%": {
+        "height": "4px"
+      },
+      "50%": {
+        "height": "18px"
+      }
+    },
+    "@utility agent-sweep": {
+      "mask-image": "linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%)",
+      "mask-size": "200% 100%",
+      "animation": "agent-sweep 1.8s linear infinite",
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none",
+        "mask-image": "none"
+      }
+    },
+    "@utility agent-word": {
+      "animation": "agent-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both",
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none"
+      }
+    },
+    "@utility agent-rise": {
+      "animation": "agent-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both",
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none"
+      }
+    }
+  },
+  "type": "registry:style"
+}

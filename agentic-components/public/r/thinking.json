@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking",
+  "title": "Thinking",
+  "description": "A quiet line while the agent reasons, which opens to show the reasoning.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@agentic/base",
+    "@agentic/status-mark"
+  ],
+  "files": [
+    {
+      "path": "registry/agentic/ui/thinking.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronRight } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { StatusMark } from \"@/registry/agentic/ui/status-mark\"\n\nexport interface ThinkingProps extends React.ComponentProps<\"div\"> {\n  /** True while the agent is still reasoning. */\n  active?: boolean\n  /** Seconds spent, shown once it has finished. */\n  seconds?: number\n  /** Replaces the built-in line, for example \"Comparing calendars\". */\n  label?: string\n  defaultOpen?: boolean\n}\n\nfunction duration(seconds: number) {\n  if (seconds < 60) return `${Math.max(1, Math.round(seconds))}s`\n  return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`\n}\n\nexport function Thinking({\n  active = false,\n  seconds,\n  label,\n  defaultOpen = false,\n  className,\n  children,\n  ...props\n}: ThinkingProps) {\n  const [open, setOpen] = React.useState(defaultOpen)\n  const id = React.useId()\n  const text =\n    label ?? (active ? \"Thinking\" : seconds === undefined ? \"Thought it through\" : `Thought for ${duration(seconds)}`)\n  const line = (\n    <>\n      <StatusMark status={active ? \"running\" : \"done\"} label=\"\" className={active ? undefined : \"text-muted-foreground\"} />\n      <span className={cn(\"truncate\", active && \"agent-sweep font-medium text-foreground\")}>{text}</span>\n    </>\n  )\n\n  return (\n    <div data-slot=\"thinking\" className={cn(\"text-sm text-muted-foreground\", className)} {...props}>\n      {children ? (\n        <>\n          <button\n            type=\"button\"\n            aria-expanded={open}\n            aria-controls={id}\n            onClick={() => setOpen(!open)}\n            className=\"group -mx-2 flex min-h-8 max-w-full items-center gap-2.5 rounded-md px-2 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11\"\n          >\n            {line}\n            <ChevronRight\n              aria-hidden=\"true\"\n              className={cn(\"size-3.5 shrink-0 transition-transform duration-200 ease-agent\", open && \"rotate-90\")}\n            />\n          </button>\n          <div\n            id={id}\n            inert={!open}\n            className={cn(\n              \"grid transition-[grid-template-rows,opacity] duration-300 ease-agent motion-reduce:transition-none\",\n              open ? \"grid-rows-[1fr] opacity-100\" : \"grid-rows-[0fr] opacity-0\",\n            )}\n          >\n            <div className=\"overflow-hidden\">\n              <div className=\"max-w-[65ch] space-y-2 pb-2 pl-7 pt-1 leading-relaxed\">{children}</div>\n            </div>\n          </div>\n        </>\n      ) : (\n        <div className=\"flex min-h-8 items-center gap-2.5\">{line}</div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic-button",
+  "title": "Magnetic button",
+  "description": "Leaves its place to meet the pointer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/buttons/ui/magnetic-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface MagneticButtonProps extends React.ComponentProps<\"button\"> {\n  /** How far it follows, from 0 to 1. */\n  pull?: number\n}\n\n/** Leaves its place to meet the pointer, label first, then snaps home. */\nexport function MagneticButton({ pull = 0.4, className, children, ...props }: MagneticButtonProps) {\n  const button = React.useRef<HTMLButtonElement>(null)\n\n  function follow(e: React.PointerEvent) {\n    if (!button.current || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    // Measured on the field around it, which stays still.\n    const box = e.currentTarget.getBoundingClientRect()\n    const x = e.clientX - box.left - box.width / 2\n    const y = e.clientY - box.top - box.height / 2\n    button.current.dataset.held = \"\"\n    button.current.style.setProperty(\"--x\", `${x * pull}px`)\n    button.current.style.setProperty(\"--y\", `${y * pull}px`)\n  }\n  function rest() {\n    if (!button.current) return\n    delete button.current.dataset.held\n    button.current.style.setProperty(\"--x\", \"0px\")\n    button.current.style.setProperty(\"--y\", \"0px\")\n  }\n\n  const glide = \"duration-[900ms] ease-bounce group-data-held/magnet:duration-150 group-data-held/magnet:ease-out motion-reduce:transition-none\"\n  return (\n    <span onPointerMove={follow} onPointerLeave={rest} onPointerCancel={rest} className=\"inline-grid p-8\">\n      <button\n        ref={button}\n        type=\"button\"\n        data-slot=\"magnetic-button\"\n        className={cn(\n          \"group/magnet inline-flex h-16 select-none items-center justify-center rounded-full bg-primary px-9 text-lg font-medium text-primary-foreground outline-none [translate:var(--x,0)_var(--y,0)]\",\n          \"shadow-[0_18px_32px_-18px_rgb(0_0_0/0.6)] transition-[translate,scale] duration-[900ms] ease-bounce active:scale-[0.92] data-held:duration-150 data-held:ease-out motion-reduce:transition-none\",\n          \"focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\",\n          className,\n        )}\n        {...props}\n      >\n        <span className={cn(\"inline-flex items-center gap-2.5 transition-[translate] [translate:calc(var(--x,0px)*0.45)_calc(var(--y,0px)*0.45)] [&_svg]:size-5\", glide)}>{children}</span>\n      </button>\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

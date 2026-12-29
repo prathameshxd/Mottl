@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flap-button",
+  "title": "Flap button",
+  "description": "A departure board you can press.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/buttons/ui/flap-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface FlapButtonProps extends Omit<React.ComponentProps<\"button\">, \"children\"> {\n  /** What the board reads now. Change it and the letters flip over. */\n  text: string\n  /** Number of flaps. Keep it at the longest text you will show. */\n  length?: number\n}\n\nconst LETTERS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nconst TICK = 85\n\n/** An old departure board you can press. */\nexport function FlapButton({ text, length = text.length, className, ...props }: FlapButtonProps) {\n  const cells = [...text.toUpperCase().slice(0, length).padEnd(length)]\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"flap-button\"\n      aria-label={text}\n      className={cn(\n        \"inline-flex select-none gap-[3px] rounded-2xl bg-neutral-950 p-2.5 outline-none shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_18px_32px_-18px_rgb(0_0_0/0.7)]\",\n        \"transition-[scale] duration-500 ease-bounce active:scale-[0.95] active:duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none\",\n        className,\n      )}\n      {...props}\n    >\n      {cells.map((c, i) => <Flap key={i} letter={c} wait={i} />)}\n    </button>\n  )\n}\n\nfunction Flap({ letter, wait }: { letter: string; wait: number }) {\n  const [now, setNow] = React.useState({ is: letter, was: letter, turn: 0 })\n  const shown = React.useRef(letter)\n\n  React.useEffect(() => {\n    if (shown.current === letter) return\n    const show = (next: string) => {\n      const was = shown.current\n      shown.current = next\n      setNow((n) => ({ is: next, was, turn: n.turn + 1 }))\n    }\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return show(letter)\n    // Runs past a few letters first, longer for each place to the right.\n    let left = 3 + wait\n    const t = setInterval(() => {\n      left--\n      show(left > 0 ? LETTERS[(letter.charCodeAt(0) + left * 7) % 26] : letter)\n      if (left <= 0) clearInterval(t)\n    }, TICK)\n    return () => clearInterval(t)\n  }, [letter, wait])\n\n  const half = \"absolute inset-x-0 h-1/2 overflow-hidden bg-neutral-800 [backface-visibility:hidden]\"\n  const top = cn(half, \"top-0 origin-bottom rounded-t-md border-b border-black/70\")\n  const low = cn(half, \"bottom-0 origin-top rounded-b-md\")\n  const face = \"absolute inset-x-0 h-[200%] grid place-items-center\"\n  const turning = now.turn > 0 && now.is !== now.was\n  return (\n    <span aria-hidden=\"true\" className=\"relative h-12 w-[1.6rem] font-mono text-2xl font-medium leading-none text-white [perspective:180px] sm:h-14 sm:w-8 sm:text-[1.75rem]\">\n      <span className={top}><span className={cn(face, \"top-0\")}>{now.is}</span></span>\n      <span className={cn(low, \"bg-neutral-900\")}><span className={cn(face, \"bottom-0\")}>{turning ? now.was : now.is}</span></span>\n      {turning ? (\n        <React.Fragment key={now.turn}>\n          <span className={cn(top, \"animate-[ui-flap-down_70ms_ease-in_both]\")}><span className={cn(face, \"top-0\")}>{now.was}</span></span>\n          <span className={cn(low, \"animate-[ui-flap-up_70ms_70ms_ease-out_both] bg-neutral-900\")}><span className={cn(face, \"bottom-0\")}>{now.is}</span></span>\n        </React.Fragment>\n      ) : null}\n    </span>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "../../agentic-components/src/tokens.css";
+@import "../../buttons/src/tokens.css";
+@import "../../cards-carousels/src/tokens.css";
+@import "../../mobile-components/src/tokens.css";
+@source "../../agentic-components/registry";
+@source "../../agentic-components/src";
+@source "../../buttons/registry";
+@source "../../buttons/src";
+@source "../../cards-carousels/registry";
+@source "../../cards-carousels/src";
+@source "../../mobile-components/registry";
+@source "../../mobile-components/src";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  html { color-scheme: light; scroll-padding-top: 5rem; scrollbar-color: var(--input) transparent; }
+  html.dark { color-scheme: dark; }
+  html, body { overflow-x: clip; }
+  body { background: var(--background); color: var(--foreground); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  ::selection { background: color-mix(in oklch, currentColor 22%, transparent); }
+  textarea, input { caret-color: var(--signal); }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled) { cursor: pointer; }
+}

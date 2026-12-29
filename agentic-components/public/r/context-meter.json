@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-meter",
+  "title": "Context meter",
+  "description": "How full the agent's memory is, and what fills it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@agentic/base",
+    "@agentic/dot-text"
+  ],
+  "files": [
+    {
+      "path": "registry/agentic/ui/context-meter.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { DotText } from \"@/registry/agentic/ui/dot-text\"\n\nexport interface ContextMeterProps extends Omit<React.ComponentProps<\"div\">, \"children\"> {\n  /** What fills the agent's memory, largest first. Up to four. */\n  parts: { label: string; tokens: number }[]\n  limit: number\n  /** Turns blue from this share on, because someone should act. */\n  warnAt?: number\n  /** Shown once it turns blue, for example a \"Make room\" button. */\n  action?: React.ReactNode\n}\n\nconst DOTS = 200\nconst shades = [\"opacity-100\", \"opacity-65\", \"opacity-45\", \"opacity-30\"]\nconst short = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n))\n\n/** How full the agent's memory is. Every dot is a two-hundredth of the limit. */\nexport function ContextMeter({ parts, limit, warnAt = 0.85, action, className, ...props }: ContextMeterProps) {\n  const [focus, setFocus] = React.useState<number | null>(null)\n  const used = parts.reduce((sum, p) => sum + p.tokens, 0)\n  const share = limit > 0 ? Math.min(1, used / limit) : 0\n  const full = share >= warnAt\n  let sum = 0\n  const ends = parts.map((p) => Math.round(((sum += p.tokens) / Math.max(limit, 1)) * DOTS))\n\n  return (\n    <div\n      data-slot=\"context-meter\"\n      data-full={full}\n      className={cn(\n        \"rounded-2xl p-5 text-sm transition-[background-color,color,box-shadow] duration-700 ease-agent\",\n        full\n          ? \"bg-signal-solid text-signal-foreground shadow-[0_24px_48px_-24px_var(--signal-solid)]\"\n          : \"bg-card text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.05)] dark:bg-muted\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex items-end justify-between gap-4\">\n        <DotText text={`${Math.round(share * 100)}%`} width={23} className=\"w-32\" />\n        <p className=\"text-right tabular-nums\">\n          {short(used)} of {short(limit)}\n          <span className=\"block\">tokens used</span>\n        </p>\n      </div>\n      <div aria-hidden=\"true\" className=\"mt-5 grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px]\">\n        {Array.from({ length: DOTS }, (_, i) => {\n          const part = ends.findIndex((end) => i < end)\n          const lit = part >= 0\n          return (\n            <span\n              key={i}\n              style={{ transitionDelay: `${(i % 25) * 8}ms` }}\n              className={cn(\n                \"aspect-square rounded-full bg-current transition-[opacity,scale] duration-300 ease-agent motion-reduce:transition-none\",\n                lit ? shades[Math.min(part, 3)] : \"scale-50 opacity-20\",\n                lit && focus !== null && (focus === part ? \"scale-110 opacity-100\" : \"scale-[0.6] opacity-25\"),\n              )}\n            />\n          )\n        })}\n      </div>\n      <ul className=\"mt-4 grid gap-0.5\">\n        {parts.map((p, i) => (\n          <li\n            key={p.label}\n            onPointerEnter={() => setFocus(i)}\n            onPointerLeave={() => setFocus(null)}\n            className=\"flex items-center gap-2.5 py-1\"\n          >\n            <span aria-hidden=\"true\" className={cn(\"size-2.5 rounded-full bg-current\", shades[Math.min(i, 3)])} />\n            <span className=\"min-w-0 flex-1 truncate\">{p.label}</span>\n            <span className=\"tabular-nums\">{short(p.tokens)}</span>\n          </li>\n        ))}\n      </ul>\n      {full && action ? <div className=\"agent-rise mt-4\">{action}</div> : null}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

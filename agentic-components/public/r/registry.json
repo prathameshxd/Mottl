@@ -1,0 +1,664 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "agentic",
+  "homepage": "https://prathameshxd.github.io/Mottl/",
+  "items": [
+    {
+      "name": "base",
+      "type": "registry:style",
+      "extends": "none",
+      "title": "Agentic base",
+      "description": "Signal and positive colour roles plus the shared motion. Keeps your existing theme.",
+      "cssVars": {
+        "theme": {
+          "ease-spring": "linear(0, 0.025, 0.09, 0.18, 0.285, 0.397, 0.507, 0.611, 0.705, 0.789, 0.86, 0.919, 0.966, 1.002, 1.028, 1.046, 1.057, 1.062, 1.063, 1.061, 1.056, 1.05, 1.043, 1.036, 1.03, 1.023, 1.017, 1.012, 1.008, 1.004, 1.002, 0.999, 0.998, 0.997, 0.996, 0.996, 0.996, 0.996, 0.997, 0.997, 1)",
+          "ease-bounce": "linear(0, 0.04, 0.145, 0.291, 0.457, 0.625, 0.781, 0.917, 1.027, 1.108, 1.161, 1.19, 1.196, 1.186, 1.164, 1.135, 1.102, 1.069, 1.039, 1.013, 0.992, 0.977, 0.967, 0.962, 0.962, 0.964, 0.969, 0.974, 0.981, 0.987, 0.993, 0.998, 1.002, 1.005, 1.007, 1.007, 1.008, 1.007, 1.006, 1.005, 1)",
+          "ease-agent": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "light": {
+          "signal": "oklch(0.53 0.225 262)",
+          "signal-solid": "oklch(0.53 0.225 262)",
+          "signal-foreground": "oklch(0.99 0.003 262)",
+          "signal-soft": "oklch(0.965 0.017 262)",
+          "positive": "oklch(0.52 0.13 155)",
+          "destructive-solid": "oklch(0.53 0.2 25)",
+          "destructive-foreground": "oklch(0.99 0.003 25)"
+        },
+        "dark": {
+          "signal": "oklch(0.7 0.165 262)",
+          "signal-solid": "oklch(0.53 0.225 262)",
+          "signal-foreground": "oklch(0.99 0.003 262)",
+          "signal-soft": "oklch(0.255 0.045 262)",
+          "positive": "oklch(0.77 0.14 155)",
+          "destructive-solid": "oklch(0.53 0.2 25)",
+          "destructive-foreground": "oklch(0.99 0.003 25)"
+        }
+      },
+      "css": {
+        "@keyframes agent-sweep": {
+          "from": {
+            "mask-position": "150% 0"
+          },
+          "to": {
+            "mask-position": "-50% 0"
+          }
+        },
+        "@keyframes agent-word": {
+          "from": {
+            "opacity": "0",
+            "filter": "blur(3px)"
+          },
+          "to": {
+            "opacity": "1",
+            "filter": "blur(0)"
+          }
+        },
+        "@keyframes agent-rise": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(6px)"
+          },
+          "to": {
+            "opacity": "1",
+            "transform": "none"
+          }
+        },
+        "@keyframes agent-chase": {
+          "0%": {
+            "opacity": "1",
+            "transform": "scale(1)"
+          },
+          "70%, 100%": {
+            "opacity": "0.16",
+            "transform": "scale(0.55)"
+          }
+        },
+        "@keyframes agent-beat": {
+          "0%, 100%": {
+            "transform": "scale(1)"
+          },
+          "50%": {
+            "transform": "scale(0.7)"
+          }
+        },
+        "@keyframes agent-dots": {
+          "from": {
+            "mask-position": "-80% 0"
+          },
+          "to": {
+            "mask-position": "180% 0"
+          }
+        },
+        "@utility agent-dots": {
+          "background-image": "radial-gradient(circle, currentColor 1.1px, transparent 1.5px)",
+          "background-size": "5px 5px",
+          "background-position": "0 0"
+        },
+        "@utility agent-dots-moving": {
+          "mask-image": "linear-gradient(90deg, transparent, #000 50%, transparent)",
+          "mask-size": "55% 100%",
+          "mask-repeat": "no-repeat",
+          "animation": "agent-dots 1.5s linear infinite",
+          "@media (prefers-reduced-motion: reduce)": {
+            "animation": "none",
+            "mask-image": "none"
+          }
+        },
+        "@keyframes agent-hum": {
+          "0%, 100%": {
+            "height": "4px"
+          },
+          "50%": {
+            "height": "18px"
+          }
+        },
+        "@utility agent-sweep": {
+          "mask-image": "linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%)",
+          "mask-size": "200% 100%",
+          "animation": "agent-sweep 1.8s linear infinite",
+          "@media (prefers-reduced-motion: reduce)": {
+            "animation": "none",
+            "mask-image": "none"
+          }
+        },
+        "@utility agent-word": {
+          "animation": "agent-word 420ms cubic-bezier(0.22, 1, 0.36, 1) both",
+          "@media (prefers-reduced-motion: reduce)": {
+            "animation": "none"
+          }
+        },
+        "@utility agent-rise": {
+          "animation": "agent-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both",
+          "@media (prefers-reduced-motion: reduce)": {
+            "animation": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Agentic theme",
+      "description": "The full neutral palette in light and dark. Optional: replaces your shadcn colours.",
+      "cssVars": {
+        "light": {
+          "background": "oklch(0.988 0.0015 100)",
+          "foreground": "oklch(0.205 0.004 100)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.205 0.004 100)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.205 0.004 100)",
+          "primary": "oklch(0.205 0.004 100)",
+          "primary-foreground": "oklch(0.988 0.0015 100)",
+          "secondary": "oklch(0.962 0.002 100)",
+          "secondary-foreground": "oklch(0.205 0.004 100)",
+          "muted": "oklch(0.962 0.002 100)",
+          "muted-foreground": "oklch(0.5 0.005 100)",
+          "accent": "oklch(0.94 0.0025 100)",
+          "accent-foreground": "oklch(0.205 0.004 100)",
+          "destructive": "oklch(0.53 0.2 25)",
+          "border": "oklch(0.915 0.003 100)",
+          "input": "oklch(0.86 0.004 100)",
+          "ring": "oklch(0.53 0.225 262)",
+          "radius": "0.75rem"
+        },
+        "dark": {
+          "background": "oklch(0.165 0.003 100)",
+          "foreground": "oklch(0.955 0.002 100)",
+          "card": "oklch(0.2 0.003 100)",
+          "card-foreground": "oklch(0.955 0.002 100)",
+          "popover": "oklch(0.22 0.003 100)",
+          "popover-foreground": "oklch(0.955 0.002 100)",
+          "primary": "oklch(0.955 0.002 100)",
+          "primary-foreground": "oklch(0.185 0.003 100)",
+          "secondary": "oklch(0.245 0.004 100)",
+          "secondary-foreground": "oklch(0.955 0.002 100)",
+          "muted": "oklch(0.245 0.004 100)",
+          "muted-foreground": "oklch(0.71 0.005 100)",
+          "accent": "oklch(0.28 0.004 100)",
+          "accent-foreground": "oklch(0.955 0.002 100)",
+          "destructive": "oklch(0.7 0.18 25)",
+          "border": "oklch(0.285 0.004 100)",
+          "input": "oklch(0.36 0.005 100)",
+          "ring": "oklch(0.7 0.165 262)"
+        }
+      }
+    },
+    {
+      "name": "status-mark",
+      "type": "registry:ui",
+      "title": "Status mark",
+      "description": "A tiny dot display that moves between queued, running, waiting, done and failed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/status-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:ui",
+      "title": "Dot field",
+      "description": "A living dot pattern that shows what the agent is doing, at any size.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/dot-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "type": "registry:ui",
+      "title": "Thinking",
+      "description": "A quiet line while the agent reasons, which opens to show the reasoning.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/thinking.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "One row for each action the agent takes, with its target, state and output.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/tool-call.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "registry:ui",
+      "title": "Plan",
+      "description": "The agent's steps, their state and how far along it is.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/plan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "approval",
+      "type": "registry:ui",
+      "title": "Approval",
+      "description": "Asks before the agent acts. Destructive actions need a hold or a second press.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark",
+        "@agentic/dot-field"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/approval.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-reply",
+      "type": "registry:ui",
+      "title": "Streaming reply",
+      "description": "Reply text that settles in word by word, with copy and retry once finished.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/streaming-reply.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-button",
+      "type": "registry:ui",
+      "title": "Voice button",
+      "description": "A microphone button that follows the speaker's level.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/voice-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/agentic/hooks/use-mic-level.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:ui",
+      "title": "Prompt box",
+      "description": "A growing message field with files, send and stop.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/prompt-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-text",
+      "type": "registry:ui",
+      "title": "Dot text",
+      "description": "A dot display that writes words, times and numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/dot-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-reveal",
+      "type": "registry:ui",
+      "title": "Image reveal",
+      "description": "An image that arrives as coarse dots, sharpens, then becomes itself.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/image-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-approve",
+      "type": "registry:ui",
+      "title": "Slide to approve",
+      "description": "A deliberate yes for payments and other big steps.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/slide-to-approve.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "type": "registry:ui",
+      "title": "Question",
+      "description": "Lets the agent ask something, with options or an answer in their own words.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark",
+        "@agentic/dot-field"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/question.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "crew",
+      "type": "registry:ui",
+      "title": "Crew",
+      "description": "Several agents at once, each with a dot face drawn from its name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/crew.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context meter",
+      "description": "How full the agent's memory is, and what fills it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/dot-text"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/context-meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rewind",
+      "type": "registry:ui",
+      "title": "Rewind",
+      "description": "Scrub through a run and go back to any moment.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/rewind.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "morph",
+      "type": "registry:ui",
+      "title": "Morph",
+      "description": "Springs one shape into another. The base for Voice pill, Agent island and Plus menu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/morph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-pill",
+      "type": "registry:ui",
+      "title": "Voice pill",
+      "description": "A small pill that opens into a listening panel with live words and sound.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/morph"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/voice-pill.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/agentic/hooks/use-mic-level.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "agent-island",
+      "type": "registry:ui",
+      "title": "Agent island",
+      "description": "A floating pill that shows the agent's work and opens for the detail.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/morph",
+        "@agentic/status-mark"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/agent-island.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plus-menu",
+      "type": "registry:ui",
+      "title": "Plus menu",
+      "description": "A round button that grows into a menu of actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base",
+        "@agentic/morph"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/plus-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "effort-switch",
+      "type": "registry:ui",
+      "title": "Effort switch",
+      "description": "Choose how hard the agent thinks, with a thumb that stretches as it travels.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/effort-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "update-stack",
+      "type": "registry:ui",
+      "title": "Update stack",
+      "description": "Updates pile up neatly, fan out on tap and swipe away.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/update-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-sheet",
+      "type": "registry:ui",
+      "title": "Agent sheet",
+      "description": "A bottom sheet on phones and a side panel on larger screens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@agentic/base"
+      ],
+      "files": [
+        {
+          "path": "registry/agentic/ui/agent-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agentic-components",
+      "type": "registry:block",
+      "title": "Agentic components",
+      "description": "Every component in the set.",
+      "files": [],
+      "registryDependencies": [
+        "@agentic/status-mark",
+        "@agentic/dot-field",
+        "@agentic/thinking",
+        "@agentic/tool-call",
+        "@agentic/plan",
+        "@agentic/approval",
+        "@agentic/streaming-reply",
+        "@agentic/voice-button",
+        "@agentic/prompt-box",
+        "@agentic/dot-text",
+        "@agentic/image-reveal",
+        "@agentic/slide-to-approve",
+        "@agentic/question",
+        "@agentic/crew",
+        "@agentic/context-meter",
+        "@agentic/rewind",
+        "@agentic/morph",
+        "@agentic/voice-pill",
+        "@agentic/agent-island",
+        "@agentic/plus-menu",
+        "@agentic/effort-switch",
+        "@agentic/update-stack",
+        "@agentic/agent-sheet"
+      ]
+    }
+  ]
+}

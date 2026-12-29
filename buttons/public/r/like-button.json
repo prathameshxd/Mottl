@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "like-button",
+  "title": "Like button",
+  "description": "A heart with a burst of dots and a rolling count.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base",
+    "@mottl/rolling-number"
+  ],
+  "files": [
+    {
+      "path": "registry/buttons/ui/like-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { RollingNumber } from \"@/registry/buttons/ui/rolling-number\"\n\nexport interface LikeButtonProps extends Omit<React.ComponentProps<\"button\">, \"children\" | \"onChange\"> {\n  liked: boolean\n  onLikedChange: (liked: boolean) => void\n  /** Leave out to show the heart alone. */\n  count?: number\n  label?: string\n}\n\nconst SPARKS = 14\n\nexport function LikeButton({ liked, onLikedChange, count, label = \"Like\", className, ...props }: LikeButtonProps) {\n  // Bursts only after a press, not when it first appears.\n  const [burst, setBurst] = React.useState(0)\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"like-button\"\n      aria-pressed={liked}\n      aria-label={count === undefined ? label : `${label}, ${count}`}\n      onClick={() => {\n        if (!liked) setBurst((b) => b + 1)\n        onLikedChange(!liked)\n      }}\n      className={cn(\n        \"group inline-flex h-14 shrink-0 select-none items-center gap-2.5 rounded-full bg-card text-[17px] font-medium text-card-foreground outline-none shadow-[inset_0_0_0_1px_var(--input)]\",\n        \"transition-[scale] duration-500 ease-bounce active:scale-[0.92] active:duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none\",\n        count === undefined ? \"w-14 justify-center\" : \"pl-5 pr-6\",\n        className,\n      )}\n      {...props}\n    >\n      <span className={cn(\"relative grid size-6 place-items-center\", liked && \"text-love\")}>\n        <svg key={burst} viewBox=\"0 0 24 24\" aria-hidden=\"true\" className={cn(\"size-6 overflow-visible\", liked && burst > 0 && \"animate-[ui-heart_620ms_var(--ease-bounce)] motion-reduce:animate-none\")}>\n          <path d=\"M12 20.5C5.5 16 2.5 12.6 2.5 8.7A5.2 5.2 0 0 1 12 5.8a5.2 5.2 0 0 1 9.5 2.9c0 3.9-3 7.3-9.5 11.8Z\" fill=\"currentColor\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinejoin=\"round\" className={cn(\"transition-[fill-opacity] duration-200\", !liked && \"[fill-opacity:0]\")} />\n        </svg>\n        {liked && burst > 0\n          ? Array.from({ length: SPARKS }, (_, i) => (\n              <span key={`${burst}-${i}`} aria-hidden=\"true\" style={{ rotate: `${(i * 360) / SPARKS}deg` }} className=\"pointer-events-none absolute inset-0 motion-reduce:hidden\">\n                <span\n                  style={{ \"--far\": i % 2 ? \"-36px\" : \"-26px\" } as React.CSSProperties}\n                  className={cn(\"absolute left-1/2 top-1/2 -ml-[3px] -mt-[3px] animate-[ui-spark_800ms_60ms_var(--ease-agent)_both] rounded-full bg-current\", i % 2 ? \"size-[6px]\" : \"size-[4.5px]\")}\n                />\n              </span>\n            ))\n          : null}\n      </span>\n      {count === undefined ? null : <RollingNumber value={count} />}\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "roll-button",
+  "title": "Roll button",
+  "description": "Letters roll over one after another.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/buttons/ui/roll-button.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface RollButtonProps extends Omit<React.ComponentProps<\"button\">, \"children\"> {\n  label: string\n  /** What rolls into view. The same words if you leave it out. */\n  hoverLabel?: string\n  icon?: React.ReactNode\n}\n\n/** Letters roll over one after another, like a barrel lock. */\nexport function RollButton({ label, hoverLabel = label, icon, className, ...props }: RollButtonProps) {\n  const line = (text: string, second?: boolean) => (\n    <span aria-hidden=\"true\" className=\"flex justify-center whitespace-pre [grid-area:1/1]\">\n      {[...text].map((c, i) => (\n        <span\n          key={i}\n          style={{ transitionDelay: `${i * 22}ms` }}\n          className={cn(\n            \"inline-block transition-[transform,opacity] duration-[550ms] ease-spring motion-reduce:transition-none\",\n            second\n              ? \"origin-top opacity-0 [transform:translateY(100%)_rotateX(-90deg)] group-hover:opacity-100 group-hover:[transform:none] group-focus-visible:opacity-100 group-focus-visible:[transform:none] group-active:opacity-100 group-active:[transform:none]\"\n              : \"origin-bottom group-hover:opacity-0 group-hover:[transform:translateY(-100%)_rotateX(90deg)] group-focus-visible:opacity-0 group-focus-visible:[transform:translateY(-100%)_rotateX(90deg)] group-active:opacity-0 group-active:[transform:translateY(-100%)_rotateX(90deg)]\",\n          )}\n        >\n          {c}\n        </span>\n      ))}\n    </span>\n  )\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"roll-button\"\n      aria-label={label}\n      className={cn(\n        \"group inline-flex h-16 select-none items-center gap-4 rounded-full bg-primary pl-9 text-lg font-medium text-primary-foreground outline-none transition-[scale] duration-500 ease-bounce active:scale-[0.95] active:duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none\",\n        icon ? \"pr-2\" : \"pr-9\",\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"grid overflow-hidden leading-8 [perspective:300px]\">\n        {line(label)}\n        {line(hoverLabel, true)}\n      </span>\n      {icon ? <span aria-hidden=\"true\" className=\"grid size-12 place-items-center rounded-full bg-primary-foreground text-primary transition-[rotate] duration-700 ease-bounce group-hover:-rotate-45 motion-reduce:transition-none [&_svg]:size-5\">{icon}</span> : null}\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

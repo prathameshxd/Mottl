@@ -1,0 +1,136 @@
+import * as React from "react"
+import { ArrowRight, Search, X } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { packages, type Package } from "./packages"
+
+/** Words people search with that a component's own text doesn't use. */
+export const uses: Record<string, string> = {
+  "jelly-button": "blob soft fun squishy", "shred-button": "remove trash danger", "flap-button": "airport split flap text", "dust-button": "particles save scatter", "ripple-button": "wave", "magnetic-button": "hover cursor",
+  "flip-button": "toggle follow subscribe 3d", "roll-button": "text hover cta link", "split-button": "share menu expand", "like-button": "favourite favorite love save", "action-button": "submit send loading spinner async", "quantity-button": "cart shop stepper add number",
+  "hold-button": "delete confirm danger publish", "rolling-number": "counter price money total odometer", "button": "basic primary outline loading",
+  "wallet": "payment credit stack", "tilt-card": "3d hover holographic payment credit", "bank-card": "payment credit debit", "card": "product photo shop", "expand-card": "modal detail photo gallery", "swipe-deck": "tinder photo choose", "spread": "carousel gallery photo image slider accordion",
+  "liquid-sheet": "bottom sheet modal drawer goo", "drip-tabs": "tab bar navigation bottom nav menu", "slingshot-refresh": "pull to refresh loading spinner list feed", "tear-ticket": "coupon pass boarding event redeem",
+  "rotary-dial": "pin passcode password keypad phone lock number", "marbles": "chips tags filters interests physics gravity tilt select", "peel": "sticker page curl reveal scratch corner", "tape-measure": "ruler slider number height size picker range",
+  "voice-pill": "speech microphone audio talk", "agent-island": "status progress notification", "plus-menu": "attach add actions", "effort-switch": "segmented model toggle slider", "update-stack": "notifications toast alerts", "morph": "expand animate", "dot-field": "background voice loading", "approval": "confirm delete allow deny permission",
+  "crew": "avatars team agents multi", "slide-to-approve": "confirm payment swipe pay delete", "question": "choice form options ask", "image-reveal": "loading photo generate", "voice-button": "speech microphone audio talk", "prompt-box": "chat input message composer textarea", "tool-call": "log steps progress", "status-mark": "loading spinner icon success error",
+  "rewind": "history timeline undo", "context-meter": "tokens usage memory limit", "plan": "steps todo progress checklist", "streaming-reply": "chat message markdown text", "dot-text": "display led sign", "thinking": "reasoning loading", "agent-sheet": "modal drawer dialog panel",
+}
+
+interface Hit {
+  to: string
+  name: string
+  text: string
+  pack: Package
+  whole?: boolean
+}
+
+/** A package first when its name fits, then its components, best match on top. */
+function look(find: string): Hit[] {
+  const whole = (pack: Package): Hit => ({ to: pack.id, name: pack.name, text: `${pack.items.length} components`, pack, whole: true })
+  const words = find.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  if (!words.length) return packages.map(whole)
+  const hits = packages.flatMap((pack) =>
+    pack.items.map((item) => {
+      const name = item.name.toLowerCase()
+      const rest = `${name} ${item.text} ${pack.name} ${uses[item.id] ?? ""}`.toLowerCase()
+      const score = !words.every((w) => rest.includes(w)) ? 0 : name.startsWith(words[0]) ? 4 : words.every((w) => name.includes(w)) ? 3 : words.every((w) => (uses[item.id] ?? "").includes(w)) ? 2 : 1
+      return { score, hit: { to: `${pack.id}-${item.id}`, name: item.name, text: item.text, pack } }
+    }),
+  )
+  return [
+    ...packages.filter((p) => words.every((w) => p.name.toLowerCase().includes(w))).map(whole),
+    ...hits.filter((h) => h.score).sort((a, b) => b.score - a.score).map((h) => h.hit),
+  ]
+}
+
+/** Opens over any page. Picking a result goes to that component inside its package. */
+export function SearchBox({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const dialog = React.useRef<HTMLDialogElement>(null)
+  const field = React.useRef<HTMLInputElement>(null)
+  const [find, setFind] = React.useState("")
+  const [at, setAt] = React.useState(0)
+  const hits = look(find)
+  const id = React.useId()
+
+  React.useEffect(() => {
+    const el = dialog.current!
+    if (!open) return el.close()
+    if (!el.open) el.showModal()
+    field.current?.focus()
+    field.current?.select()
+    const { overflow } = document.documentElement.style
+    document.documentElement.style.overflow = "hidden"
+    return () => void (document.documentElement.style.overflow = overflow)
+  }, [open])
+  React.useEffect(() => {
+    dialog.current?.querySelector("[aria-selected=true]")?.scrollIntoView({ block: "nearest" })
+  }, [at, find])
+
+  function go(hit?: Hit) {
+    if (!hit) return
+    onOpenChange(false)
+    // The same address twice still has to bring you there.
+    if (location.hash === `#${hit.to}`) dispatchEvent(new HashChangeEvent("hashchange"))
+    else location.hash = hit.to
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-label="Search Mottl"
+      onClose={() => open && onOpenChange(false)}
+      onPointerDown={(e) => e.target === e.currentTarget && onOpenChange(false)}
+      className="fixed inset-x-0 top-0 m-0 mx-auto h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-popover text-popover-foreground outline-none backdrop:bg-black/60 open:flex sm:top-[12vh] sm:bottom-auto sm:h-fit sm:max-h-[min(38rem,76vh)] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border sm:border-border sm:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:open:[animation:ui-rise_240ms_var(--ease-agent)] motion-reduce:open:[animation:none]"
+    >
+      <div className="flex shrink-0 items-center gap-3 border-b border-border px-5">
+        <Search aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+        <input
+          ref={field}
+          role="combobox"
+          aria-expanded="true"
+          aria-controls={`${id}-list`}
+          aria-activedescendant={hits.length ? `${id}-${at}` : undefined}
+          aria-label="Search the components"
+          value={find}
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="Try “delete”, “refresh” or “photo”"
+          onChange={(e) => { setFind(e.target.value); setAt(0) }}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return
+            const by = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0
+            if (by && hits.length) setAt((at + by + hits.length) % hits.length)
+            else if (e.key === "Enter") go(hits[at])
+            else return
+            e.preventDefault()
+          }}
+          className="h-16 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground"
+        />
+        <button type="button" aria-label="Close search" onClick={() => onOpenChange(false)} className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><X aria-hidden="true" className="size-5" /></button>
+      </div>
+      <ul id={`${id}-list`} role="listbox" aria-label="Results" className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+        {hits.map((hit, i) => (
+          <li
+            key={hit.to}
+            id={`${id}-${i}`}
+            role="option"
+            aria-selected={i === at}
+            onPointerMove={() => at !== i && setAt(i)}
+            onClick={() => go(hit)}
+            className="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"
+          >
+            <span className="min-w-0 flex-1">
+              <span className={cn("block font-semibold", hit.whole && "text-xl tracking-[-0.03em]")}>{hit.name}</span>
+              <span className="block truncate text-[15px] text-muted-foreground">{hit.text}</span>
+            </span>
+            {hit.whole ? null : <span className="shrink-0 text-[15px] text-muted-foreground">{hit.pack.short}</span>}
+            <ArrowRight aria-hidden="true" className={cn("size-4 shrink-0", i !== at && "opacity-0")} />
+          </li>
+        ))}
+      </ul>
+      {hits.length ? null : <p className="px-6 pb-10 pt-6 text-center text-lg text-muted-foreground">Nothing matches “{find.trim()}”. Try what it does, like “hold” or “number”.</p>}
+      <span role="status" className="sr-only">{hits.length} results</span>
+    </dialog>
+  )
+}

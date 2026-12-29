@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agentic-components",
+  "title": "Agentic components",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@agentic/status-mark",
+    "@agentic/dot-field",
+    "@agentic/thinking",
+    "@agentic/tool-call",
+    "@agentic/plan",
+    "@agentic/approval",
+    "@agentic/streaming-reply",
+    "@agentic/voice-button",
+    "@agentic/prompt-box",
+    "@agentic/dot-text",
+    "@agentic/image-reveal",
+    "@agentic/slide-to-approve",
+    "@agentic/question",
+    "@agentic/crew",
+    "@agentic/context-meter",
+    "@agentic/rewind",
+    "@agentic/morph",
+    "@agentic/voice-pill",
+    "@agentic/agent-island",
+    "@agentic/plus-menu",
+    "@agentic/effort-switch",
+    "@agentic/update-stack",
+    "@agentic/agent-sheet"
+  ],
+  "files": [],
+  "type": "registry:block"
+}

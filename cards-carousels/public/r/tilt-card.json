@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "title": "Tilt card",
+  "description": "Leans towards the pointer while a foil of dots catches the light.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/cards/ui/tilt-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface TiltCardProps extends React.ComponentProps<\"div\"> {\n  /** What sits behind everything, such as an image. */\n  backdrop?: React.ReactNode\n  /** The furthest it leans, in degrees. */\n  lean?: number\n}\n\n/** Leans towards the pointer or finger, and a foil of dots catches the light. */\nexport function TiltCard({ backdrop, lean = 14, className, children, ...props }: TiltCardProps) {\n  const card = React.useRef<HTMLDivElement>(null)\n\n  function follow(e: React.PointerEvent) {\n    const el = card.current\n    if (!el || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    // Measured on the parent, which never leans.\n    const box = e.currentTarget.getBoundingClientRect()\n    const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width))\n    const y = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height))\n    el.dataset.live = \"\"\n    el.style.setProperty(\"--x\", `${x * 100}%`)\n    el.style.setProperty(\"--y\", `${y * 100}%`)\n    el.style.transform = `rotateY(${(x - 0.5) * 2 * lean}deg) rotateX(${(0.5 - y) * 2 * lean}deg)`\n  }\n  function rest() {\n    const el = card.current\n    if (!el) return\n    delete el.dataset.live\n    el.style.transform = \"\"\n  }\n\n  return (\n    <div onPointerMove={follow} onPointerDown={follow} onPointerLeave={rest} onPointerCancel={rest} className=\"touch-pan-y [perspective:900px]\">\n      <div\n        ref={card}\n        data-slot=\"tilt-card\"\n        className={cn(\n          \"group/tilt relative rounded-[1.75rem] text-white [transform-style:preserve-3d]\",\n          \"shadow-[0_32px_56px_-28px_rgb(0_0_0/0.6)] transition-transform duration-[900ms] ease-bounce data-live:duration-150 data-live:ease-out motion-reduce:transition-none\",\n          className,\n        )}\n        {...props}\n      >\n        <div aria-hidden=\"true\" className=\"absolute inset-0 overflow-hidden rounded-[inherit] bg-neutral-900\">\n          <div className=\"absolute inset-0 [&>img]:size-full [&>img]:object-cover\">{backdrop}</div>\n          <div className=\"ui-foil absolute inset-0 opacity-40 transition-opacity duration-500 group-data-live/tilt:opacity-100\" />\n          <div className=\"absolute inset-0 opacity-0 transition-opacity duration-500 [background:radial-gradient(circle_at_var(--x,50%)_var(--y,50%),rgb(255_255_255/0.4),transparent_55%)] group-data-live/tilt:opacity-100\" />\n          <div className=\"absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22)]\" />\n        </div>\n        <div className=\"relative h-full [transform-style:preserve-3d]\">{children}</div>\n      </div>\n    </div>\n  )\n}\n\n/** Floats its content above the card. Use a few different heights. */\nexport function TiltLayer({ height = 40, className, style, ...props }: React.ComponentProps<\"div\"> & { height?: number }) {\n  return <div data-slot=\"tilt-layer\" style={{ transform: `translateZ(${height}px)`, ...style }} className={className} {...props} />\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

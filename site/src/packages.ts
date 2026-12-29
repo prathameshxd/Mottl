@@ -1,0 +1,82 @@
+import type * as React from "react"
+
+import { items as agentic } from "../../agentic-components/src/catalog"
+import agenticCss from "../../agentic-components/src/tokens.css?raw"
+import { items as buttons } from "../../buttons/src/catalog"
+import buttonsCss from "../../buttons/src/tokens.css?raw"
+import { items as cards } from "../../cards-carousels/src/catalog"
+import cardsCss from "../../cards-carousels/src/tokens.css?raw"
+import { items as mobile } from "../../mobile-components/src/catalog"
+import mobileCss from "../../mobile-components/src/tokens.css?raw"
+
+export interface Item {
+  id: string
+  name: string
+  text: string
+  src: string
+  span: string
+  Demo: React.ComponentType
+}
+export interface Package {
+  /** Used in the address: #buttons, #buttons-hold-button. */
+  id: string
+  name: string
+  short: string
+  text: string
+  /** The component shown on its cover on the Components page. */
+  cover: string
+  items: Item[]
+  css: string
+  hooks: Record<string, string>
+}
+
+const raw = (files: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(files).map(([path, code]) => [path.split("/").pop()!.replace(/\.tsx?$/, ""), String(code)]))
+const own = (items: Item[]) =>
+  items.map((i) => ({ ...i, src: i.src.replace(/@\/registry\/[\w-]+\/ui\//g, "@/components/ui/").replace(/@\/registry\/[\w-]+\/hooks\//g, "@/hooks/") }))
+
+/** To add a package: one entry here, one alias in vite.config.ts and tsconfig.json, three lines in index.css. */
+export const packages: Package[] = [
+  {
+    id: "mobile",
+    name: "Mobile",
+    short: "Mobile",
+    text: "Made for thumbs. Tear it, peel it, dial it, fling it.",
+    cover: "tear-ticket",
+    items: own(mobile),
+    css: mobileCss,
+    hooks: raw(import.meta.glob("../../mobile-components/registry/mobile/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "buttons",
+    name: "Buttons",
+    short: "Buttons",
+    text: "Every press gets an answer straight away. Pull them, poke them, shred them.",
+    cover: "jelly-button",
+    items: own(buttons),
+    css: buttonsCss,
+    hooks: raw(import.meta.glob("../../buttons/registry/buttons/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "cards",
+    name: "Cards and carousels",
+    short: "Cards",
+    text: "A pile of bank cards, and photo cards you can throw, open and spread.",
+    cover: "wallet",
+    items: own(cards),
+    css: cardsCss,
+    hooks: raw(import.meta.glob("../../cards-carousels/registry/cards/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "agentic",
+    name: "Agentic components",
+    short: "Agentic",
+    text: "Show what an AI agent is doing, and let people step in. When it’s their turn, things turn blue.",
+    cover: "agent-island",
+    items: own(agentic),
+    css: agenticCss,
+    hooks: raw(import.meta.glob("../../agentic-components/registry/agentic/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+]
+
+export const total = packages.reduce((n, p) => n + p.items.length, 0)

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "base",
+  "title": "Buttons base",
+  "description": "The springs, the dots and two extra colour roles. Keeps your existing theme.",
+  "cssVars": {
+    "theme": {
+      "ease-spring": "linear(0, 0.025, 0.09, 0.18, 0.285, 0.397, 0.507, 0.611, 0.705, 0.789, 0.86, 0.919, 0.966, 1.002, 1.028, 1.046, 1.057, 1.062, 1.063, 1.061, 1.056, 1.05, 1.043, 1.036, 1.03, 1.023, 1.017, 1.012, 1.008, 1.004, 1.002, 0.999, 0.998, 0.997, 0.996, 0.996, 0.996, 0.996, 0.997, 0.997, 1)",
+      "ease-bounce": "linear(0, 0.04, 0.145, 0.291, 0.457, 0.625, 0.781, 0.917, 1.027, 1.108, 1.161, 1.19, 1.196, 1.186, 1.164, 1.135, 1.102, 1.069, 1.039, 1.013, 0.992, 0.977, 0.967, 0.962, 0.962, 0.964, 0.969, 0.974, 0.981, 0.987, 0.993, 0.998, 1.002, 1.005, 1.007, 1.007, 1.008, 1.007, 1.006, 1.005, 1)",
+      "ease-agent": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "light": {
+      "love": "oklch(0.6 0.23 15)",
+      "destructive-solid": "oklch(0.53 0.2 25)",
+      "destructive-foreground": "oklch(0.99 0.003 25)"
+    },
+    "dark": {
+      "love": "oklch(0.68 0.21 15)",
+      "destructive-solid": "oklch(0.53 0.2 25)",
+      "destructive-foreground": "oklch(0.99 0.003 25)"
+    }
+  },
+  "css": {
+    "@utility ui-dots": {
+      "background-image": "radial-gradient(circle, currentColor 1.1px, transparent 1.5px)",
+      "background-size": "5px 5px"
+    },
+    "@utility ui-foil": {
+      "background-image": "linear-gradient(115deg, #ff5f6d, #ffd36e, #5effb1, #5ab8ff, #c56bff, #ff5f6d, #ffd36e, #5effb1, #5ab8ff)",
+      "background-size": "300% 300%",
+      "background-position": "var(--x, 50%) var(--y, 50%)",
+      "mask-image": "radial-gradient(circle, #000 1.6px, transparent 2.1px)",
+      "mask-size": "8px 8px",
+      "mix-blend-mode": "screen"
+    },
+    "@utility ui-grain": {
+      "background-image": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'linear'%20slope%3D'0'%20intercept%3D'1'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E\")"
+    },
+    "@utility ui-brushed": {
+      "background-image": "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'600'%20height%3D'600'%3E%3Cfilter%20id%3D'f'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.003%200.75'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'linear'%20slope%3D'0'%20intercept%3D'1'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E\")"
+    },
+    "@utility ui-pop": {
+      "animation": "ui-pop 480ms var(--ease-bounce) both",
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none"
+      }
+    },
+    "@utility ui-rise": {
+      "animation": "ui-rise 320ms var(--ease-agent) both",
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none"
+      }
+    },
+    "@keyframes ui-pop": {
+      "from": {
+        "opacity": "0",
+        "transform": "scale(0.6)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "none"
+      }
+    },
+    "@keyframes ui-rise": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(8px)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "none"
+      }
+    },
+    "@keyframes ui-fade": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes ui-hop": {
+      "0%, 60%, 100%": {
+        "transform": "none"
+      },
+      "30%": {
+        "transform": "translateY(-6px)"
+      }
+    },
+    "@keyframes ui-chase": {
+      "0%": {
+        "opacity": "1",
+        "transform": "scale(1.15)"
+      },
+      "80%, 100%": {
+        "opacity": "0.2",
+        "transform": "scale(0.5)"
+      }
+    },
+    "@keyframes ui-draw": {
+      "from": {
+        "stroke-dashoffset": "1"
+      },
+      "to": {
+        "stroke-dashoffset": "0"
+      }
+    },
+    "@keyframes ui-shake": {
+      "20%": {
+        "transform": "translateX(-7px)"
+      },
+      "45%": {
+        "transform": "translateX(6px)"
+      },
+      "70%": {
+        "transform": "translateX(-3px)"
+      }
+    },
+    "@keyframes ui-heart": {
+      "from": {
+        "transform": "scale(0.3)"
+      },
+      "to": {
+        "transform": "none"
+      }
+    },
+    "@keyframes ui-spark": {
+      "from": {
+        "transform": "translateY(-8px) scale(1.2)",
+        "opacity": "1"
+      },
+      "55%": {
+        "transform": "translateY(var(--far)) scale(1)",
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "translateY(calc(var(--far) * 1.1)) scale(0)",
+        "opacity": "1"
+      }
+    },
+    "@keyframes ui-flap-down": {
+      "from": {
+        "transform": "none"
+      },
+      "to": {
+        "transform": "rotateX(-90deg)"
+      }
+    },
+    "@keyframes ui-flap-up": {
+      "from": {
+        "transform": "rotateX(90deg)"
+      },
+      "to": {
+        "transform": "none"
+      }
+    },
+    "@keyframes ui-feed": {
+      "from": {
+        "transform": "none"
+      },
+      "to": {
+        "transform": "translateY(100%)"
+      }
+    },
+    "@keyframes ui-strip-out": {
+      "from": {
+        "transform": "translateY(-100%)"
+      },
+      "to": {
+        "transform": "none"
+      }
+    },
+    "@keyframes ui-strip-drop": {
+      "from": {
+        "transform": "none",
+        "opacity": "1"
+      },
+      "60%": {
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "translateY(var(--drop)) rotate(var(--turn))",
+        "opacity": "0"
+      }
+    }
+  },
+  "type": "registry:style"
+}

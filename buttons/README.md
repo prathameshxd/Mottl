@@ -1,0 +1,12 @@
+# Mottl buttons
+
+Fifteen React buttons, from an everyday one to a shredder and a departure board. React 19, Tailwind 4, no animation library.
+
+- `registry/buttons/ui`: the components
+- `src/catalog.tsx`: every component with its name, text, source and demo, for the website
+- `src/demos.tsx`: the demos
+- `scripts/tokens.mjs`: colours, springs and surfaces, the same file in both packages. `npm run tokens` writes `src/tokens.css`
+
+`npm install`, then `npm run dev` opens a plain page for working on the package. `npm run registry` writes the installable files to `public/r`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.
+
+The registry files are not hosted yet, so install with the prompt or the code on the site.

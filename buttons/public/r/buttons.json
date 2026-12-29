@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "buttons",
+  "title": "Buttons",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@mottl/button",
+    "@mottl/action-button",
+    "@mottl/hold-button",
+    "@mottl/like-button",
+    "@mottl/quantity-button",
+    "@mottl/split-button",
+    "@mottl/rolling-number",
+    "@mottl/magnetic-button",
+    "@mottl/jelly-button",
+    "@mottl/flap-button",
+    "@mottl/shred-button",
+    "@mottl/dust-button",
+    "@mottl/ripple-button",
+    "@mottl/roll-button",
+    "@mottl/flip-button"
+  ],
+  "files": [],
+  "type": "registry:block"
+}

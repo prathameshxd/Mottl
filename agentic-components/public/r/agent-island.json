@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-island",
+  "title": "Agent island",
+  "description": "A floating pill that shows the agent's work and opens for the detail.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@agentic/base",
+    "@agentic/morph",
+    "@agentic/status-mark"
+  ],
+  "files": [
+    {
+      "path": "registry/agentic/ui/agent-island.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronUp } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Morph } from \"@/registry/agentic/ui/morph\"\nimport { StatusMark, type AgentStatus } from \"@/registry/agentic/ui/status-mark\"\n\nexport interface AgentIslandProps {\n  status: AgentStatus\n  /** One short line: \"Booking your train\". */\n  title: string\n  /** A small fact at the end: \"2 of 4\", \"0:12\". */\n  meta?: string\n  /** What shows once it's open. */\n  children: React.ReactNode\n  defaultOpen?: boolean\n  className?: string\n}\n\n/** Place it at the top or bottom of the screen, so work stays visible anywhere in the app. */\nexport function AgentIsland({ status, title, meta, children, defaultOpen = false, className }: AgentIslandProps) {\n  const [open, setOpen] = React.useState(defaultOpen)\n  const root = React.useRef<HTMLDivElement>(null)\n  const pill = React.useRef<HTMLButtonElement>(null)\n  const fold = React.useRef<HTMLButtonElement>(null)\n  const id = React.useId()\n\n  function toggle(next: boolean) {\n    setOpen(next)\n    // Wait for the other side to stop being inert.\n    requestAnimationFrame(() => (next ? fold : pill).current?.focus({ preventScroll: true }))\n  }\n\n  React.useEffect(() => {\n    if (!open) return\n    const outside = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false)\n    document.addEventListener(\"pointerdown\", outside)\n    return () => document.removeEventListener(\"pointerdown\", outside)\n  }, [open])\n\n  const mark = <StatusMark status={status} label=\"\" className=\"text-current\" />\n\n  return (\n    <div ref={root} data-slot=\"agent-island\" className={cn(\"w-full\", className)}>\n      <Morph\n        open={open}\n        openWidth={380}\n        onKeyDown={(e) => {\n          if (e.key !== \"Escape\" || !open) return\n          e.stopPropagation()\n          toggle(false)\n        }}\n        closed={\n          <button\n            ref={pill}\n            type=\"button\"\n            aria-expanded={open}\n            aria-controls={id}\n            onClick={() => toggle(true)}\n            className=\"flex h-12 max-w-full items-center gap-3 rounded-[1.5rem] pl-4 pr-5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\"\n          >\n            {mark}\n            {/* A new key lets each new line rise into place. */}\n            <span key={title} className=\"agent-rise min-w-0 truncate\">{title}</span>\n            {meta ? <span className=\"shrink-0 whitespace-nowrap tabular-nums opacity-75\">{meta}</span> : null}\n          </button>\n        }\n      >\n        <div id={id} className=\"p-5 text-sm\">\n          <div className=\"flex items-center gap-3\">\n            {mark}\n            <p className=\"min-w-0 flex-1 text-base font-semibold\">{title}</p>\n            <button\n              ref={fold}\n              type=\"button\"\n              aria-label=\"Fold away\"\n              onClick={() => toggle(false)}\n              className=\"-m-1.5 grid size-9 shrink-0 place-items-center rounded-full bg-current/12 outline-none transition-[scale] duration-500 ease-bounce hover:scale-105 active:scale-90 active:duration-100 focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none pointer-coarse:size-11\"\n            >\n              <ChevronUp aria-hidden=\"true\" className=\"size-4\" />\n            </button>\n          </div>\n          <div className=\"mt-4\">{children}</div>\n        </div>\n      </Morph>\n      <span role=\"status\" className=\"sr-only\">{title}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

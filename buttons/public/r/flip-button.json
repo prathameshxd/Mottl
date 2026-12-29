@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flip-button",
+  "title": "Flip button",
+  "description": "A block that rolls over to its other answer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/buttons/ui/flip-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { useWidth } from \"@/registry/buttons/hooks/use-width\"\n\nexport interface FlipButtonProps extends Omit<React.ComponentProps<\"button\">, \"children\" | \"onChange\"> {\n  on: boolean\n  onChange: (on: boolean) => void\n  offLabel: React.ReactNode\n  onLabel: React.ReactNode\n}\n\n/** A solid block with one answer on each side. Pressing it rolls the block over. */\nexport function FlipButton({ on, onChange, offLabel, onLabel, className, ...props }: FlipButtonProps) {\n  const [front, frontWidth] = useWidth<HTMLSpanElement>()\n  const [top, topWidth] = useWidth<HTMLSpanElement>()\n  // Always turns the same way, so it keeps count.\n  const [turns, setTurns] = React.useState(on ? 1 : 0)\n  if ((turns % 2 === 1) !== on) setTurns(turns + 1)\n\n  const side = \"absolute inset-0 flex items-center justify-center overflow-hidden rounded-2xl [backface-visibility:hidden]\"\n  const inner = \"flex w-max items-center gap-2.5 px-9 [&_svg]:size-5\"\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"flip-button\"\n      aria-pressed={on}\n      onClick={() => onChange(!on)}\n      style={{ width: on ? topWidth : frontWidth }}\n      className={cn(\n        \"relative inline-block h-16 select-none rounded-2xl text-lg font-medium outline-none [perspective:700px] transition-[width,scale] duration-[700ms] ease-spring active:scale-[0.94] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background motion-reduce:transition-none\",\n        className,\n      )}\n      {...props}\n    >\n      <span\n        style={{ transform: `translateZ(-2rem) rotateX(${turns * -90}deg)` }}\n        className=\"absolute inset-0 transition-transform duration-[800ms] ease-spring [transform-style:preserve-3d] motion-reduce:transition-none\"\n      >\n        {[0, 1, 2, 3].map((i) => (\n          <span\n            key={i}\n            aria-hidden={turns % 4 !== i}\n            style={{ transform: `rotateX(${i * 90}deg) translateZ(2rem)` }}\n            className={cn(side, i % 2 ? \"bg-[#ff6a1f] text-[#260b00]\" : \"bg-primary text-primary-foreground\")}\n          >\n            <span ref={i === 0 ? front : i === 1 ? top : undefined} className={inner}>{i % 2 ? onLabel : offLabel}</span>\n          </span>\n        ))}\n      </span>\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/buttons/hooks/use-width.ts",
+      "content": "import * as React from \"react\"\n\n/** Follows an element's natural width, so its parent can spring to it. */\nexport function useWidth<T extends HTMLElement>() {\n  const ref = React.useRef<T>(null)\n  const [width, setWidth] = React.useState<number>()\n  React.useLayoutEffect(() => {\n    const el = ref.current\n    if (!el) return\n    // Zero means it is hidden, such as inside a closed dialog.\n    const measure = () => setWidth(el.offsetWidth || undefined)\n    measure()\n    const watch = new ResizeObserver(measure)\n    watch.observe(el)\n    return () => watch.disconnect()\n  }, [])\n  return [ref, width] as const\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:ui"
+}
