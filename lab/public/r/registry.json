@@ -290,6 +290,306 @@
       }
     },
     {
+      "name": "ribbon-carousel",
+      "type": "registry:ui",
+      "title": "Ribbon carousel",
+      "description": "Pictures on one long ribbon that winds through the room.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/ribbon-carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-carousel.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pillow-carousel",
+      "type": "registry:ui",
+      "title": "Pillow carousel",
+      "description": "Pictures on cushions that squash into each other.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/pillow-carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-carousel.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "shatter-carousel",
+      "type": "registry:ui",
+      "title": "Shatter carousel",
+      "description": "A picture bursts and the next one puts itself together.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/shatter-carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-carousel.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "cube-carousel",
+      "type": "registry:ui",
+      "title": "Cube carousel",
+      "description": "A wall of cubes that turns to the next picture in a wave.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/cube-carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-carousel.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "domino-loader",
+      "type": "registry:ui",
+      "title": "Domino loader",
+      "description": "A ring of dominoes that never stops falling.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/domino-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-loader.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "twist-loader",
+      "type": "registry:ui",
+      "title": "Twist loader",
+      "description": "A cube of 27 pieces that keeps twisting.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/twist-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-loader.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "stairs-loader",
+      "type": "registry:ui",
+      "title": "Stairs loader",
+      "description": "A ball on an endless staircase.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/stairs-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-loader.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "mercury-loader",
+      "type": "registry:ui",
+      "title": "Mercury loader",
+      "description": "Drops of liquid metal that run together.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/mercury-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-loader.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "jelly-loader",
+      "type": "registry:ui",
+      "title": "Jelly loader",
+      "description": "A cube of jelly that hops and wobbles.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/jelly-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-loader.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "fill-loader",
+      "type": "registry:ui",
+      "title": "Fill loader",
+      "description": "A glass ball that fills up with real progress.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/fill-loader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/lab/hooks/use-loader.tsx",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "glass-tabs",
       "type": "registry:ui",
       "title": "Glass tabs",
@@ -363,136 +663,6 @@
         },
         {
           "path": "registry/lab/hooks/use-glass.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "black-hole",
-      "type": "registry:ui",
-      "title": "Black hole",
-      "description": "A bin that pulls files in and stretches them. Comes with undo.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/black-hole.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-stage.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "fur-button",
-      "type": "registry:ui",
-      "title": "Fur button",
-      "description": "A button covered in fur that you can stroke.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/fur-button.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-stage.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "plug",
-      "type": "registry:ui",
-      "title": "Plug",
-      "description": "A cable you plug into a socket to connect something.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/plug.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-stage.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "combination-lock",
-      "type": "registry:ui",
-      "title": "Combination lock",
-      "description": "A code field with number rings on a padlock.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/combination-lock.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-stage.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "ferro-slider",
-      "type": "registry:ui",
-      "title": "Ferrofluid slider",
-      "description": "Magnetic liquid whose spikes grow with the value.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/ferro-slider.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-stage.ts",
           "type": "registry:hook"
         }
       ]
@@ -593,14 +763,19 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
+        "@mottl/ribbon-carousel",
+        "@mottl/pillow-carousel",
+        "@mottl/shatter-carousel",
+        "@mottl/cube-carousel",
+        "@mottl/domino-loader",
+        "@mottl/twist-loader",
+        "@mottl/stairs-loader",
+        "@mottl/mercury-loader",
+        "@mottl/jelly-loader",
+        "@mottl/fill-loader",
         "@mottl/glass-tabs",
         "@mottl/glass-switch",
         "@mottl/glass-slider",
-        "@mottl/black-hole",
-        "@mottl/fur-button",
-        "@mottl/plug",
-        "@mottl/combination-lock",
-        "@mottl/ferro-slider",
         "@mottl/take-apart",
         "@mottl/basket",
         "@mottl/balloon-text"

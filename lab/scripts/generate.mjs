@@ -27,7 +27,7 @@ ${rules(css)}
 `,
 )
 
-const hook = (name) => ({ path: `registry/lab/hooks/${name}.ts`, type: "registry:hook" })
+const hook = (name) => ({ path: `registry/lab/hooks/${name}.${["use-carousel", "use-loader"].includes(name) ? "tsx" : "ts"}`, type: "registry:hook" })
 const ui = (name, title, description, { stage = "use-stage", hooks = [], needs = [] } = {}) => ({
   name,
   type: "registry:ui",
@@ -38,6 +38,8 @@ const ui = (name, title, description, { stage = "use-stage", hooks = [], needs =
   registryDependencies: ["utils", `${NS}/base`],
   files: [{ path: `registry/lab/ui/${name}.tsx`, type: "registry:ui" }, ...[stage, ...hooks].map(hook)],
 })
+const carousel = (name, title, description) => ui(name, title, description, { hooks: ["use-carousel"] })
+const loader = (name, title, description) => ui(name, title, description, { hooks: ["use-loader"] })
 const glass = (name, title, description) => ui(name, title, description, { stage: "use-glass" })
 const physics = { hooks: ["physics"], needs: ["@dimforge/rapier3d-compat"] }
 
@@ -58,14 +60,19 @@ const items = [
     description: "The full neutral palette in light and dark. Optional: replaces your shadcn colours.",
     cssVars: palette,
   },
+  carousel("ribbon-carousel", "Ribbon carousel", "Pictures on one long ribbon that winds through the room."),
+  carousel("pillow-carousel", "Pillow carousel", "Pictures on cushions that squash into each other."),
+  carousel("shatter-carousel", "Shatter carousel", "A picture bursts and the next one puts itself together."),
+  carousel("cube-carousel", "Cube carousel", "A wall of cubes that turns to the next picture in a wave."),
+  loader("domino-loader", "Domino loader", "A ring of dominoes that never stops falling."),
+  loader("twist-loader", "Twist loader", "A cube of 27 pieces that keeps twisting."),
+  loader("stairs-loader", "Stairs loader", "A ball on an endless staircase."),
+  loader("mercury-loader", "Mercury loader", "Drops of liquid metal that run together."),
+  loader("jelly-loader", "Jelly loader", "A cube of jelly that hops and wobbles."),
+  loader("fill-loader", "Fill loader", "A glass ball that fills up with real progress."),
   glass("glass-tabs", "Glass tabs", "A piece of glass that slides over a row of words."),
   glass("glass-switch", "Glass switch", "A glass pebble in a groove that floods with colour."),
   glass("glass-slider", "Glass slider", "A loupe on a printed scale."),
-  ui("black-hole", "Black hole", "A bin that pulls files in and stretches them. Comes with undo."),
-  ui("fur-button", "Fur button", "A button covered in fur that you can stroke."),
-  ui("plug", "Plug", "A cable you plug into a socket to connect something."),
-  ui("combination-lock", "Combination lock", "A code field with number rings on a padlock."),
-  ui("ferro-slider", "Ferrofluid slider", "Magnetic liquid whose spikes grow with the value."),
   ui("take-apart", "Take apart", "A product you can turn around and pull into its parts."),
   ui("basket", "Basket", "A wire shopping basket. What you add falls in and piles up.", { hooks: ["physics"], needs: ["@dimforge/rapier3d-compat", "lucide-react"] }),
   ui("balloon-text", "Balloon text", "Any words, blown up in foil.", physics),

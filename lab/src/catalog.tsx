@@ -14,11 +14,16 @@ export interface CatalogItem {
 }
 
 export const items: CatalogItem[] = [
-  { id: "black-hole", name: "Black hole", text: "A bin for files. Bring one close and it bends, let go and it is pulled in like a noodle. You can still get it back.", uses: ["Three.js"], Demo: Demo.BlackHoleDemo },
-  { id: "fur-button", name: "Fur button", text: "Stroke it and the fur lies down along your finger, with the word dyed into it. Press it and somebody looks out.", uses: ["Three.js"], Demo: Demo.FurButtonDemo },
-  { id: "plug", name: "Plug", text: "Connect two things for real. Pull the plug into the socket and light runs through the cable, pull it out and it swings loose.", uses: ["Three.js"], Demo: Demo.PlugDemo },
-  { id: "combination-lock", name: "Combination lock", text: "A code field with rings you turn, or just type. Get it right and the lock jumps open.", uses: ["Three.js"], Demo: Demo.CombinationLockDemo },
-  { id: "ferro-slider", name: "Ferrofluid slider", text: "Black magnetic liquid. The further you pull it, the taller its spikes.", uses: ["Three.js"], Demo: Demo.FerroSliderDemo },
+  { id: "ribbon-carousel", name: "Ribbon", text: "All the pictures are printed on one ribbon that winds through the room. Pull it and it runs.", uses: ["Three.js"], Demo: Demo.RibbonCarouselDemo },
+  { id: "pillow-carousel", name: "Pillows", text: "Pictures on fat cushions. Push the row and they squash into each other. Poke the one in front.", uses: ["Three.js"], Demo: Demo.PillowCarouselDemo },
+  { id: "shatter-carousel", name: "Shatter", text: "The picture bursts from where you touch it, and the next one puts itself together. Pull slowly to hold the pieces in the air.", uses: ["Three.js"], Demo: Demo.ShatterCarouselDemo },
+  { id: "cube-carousel", name: "Cube wall", text: "150 cubes with a different picture on every side. They turn in a wave that starts at your finger.", uses: ["Three.js"], Demo: Demo.CubeCarouselDemo },
+  { id: "domino-loader", name: "Domino loader", text: "A ring that never stops falling, because the first ones stand up again in time.", uses: ["Three.js"], half: true, Demo: Demo.DominoLoaderDemo },
+  { id: "twist-loader", name: "Twist loader", text: "27 pieces that keep twisting, one layer after another.", uses: ["Three.js"], half: true, Demo: Demo.TwistLoaderDemo },
+  { id: "stairs-loader", name: "Stairs loader", text: "A ball on its way down a staircase without an end.", uses: ["Three.js"], half: true, Demo: Demo.StairsLoaderDemo },
+  { id: "mercury-loader", name: "Mercury loader", text: "Drops of liquid metal that run together and tear apart.", uses: ["Three.js"], half: true, Demo: Demo.MercuryLoaderDemo },
+  { id: "jelly-loader", name: "Jelly loader", text: "A cube of jelly that hops in a square and wobbles when it lands.", uses: ["Three.js"], half: true, Demo: Demo.JellyLoaderDemo },
+  { id: "fill-loader", name: "Fill loader", text: "Shows real progress. The liquid sloshes whenever the number jumps.", uses: ["Three.js"], half: true, Demo: Demo.FillLoaderDemo },
   { id: "glass-tabs", name: "Glass tabs", text: "One piece of glass slides over the words. Pull it slowly and watch them bend.", uses: ["Three.js"], Demo: Demo.GlassTabsDemo },
   { id: "glass-switch", name: "Glass switch", text: "A glass pebble in a groove. Turn it on and it lights up from inside.", uses: ["Three.js"], half: true, Demo: Demo.GlassSwitchDemo },
   { id: "glass-slider", name: "Glass slider", text: "A loupe on a printed scale. It shows the exact number, and stretches when you throw it.", uses: ["Three.js"], half: true, Demo: Demo.GlassSliderDemo },

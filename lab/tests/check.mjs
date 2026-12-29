@@ -141,89 +141,40 @@ const all = [
     await tab("Day").press("ArrowRight")
     assert.equal(await tab("Week").isChecked(), true)
   }],
-  ["black-hole", "drag in, bring back, and by keyboard", pc, async (page) => {
-    const file = (name) => page.getByRole("button", { name: `Delete ${name}` })
-    const drag = async (name, x, y) => {
-      const c = await file(name).boundingBox()
-      const b = await page.locator("[data-slot=black-hole]").boundingBox()
-      await page.mouse.move(c.x + 60, c.y + 30)
+  ...["ribbon", "pillow", "shatter", "cube"].map((n) => [`${n}-carousel`, "swipe, keys, and round the end", pc, async (page) => {
+    const now = () => page.locator("section[aria-roledescription] [aria-hidden=true].text-lg").innerText()
+    const last = (await now()).split("/")[1]
+    const b = await page.locator("canvas").boundingBox()
+    const swipe = async (from, to) => {
+      await page.mouse.move(b.x + b.width * from, b.y + b.height * 0.4)
       await page.mouse.down()
-      await page.mouse.move(b.x + b.width * x, b.y + b.height * y, { steps: 5 })
-      await page.waitForTimeout(400)
+      await page.mouse.move(b.x + b.width * to, b.y + b.height * 0.4, { steps: 6 })
+      await page.waitForTimeout(500)
       await page.mouse.up()
     }
-    await drag("old-logo.svg", 0.3, 0.8)
-    await page.waitForTimeout(600)
-    assert.equal(await file("old-logo.svg").count(), 1)
-    await drag("old-logo.svg", 0.62, 0.5)
-    await until(page, async () => (await file("old-logo.svg").count()) === 0, "never swallowed", 250)
-    await page.getByRole("button", { name: "Bring it back" }).click()
-    assert.equal(await file("old-logo.svg").count(), 1)
-    await file("Untitled 9.doc").press("Enter")
-    await until(page, async () => (await file("Untitled 9.doc").count()) === 0, "keyboard does nothing", 250)
-  }],
-  ["fur-button", "stroke, click and keyboard", pc, async (page) => {
-    const b = page.locator("[data-slot=fur-button]")
-    const r = await b.boundingBox()
-    await page.mouse.move(r.x + 10, r.y + 40)
-    await page.mouse.move(r.x + r.width - 10, r.y + 40, { steps: 8 })
-    assert.equal(await b.getAttribute("aria-pressed"), "false")
-    await b.click()
-    assert.equal(await b.getAttribute("aria-pressed"), "true")
-    await b.press("Enter")
-    assert.equal(await b.innerText(), "Follow")
-  }],
-  ["plug", "pull in, stays in, pull out, and by keyboard", pc, async (page) => {
-    const s = page.getByRole("switch")
-    const b = await page.locator("[data-slot=plug]").boundingBox()
-    const at = (x, y) => [b.x + b.width * x, b.y + b.height * y]
-    await page.mouse.move(...at(0.31, 0.6))
-    await page.mouse.down()
-    await page.mouse.move(...at(0.45, 0.45), { steps: 5 })
-    await page.mouse.move(...at(0.56, 0.36), { steps: 5 })
-    await until(page, () => s.isChecked(), "never connects")
-    await page.mouse.up()
-    await page.waitForTimeout(1500)
-    assert.equal(await s.isChecked(), true)
-    await page.mouse.move(...at(0.44, 0.42))
-    await page.mouse.down()
-    await page.mouse.move(...at(0.2, 0.6), { steps: 8 })
-    await page.mouse.up()
-    assert.equal(await s.isChecked(), false)
-    await s.press("Space")
-    assert.equal(await s.isChecked(), true)
-  }],
-  ["combination-lock", "turn, type and arrows", pc, async (page) => {
-    const ring = (i) => page.getByRole("spinbutton").nth(i)
-    const now = (i) => ring(i).getAttribute("aria-valuenow")
-    const b = await ring(2).boundingBox()
-    // Upwards goes on, downwards goes back.
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 - 50, { steps: 6 })
-    await page.waitForTimeout(100)
-    await page.mouse.up()
-    assert.notEqual(await now(2), "1")
-    await ring(0).focus()
-    await page.keyboard.type("2025")
-    assert.equal(await page.getByRole("status").innerText(), "Which year is it?")
-    await page.keyboard.press("ArrowUp")
-    assert.equal(await page.getByRole("status").innerText(), "You're in")
-  }],
-  ["ferro-slider", "drag and arrow keys", pc, async (page) => {
-    const s = page.getByRole("slider")
-    const b = await s.boundingBox()
-    await page.mouse.move(b.x + b.width * 0.66, b.y + b.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(b.x + b.width * 0.3, b.y + b.height / 2, { steps: 6 })
-    await page.mouse.up()
-    const was = Number(await s.inputValue())
-    assert.ok(was < 40, `landed on ${was}`)
-    await s.press("ArrowRight")
-    assert.equal(Number(await s.inputValue()), was + 1)
+    await swipe(0.65, 0.35)
+    await until(page, async () => (await now()) === `2/${last}`, `swipe left gives ${await now()}`)
+    await page.waitForTimeout(700)
+    await swipe(0.35, 0.65)
+    await until(page, async () => (await now()) === `1/${last}`, `swipe right gives ${await now()}`)
+    await page.getByRole("group").first().press("ArrowLeft")
+    assert.equal(await now(), `${last}/${last}`)
+    await page.getByRole("button", { name: "Next picture" }).press("Enter")
+    assert.equal(await now(), `1/${last}`)
+  }]),
+  ...["domino", "twist", "stairs", "mercury", "jelly"].map((n) => [`${n}-loader`, "says it is loading, and moves", pc, async (page) => {
+    assert.equal(await page.getByRole("status").innerText(), "Loading")
+    const look = () => page.locator("canvas").evaluate((c) => c.toDataURL().length)
+    const first = await look()
+    await until(page, async () => (await look()) !== first, "stands still")
+  }]),
+  ["fill-loader", "tells the number", pc, async (page) => {
+    const bar = page.getByRole("progressbar", { name: "Uploading" })
+    const first = await bar.getAttribute("aria-valuenow")
+    await until(page, async () => (await bar.getAttribute("aria-valuenow")) !== first, "never moves on")
   }],
 ]
-for (const id of ["black-hole", "fur-button", "plug", "combination-lock", "ferro-slider", "glass-tabs", "glass-switch", "glass-slider", "basket", "take-apart", "balloon-text"]) {
+for (const id of ["ribbon-carousel", "pillow-carousel", "shatter-carousel", "cube-carousel", "domino-loader", "twist-loader", "stairs-loader", "mercury-loader", "jelly-loader", "fill-loader", "glass-tabs", "glass-switch", "glass-slider", "basket", "take-apart", "balloon-text"]) {
   all.push([id, "small phone and reduced motion", { ...phone, viewport: { width: 360, height: 700 }, reducedMotion: "reduce" }, async () => {}])
   all.push([id, "a finger moving down over it scrolls the page", phone, async (page) => {
     await page.evaluate(() => document.body.style.setProperty("padding-bottom", "900px"))

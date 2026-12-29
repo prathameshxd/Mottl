@@ -3,16 +3,41 @@ import * as React from "react"
 import { RollingNumber } from "@/registry/buttons/ui/rolling-number"
 import { BalloonText } from "@/registry/lab/ui/balloon-text"
 import { Basket, type BasketItem } from "@/registry/lab/ui/basket"
-import { BlackHole, type BlackHoleItem } from "@/registry/lab/ui/black-hole"
-import { CombinationLock } from "@/registry/lab/ui/combination-lock"
-import { FerroSlider } from "@/registry/lab/ui/ferro-slider"
-import { FurButton } from "@/registry/lab/ui/fur-button"
 import { GlassSlider } from "@/registry/lab/ui/glass-slider"
 import { GlassSwitch } from "@/registry/lab/ui/glass-switch"
 import { GlassTabs } from "@/registry/lab/ui/glass-tabs"
-import { Plug } from "@/registry/lab/ui/plug"
+import type { Slide } from "@/registry/lab/hooks/use-carousel"
+import { CubeCarousel } from "@/registry/lab/ui/cube-carousel"
+import { DominoLoader } from "@/registry/lab/ui/domino-loader"
+import { FillLoader } from "@/registry/lab/ui/fill-loader"
+import { JellyLoader } from "@/registry/lab/ui/jelly-loader"
+import { MercuryLoader } from "@/registry/lab/ui/mercury-loader"
+import { StairsLoader } from "@/registry/lab/ui/stairs-loader"
+import { TwistLoader } from "@/registry/lab/ui/twist-loader"
+import { PillowCarousel } from "@/registry/lab/ui/pillow-carousel"
+import { RibbonCarousel } from "@/registry/lab/ui/ribbon-carousel"
+import { ShatterCarousel } from "@/registry/lab/ui/shatter-carousel"
 import { TakeApart } from "@/registry/lab/ui/take-apart"
 import { lensParts } from "./lens"
+import flamingo from "../../cards-carousels/src/photos/flamingo.webp"
+import satin from "../../cards-carousels/src/photos/green-satin.webp"
+import grapes from "../../cards-carousels/src/photos/late-grapes.webp"
+import swimmer from "../../cards-carousels/src/photos/one-swimmer.webp"
+import lake from "../../cards-carousels/src/photos/still-lake.webp"
+import step from "../../cards-carousels/src/photos/blurred-step.webp"
+import brown from "../../cards-carousels/src/photos/brown-wall.webp"
+import oranges from "../../cards-carousels/src/photos/dark-oranges.webp"
+import coat from "../../cards-carousels/src/photos/long-coat.webp"
+import fortress from "../../cards-carousels/src/photos/red-fortress.webp"
+import red from "../../cards-carousels/src/photos/red-wall.webp"
+import play from "../../cards-carousels/src/photos/shadow-play.webp"
+import frame from "../../cards-carousels/src/photos/small-in-the-frame.webp"
+import tomatoes from "../../cards-carousels/src/photos/tomatoes-uncut.webp"
+import circle from "../../cards-carousels/src/photos/white-circle.webp"
+import stripes from "../../cards-carousels/src/photos/wide-stripes.webp"
+import knit from "../../cards-carousels/src/photos/yellow-knit.webp"
+import tulip from "../../cards-carousels/src/photos/black-tulip.webp"
+import stairs from "../../cards-carousels/src/photos/blue-stairs.webp"
 import spiral from "../../cards-carousels/src/photos/warm-spiral.webp"
 import * as things from "./things"
 
@@ -74,8 +99,6 @@ export function BalloonTextDemo() {
 
 const stage = "relative isolate grid min-h-80 place-items-center overflow-hidden rounded-[2rem] p-6 sm:p-10"
 
-
-
 export function GlassSwitchDemo() {
   const [on, setOn] = React.useState({ wifi: true, night: false })
   return (
@@ -114,58 +137,62 @@ export function GlassTabsDemo() {
   )
 }
 
+const wide: Slide[] = [
+  { src: flamingo, name: "Flamingo", alt: "A pink flamingo on dark green water" },
+  { src: spiral, name: "Warm spiral", alt: "A round wooden staircase in a wide hall" },
+  { src: step, name: "Blurred step", alt: "A dancer in black and white" },
+  { src: swimmer, name: "One swimmer", alt: "One person in a wide blue sea" },
+  { src: grapes, name: "Late grapes", alt: "Yellow grapes on a red vase" },
+  { src: lake, name: "Still lake", alt: "Mountains mirrored in a lake" },
+]
+const tall: Slide[] = [
+  { src: stripes, name: "Wide stripes", alt: "A woman in striped trousers in front of a green wall" },
+  { src: red, name: "Red wall", alt: "A man in a black jacket in front of a red wall" },
+  { src: fortress, name: "Red fortress", alt: "A red building by the sea" },
+  { src: knit, name: "Yellow knit", alt: "A man in a yellow sweater, from behind" },
+  { src: stairs, name: "Blue stairs", alt: "Blue stairs seen from above" },
+  { src: play, name: "Shadow play", alt: "A woman holding her arms above her head in the sun" },
+  { src: oranges, name: "Dark oranges", alt: "Oranges in a dark bowl" },
+]
+const glass: Slide[] = [
+  { src: satin, name: "Green satin", alt: "A woman in a green satin dress" },
+  { src: tomatoes, name: "Tomatoes", alt: "Tomatoes on a plate" },
+  { src: brown, name: "Brown wall", alt: "A woman in white in front of a brown wall" },
+  { src: spiral, name: "Warm spiral", alt: "A round wooden staircase in a wide hall" },
+  { src: tulip, name: "Tulip", alt: "A red tulip on black" },
+]
+const cubes: Slide[] = [
+  { src: play, name: "Shadow play", alt: "A woman holding her arms above her head in the sun" },
+  { src: circle, name: "White circle", alt: "A woman standing in a white round window" },
+  { src: flamingo, name: "Flamingo", alt: "A pink flamingo on dark green water" },
+  { src: red, name: "Red wall", alt: "A man in a black jacket in front of a red wall" },
+  { src: frame, name: "Small in the frame", alt: "A small person between tall white walls" },
+  { src: coat, name: "Long coat", alt: "A woman in a long sand coloured coat" },
+]
+export const RibbonCarouselDemo = () => <RibbonCarousel label="Photos on a ribbon" slides={wide} />
+export const PillowCarouselDemo = () => <PillowCarousel label="Photos on cushions" slides={tall} />
+export const ShatterCarouselDemo = () => <ShatterCarousel label="Photos on glass" slides={glass} />
+export const CubeCarouselDemo = () => <CubeCarousel label="Photos on cubes" slides={cubes} />
 
-export function FurButtonDemo() {
-  const [on, setOn] = React.useState(false)
+const room = (background: string, loader: React.ReactNode) => <div className={stage} style={{ background }}>{loader}</div>
+export const DominoLoaderDemo = () => room("#ffe3d1", <DominoLoader className="size-80" />)
+export const TwistLoaderDemo = () => room("#a78bff", <TwistLoader className="size-80" />)
+export const StairsLoaderDemo = () => room("#cfe6ff", <StairsLoader className="size-80" />)
+export const MercuryLoaderDemo = () => room("#101116", <MercuryLoader className="size-80" />)
+export const JellyLoaderDemo = () => room("#ffd23f", <JellyLoader className="size-80" />)
+export function FillLoaderDemo() {
+  const [value, setValue] = React.useState(8)
+  React.useEffect(() => {
+    // An upload comes in jumps, not evenly.
+    const t = setInterval(() => setValue((v) => (v >= 100 ? 0 : Math.min(100, v + 4 + Math.round(Math.random() * 15)))), 1100)
+    return () => clearInterval(t)
+  }, [])
   return (
-    <div className={stage} style={{ background: "#ffd9c7", color: "#2a0d14", minHeight: "24rem" }}>
-      <FurButton on={on} onClick={() => setOn(!on)} className="h-28 px-14 text-5xl sm:h-32 sm:px-16 sm:text-6xl">{on ? "Following" : "Follow"}</FurButton>
-    </div>
-  )
-}
-
-export function FerroSliderDemo() {
-  const [value, setValue] = React.useState(72)
-  return (
-    <div className={stage} style={{ background: "#d3ff4a", color: "#141a02" }}>
-      <div className="w-full max-w-[58rem]">
-        <p className="flex items-baseline justify-between text-2xl font-semibold tracking-[-0.02em]">Volume<span className="text-5xl tabular-nums tracking-[-0.04em]">{value}</span></p>
-        <FerroSlider label="Volume" value={value} onValueChange={setValue} format={(v) => `${v} per cent`} />
+    <div className={stage} style={{ background: "#c9f0dd" }}>
+      <div className="relative grid place-items-center">
+        <FillLoader label="Uploading" value={value} className="size-64" />
+        <p aria-hidden="true" className="absolute text-5xl font-semibold tabular-nums tracking-[-0.04em] text-white [text-shadow:0_1px_14px_rgb(60_0_0/.45)]">{value}</p>
       </div>
     </div>
-  )
-}
-
-const files: BlackHoleItem[] = [
-  { id: "a", name: "final-final-v7.fig", note: "84 MB", color: "#ffb8d9" },
-  { id: "b", name: "Screenshot 214.png", note: "2.1 MB", color: "#c9f26b" },
-  { id: "c", name: "old-logo.svg", note: "12 KB", color: "#a9c8ff" },
-  { id: "d", name: "Untitled 9.doc", note: "0 KB", color: "#f4efe6" },
-]
-export function BlackHoleDemo() {
-  const [list, setList] = React.useState(files)
-  return (
-    <BlackHole items={list} onDelete={(f) => setList((l) => l.filter((x) => x.id !== f.id))} onUndo={(f) => setList((l) => files.filter((x) => x.id === f.id || l.some((y) => y.id === x.id)))}>
-      <p className="text-2xl font-semibold tracking-[-0.02em]">{list.length ? "Drag a file in" : "Nothing left"}</p>
-    </BlackHole>
-  )
-}
-
-export function PlugDemo() {
-  const [on, setOn] = React.useState(false)
-  return (
-    <Plug label="Connect your calendar" checked={on} onCheckedChange={setOn}>
-      <p className="text-2xl font-semibold tracking-[-0.02em] text-white">{on ? "Calendar connected" : "Connect your calendar"}</p>
-    </Plug>
-  )
-}
-
-export function CombinationLockDemo() {
-  const [code, setCode] = React.useState("2019")
-  const open = code === "2026"
-  return (
-    <CombinationLock label="Code" value={code} onValueChange={setCode} open={open}>
-      <p role="status" className="text-2xl font-semibold tracking-[-0.02em] text-[#2b0416]">{open ? "You're in" : "Which year is it?"}</p>
-    </CombinationLock>
   )
 }
