@@ -121,7 +121,7 @@ function VoicePillLoop() {
 /* What is true of every component. */
 
 const facts = [
-  ["The whole source", "It becomes a file in your project. Change anything you like."],
+  ["The whole source", "It becomes a file in your project. Change anything you like, and use it in paid work too. The licence is MIT."],
   ["No animation library", "The springs are plain CSS and a little React. The only extras are Lucide icons and two small tools for class names."],
   ["Works from the keyboard", "Everything can be reached, pressed and closed without a mouse, and shows a clear focus ring."],
   ["Knows when to be still", "For people who turn animations off, everything still works, without the movement."],

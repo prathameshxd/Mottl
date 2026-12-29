@@ -124,6 +124,7 @@ function Footer() {
         <a href="#home" className={cn("flex min-h-11 items-center gap-2.5 rounded-lg text-xl font-bold tracking-[-0.035em] max-sm:w-full sm:mr-auto", ring)}><Mark className="size-8" />{NAME}</a>
         <a href="#components" className={link}>All packages</a>
         {packages.map((p) => <a key={p.id} href={`#${p.id}`} className={link}>{p.name}</a>)}
+        <a href="https://github.com/prathameshxd/Mottl" className={link}>Code on GitHub</a>
       </div>
     </footer>
   )
