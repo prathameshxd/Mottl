@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "turn-bar",
+  "title": "Turn bar",
+  "description": "A tab bar of blocks that roll over to show their name.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/mobile/ui/turn-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { tick } from \"@/registry/mobile/hooks/haptics\"\n\nexport interface TurnBarItem {\n  id: string\n  label: string\n  icon: React.ReactNode\n  /** Colours of its other side, as classes. */\n  className?: string\n}\n\nexport interface TurnBarProps {\n  tabs: TurnBarItem[]\n  value: string\n  onValueChange: (id: string) => void\n  label?: string\n  className?: string\n}\n\nconst SIDE = 60\n\n/** A row of blocks. The one you tap rolls over to show its name on a side with its own colour. */\nexport function TurnBar({ tabs, value, onValueChange, label = \"Main\", className }: TurnBarProps) {\n  const face = \"absolute inset-0 grid place-items-center rounded-2xl [backface-visibility:hidden]\"\n  return (\n    <nav data-slot=\"turn-bar\" aria-label={label} className={cn(\"flex w-full select-none gap-1.5 rounded-[1.6rem] bg-popover p-1.5 text-popover-foreground shadow-[0_18px_36px_-18px_rgb(0_0_0/0.45)]\", className)}>\n      {tabs.map((tab) => {\n        const on = tab.id === value\n        return (\n          <button\n            key={tab.id}\n            type=\"button\"\n            aria-label={tab.label}\n            aria-current={on ? \"page\" : undefined}\n            onClick={() => {\n              if (on) return\n              tick(12)\n              onValueChange(tab.id)\n            }}\n            style={{ height: SIDE, perspective: 420 }}\n            className={cn(\"group relative min-w-0 basis-0 rounded-2xl outline-none transition-[flex-grow] duration-[620ms] ease-spring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover motion-reduce:transition-none\", on ? \"grow-[1.7]\" : \"grow\")}\n          >\n            <span aria-hidden=\"true\" style={{ transform: `translateZ(${-SIDE / 2}px) rotateX(${on ? -90 : 0}deg)` }} className=\"absolute inset-0 transition-transform duration-[620ms] ease-spring [transform-style:preserve-3d] motion-reduce:transition-none\">\n              <span style={{ transform: `translateZ(${SIDE / 2}px)` }} className={cn(face, \"bg-muted dark:bg-accent [&_svg]:size-6\")}><span className=\"transition-[scale] duration-500 ease-bounce group-hover:scale-110 group-active:scale-75 motion-reduce:transition-none\">{tab.icon}</span></span>\n              <span style={{ transform: `rotateX(90deg) translateZ(${SIDE / 2}px)` }} className={cn(face, \"whitespace-nowrap text-[15px] font-bold tracking-[-0.01em]\", tab.className ?? \"bg-primary text-primary-foreground\")}>{tab.label}</span>\n            </span>\n          </button>\n        )\n      })}\n    </nav>\n  )\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/mobile/hooks/haptics.ts",
+      "content": "/** A small tap in the hand. Android phones play it, everything else ignores it. */\nexport function tick(length = 8) {\n  if (typeof navigator !== \"undefined\" && \"vibrate\" in navigator) navigator.vibrate(length)\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:ui"
+}

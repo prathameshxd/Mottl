@@ -62,6 +62,14 @@ const items = [
   ui("tab-bar", "Tab bar", "A floating tab bar that names the current tab and folds on scroll.", { hooks: ["haptics", "use-drag"] }),
   ui("stretch-header", "Stretch header", "A photo header that stretches and collapses.", { hooks: ["use-drag", "use-spring"] }),
   ui("pull-refresh", "Pull refresh", "Pull to refresh with a string of dots.", { hooks: ["haptics", "use-drag", "use-spring"] }),
+  ui("notch-bar", "Notch bar", "A tab bar with a floating tab that travels in a notch.", { hooks: ["haptics", "use-spring"] }),
+  ui("split-bar", "Split bar", "A tab bar whose current tab breaks off from the rest.", { hooks: ["haptics"] }),
+  ui("spotlight-bar", "Spotlight bar", "A dark tab bar lit by one sliding lamp.", { hooks: ["haptics"] }),
+  ui("turn-bar", "Turn bar", "A tab bar of blocks that roll over to show their name.", { hooks: ["haptics"] }),
+  ui("create-bar", "Create bar", "A tab bar with a button that swells into a tray of actions.", { hooks: ["haptics"], icons: true }),
+  ui("paid-dots", "Paid dots", "A payment success screen where dots form a tick.", { hooks: ["haptics"] }),
+  ui("paid-receipt", "Paid receipt", "A payment success screen that prints a receipt to tear off.", { hooks: ["haptics", "use-drag", "use-spring"] }),
+  ui("paid-coin", "Paid coin", "A payment success screen with a gold coin that spins.", { hooks: ["haptics", "use-drag", "use-spring"] }),
 ]
 items.push({
   name: "mobile",

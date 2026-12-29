@@ -1,6 +1,6 @@
 import * as React from "react"
 import {
-  Bookmark, Check, ChevronLeft, Copy, House, Minus, Plus, Reply, Search, Send, Star, Trash2, UserRound,
+  Bookmark, Check, ChevronLeft, Copy, Minus, Plus, Reply, Send, Star, Trash2,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -9,7 +9,6 @@ import { MiniPlayer, type PlayerTrack } from "@/registry/mobile/ui/mini-player"
 import { PressMenu } from "@/registry/mobile/ui/press-menu"
 import { PullRefresh } from "@/registry/mobile/ui/pull-refresh"
 import { StretchHeader } from "@/registry/mobile/ui/stretch-header"
-import { TabBar } from "@/registry/mobile/ui/tab-bar"
 import { WheelPicker, WheelPickerGroup } from "@/registry/mobile/ui/wheel-picker"
 import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 import { Phone } from "./phone"
@@ -28,72 +27,6 @@ const Img = ({ id, className }: { id: PhotoId; className?: string }) => (
 )
 const quiet = "outline-none focus-visible:ring-2 focus-visible:ring-ring"
 const glass = "grid size-11 place-items-center rounded-full bg-black/35 text-white outline-none transition-[scale] duration-500 ease-bounce active:scale-90 focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none [&_svg]:size-5"
-
-/* Tab bar: a photo magazine */
-
-const stories: { id: PhotoId; title: string; by: string }[] = [
-  { id: "noon-stairs", title: "The hour with no soft light", by: "Ines Marr" },
-  { id: "red-wall", title: "One suit, one wall", by: "Tomas Reed" },
-  { id: "warm-spiral", title: "Every staircase is a drawing", by: "Priya Nair" },
-  { id: "long-coat", title: "Dressed for weather that never came", by: "Jun Abe" },
-]
-const magazine = [
-  { id: "today", label: "Today", icon: <House /> },
-  { id: "search", label: "Search", icon: <Search /> },
-  { id: "saved", label: "Saved", icon: <Bookmark />, badge: true },
-  { id: "you", label: "You", icon: <UserRound /> },
-]
-export function TabBarPhone() {
-  const [tab, setTab] = React.useState("today")
-  const [small, setSmall] = React.useState(false)
-  const last = React.useRef(0)
-  return (
-    <Phone veil label="A photo magazine app" metal="silver">
-      <div
-        key={tab}
-        onScroll={(e) => {
-          const y = e.currentTarget.scrollTop
-          if (Math.abs(y - last.current) < 6) return
-          setSmall(y > last.current && y > 30)
-          last.current = y
-        }}
-        className="h-full overflow-y-auto [animation:ui-fade_300ms_both] [scrollbar-width:none]"
-      >
-        <h3 className="px-5 pb-4 pt-16 text-[2.5rem] font-semibold leading-none tracking-[-0.045em]">{magazine.find((t) => t.id === tab)!.label}</h3>
-        {tab === "today" ? (
-          <div className="grid gap-7 pb-28">
-            {stories.map((s, i) => (
-              <article key={s.id}>
-                <Img id={s.id} className={cn("w-full", i ? "aspect-square" : "aspect-[4/5]")} />
-                <h4 className="mt-3 text-balance px-5 text-[1.45rem] font-semibold leading-[1.1] tracking-[-0.03em]">{s.title}</h4>
-                <p className="mt-1 px-5 text-[15px] text-muted-foreground">{s.by}</p>
-              </article>
-            ))}
-          </div>
-        ) : tab === "search" ? (
-          <div className="px-3 pb-28">
-            <div className="mb-3 flex h-12 items-center gap-2.5 rounded-2xl bg-muted px-4 text-muted-foreground"><Search className="size-[18px]" />People, places, light</div>
-            <div className="columns-2 gap-2 [&>img]:mb-2">
-              {(["green-satin", "one-pomegranate", "white-circle", "yellow-knit", "dark-oranges", "shadow-play", "wide-stripes", "late-grapes"] as PhotoId[]).map((id, i) => <Img key={id} id={id} className={cn("w-full rounded-xl", i % 3 ? "aspect-square" : "aspect-[3/4]")} />)}
-            </div>
-          </div>
-        ) : tab === "saved" ? (
-          <ul className="grid gap-3 px-5 pb-28">
-            {stories.slice(1).map((s) => <li key={s.id} className="flex items-center gap-4"><Img id={s.id} className="size-24 rounded-2xl" /><span className="text-lg font-semibold leading-tight tracking-[-0.02em]">{s.title}</span></li>)}
-          </ul>
-        ) : (
-          <div className="px-5 pb-28">
-            <Img id="yellow-knit" className="aspect-[5/4] w-full rounded-[1.75rem]" />
-            <p className="mt-5 text-[1.45rem] font-semibold leading-tight tracking-[-0.03em]">Asha Rao</p>
-            <p className="mt-1 text-pretty text-muted-foreground">Reads the photo essays first, then pretends to have read the rest.</p>
-          </div>
-        )}
-      </div>
-      <TabBar tabs={magazine} value={tab} onValueChange={(t) => { setTab(t); setSmall(false); last.current = 0 }} compact={small} onExpand={() => setSmall(false)} className="absolute bottom-7 left-4 max-w-[calc(100%-2rem)]" />
-    </Phone>
-  )
-}
-export const TabBarDemo = () => <Stage note="Scroll the page, or slide your thumb along the bar"><TabBarPhone /></Stage>
 
 /* Pull refresh: live scores */
 

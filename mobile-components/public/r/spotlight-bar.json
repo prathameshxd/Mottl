@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-bar",
+  "title": "Spotlight bar",
+  "description": "A dark tab bar lit by one sliding lamp.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base"
+  ],
+  "files": [
+    {
+      "path": "registry/mobile/ui/spotlight-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { tick } from \"@/registry/mobile/hooks/haptics\"\n\nexport interface SpotlightBarItem {\n  id: string\n  label: string\n  icon: React.ReactNode\n}\n\nexport interface SpotlightBarProps {\n  tabs: SpotlightBarItem[]\n  value: string\n  onValueChange: (id: string) => void\n  /** Colour of the light. */\n  light?: string\n  label?: string\n  className?: string\n}\n\n/** A dark bar with one lamp. It slides along its rail, flickers on, and the icon under it catches the light. */\nexport function SpotlightBar({ tabs, value, onValueChange, light = \"#ffe3a3\", label = \"Main\", className }: SpotlightBarProps) {\n  const at = Math.max(0, tabs.findIndex((t) => t.id === value))\n  const beam = React.useRef<HTMLSpanElement>(null)\n  const last = React.useRef(at)\n\n  React.useEffect(() => {\n    if (last.current === at) return\n    // The beam leans back while the lamp travels, then swings to rest.\n    const lean = Math.sign(at - last.current) * -16\n    last.current = at\n    if (matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    beam.current?.animate(\n      [\n        { opacity: 0.25, transform: \"skewX(0deg)\" },\n        { opacity: 0.12, transform: `skewX(${lean}deg)`, offset: 0.3 },\n        { opacity: 1, transform: `skewX(${-lean * 0.5}deg)`, offset: 0.55 },\n        { opacity: 0.45, offset: 0.62 },\n        { opacity: 1, transform: `skewX(${lean * 0.2}deg)`, offset: 0.75 },\n        { opacity: 1, transform: \"skewX(0deg)\" },\n      ],\n      { duration: 720, easing: \"ease-out\" },\n    )\n  }, [at])\n\n  return (\n    <nav\n      data-slot=\"spotlight-bar\"\n      aria-label={label}\n      style={{ \"--light\": light } as React.CSSProperties}\n      className={cn(\"relative h-[4.75rem] w-full select-none overflow-hidden rounded-[1.75rem] bg-[#151515] px-3 text-white shadow-[0_20px_40px_-18px_rgb(0_0_0/0.7),inset_0_0_0_1px_rgb(255_255_255/0.09)]\", className)}\n    >\n      <div className=\"relative flex h-full\">\n        <span\n          aria-hidden=\"true\"\n          style={{ width: `${100 / tabs.length}%`, transform: `translateX(${at * 100}%)` }}\n          className=\"pointer-events-none absolute inset-y-0 left-0 grid justify-items-center transition-transform duration-[560ms] ease-spring motion-reduce:transition-none\"\n        >\n          <span ref={beam} className=\"absolute inset-0 origin-top\">\n            <span className=\"absolute left-1/2 top-0 h-full w-[4.75rem] -translate-x-1/2 bg-linear-to-b from-(--light) to-transparent opacity-40 blur-[1.5px] [clip-path:polygon(33%_0,67%_0,100%_100%,0_100%)]\" />\n            <span className=\"absolute bottom-1.5 left-1/2 h-3 w-14 -translate-x-1/2 rounded-[50%] bg-(--light) opacity-25 blur-[5px]\" />\n          </span>\n          <span className=\"absolute top-0 h-[5px] w-8 rounded-b-full bg-(--light)\" />\n        </span>\n        {tabs.map((tab, i) => (\n          <button\n            key={tab.id}\n            type=\"button\"\n            aria-label={tab.label}\n            aria-current={i === at ? \"page\" : undefined}\n            onClick={() => {\n              if (i === at) return\n              tick()\n              onValueChange(tab.id)\n            }}\n            className=\"group relative grid min-w-0 flex-1 place-items-center outline-none before:absolute before:inset-x-1 before:inset-y-2.5 before:rounded-2xl focus-visible:before:ring-2 focus-visible:before:ring-white [&_svg]:size-[1.6rem]\"\n          >\n            <span className={cn(\"transition-[color,opacity,translate,scale] duration-500 ease-bounce group-active:scale-75 group-active:duration-100 motion-reduce:transition-none\", i === at ? \"translate-y-0.5 scale-110 text-(--light) delay-150\" : \"opacity-55 group-hover:opacity-90\")}>{tab.icon}</span>\n          </button>\n        ))}\n      </div>\n    </nav>\n  )\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/mobile/hooks/haptics.ts",
+      "content": "/** A small tap in the hand. Android phones play it, everything else ignores it. */\nexport function tick(length = 8) {\n  if (typeof navigator !== \"undefined\" && \"vibrate\" in navigator) navigator.vibrate(length)\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -10,7 +10,15 @@
     "@mottl/amount-pad",
     "@mottl/tab-bar",
     "@mottl/stretch-header",
-    "@mottl/pull-refresh"
+    "@mottl/pull-refresh",
+    "@mottl/notch-bar",
+    "@mottl/split-bar",
+    "@mottl/spotlight-bar",
+    "@mottl/turn-bar",
+    "@mottl/create-bar",
+    "@mottl/paid-dots",
+    "@mottl/paid-receipt",
+    "@mottl/paid-coin"
   ],
   "files": [],
   "type": "registry:block"
