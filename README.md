@@ -21,7 +21,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 | [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Amount pad, Tab bar, Stretch header, Pull refresh |
 | [Buttons](buttons) | 30 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
 | [Inputs](inputs) | 18 components, among them Card details, Date range, Signature, File drop, Code field, Select and Switch |
-| [Cards and carousels](cards-carousels) | 26 cards and carousels, among them Pricing, Profile, Event, Projector, Magazine and Spread |
+| [Cards and carousels](cards-carousels) | 24 cards and carousels, among them Coaster, Slinky, Juggle, Magazine, Spread, Pricing and Profile |
 | [Charts and data](charts-data) | Line chart, Live line, Bar chart, Forecast, Donut, Day clock, Activity calendar, Ranking, Bubbles, Money flow, Number tile, Goal rings, Gauge, Funnel, Treemap, Table, Board, Schedule |
 | [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Dock, Dialog, Toast and Cookie notice |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |

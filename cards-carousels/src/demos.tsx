@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, RotateCw } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { buttonLook } from "@/registry/buttons/ui/button"
@@ -13,27 +13,26 @@ import { BeforeAfter } from "@/registry/cards/ui/before-after"
 import { StatCard } from "@/registry/cards/ui/stat-card"
 import { FolderCard } from "@/registry/cards/ui/folder-card"
 import { Badge } from "@/registry/cards/ui/badge"
-import { BankCard, BankChip, BankContactless, BankMark, type BankCardMaterial } from "@/registry/cards/ui/bank-card"
+import { BankCard, BankChip, BankContactless, BankMark } from "@/registry/cards/ui/bank-card"
 import { Billboard } from "@/registry/cards/ui/billboard"
 import { Card, CardBody, CardButton, CardFooter, CardMedia, CardText, CardTitle } from "@/registry/cards/ui/card"
+import { Coaster } from "@/registry/cards/ui/coaster"
 import { Darkroom } from "@/registry/cards/ui/darkroom"
-import { Daylight } from "@/registry/cards/ui/daylight"
 import { ExpandCard } from "@/registry/cards/ui/expand-card"
 import { FoggedGlass } from "@/registry/cards/ui/fogged-glass"
 import { Halftone } from "@/registry/cards/ui/halftone"
 import { Helix } from "@/registry/cards/ui/helix"
-import { InstantPhoto } from "@/registry/cards/ui/instant-photo"
+import { Juggle } from "@/registry/cards/ui/juggle"
 import { Letter } from "@/registry/cards/ui/letter"
 import { Magazine } from "@/registry/cards/ui/magazine"
 import { PopUp } from "@/registry/cards/ui/pop-up"
 import { Projector } from "@/registry/cards/ui/projector"
-import { RecordCard } from "@/registry/cards/ui/record"
+import { Slinky } from "@/registry/cards/ui/slinky"
 import { Spread } from "@/registry/cards/ui/spread"
-import { SwipeDeck } from "@/registry/cards/ui/swipe-deck"
 import { TiltCard, TiltLayer } from "@/registry/cards/ui/tilt-card"
 import { Wallet } from "@/registry/cards/ui/wallet"
 import { photo, photos, type PhotoId } from "./photos"
-import { Choice, SmallButton } from "./site"
+import { Choice } from "./site"
 
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
 const Photo = ({ id }: { id: PhotoId }) => <img src={photo(id).src} alt="" draggable={false} style={{ objectPosition: photo(id).focus }} />
@@ -87,20 +86,6 @@ export function TiltCardDemo() {
             <TiltLayer height={40} className="absolute bottom-[5.4cqw] right-[6.2cqw]"><BankMark className="h-[8.4cqw]" /></TiltLayer>
           </div>
         </TiltCard>
-      </div>
-    </Stage>
-  )
-}
-
-export function BankCardDemo() {
-  const [material, setMaterial] = React.useState<BankCardMaterial>("gloss")
-  const [flipped, setFlipped] = React.useState(false)
-  return (
-    <Stage className="gap-7">
-      <BankCard className="max-w-[25rem]" material={material} flipped={flipped} {...cards[material]} />
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <Choice label="Material" options={["titanium", "matte", "gloss", "foil"]} value={material} onChange={setMaterial} />
-        <SmallButton className="rounded-full" onClick={() => setFlipped(!flipped)}><RotateCw aria-hidden="true" />Turn over</SmallButton>
       </div>
     </Stage>
   )
@@ -173,31 +158,6 @@ export function ExpandCardDemo() {
   )
 }
 
-export function SwipeDeckDemo() {
-  const [kept, setKept] = React.useState(0)
-  return (
-    <Stage className="py-10">
-      <div className="w-full max-w-[17rem]">
-        <SwipeDeck
-          onDecide={(_, side) => setKept((k) => k + Number(side === "right"))}
-          onUndo={(_, side) => setKept((k) => k - Number(side === "right"))}
-          empty={<p className="text-lg"><span className="block text-3xl font-semibold tracking-[-0.02em]">You kept {kept}</span>Undo brings the last one back.</p>}
-          items={photos.deck.map((id) => ({
-            id,
-            label: photo(id).title,
-            content: (
-              <span className="absolute inset-0 [&>img]:size-full [&>img]:object-cover">
-                <Photo id={id} />
-                <span className="absolute bottom-4 left-4 rounded-full bg-neutral-950 px-4 py-2 font-medium text-white">{photo(id).title}</span>
-              </span>
-            ),
-          }))}
-        />
-      </div>
-    </Stage>
-  )
-}
-
 export function SpreadDemo() {
   const [value, setValue] = React.useState<string>(photos.spread[2])
   return (
@@ -211,6 +171,21 @@ export function SpreadDemo() {
 }
 
 const withMedia = (ids: readonly PhotoId[]) => ids.map((id) => ({ id, title: photo(id).title, media: <Photo id={id} /> }))
+
+export function CoasterDemo() {
+  const [value, setValue] = React.useState<string>(photos.coaster[0])
+  return <Coaster label="Prints" value={value} onValueChange={setValue} items={withMedia(photos.coaster)} />
+}
+
+export function SlinkyDemo() {
+  const [value, setValue] = React.useState<string>(photos.slinky[0])
+  return <Slinky label="Prints" value={value} onValueChange={setValue} items={withMedia(photos.slinky)} />
+}
+
+export function JuggleDemo() {
+  const [value, setValue] = React.useState<string>(photos.juggle[0])
+  return <Juggle label="Prints" value={value} onValueChange={setValue} items={withMedia(photos.juggle)} />
+}
 
 export function ProjectorDemo() {
   const [value, setValue] = React.useState<string>(photos.projector[0])
@@ -382,15 +357,6 @@ export function FoggedGlassDemo() {
   )
 }
 
-export function RecordDemo() {
-  const [playing, setPlaying] = React.useState(false)
-  return (
-    <Stage className="py-10">
-      <RecordCard className="max-w-[31rem]" title="Night Garden" artist="The Low Tides" art={<Photo id="black-tulip" />} playing={playing} onPlayingChange={setPlaying} />
-    </Stage>
-  )
-}
-
 export function LetterDemo() {
   const [open, setOpen] = React.useState(false)
   return (
@@ -400,14 +366,6 @@ export function LetterDemo() {
         <p className="mt-[4cqw] text-[4.2cqw] leading-[1.45]">Ravi is cooking, so eat something first. Bring nothing but a story. The gate sticks, push it hard.</p>
         <p className="mt-[4cqw] text-[4.2cqw] font-medium">Asha</p>
       </Letter>
-    </Stage>
-  )
-}
-
-export function InstantPhotoDemo() {
-  return (
-    <Stage className="py-10">
-      <InstantPhoto className="max-w-[22rem]" items={withMedia(["red-fortress", "yellow-knit", "flamingo", "small-in-the-frame"])} />
     </Stage>
   )
 }
@@ -433,16 +391,6 @@ export function BadgeDemo() {
           </span>
         }
       />
-    </Stage>
-  )
-}
-
-export function DaylightDemo() {
-  const [value, setValue] = React.useState(1080)
-  const word = value < 330 || value >= 1180 ? "The house is asleep" : value < 440 ? "First light" : value < 690 ? "Morning" : value < 840 ? "Noon, short shadows" : value < 1010 ? "Afternoon" : value < 1110 ? "Golden hour" : "Lights on"
-  return (
-    <Stage className="py-10">
-      <Daylight className="max-w-[23rem]" label="Time of day" locale="en-IN" value={value} onValueChange={setValue}>{word}</Daylight>
     </Stage>
   )
 }

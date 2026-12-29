@@ -77,23 +77,6 @@ await test("tilt card: leans and rests", pc, async (page, at) => {
   await page.mouse.move(5, 300)
   assert.equal(await t.evaluate((e) => e.style.transform), "")
 })
-await test("swipe deck: throw, buttons, undo, empty", pc, async (page, at) => {
-  const d = at("swipe-deck")
-  const status = d.locator("[role=status]")
-  const [x, y] = await middle(d.locator("[data-slot=swipe-deck] > div").first())
-  await page.mouse.move(x, y)
-  await page.mouse.down()
-  await page.mouse.move(x + 130, y + 10, { steps: 8 })
-  await shot(d, "swipe-mid")
-  await page.mouse.up()
-  assert.match(await status.textContent(), /2 of 5/)
-  await d.getByRole("button", { name: "Undo" }).click()
-  assert.match(await status.textContent(), /Wide stripes. 1 of 5/)
-  for (let i = 0; i < 5; i++) await d.getByRole("button", { name: i % 2 ? "Skip" : "Keep" }).click()
-  await d.getByText("You kept 3").waitFor()
-  await wait(page, 700)
-  await shot(d, "swipe-empty")
-})
 await test("wallet: jumps out, swaps, goes back", pc, async (page, at) => {
   const w = at("wallet")
   const card = (name) => w.getByRole("button", { name })
@@ -109,16 +92,6 @@ await test("wallet: jumps out, swaps, goes back", pc, async (page, at) => {
   assert.equal(await pressed(/Ember/), "false")
   await page.keyboard.press("Escape")
   assert.equal(await pressed(/Opaline/), "false")
-})
-await test("bank card: materials and back", pc, async (page, at) => {
-  const b = at("bank-card")
-  for (const m of ["Titanium", "Matte", "Foil"]) {
-    await b.getByText(m, { exact: true }).click()
-    await shot(b, `bank-${m}`)
-  }
-  await b.getByRole("button", { name: "Turn over" }).click()
-  await wait(page, 1100)
-  await shot(b, "bank-back")
 })
 await test("spread: opens another", pc, async (page, at) => {
   await at("spread").getByRole("button", { name: "Brown wall" }).click()
@@ -149,7 +122,7 @@ await test("spread: drag, arrow keys and folds that fill the width", pc, async (
   assert.ok(Math.abs(wide - b.width) < 2, `${wide} of ${b.width}`)
 })
 const says = (loc) => loc.getAttribute("aria-valuetext")
-for (const [id, first, second] of [["projector", "Flamingo", "Warm spiral"], ["darkroom", "Shadow play", "Red fortress"], ["helix", "Red fortress", "Long coat"], ["halftone", "Red wall", "Flamingo"], ["billboard", "One swimmer", "Red fortress"], ["magazine", "Front cover", "Wide stripes"]])
+for (const [id, first, second] of [["projector", "Flamingo", "Warm spiral"], ["darkroom", "Shadow play", "Red fortress"], ["helix", "Red fortress", "Long coat"], ["halftone", "Red wall", "Flamingo"], ["billboard", "One swimmer", "Red fortress"], ["magazine", "Front cover", "Wide stripes"], ["coaster", "Wide stripes", "Flamingo"], ["slinky", "Green satin", "Flamingo"], ["juggle", "Shadow play", "Blue stairs"]])
   for (const [mode, opts] of [["pc", pc], ["reduced", { ...pc, reducedMotion: "reduce" }]])
     await test(`${id} ${mode}: arrow keys and a drag`, opts, async (page, at) => {
       const s = at(id).getByRole("slider")
@@ -177,15 +150,9 @@ await test("new cards open, press and close", pc, async (page, at) => {
   const pop = at("pop-up").getByRole("button")
   await pop.press("Enter")
   assert.equal(await pop.getAttribute("aria-expanded"), "true")
-  const play = at("record").getByRole("button")
-  await play.click()
-  assert.equal(await play.getAttribute("aria-pressed"), "true")
   const pass = at("badge").getByRole("button")
   await pass.press("Enter")
   assert.equal(await pass.getAttribute("aria-pressed"), "true")
-  const camera = at("instant-photo")
-  await camera.getByRole("button", { name: "Take a photo" }).click()
-  await camera.getByRole("img", { name: "Yellow knit" }).waitFor()
 })
 await test("badge: a throw swings and is not a tap", pc, async (page, at) => {
   const pass = at("badge").getByRole("button")
@@ -199,18 +166,6 @@ await test("badge: a throw swings and is not a tap", pc, async (page, at) => {
   assert.ok((await pass.boundingBox()).x > b.x + 30)
   await page.mouse.up()
   assert.equal(await pass.getAttribute("aria-pressed"), "false")
-})
-await test("daylight: keys and drag move the time", pc, async (page, at) => {
-  const s = at("daylight").getByRole("slider")
-  await s.focus()
-  await page.keyboard.press("ArrowLeft")
-  assert.match(await says(s), /5:30/)
-  const [x, y] = await middle(s)
-  await page.mouse.move(x, y)
-  await page.mouse.down()
-  await page.mouse.move(x - 100, y, { steps: 6 })
-  await page.mouse.up()
-  assert.ok(Number(await s.getAttribute("aria-valuenow")) < 950)
 })
 await test("profile: portrait opens and closes, follow is separate", pc, async (page, at) => {
   const c = at("profile-card")
@@ -257,9 +212,34 @@ await test("stat and before-after: keys and drag", pc, async (page, at) => {
     assert.ok(Number(await s.getAttribute("aria-valuenow")) < Number(after), `${id} drag`)
   }
 })
+await test("juggle: tap a flying card, Space stops the rest", pc, async (page, at) => {
+  const s = at("juggle").getByRole("slider")
+  await s.scrollIntoViewIfNeeded()
+  await wait(page, 400)
+  await s.focus()
+  const place = () => s.locator("[data-card='3']").evaluate((e) => e.style.transform)
+  const moving = await place()
+  await wait(page, 200)
+  assert.notEqual(await place(), moving)
+  await page.keyboard.press("Space")
+  await wait(page, 1500)
+  const still = await place()
+  await wait(page, 300)
+  assert.equal(await place(), still)
+  const free = await s.evaluate((el) => {
+    const box = el.getBoundingClientRect()
+    for (let y = box.top + 20; y < box.bottom; y += 20)
+      for (let x = box.left + 20; x < box.right; x += 20) {
+        const card = document.elementFromPoint(x, y)?.closest("[data-card]")
+        if (card && card.dataset.card !== "0") return { x, y, card: Number(card.dataset.card) }
+      }
+  })
+  await page.mouse.click(free.x, free.y)
+  assert.equal(Number(await s.getAttribute("aria-valuenow")), free.card + 1)
+})
 await test("phone: a finger moving down over them still scrolls", phone, async (page, at) => {
   const cdp = await page.context().newCDPSession(page)
-  for (const id of ["projector", "magazine", "darkroom", "helix", "halftone", "billboard", "badge", "daylight", "fogged-glass", "instant-photo", "pop-up", "before-after", "stat-card"]) {
+  for (const id of ["coaster", "slinky", "juggle", "projector", "magazine", "darkroom", "helix", "halftone", "billboard", "badge", "fogged-glass", "pop-up", "before-after", "stat-card"]) {
     await at(id).locator("[data-slot]").first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }))
     await wait(page, 200)
     const before = await page.evaluate(() => scrollY)

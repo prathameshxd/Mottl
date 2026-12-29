@@ -1,14 +1,15 @@
 # Mottl cards and carousels
 
-Twenty-six React components.
+Twenty-four React components.
 
-- Carousels: Projector, Magazine, Darkroom, Helix, Halftone, Billboard, Spread and Swipe deck
+- Carousels: Coaster, Slinky, Juggle, Projector, Magazine, Darkroom, Helix, Halftone, Billboard and Spread
 - Cards for real pages: Profile, Pricing, Event, Stat, Folder, Before and after
-- Cards that copy an object: Pop-up, Letter, Record, Instant photo, Fogged glass, Badge, Daylight, Wallet, Tilt card, Bank card, Card and Expand card
+- Cards that copy an object: Pop-up, Letter, Fogged glass, Badge, Wallet, Tilt card, Card and Expand card
 
 React 19, Tailwind 4, no animation library.
 
 - `registry/cards/ui`: the components
+- `registry/cards/ui/bank-card.tsx`: the card face that Wallet, Tilt card and Card details draw with. It is not listed on its own
 - `registry/cards/hooks`: the drag and the spring that some of them share, the same files as in the mobile package
 - `src/catalog.tsx`: every component with its name, text, source and demo, for the website
 - `src/demos.tsx`: the demos. Card and Expand card show a few buttons, so keep the `buttons` folder beside this one. The components themselves don't need it
