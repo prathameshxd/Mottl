@@ -8,7 +8,7 @@ import { EventCard } from "@/registry/cards/ui/event-card"
 import { LineChart } from "@/registry/charts/ui/line-chart"
 import { Slider } from "@/registry/inputs/ui/slider"
 import { Dropdown } from "@/registry/menus/ui/dropdown"
-import { MiniPlayer, type PlayerTrack } from "@/registry/mobile/ui/mini-player"
+import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
 import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 import { Phone } from "../../mobile-components/src/phone"
 import { packages } from "./packages"
@@ -68,30 +68,17 @@ const plays = (days: number, seed: number) => {
   })
 }
 const quarter = plays(90, 41)
-const track: PlayerTrack = { title: "Night Garden", by: "The Low Tides", art: photo("black-tulip").src, colour: "#4a1410", length: 252 }
-const next: { id: PhotoId; title: string; by: string }[] = [
-  { id: "dark-oranges", title: "Orange Hour", by: "Noon Club" },
-  { id: "blurred-step", title: "Slow Exit", by: "Winter Post" },
-  { id: "still-lake", title: "Flat Water", by: "Ada Lune" },
-  { id: "yellow-knit", title: "Knitwear", by: "Paper Radio" },
-]
-
 const cities = ["Mumbai", "Lisbon", "Tokyo"]
 
 /** A made-up listening bar, run on nothing but Mottl. */
 function LowRoom() {
   const apart = React.useContext(Apart)
   const [playing, setPlaying] = React.useState(true)
-  const [time, setTime] = React.useState(74)
-  const [open, setOpen] = React.useState(true)
+  const [bill, setBill] = React.useState(0)
+  const [torn, setTorn] = React.useState(false)
   const [lights, setLights] = React.useState(34)
   const [going, setGoing] = React.useState(false)
   const [city, setCity] = React.useState(cities[0])
-  React.useEffect(() => {
-    if (!playing) return
-    const t = setInterval(() => setTime((s) => (s + 1) % track.length), 1000)
-    return () => clearInterval(t)
-  }, [playing])
   return (
     <div
       style={{ "--room": `color-mix(in oklab, #0a2a20, #2c8a67 ${lights}%)` } as React.CSSProperties}
@@ -123,28 +110,27 @@ function LowRoom() {
               <LineChart className="flex-1 [&>div:nth-child(2)]:min-h-44" title="Night Garden, plays a day" defaultRange={1} ranges={[{ label: "1W", data: quarter.slice(-7) }, { label: "1M", data: quarter.slice(-30) }, { label: "3M", data: quarter }]} />
             </div>
           </Piece>
-          <Piece id="vinyl-button" pack="buttons" lift={250} wait={240} className="max-lg:order-2" tag="left-[86%] top-0">
-            <VinylButton playing={playing} onPlayingChange={setPlaying} title={track.title} artist={track.by} cover={<Img id="black-tulip" />} className="w-full" />
+          <Piece id="vinyl-button" pack="buttons" lift={250} wait={240} className="max-lg:order-2" tag="left-[58%] top-0">
+            <VinylButton playing={playing} onPlayingChange={setPlaying} title="Night Garden" artist="The Low Tides" cover={<Img id="black-tulip" />} className="w-full" />
           </Piece>
           <Piece id="approval" pack="agentic" lift={160} wait={300} round="rounded-2xl" className="max-lg:order-5" tag="left-[62%] bottom-0 lg:left-[84%]">
             <Approval title="Press 300 more copies?" description="Night Garden sells out on Friday at this pace." confirmLabel="Press them" denyLabel="Not yet" approvedLabel="300 copies on the way" deniedLabel="Holding at 300 copies" />
           </Piece>
         </div>
       </div>
-      <Piece id="mini-player" pack="mobile" lift={330} wait={360} round="rounded-[3.6rem]" className="!absolute right-6 top-6 w-[21.5rem] max-xl:hidden" tag="left-1/2 top-0">
-        <Phone veil label="The bar’s music app" metal="graphite" bar={open ? "light" : "auto"}>
-          <div inert={open} className="h-full overflow-hidden px-4 pt-16">
-            <p className="pb-4 text-[2.5rem] font-semibold leading-none tracking-[-0.045em]">Up next</p>
-            <ul className="grid gap-4">
-              {next.map((s) => (
-                <li key={s.id} className="flex items-center gap-4 [&>img]:size-[4.5rem] [&>img]:rounded-2xl [&>img]:object-cover">
-                  <Img id={s.id} />
-                  <span><span className="block text-lg font-semibold tracking-[-0.02em]">{s.title}</span><span className="block text-muted-foreground">{s.by}</span></span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <MiniPlayer track={track} playing={playing} onPlayingChange={setPlaying} time={time} onSeek={setTime} onNext={() => setTime(0)} onBack={() => setTime(0)} open={open} onOpenChange={setOpen} lift={26} />
+      <Piece id="paid-receipt" pack="mobile" lift={330} wait={360} round="rounded-[3.6rem]" className="!absolute right-6 top-6 w-[21.5rem] max-xl:hidden" tag="left-1/2 top-0">
+        <Phone label="Paying the bar tab" metal="graphite" bar="dark" className="bg-[#ffcf33]">
+          <PaidReceipt
+            key={bill}
+            amount="₹1,480"
+            to="The Low Room"
+            detail={`${city}, table 9`}
+            lines={[{ label: "Old fashioned, two", value: "₹1,100" }, { label: "Salted peanuts", value: "₹180" }, { label: "One request", value: "₹200" }]}
+            onTear={() => setTorn(true)}
+            className="bg-[#ffcf33] text-neutral-950"
+          >
+            <button type="button" onClick={() => { setTorn(false); setBill(bill + 1) }} className="h-16 w-full rounded-full bg-neutral-950 text-lg font-semibold text-white outline-none transition-[scale] duration-500 ease-bounce active:scale-95 focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffcf33] motion-reduce:transition-none">{torn ? "Print another" : "Print it again"}</button>
+          </PaidReceipt>
         </Phone>
       </Piece>
     </div>

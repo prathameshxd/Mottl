@@ -13,7 +13,9 @@ import { BankCard } from "@/registry/cards/ui/bank-card"
 import { Slider } from "@/registry/inputs/ui/slider"
 import { StarRating } from "@/registry/inputs/ui/star-rating"
 import { Switch } from "@/registry/inputs/ui/switch"
-import { MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { PaidDots } from "@/registry/mobile/ui/paid-dots"
+import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
+import { Phone } from "../../mobile-components/src/phone"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
@@ -63,8 +65,8 @@ function Door({ id, className, children }: { id: string; className: string; chil
 function Thumbs() {
   return (
     <div className="flex h-[30rem] justify-center gap-4 overflow-hidden rounded-[2rem] bg-[#ffc22e] px-4 pt-10 sm:gap-8 lg:pt-14">
-      <div className="min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
-      <div className="hidden min-w-0 basis-[21.5rem] translate-y-14 sm:block"><WheelPickerPhone start="17" /></div>
+      <div className="min-w-0 basis-[21.5rem]"><Phone label="A receipt for lunch" metal="gold" bar="dark" className="bg-[#f7b8d0]"><PaidReceipt amount="₹640" to="Corner Dosa" detail="Bandra, table 4" lines={[{ label: "Masala dosa, two", value: "₹480" }, { label: "Filter coffee, two", value: "₹160" }]} className="bg-[#f7b8d0] text-[#47091f]" /></Phone></div>
+      <div className="hidden min-w-0 basis-[21.5rem] translate-y-14 sm:block"><Phone label="A payment that went through" metal="silver" bar="light" className="bg-[#1b3df5]"><PaidDots amount="₹1,250" to="Kabir Sethi" className="bg-[#1b3df5] text-white" /></Phone></div>
     </div>
   )
 }
