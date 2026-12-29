@@ -116,4 +116,5 @@ export const packages: Package[] = [
   },
 ]
 
-export const total = packages.reduce((n, p) => n + p.items.length, 0)
+/** Said as "140+". It counts itself, and moves up at each ten. */
+export const total = `${Math.floor(packages.reduce((n, p) => n + p.items.length, 0) / 10) * 10}+`
