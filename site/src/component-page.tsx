@@ -7,7 +7,7 @@ import { ComponentCode } from "./component-code"
 import { root, to, toItem } from "./go"
 import { packages, type Item, type Package } from "./packages"
 import { agentPrompt, needs } from "./prompt"
-import { CopyButton, SmallButton } from "./site"
+import { CopyButton, count, SmallButton } from "./site"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
@@ -27,7 +27,7 @@ export function ComponentPage({ pack, item }: { pack: Package; item: Item }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <CopyButton solid text={agentPrompt(pack, item)} counts={{ what: "Copy prompt", component: item.name }} className="h-12 min-w-[8.5rem] rounded-full px-6 text-base">Copy prompt</CopyButton>
-            <SmallButton className="h-12 rounded-full px-6 text-base" onClick={() => setOpen(true)}>Get code</SmallButton>
+            <SmallButton className="h-12 rounded-full px-6 text-base" onClick={() => { setOpen(true); count("Get code", item.name) }}>Get code</SmallButton>
           </div>
         </div>
         <div className="flex min-h-[28rem] flex-col"><item.Demo /></div>
