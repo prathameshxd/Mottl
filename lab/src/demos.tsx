@@ -3,11 +3,16 @@ import * as React from "react"
 import { RollingNumber } from "@/registry/buttons/ui/rolling-number"
 import { BalloonText } from "@/registry/lab/ui/balloon-text"
 import { Basket, type BasketItem } from "@/registry/lab/ui/basket"
-import { MarblePoll, type MarblePollOption } from "@/registry/lab/ui/marble-poll"
-import { QuickChange } from "@/registry/lab/ui/quick-change"
+import { CrystalDial } from "@/registry/lab/ui/crystal-dial"
+import { GlassButton } from "@/registry/lab/ui/glass-button"
+import { GlassSlider } from "@/registry/lab/ui/glass-slider"
+import { GlassSwitch } from "@/registry/lab/ui/glass-switch"
+import { GlassTabs } from "@/registry/lab/ui/glass-tabs"
+import { MercuryButton } from "@/registry/lab/ui/mercury-button"
 import { TakeApart } from "@/registry/lab/ui/take-apart"
-import { armchair, chairSolid, dressChair, fabrics } from "./chair"
 import { lensParts } from "./lens"
+import stairs from "../../cards-carousels/src/photos/blue-stairs.webp"
+import spiral from "../../cards-carousels/src/photos/warm-spiral.webp"
 import * as things from "./things"
 
 const prices: Record<string, number> = { milk: 62, orange: 24, tin: 95, bread: 140, jam: 210, cheese: 320 }
@@ -43,16 +48,6 @@ export function TakeApartDemo() {
   )
 }
 
-export function QuickChangeDemo() {
-  const [value, setValue] = React.useState("boucle")
-  return (
-    <QuickChange label="Armchair" options={fabrics} value={value} onValueChange={setValue} object={armchair} dress={dressChair} solid={chairSolid}>
-      <p className="text-[15px] font-medium">Lump armchair</p>
-      <p className="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">₹42,500</p>
-    </QuickChange>
-  )
-}
-
 const foils = { Pink: ["#ff2d6f"], Silver: ["#ffffff"], Gold: ["#ffb52e"], Party: ["#ff2d6f", "#ffb52e", "#2f6bff", "#12b76a", "#ff6a1f"] }
 export function BalloonTextDemo() {
   const [text, setText] = React.useState("We are open")
@@ -76,13 +71,73 @@ export function BalloonTextDemo() {
   )
 }
 
-const answers: MarblePollOption[] = [
-  { id: "dark", name: "Dark mode", votes: 641, color: "#6a5cff" },
-  { id: "light", name: "Light mode", votes: 287, color: "#ffc531" },
-  { id: "system", name: "Whatever the system says", votes: 214, color: "#19c37d" },
-  { id: "blinds", name: "I close the blinds", votes: 98, color: "#ff5a4d" },
-]
-export function MarblePollDemo() {
-  const [value, setValue] = React.useState<string | null>(null)
-  return <MarblePoll question="How do you work at night?" options={answers} value={value} onValueChange={setValue} />
+const stage = "relative isolate grid min-h-80 place-items-center overflow-hidden rounded-[2rem] p-6 sm:p-10"
+
+export function GlassButtonDemo() {
+  const photo = React.useRef<HTMLImageElement>(null)
+  const [saved, setSaved] = React.useState(false)
+  return (
+    <div className={stage} style={{ minHeight: "27rem" }}>
+      <img ref={photo} src={stairs} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-7">
+        <GlassButton behind={photo} className="h-20 px-12 text-2xl text-white">Book a table</GlassButton>
+        <GlassButton behind={photo} tint="#ffb13d" aria-pressed={saved} onClick={() => setSaved(!saved)} className="h-20 px-10 text-2xl text-[#2a1600]">{saved ? "Saved" : "Save"}</GlassButton>
+      </div>
+    </div>
+  )
+}
+
+export function MercuryButtonDemo() {
+  return (
+    <div className={stage} style={{ background: "#ff3d2e", color: "#fff" }}>
+      <MercuryButton onConfirm={() => {}}>Delete project</MercuryButton>
+    </div>
+  )
+}
+
+export function GlassSwitchDemo() {
+  const [on, setOn] = React.useState({ wifi: true, night: false })
+  return (
+    <div className={stage} style={{ background: "#16161a", color: "#f4f1ea" }}>
+      <div className="grid w-full max-w-72 gap-8">
+        <div className="flex items-center justify-between text-lg font-semibold">Wi-Fi<GlassSwitch label="Wi-Fi" checked={on.wifi} onCheckedChange={(wifi) => setOn({ ...on, wifi })} /></div>
+        <div className="flex items-center justify-between text-lg font-semibold">Night light<GlassSwitch label="Night light" colors={["#34353b", "#4d6bff"]} checked={on.night} onCheckedChange={(night) => setOn({ ...on, night })} /></div>
+      </div>
+    </div>
+  )
+}
+
+export function GlassSliderDemo() {
+  const [value, setValue] = React.useState(62)
+  return (
+    <div className={stage} style={{ background: "#ffc93d", color: "#2a1d00" }}>
+      <div className="w-full max-w-[34rem]">
+        <p className="px-10 text-lg font-semibold">Brightness</p>
+        <GlassSlider label="Brightness" value={value} onValueChange={setValue} format={(v) => `${v} per cent`} />
+      </div>
+    </div>
+  )
+}
+
+const views = [{ id: "day", name: "Day" }, { id: "week", name: "Week" }, { id: "month", name: "Month" }, { id: "year", name: "Year" }] as const
+export function GlassTabsDemo() {
+  const photo = React.useRef<HTMLImageElement>(null)
+  const [value, setValue] = React.useState<(typeof views)[number]["id"]>("week")
+  return (
+    <div className={stage} style={{ minHeight: "22rem" }}>
+      <img ref={photo} src={spiral} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      <div className="rounded-full bg-black/35 text-white">
+        <GlassTabs label="Show" options={views} value={value} onValueChange={setValue} behind={photo} />
+      </div>
+    </div>
+  )
+}
+
+export function CrystalDialDemo() {
+  const [value, setValue] = React.useState(64)
+  return (
+    <div className={stage} style={{ background: "#121114", color: "#f6f1e8" }}>
+      <CrystalDial label="Lamp" value={value} onValueChange={setValue} format={(v) => `${v}%`} />
+    </div>
+  )
 }

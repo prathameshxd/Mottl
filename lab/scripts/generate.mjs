@@ -28,7 +28,7 @@ ${rules(css)}
 )
 
 const hook = (name) => ({ path: `registry/lab/hooks/${name}.ts`, type: "registry:hook" })
-const ui = (name, title, description, { hooks = [], needs = [] } = {}) => ({
+const ui = (name, title, description, { stage = "use-stage", hooks = [], needs = [] } = {}) => ({
   name,
   type: "registry:ui",
   title,
@@ -36,8 +36,9 @@ const ui = (name, title, description, { hooks = [], needs = [] } = {}) => ({
   dependencies: ["three", ...needs],
   devDependencies: ["@types/three"],
   registryDependencies: ["utils", `${NS}/base`],
-  files: [{ path: `registry/lab/ui/${name}.tsx`, type: "registry:ui" }, ...["use-stage", ...hooks].map(hook)],
+  files: [{ path: `registry/lab/ui/${name}.tsx`, type: "registry:ui" }, ...[stage, ...hooks].map(hook)],
 })
+const glass = (name, title, description) => ui(name, title, description, { stage: "use-glass" })
 const physics = { hooks: ["physics"], needs: ["@dimforge/rapier3d-compat"] }
 
 const items = [
@@ -57,11 +58,15 @@ const items = [
     description: "The full neutral palette in light and dark. Optional: replaces your shadcn colours.",
     cssVars: palette,
   },
-  ui("quick-change", "Quick change", "A cloth drops over a product, and when it is whisked away the product wears it."),
+  glass("glass-button", "Glass button", "A thick piece of glass with the words cast inside."),
+  glass("mercury-button", "Mercury button", "Liquid metal that splits into two answers."),
+  glass("crystal-dial", "Crystal dial", "A knob cut from one stone."),
+  glass("glass-tabs", "Glass tabs", "A piece of glass that slides over a row of words."),
+  glass("glass-switch", "Glass switch", "A glass pebble in a groove that floods with colour."),
+  glass("glass-slider", "Glass slider", "A loupe on a printed scale."),
   ui("take-apart", "Take apart", "A product you can turn around and pull into its parts."),
   ui("basket", "Basket", "A wire shopping basket. What you add falls in and piles up.", { hooks: ["physics"], needs: ["@dimforge/rapier3d-compat", "lucide-react"] }),
   ui("balloon-text", "Balloon text", "Any words, blown up in foil.", physics),
-  ui("marble-poll", "Marble poll", "A poll you answer with a marble. The rest pour in after it.", physics),
 ]
 items.push({
   name: "lab",

@@ -1,21 +1,26 @@
 # Mottl Lab
 
-Five React components that need real 3D or physics. This is a trial: the package is not on the site yet.
+React components that need real 3D or physics. This is a trial: the package is not on the site yet.
 
 | Component | What it is for | Needs |
 | --- | --- | --- |
-| Quick change | Picking a fabric, colour or finish | `three` |
+| Glass button | A button on a photo | `three` |
+| Mercury button | Something you can't undo, asked twice | `three` |
+| Crystal dial | Setting a value by turning | `three` |
+| Glass tabs | Switching between views | `three` |
+| Glass switch | On and off | `three` |
+| Glass slider | Picking an exact number | `three` |
 | Take apart | Showing what a product is made of | `three` |
 | Basket | A shopping basket you fill and empty | `three`, `@dimforge/rapier3d-compat` |
 | Balloon text | A headline | `three`, `@dimforge/rapier3d-compat` |
-| Marble poll | A poll with results | `three`, `@dimforge/rapier3d-compat` |
 
 Every other Mottl package has no animation library. Keep it that way: nothing outside this folder may import from here.
 
 - `registry/lab/ui`: the components
+- `registry/lab/hooks/use-glass.ts`: the glass, crystal and liquid metal. One renderer draws every piece on the page, so you can use as many as you like
 - `registry/lab/hooks/use-stage.ts`: renderer, lamps, size and pointer. It starts when the component comes near the screen and stops drawing when nothing moves
 - `registry/lab/hooks/physics.ts`: loads Rapier the first time something needs to fall
-- `src/things.ts`, `src/lens.ts`, `src/chair.ts`: the sample objects, all made in code. Use your own GLB files in the same places
+- `src/things.ts`, `src/lens.ts`: the sample objects, all made in code. Use your own GLB files in the same places
 
 `npm install`, then `npm run dev`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.
 

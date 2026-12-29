@@ -290,10 +290,10 @@
       }
     },
     {
-      "name": "quick-change",
+      "name": "glass-button",
       "type": "registry:ui",
-      "title": "Quick change",
-      "description": "A cloth drops over a product, and when it is whisked away the product wears it.",
+      "title": "Glass button",
+      "description": "A thick piece of glass with the words cast inside.",
       "dependencies": [
         "three"
       ],
@@ -306,11 +306,141 @@
       ],
       "files": [
         {
-          "path": "registry/lab/ui/quick-change.tsx",
+          "path": "registry/lab/ui/glass-button.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/lab/hooks/use-stage.ts",
+          "path": "registry/lab/hooks/use-glass.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "mercury-button",
+      "type": "registry:ui",
+      "title": "Mercury button",
+      "description": "Liquid metal that splits into two answers.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/mercury-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-glass.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "crystal-dial",
+      "type": "registry:ui",
+      "title": "Crystal dial",
+      "description": "A knob cut from one stone.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/crystal-dial.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-glass.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "glass-tabs",
+      "type": "registry:ui",
+      "title": "Glass tabs",
+      "description": "A piece of glass that slides over a row of words.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/glass-tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-glass.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "glass-switch",
+      "type": "registry:ui",
+      "title": "Glass switch",
+      "description": "A glass pebble in a groove that floods with colour.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/glass-switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-glass.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "glass-slider",
+      "type": "registry:ui",
+      "title": "Glass slider",
+      "description": "A loupe on a printed scale.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/glass-slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-glass.ts",
           "type": "registry:hook"
         }
       ]
@@ -405,48 +535,21 @@
       ]
     },
     {
-      "name": "marble-poll",
-      "type": "registry:ui",
-      "title": "Marble poll",
-      "description": "A poll you answer with a marble. The rest pour in after it.",
-      "dependencies": [
-        "three",
-        "@dimforge/rapier3d-compat"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/marble-poll.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-stage.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/lab/hooks/physics.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "lab",
       "type": "registry:block",
       "title": "Mottl Lab",
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
-        "@mottl/quick-change",
+        "@mottl/glass-button",
+        "@mottl/mercury-button",
+        "@mottl/crystal-dial",
+        "@mottl/glass-tabs",
+        "@mottl/glass-switch",
+        "@mottl/glass-slider",
         "@mottl/take-apart",
         "@mottl/basket",
-        "@mottl/balloon-text",
-        "@mottl/marble-poll"
+        "@mottl/balloon-text"
       ]
     }
   ]

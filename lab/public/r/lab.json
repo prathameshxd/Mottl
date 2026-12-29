@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lab",
+  "title": "Mottl Lab",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@mottl/glass-button",
+    "@mottl/mercury-button",
+    "@mottl/crystal-dial",
+    "@mottl/glass-tabs",
+    "@mottl/glass-switch",
+    "@mottl/glass-slider",
+    "@mottl/take-apart",
+    "@mottl/basket",
+    "@mottl/balloon-text"
+  ],
+  "files": [],
+  "type": "registry:block"
+}
