@@ -15,6 +15,7 @@ import { MoodSlider } from "@/registry/inputs/ui/mood-slider"
 import { Select } from "@/registry/inputs/ui/select"
 import { Switch } from "@/registry/inputs/ui/switch"
 import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -28,6 +29,7 @@ export function Doors({ names }: { names?: boolean }) {
       <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
       <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
       <Door id="inputs" names={names} className="lg:col-span-12"><Desk /></Door>
+      <Door id="menus" names={names} className="lg:col-span-12"><Around /></Door>
       <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
     </ul>
   )
@@ -82,6 +84,13 @@ function Desk() {
     </div>
   )
 }
+/** Folders to pull out, and a dock to run a pointer over. */
+const Around = () => (
+  <div className="grid gap-4 lg:grid-cols-12">
+    <div className="hidden min-w-0 lg:col-span-7 lg:flex"><FolderTabsDemo /></div>
+    <div className="flex min-w-0 lg:col-span-5"><DockDemo /></div>
+  </div>
+)
 
 function ButtonPile() {
   const [liked, setLiked] = React.useState(true)
