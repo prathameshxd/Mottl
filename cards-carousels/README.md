@@ -1,11 +1,12 @@
 # Mottl cards and carousels
 
-Twenty React components.
+Thirty-two React components.
 
 - Carousels: Projector, Magazine, Darkroom, Helix, Halftone, Billboard, Spread and Swipe deck
-- Cards: Pop-up, Letter, Record, Instant photo, Fogged glass, Badge, Daylight, Wallet, Tilt card, Bank card, Card and Expand card
+- Cards for real pages: Product, Profile, Pricing, Article, Event, Quote, Stat, Place, Order, Recipe, Folder, Before and after
+- Cards that copy an object: Pop-up, Letter, Record, Instant photo, Fogged glass, Badge, Daylight, Wallet, Tilt card, Bank card, Card and Expand card
 
- React 19, Tailwind 4, no animation library.
+React 19, Tailwind 4, no animation library.
 
 - `registry/cards/ui`: the components
 - `registry/cards/hooks`: the drag and the spring that some of them share, the same files as in the mobile package

@@ -150,6 +150,12 @@ export const css = {
     to: { transform: "none" },
   },
   "@keyframes ui-photo-away": { from: { transform: "none" }, to: { transform: "translateY(240%) rotate(18deg)" } },
+  "@keyframes ui-stamp": {
+    from: { transform: "scale(2.6) rotate(14deg)", opacity: "0" },
+    "55%": { transform: "scale(0.94)", opacity: "1" },
+    to: { transform: "none", opacity: "1" },
+  },
+  "@keyframes ui-word": { from: { transform: "translateY(0.7em) rotate(var(--tilt, 0deg))", opacity: "0" }, to: { transform: "none", opacity: "1" } },
   "@keyframes ui-strip-out": { from: { transform: "translateY(-100%)" }, to: { transform: "none" } },
   "@keyframes ui-strip-drop": {
     from: { transform: "none", opacity: "1" },

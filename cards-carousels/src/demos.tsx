@@ -6,6 +6,18 @@ import { buttonLook } from "@/registry/buttons/ui/button"
 import { LikeButton } from "@/registry/buttons/ui/like-button"
 import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollingNumber } from "@/registry/buttons/ui/rolling-number"
+import { ProductCard } from "@/registry/cards/ui/product-card"
+import { ProfileCard } from "@/registry/cards/ui/profile-card"
+import { ArticleCard } from "@/registry/cards/ui/article-card"
+import { PricingCard } from "@/registry/cards/ui/pricing-card"
+import { QuoteCard } from "@/registry/cards/ui/quote-card"
+import { EventCard } from "@/registry/cards/ui/event-card"
+import { PlaceCard } from "@/registry/cards/ui/place-card"
+import { OrderCard } from "@/registry/cards/ui/order-card"
+import { BeforeAfter } from "@/registry/cards/ui/before-after"
+import { StatCard } from "@/registry/cards/ui/stat-card"
+import { RecipeCard } from "@/registry/cards/ui/recipe-card"
+import { FolderCard } from "@/registry/cards/ui/folder-card"
 import { Badge } from "@/registry/cards/ui/badge"
 import { BankCard, BankChip, BankContactless, BankMark, type BankCardMaterial } from "@/registry/cards/ui/bank-card"
 import { Billboard } from "@/registry/cards/ui/billboard"
@@ -439,4 +451,138 @@ export function DaylightDemo() {
       <Daylight className="max-w-[23rem]" label="Time of day" locale="en-IN" value={value} onValueChange={setValue}>{word}</Daylight>
     </Stage>
   )
+}
+
+/** A small lamp, in any colour. */
+function Lamp({ shade, dark, glow }: { shade: string; dark: string; glow: string }) {
+  return (
+    <svg viewBox="0 0 300 300">
+      <ellipse cx="150" cy="272" rx="92" ry="11" fill="#000" opacity="0.16" />
+      <path d="M96 132H204L250 268H50Z" fill={glow} opacity="0.3" />
+      <path d="M134 128H166L172 244H128Z" fill={shade} /><path d="M154 128H166L172 244H156Z" fill={dark} opacity="0.55" />
+      <path d="M96 262C96 246 118 238 150 238S204 246 204 262C204 270 196 272 150 272S96 270 96 262Z" fill={shade} /><path d="M160 238.500C186 240 204 248 204 262C204 270 196 272 160 272Z" fill={dark} opacity="0.5" />
+      <ellipse cx="150" cy="134" rx="84" ry="13" fill={glow} />
+      <path d="M46 130C46 70 92 28 150 28S254 70 254 130C254 140 210 136 150 136S46 140 46 130Z" fill={shade} />
+      <path d="M176 31C222 42 254 80 254 130C254 138 226 137 186 136C206 100 202 62 176 31Z" fill={dark} opacity="0.5" />
+      <path d="M72 96C80 72 98 56 118 50" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" opacity="0.7" />
+    </svg>
+  )
+}
+const lamps = [
+  { id: "tangerine", name: "Tangerine", colour: "#ffb27a", ink: "#431400", media: <Lamp shade="#f2541b" dark="#a92c05" glow="#fff0c2" /> },
+  { id: "cobalt", name: "Cobalt", colour: "#a9c1ff", ink: "#0a1650", media: <Lamp shade="#2747d9" dark="#101f86" glow="#fff3cf" /> },
+  { id: "moss", name: "Moss", colour: "#c9d9a0", ink: "#1b2c0a", media: <Lamp shade="#4f7a24" dark="#28450b" glow="#fff6c9" /> },
+  { id: "plum", name: "Plum", colour: "#f0b6d6", ink: "#430a2b", media: <Lamp shade="#a31f66" dark="#5f0b38" glow="#fff0d8" /> },
+]
+
+export function ProductCardDemo() {
+  const [value, setValue] = React.useState("tangerine")
+  return <Stage><ProductCard className="max-w-[22rem]" name="Button lamp" text="Warm, small, dims by touch" price="₹3,900" options={lamps} value={value} onValueChange={setValue} onAdd={() => {}} /></Stage>
+}
+
+export function ProfileCardDemo() {
+  const [following, setFollowing] = React.useState(false)
+  return (
+    <Stage>
+      <ProfileCard className="max-w-[22rem]" name="Ira Sen" role="Set designer, Mumbai" portrait={<Photo id="shadow-play" />} face={[0.47, 0.45]} cover={<Photo id="blue-stairs" />} facts={[{ label: "Sets", value: "48" }, { label: "Films", value: "12" }, { label: "Followers", value: "9.4k" }]} following={following} onFollowingChange={setFollowing} />
+    </Stage>
+  )
+}
+
+export function ArticleCardDemo() {
+  return (
+    <Stage>
+      <ArticleCard className="max-w-[22rem]" title="The orange that sat for a portrait" meta="Neel Rao, 6 minutes" href="#cards-article-card" media={<Photo id="dark-oranges" />} opening="For three days it sat by the north window and did nothing. On the fourth the light finally came round the curtain, thin as a knife, and there it was." />
+    </Stage>
+  )
+}
+
+export function PricingCardDemo() {
+  return (
+    <Stage className="overflow-hidden pt-6! sm:pt-8!">
+      <PricingCard className="max-w-[22rem]" name="Studio" text="For teams who ship every week" price={12} features={["Every component", "Shared libraries", "Help from a person"]} action="Start with Studio" onChoose={() => {}} />
+    </Stage>
+  )
+}
+
+export function QuoteCardDemo() {
+  const [value, setValue] = React.useState("asha")
+  return (
+    <QuoteCard
+      className="flex-1"
+      label="People"
+      value={value}
+      onValueChange={setValue}
+      items={[
+        { id: "asha", quote: "I showed it to my team on a Tuesday. By Friday nobody remembered how we worked before.", name: "Asha Rao", role: "Runs a print shop", media: <Photo id="long-coat" /> },
+        { id: "dev", quote: "It does the boring half of my job, and it does it better than I did.", name: "Dev Mehta", role: "Tailor", media: <Photo id="red-wall" /> },
+        { id: "mina", quote: "My mother uses it. She has never once called me for help. That is my whole review.", name: "Mina Das", role: "Photographer", media: <Photo id="green-satin" /> },
+      ]}
+    />
+  )
+}
+
+export function EventCardDemo() {
+  const [going, setGoing] = React.useState(false)
+  return (
+    <Stage>
+      <EventCard className="max-w-[22rem]" title="Records on the roof" day="14" month="February" time="Sunday, 6 pm until late" place="Terrace, 5 Hill Road" guests={[<Photo key="a" id="long-coat" />, <Photo key="b" id="yellow-knit" />, <Photo key="c" id="green-satin" />]} you={<Photo id="red-wall" />} count={38} going={going} onGoingChange={setGoing} />
+    </Stage>
+  )
+}
+
+export function PlaceCardDemo() {
+  const [saved, setSaved] = React.useState(false)
+  const seen: PhotoId[] = ["red-fortress", "noon-stairs", "blue-stairs", "one-swimmer"]
+  return (
+    <Stage>
+      <PlaceCard className="max-w-[20rem]" name="The red house" text="Two rooms over the sea" price="₹8,400 a night" href="#cards-place-card" photos={seen.map((id) => ({ id, alt: photo(id).title, media: <Photo id={id} /> }))} saved={saved} onSavedChange={setSaved} />
+    </Stage>
+  )
+}
+
+const stops = [
+  { id: "packed", name: "Packed", text: "Waiting for the van" },
+  { id: "road", name: "On the road", text: "With you by 4:20" },
+  { id: "near", name: "Two streets away", text: "Put the kettle on" },
+  { id: "home", name: "It’s here", text: "Left by the blue door" },
+]
+export function OrderCardDemo() {
+  const [at, setAt] = React.useState(1)
+  return (
+    <Stage className="gap-5">
+      <OrderCard className="max-w-[22rem]" title="Button lamp, order 2048" steps={stops} value={stops[at].id} />
+      <SmallButton className="rounded-full" onClick={() => setAt((at + 1) % stops.length)}>{at === stops.length - 1 ? "Send it again" : "Next stop"}</SmallButton>
+    </Stage>
+  )
+}
+
+export function BeforeAfterDemo() {
+  return (
+    <BeforeAfter
+      className="aspect-[4/5] rounded-[2rem] sm:aspect-[2/1]"
+      label="Compare the photo before and after the edit"
+      before={<img src={photo("warm-spiral").src} alt="" draggable={false} className="brightness-[1.15] contrast-[0.72] saturate-[0.15]" />}
+      after={<img src={photo("warm-spiral").src} alt="" draggable={false} className="contrast-[1.08] saturate-[1.25]" />}
+    />
+  )
+}
+
+const visits = [3100, 3420, 3180, 3900, 4480, 4210, 4120, 4950, 5660, 5380, 6240, 7020, 6710, 8240].map((value, i) => ({ label: `${i + 1} March`, value }))
+export function StatCardDemo() {
+  return <Stage><StatCard className="max-w-[22rem]" title="Visitors" points={visits} /></Stage>
+}
+
+export function RecipeCardDemo() {
+  return (
+    <Stage>
+      <RecipeCard className="max-w-[22rem]" title="Tomatoes on toast" time="10 minutes" media={<Photo id="tomatoes-uncut" />} serves={2} ingredients={[{ id: "t", name: "Ripe tomatoes", amount: 300, unit: "g" }, { id: "b", name: "Sourdough", amount: 2, unit: "slices" }, { id: "g", name: "Garlic", amount: 1, unit: "clove" }, { id: "o", name: "Olive oil", amount: 1.5, unit: "tbsp" }, { id: "s", name: "Flaky salt" }]} />
+    </Stage>
+  )
+}
+
+export function FolderCardDemo() {
+  const [open, setOpen] = React.useState(false)
+  const inside: PhotoId[] = ["blue-stairs", "flamingo", "wide-stripes"]
+  return <Stage><FolderCard className="max-w-[20rem]" name="Summer shoot" text="3 pictures, 2 of them good" papers={inside.map((id) => ({ id, title: photo(id).title, media: <Photo id={id} /> }))} open={open} onOpenChange={setOpen} /></Stage>
 }

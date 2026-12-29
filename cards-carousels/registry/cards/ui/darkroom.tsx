@@ -123,8 +123,10 @@ export function Darkroom({ label, items, value, onValueChange, className }: Dark
       let(vx) {
         grip = null
         speed = -vx
+        // Worked out first: with reduced motion, waking puts the line straight back in place.
+        const next = Math.round((place - vx * 0.2) / gap)
         wake()
-        return Math.round((place - vx * 0.2) / gap)
+        return next
       },
     }
     const measure = () => {
