@@ -1,0 +1,311 @@
+"use client"
+
+import * as React from "react"
+import * as THREE from "three"
+
+export interface StagePoint {
+  /** Where the pointer is on the canvas, from -1 to 1, up being positive. */
+  x: number
+  y: number
+  /** How far it has moved since it went down, in pixels. */
+  dx: number
+  dy: number
+}
+
+export interface StageDrag {
+  /** Return true to hold the page still, for when a finger has picked something up. */
+  start?: (p: StagePoint) => boolean | void
+  move?: (p: StagePoint) => void
+  end?: (p: StagePoint, tap: boolean) => void
+  /** A mouse passing over, with nothing pressed. Null when it leaves. */
+  hover?: (p: StagePoint | null) => void
+}
+
+export interface Stage {
+  scene: THREE.Scene
+  camera: THREE.PerspectiveCamera
+  renderer: THREE.WebGLRenderer
+  /** The main light, which throws the shadow. */
+  sun: THREE.DirectionalLight
+  host: HTMLElement
+  width: number
+  height: number
+  /** The person has asked for less motion: go straight to the end. */
+  reduced: boolean
+  /** Starts drawing again after everything came to rest. */
+  wake: () => void
+  /** How far back the camera has to be to see something this big. */
+  fit: (width: number, height: number) => number
+  /** A ray from the camera through a point on the canvas. */
+  ray: (p: { x: number; y: number }) => THREE.Raycaster
+  /** Where a place in the scene is on the canvas, in pixels. */
+  pixel: (v: THREE.Vector3) => { x: number; y: number }
+  drag: (handlers: StageDrag) => void
+}
+
+export interface Act {
+  /** Draws one frame. Return true while something still moves. */
+  frame: (dt: number, time: number) => boolean | void
+  resize?: () => void
+  dispose?: () => void
+}
+
+/** A photo studio: big soft lamps in a grey room, which is what glass, metal and foil reflect. */
+function studio() {
+  const room = new THREE.Scene()
+  const lamp = (power: number, w: number, h: number, x: number, y: number, z: number, tint = 0xffffff) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(power), side: THREE.DoubleSide }))
+    m.position.set(x, y, z)
+    m.lookAt(0, 0, 0)
+    room.add(m)
+  }
+  room.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: 0x8b8b90, side: THREE.BackSide })))
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(26, 32), new THREE.MeshBasicMaterial({ color: 0x55555a }))
+  ground.rotation.x = -Math.PI / 2
+  ground.position.y = -9
+  room.add(ground)
+  lamp(9, 13, 9, 0, 17, 3)
+  lamp(6, 5, 15, -16, 5, 8)
+  lamp(4, 3, 14, 17, 4, 5)
+  lamp(3, 16, 2.5, 0, 6, 19)
+  lamp(3.5, 9, 6, 6, 8, -17)
+  // Dark flags between the lamps, so metal gets black edges and not a grey fog.
+  lamp(0.02, 4, 15, -10, 4, 14, 0x111111)
+  lamp(0.02, 5, 15, 13, 3, 13, 0x111111)
+  return room
+}
+
+/**
+ * Sets up Three.js in a div: renderer, camera, lamps, size, and a loop that
+ * stops when nothing moves or the stage is off the screen.
+ */
+export function useStage(build: (stage: Stage) => Act | Promise<Act>, { background, fov = 26 }: { background: string; fov?: number }) {
+  const host = React.useRef<HTMLDivElement>(null)
+  const stage = React.useRef<Stage | null>(null)
+  const colour = React.useRef(background)
+  const latest = React.useRef(build)
+  const [state, setState] = React.useState<"loading" | "ready" | "failed">("loading")
+
+  React.useEffect(() => {
+    colour.current = background
+    stage.current?.wake()
+  }, [background])
+
+  React.useEffect(() => {
+    const box = host.current!
+    const off = new AbortController()
+    let act: Act | undefined
+    let raf = 0
+    let last = 0
+    let seen = false
+    let started = false
+    let renderer: THREE.WebGLRenderer | undefined
+    const scene = new THREE.Scene()
+    const clear = new THREE.Color(colour.current)
+    const wanted = new THREE.Color()
+
+    const tick = (now: number) => {
+      raf = 0
+      const s = stage.current
+      if (!s || !act || !renderer) return
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
+      last = now
+      wanted.set(colour.current)
+      const turning = Math.abs(wanted.r - clear.r) + Math.abs(wanted.g - clear.g) + Math.abs(wanted.b - clear.b) > 0.004
+      const changed = !clear.equals(wanted)
+      clear.lerp(wanted, turning && !s.reduced ? 1 - Math.exp(-dt * 5) : 1)
+      renderer.setClearColor(clear)
+      // What is around the canvas changes with it, so there is no seam.
+      if (changed && box.parentElement) box.parentElement.style.background = `#${clear.getHexString()}`
+      const moving = act.frame(dt, now / 1000)
+      renderer.render(scene, s.camera)
+      if (moving || turning) s.wake()
+      else last = 0
+    }
+
+    const start = async () => {
+      started = true
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" })
+      } catch {
+        setState("failed")
+        return
+      }
+      const r = renderer
+      r.toneMapping = THREE.NeutralToneMapping
+      r.shadowMap.enabled = true
+      r.shadowMap.type = THREE.PCFShadowMap
+      r.domElement.setAttribute("aria-hidden", "true")
+      r.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block"
+      box.prepend(r.domElement)
+      r.domElement.addEventListener("webglcontextlost", () => !off.signal.aborted && setState("failed"), { signal: off.signal })
+
+      const maker = new THREE.PMREMGenerator(r)
+      const room = studio()
+      const env = maker.fromScene(room, 0.015)
+      scene.environment = env.texture
+      maker.dispose()
+      empty(room)
+
+      const sun = new THREE.DirectionalLight(0xffffff, 1.6)
+      sun.position.set(-4, 9, 5)
+      sun.castShadow = true
+      sun.shadow.mapSize.set(2048, 2048)
+      sun.shadow.radius = 9
+      sun.shadow.bias = -0.0004
+      sun.shadow.normalBias = 0.03
+      scene.add(sun, sun.target)
+
+      const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100)
+      const caster = new THREE.Raycaster()
+      const spot = new THREE.Vector3()
+      const s: Stage = {
+        scene, camera, renderer: r, sun, host: box, width: 1, height: 1,
+        reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
+        wake: () => {
+          if (!raf && seen && act) raf = requestAnimationFrame(tick)
+        },
+        fit: (w, h) => Math.max(h, w / camera.aspect) / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)),
+        ray: (p) => {
+          caster.setFromCamera(new THREE.Vector2(p.x, p.y), camera)
+          return caster
+        },
+        pixel: (v) => {
+          spot.copy(v).project(camera)
+          return { x: ((spot.x + 1) / 2) * s.width, y: ((1 - spot.y) / 2) * s.height }
+        },
+        drag: (h) => {
+          const el = r.domElement
+          const signal = off.signal
+          let id = -1
+          let held = false
+          let far = false
+          let from = { x: 0, y: 0 }
+          const at = (e: PointerEvent): StagePoint => {
+            const b = el.getBoundingClientRect()
+            return { x: ((e.clientX - b.left) / b.width) * 2 - 1, y: 1 - ((e.clientY - b.top) / b.height) * 2, dx: id < 0 ? 0 : e.clientX - from.x, dy: id < 0 ? 0 : e.clientY - from.y }
+          }
+          el.style.touchAction = "pan-y"
+          el.addEventListener("pointerdown", (e) => {
+            if (id >= 0 || e.button) return
+            id = e.pointerId
+            far = false
+            from = { x: e.clientX, y: e.clientY }
+            held = h.start?.(at(e)) === true
+            el.setPointerCapture(id)
+            s.wake()
+          }, { signal })
+          // A finger only stops the page from scrolling when it has something in its grip.
+          el.addEventListener("touchstart", (e) => held && e.cancelable && e.preventDefault(), { signal, passive: false })
+          el.addEventListener("pointermove", (e) => {
+            if (id < 0) {
+              if (e.pointerType === "mouse") h.hover?.(at(e))
+            } else if (e.pointerId === id) {
+              const p = at(e)
+              if (Math.hypot(p.dx, p.dy) > 7) far = true
+              if (far) h.move?.(p)
+            }
+            s.wake()
+          }, { signal })
+          const up = (e: PointerEvent) => {
+            if (e.pointerId !== id) return
+            const p = at(e)
+            id = -1
+            held = false
+            h.end?.(p, !far && e.type === "pointerup")
+            s.wake()
+          }
+          el.addEventListener("pointerup", up, { signal })
+          el.addEventListener("pointercancel", up, { signal })
+          el.addEventListener("pointerleave", () => {
+            h.hover?.(null)
+            s.wake()
+          }, { signal })
+        },
+      }
+      const measure = () => {
+        s.width = Math.max(1, box.clientWidth)
+        s.height = Math.max(1, box.clientHeight)
+        r.setPixelRatio(Math.min(2, devicePixelRatio))
+        r.setSize(s.width, s.height, false)
+        camera.aspect = s.width / s.height
+        camera.updateProjectionMatrix()
+      }
+      measure()
+      try {
+        const made = await latest.current(s)
+        if (off.signal.aborted) return made.dispose?.()
+        act = made
+      } catch (error) {
+        console.error(error)
+        if (!off.signal.aborted) setState("failed")
+        return
+      }
+      stage.current = s
+      act.resize?.()
+      const sizes = new ResizeObserver(() => {
+        measure()
+        act?.resize?.()
+        // Drawn at once, or the canvas flashes empty while the window is pulled.
+        if (seen) {
+          cancelAnimationFrame(raf)
+          tick(performance.now())
+        }
+      })
+      sizes.observe(box)
+      off.signal.addEventListener("abort", () => sizes.disconnect())
+      setState("ready")
+      s.wake()
+    }
+
+    // Browsers allow only a few 3D canvases, so each one waits until it is nearly in view.
+    const near = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !started) void start()
+    }, { rootMargin: "300px" })
+    const inView = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting
+      last = 0
+      if (seen) stage.current?.wake()
+    })
+    near.observe(box)
+    inView.observe(box)
+
+    return () => {
+      off.abort()
+      near.disconnect()
+      inView.disconnect()
+      cancelAnimationFrame(raf)
+      act?.dispose?.()
+      act = undefined
+      stage.current = null
+      scene.environment?.dispose()
+      empty(scene)
+      renderer?.dispose()
+      renderer?.forceContextLoss()
+      renderer?.domElement.remove()
+    }
+  }, [fov])
+
+  return { host, stage, state }
+}
+
+/** Gives back the memory of everything inside. */
+export function empty(root: THREE.Object3D) {
+  root.traverse((o) => {
+    const m = o as THREE.Mesh
+    m.geometry?.dispose()
+    for (const one of [m.material ?? []].flat() as THREE.Material[]) {
+      for (const v of Object.values(one)) if (v instanceof THREE.Texture) v.dispose()
+      one.dispose()
+    }
+  })
+}
+
+/** A floor you can't see, only the shadow on it. */
+export function shadowFloor(y = 0, opacity = 0.25) {
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity }))
+  floor.rotation.x = -Math.PI / 2
+  floor.position.y = y
+  floor.receiveShadow = true
+  return floor
+}

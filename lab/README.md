@@ -1,0 +1,25 @@
+# Mottl Lab
+
+Five React components that need real 3D or physics. This is a trial: the package is not on the site yet.
+
+| Component | What it is for | Needs |
+| --- | --- | --- |
+| Quick change | Picking a fabric, colour or finish | `three` |
+| Take apart | Showing what a product is made of | `three` |
+| Basket | A shopping basket you fill and empty | `three`, `@dimforge/rapier3d-compat` |
+| Balloon text | A headline | `three`, `@dimforge/rapier3d-compat` |
+| Marble poll | A poll with results | `three`, `@dimforge/rapier3d-compat` |
+
+Every other Mottl package has no animation library. Keep it that way: nothing outside this folder may import from here.
+
+- `registry/lab/ui`: the components
+- `registry/lab/hooks/use-stage.ts`: renderer, lamps, size and pointer. It starts when the component comes near the screen and stops drawing when nothing moves
+- `registry/lab/hooks/physics.ts`: loads Rapier the first time something needs to fall
+- `src/things.ts`, `src/lens.ts`, `src/chair.ts`: the sample objects, all made in code. Use your own GLB files in the same places
+
+`npm install`, then `npm run dev`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.
+
+## Before it goes on the site
+
+- Load this package only on its own pages, with `import()`. Three.js and Rapier are much bigger than everything else together
+- Rapier is WebAssembly, so the content policy in `site/vite.config.ts` needs `'wasm-unsafe-eval'` in `script-src`. That allows WebAssembly and still blocks `eval`
