@@ -8,7 +8,7 @@ import { to, toItem } from "./go"
 import { packages, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { Request } from "./request"
-import { CopyButton, SmallButton } from "./site"
+import { CopyButton, count, SmallButton } from "./site"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
@@ -78,7 +78,7 @@ export function PackagePage({ pack }: { pack: Package }) {
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <CopyButton solid text={agentPrompt(pack, s)} counts={{ what: "Copy prompt", component: s.name }} aria-label={`Copy a prompt for ${s.name}`} className="rounded-full">Copy prompt</CopyButton>
-                  <SmallButton aria-label={`Get the ${s.name} code`} className="shrink-0 rounded-full" onClick={() => { setCode(s); setOpen(true) }}>Get code</SmallButton>
+                  <SmallButton aria-label={`Get the ${s.name} code`} className="shrink-0 rounded-full" onClick={() => { setCode(s); setOpen(true); count("Get code", s.name) }}>Get code</SmallButton>
                 </div>
               </div>
             </section>
