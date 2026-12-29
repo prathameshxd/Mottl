@@ -163,6 +163,55 @@
         "transform": "translateY(100%)"
       }
     },
+    "@keyframes ui-photo-out": {
+      "0%, 16%": {
+        "transform": "translateY(-104%)"
+      },
+      "50%": {
+        "transform": "translateY(-52%)"
+      },
+      "58%": {
+        "transform": "translateY(-52%)"
+      },
+      "92%": {
+        "transform": "translateY(1.5%)"
+      },
+      "to": {
+        "transform": "none"
+      }
+    },
+    "@keyframes ui-photo-away": {
+      "from": {
+        "transform": "none"
+      },
+      "to": {
+        "transform": "translateY(240%) rotate(18deg)"
+      }
+    },
+    "@keyframes ui-stamp": {
+      "from": {
+        "transform": "scale(2.6) rotate(14deg)",
+        "opacity": "0"
+      },
+      "55%": {
+        "transform": "scale(0.94)",
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
+    "@keyframes ui-word": {
+      "from": {
+        "transform": "translateY(0.7em) rotate(var(--tilt, 0deg))",
+        "opacity": "0"
+      },
+      "to": {
+        "transform": "none",
+        "opacity": "1"
+      }
+    },
     "@keyframes ui-strip-out": {
       "from": {
         "transform": "translateY(-100%)"
