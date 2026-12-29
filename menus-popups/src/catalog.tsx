@@ -5,7 +5,6 @@ import dropdownSrc from "@/registry/menus/ui/dropdown.tsx?raw"
 import sitemenuSrc from "@/registry/menus/ui/site-menu.tsx?raw"
 import ringmenuSrc from "@/registry/menus/ui/ring-menu.tsx?raw"
 import foldertabsSrc from "@/registry/menus/ui/folder-tabs.tsx?raw"
-import peekmenuSrc from "@/registry/menus/ui/peek-menu.tsx?raw"
 import hangtagSrc from "@/registry/menus/ui/hang-tag.tsx?raw"
 import dockSrc from "@/registry/menus/ui/dock.tsx?raw"
 import dialogSrc from "@/registry/menus/ui/dialog.tsx?raw"
@@ -32,7 +31,6 @@ export const items: CatalogItem[] = [
   { id: "site-menu", name: "Site menu", text: "One panel travels between the links and changes its shape to fit each one.", src: installed(sitemenuSrc), span: "lg:col-span-12", Demo: Demo.SiteMenuDemo },
   { id: "ring-menu", name: "Ring menu", text: "A right click menu in a circle. Press, flick towards a choice, let go.", src: installed(ringmenuSrc), span: "lg:col-span-5", Demo: Demo.RingMenuDemo },
   { id: "folder-tabs", name: "Folder tabs", text: "Real folders. The one you pick is pulled out of the pile and dropped on top.", src: installed(foldertabsSrc), span: "lg:col-span-7", Demo: Demo.FolderTabsDemo },
-  { id: "peek-menu", name: "Peek menu", text: "The page steps back, then turns into whichever page you point at.", src: installed(peekmenuSrc), span: "lg:col-span-12", Demo: Demo.PeekMenuDemo },
   { id: "hang-tag", name: "Hang tag", text: "A tooltip on a string. It drops, swings, and gets knocked about by your pointer.", src: installed(hangtagSrc), span: "lg:col-span-5", Demo: Demo.HangTagDemo },
   { id: "dock", name: "Dock", text: "The shelf is soft. It swells under your pointer and carries the icons up with it.", src: installed(dockSrc), span: "lg:col-span-7", Demo: Demo.DockDemo },
   { id: "dialog", name: "Dialog", text: "The button becomes the dialog, then folds back into the button when you’re done.", src: installed(dialogSrc), span: "lg:col-span-4", Demo: Demo.DialogDemo },

@@ -385,23 +385,6 @@
       ]
     },
     {
-      "name": "peek-menu",
-      "type": "registry:ui",
-      "title": "Peek menu",
-      "description": "A whole-page menu that previews each page.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/menus/ui/peek-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "hang-tag",
       "type": "registry:ui",
       "title": "Hang tag",
@@ -504,7 +487,6 @@
         "@mottl/site-menu",
         "@mottl/ring-menu",
         "@mottl/folder-tabs",
-        "@mottl/peek-menu",
         "@mottl/hang-tag",
         "@mottl/dock",
         "@mottl/dialog",
