@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")!).render(
       {only ? null : (
         <header className="pb-10 pt-12 sm:pb-14 sm:pt-20">
           <h1 className="font-[Funnel_Display] text-5xl font-semibold tracking-[-0.02em] sm:text-7xl">Mottl Lab</h1>
-          <p className="mt-4 max-w-[36rem] text-lg text-muted-foreground">Buttons, switches and dials made of real glass, metal and crystal. Press them, pull them, turn them.</p>
+          <p className="mt-4 max-w-[36rem] text-lg text-muted-foreground">Buttons, sliders and fields made of fur, magnetic liquid, glass and a black hole. Press them, pull them, stroke them.</p>
         </header>
       )}
       <div className="grid gap-x-5 gap-y-16 sm:gap-y-24 lg:grid-cols-2">

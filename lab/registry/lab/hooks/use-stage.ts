@@ -75,11 +75,40 @@ function studio() {
   return room
 }
 
+interface Desk {
+  renderer: THREE.WebGLRenderer
+  env: THREE.Texture
+}
+let desk: Desk | null | undefined
+
+/** Browsers allow only a few 3D canvases on a page, so every stage takes turns with one renderer. */
+function getDesk() {
+  if (desk !== undefined) return desk
+  try {
+    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" })
+    r.setPixelRatio(1)
+    r.toneMapping = THREE.NeutralToneMapping
+    r.shadowMap.enabled = true
+    r.shadowMap.type = THREE.PCFShadowMap
+    r.setScissorTest(true)
+    const maker = new THREE.PMREMGenerator(r)
+    const room = studio()
+    const env = maker.fromScene(room, 0.015).texture
+    maker.dispose()
+    empty(room)
+    r.domElement.addEventListener("webglcontextlost", () => (desk = undefined))
+    desk = { renderer: r, env }
+  } catch {
+    desk = null
+  }
+  return desk
+}
+
 /**
  * Sets up Three.js in a div: renderer, camera, lamps, size, and a loop that
  * stops when nothing moves or the stage is off the screen.
  */
-export function useStage(build: (stage: Stage) => Act | Promise<Act>, { background, fov = 26 }: { background: string; fov?: number }) {
+export function useStage(build: (stage: Stage) => Act | Promise<Act>, { background, fov = 26 }: { /** Null leaves the page visible behind it. */ background: string | null; fov?: number }) {
   const host = React.useRef<HTMLDivElement>(null)
   const stage = React.useRef<Stage | null>(null)
   const colour = React.useRef(background)
@@ -99,53 +128,62 @@ export function useStage(build: (stage: Stage) => Act | Promise<Act>, { backgrou
     let last = 0
     let seen = false
     let started = false
+    // Falls when frames come too slowly, so an older phone gets softer pixels and not a stutter.
+    let sharp = 2
+    let slow = 0
+    let measure = () => {}
     let renderer: THREE.WebGLRenderer | undefined
+    let paper: HTMLCanvasElement | undefined
+    let ink: CanvasRenderingContext2D | null = null
     const scene = new THREE.Scene()
-    const clear = new THREE.Color(colour.current)
+    const clear = new THREE.Color(colour.current ?? "#000")
     const wanted = new THREE.Color()
 
     const tick = (now: number) => {
       raf = 0
       const s = stage.current
       if (!s || !act || !renderer) return
+      if (last) slow = Math.max(0, slow + (now - last > 27 ? 1 : -0.5))
+      if (slow > 40 && sharp > 1) {
+        sharp = Math.max(1, sharp - 0.4)
+        slow = 0
+        measure()
+        act.resize?.()
+      }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60
       last = now
-      wanted.set(colour.current)
+      wanted.set(colour.current ?? "#000")
       const turning = Math.abs(wanted.r - clear.r) + Math.abs(wanted.g - clear.g) + Math.abs(wanted.b - clear.b) > 0.004
       const changed = !clear.equals(wanted)
       clear.lerp(wanted, turning && !s.reduced ? 1 - Math.exp(-dt * 5) : 1)
-      renderer.setClearColor(clear)
       // What is around the canvas changes with it, so there is no seam.
-      if (changed && box.parentElement) box.parentElement.style.background = `#${clear.getHexString()}`
+      if (changed && colour.current && box.parentElement) box.parentElement.style.background = `#${clear.getHexString()}`
       const moving = act.frame(dt, now / 1000)
+      const [W, H] = [paper!.width, paper!.height]
+      const all = renderer.domElement
+      if (all.width < W || all.height < H) renderer.setSize(Math.max(all.width, W), Math.max(all.height, H), false)
+      renderer.setViewport(0, 0, W, H)
+      renderer.setScissor(0, 0, W, H)
+      renderer.setClearColor(clear, colour.current ? 1 : 0)
       renderer.render(scene, s.camera)
+      ink!.globalCompositeOperation = "copy"
+      ink!.drawImage(all, 0, all.height - H, W, H, 0, 0, W, H)
       if (moving || turning) s.wake()
       else last = 0
     }
 
     const start = async () => {
       started = true
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" })
-      } catch {
-        setState("failed")
-        return
-      }
-      const r = renderer
-      r.toneMapping = THREE.NeutralToneMapping
-      r.shadowMap.enabled = true
-      r.shadowMap.type = THREE.PCFShadowMap
-      r.domElement.setAttribute("aria-hidden", "true")
-      r.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block"
-      box.prepend(r.domElement)
+      const g = getDesk()
+      if (!g) return setState("failed")
+      const r = (renderer = g.renderer)
+      const el = (paper = document.createElement("canvas"))
+      ink = el.getContext("2d")
+      el.setAttribute("aria-hidden", "true")
+      el.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block"
+      box.prepend(el)
       r.domElement.addEventListener("webglcontextlost", () => !off.signal.aborted && setState("failed"), { signal: off.signal })
-
-      const maker = new THREE.PMREMGenerator(r)
-      const room = studio()
-      const env = maker.fromScene(room, 0.015)
-      scene.environment = env.texture
-      maker.dispose()
-      empty(room)
+      scene.environment = g.env
 
       const sun = new THREE.DirectionalLight(0xffffff, 1.6)
       sun.position.set(-4, 9, 5)
@@ -175,7 +213,6 @@ export function useStage(build: (stage: Stage) => Act | Promise<Act>, { backgrou
           return { x: ((spot.x + 1) / 2) * s.width, y: ((1 - spot.y) / 2) * s.height }
         },
         drag: (h) => {
-          const el = r.domElement
           const signal = off.signal
           let id = -1
           let held = false
@@ -223,11 +260,12 @@ export function useStage(build: (stage: Stage) => Act | Promise<Act>, { backgrou
           }, { signal })
         },
       }
-      const measure = () => {
+      measure = () => {
         s.width = Math.max(1, box.clientWidth)
         s.height = Math.max(1, box.clientHeight)
-        r.setPixelRatio(Math.min(2, devicePixelRatio))
-        r.setSize(s.width, s.height, false)
+        const k = Math.min(sharp, devicePixelRatio)
+        el.width = Math.round(s.width * k)
+        el.height = Math.round(s.height * k)
         camera.aspect = s.width / s.height
         camera.updateProjectionMatrix()
       }
@@ -258,7 +296,7 @@ export function useStage(build: (stage: Stage) => Act | Promise<Act>, { backgrou
       s.wake()
     }
 
-    // Browsers allow only a few 3D canvases, so each one waits until it is nearly in view.
+    // Each one waits until it is nearly in view, so a long page opens fast.
     const near = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !started) void start()
     }, { rootMargin: "300px" })
@@ -278,11 +316,9 @@ export function useStage(build: (stage: Stage) => Act | Promise<Act>, { backgrou
       act?.dispose?.()
       act = undefined
       stage.current = null
-      scene.environment?.dispose()
+      scene.environment = null
       empty(scene)
-      renderer?.dispose()
-      renderer?.forceContextLoss()
-      renderer?.domElement.remove()
+      paper?.remove()
     }
   }, [fov])
 

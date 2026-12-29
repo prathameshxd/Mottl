@@ -98,23 +98,6 @@ const all = [
     await page.mouse.click(b.x + b.width / 2 - 60, b.y + b.height / 2 - 60)
     await page.waitForTimeout(500)
   }],
-  ["glass-button", "click and keyboard", pc, async (page) => {
-    await page.getByRole("button", { name: "Save" }).click()
-    await page.getByRole("button", { name: "Saved" }).press("Enter")
-    assert.equal(await page.getByRole("button", { name: "Save", exact: true }).getAttribute("aria-pressed"), "false")
-  }],
-  ["mercury-button", "asks first, Escape goes back, focus follows", pc, async (page) => {
-    const ask = page.getByRole("button", { name: "Delete project" })
-    const focused = () => page.evaluate(() => document.activeElement.textContent)
-    await ask.press("Enter")
-    assert.equal(await focused(), "Keep")
-    await page.keyboard.press("Escape")
-    assert.equal(await focused(), "Delete project")
-    await ask.click()
-    await page.getByRole("button", { name: "Delete", exact: true }).click()
-    assert.equal(await page.getByRole("status").innerText(), "Deleted")
-    await until(page, () => ask.isVisible(), "never comes back")
-  }],
   ["glass-switch", "click, drag and space each change it once", pc, async (page) => {
     const s = page.getByRole("switch", { name: "Night light" })
     const b = await page.locator("[data-slot=glass-switch]").nth(1).boundingBox()
@@ -158,24 +141,89 @@ const all = [
     await tab("Day").press("ArrowRight")
     assert.equal(await tab("Week").isChecked(), true)
   }],
-  ["crystal-dial", "turning by hand and by keyboard", pc, async (page) => {
-    const s = page.getByRole("slider")
-    const now = async () => Number(await s.getAttribute("aria-valuenow"))
-    const b = await s.boundingBox()
-    const at = (a) => [b.x + b.width / 2 + Math.cos(a) * 60, b.y + b.height / 2 + Math.sin(a) * 60]
-    await page.mouse.move(...at(-1.5))
+  ["black-hole", "drag in, bring back, and by keyboard", pc, async (page) => {
+    const file = (name) => page.getByRole("button", { name: `Delete ${name}` })
+    const drag = async (name, x, y) => {
+      const c = await file(name).boundingBox()
+      const b = await page.locator("[data-slot=black-hole]").boundingBox()
+      await page.mouse.move(c.x + 60, c.y + 30)
+      await page.mouse.down()
+      await page.mouse.move(b.x + b.width * x, b.y + b.height * y, { steps: 5 })
+      await page.waitForTimeout(400)
+      await page.mouse.up()
+    }
+    await drag("old-logo.svg", 0.3, 0.8)
+    await page.waitForTimeout(600)
+    assert.equal(await file("old-logo.svg").count(), 1)
+    await drag("old-logo.svg", 0.62, 0.5)
+    await until(page, async () => (await file("old-logo.svg").count()) === 0, "never swallowed", 250)
+    await page.getByRole("button", { name: "Bring it back" }).click()
+    assert.equal(await file("old-logo.svg").count(), 1)
+    await file("Untitled 9.doc").press("Enter")
+    await until(page, async () => (await file("Untitled 9.doc").count()) === 0, "keyboard does nothing", 250)
+  }],
+  ["fur-button", "stroke, click and keyboard", pc, async (page) => {
+    const b = page.locator("[data-slot=fur-button]")
+    const r = await b.boundingBox()
+    await page.mouse.move(r.x + 10, r.y + 40)
+    await page.mouse.move(r.x + r.width - 10, r.y + 40, { steps: 8 })
+    assert.equal(await b.getAttribute("aria-pressed"), "false")
+    await b.click()
+    assert.equal(await b.getAttribute("aria-pressed"), "true")
+    await b.press("Enter")
+    assert.equal(await b.innerText(), "Follow")
+  }],
+  ["plug", "pull in, stays in, pull out, and by keyboard", pc, async (page) => {
+    const s = page.getByRole("switch")
+    const b = await page.locator("[data-slot=plug]").boundingBox()
+    const at = (x, y) => [b.x + b.width * x, b.y + b.height * y]
+    await page.mouse.move(...at(0.31, 0.6))
     await page.mouse.down()
-    for (let i = 1; i <= 8; i++) await page.mouse.move(...at(-1.5 - i * 0.1))
+    await page.mouse.move(...at(0.45, 0.45), { steps: 5 })
+    await page.mouse.move(...at(0.56, 0.36), { steps: 5 })
+    await until(page, () => s.isChecked(), "never connects")
     await page.mouse.up()
-    // 0.8 of a radian is 17 of the 100 steps.
-    assert.ok(Math.abs((await now()) - 47) <= 1, `landed on ${await now()}`)
-    await s.press("End")
-    assert.equal(await now(), 100)
+    await page.waitForTimeout(1500)
+    assert.equal(await s.isChecked(), true)
+    await page.mouse.move(...at(0.44, 0.42))
+    await page.mouse.down()
+    await page.mouse.move(...at(0.2, 0.6), { steps: 8 })
+    await page.mouse.up()
+    assert.equal(await s.isChecked(), false)
+    await s.press("Space")
+    assert.equal(await s.isChecked(), true)
+  }],
+  ["combination-lock", "turn, type and arrows", pc, async (page) => {
+    const ring = (i) => page.getByRole("spinbutton").nth(i)
+    const now = (i) => ring(i).getAttribute("aria-valuenow")
+    const b = await ring(2).boundingBox()
+    // Upwards goes on, downwards goes back.
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 - 50, { steps: 6 })
+    await page.waitForTimeout(100)
+    await page.mouse.up()
+    assert.notEqual(await now(2), "1")
+    await ring(0).focus()
+    await page.keyboard.type("2025")
+    assert.equal(await page.getByRole("status").innerText(), "Which year is it?")
+    await page.keyboard.press("ArrowUp")
+    assert.equal(await page.getByRole("status").innerText(), "You're in")
+  }],
+  ["ferro-slider", "drag and arrow keys", pc, async (page) => {
+    const s = page.getByRole("slider")
+    const b = await s.boundingBox()
+    await page.mouse.move(b.x + b.width * 0.66, b.y + b.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(b.x + b.width * 0.3, b.y + b.height / 2, { steps: 6 })
+    await page.mouse.up()
+    const was = Number(await s.inputValue())
+    assert.ok(was < 40, `landed on ${was}`)
     await s.press("ArrowRight")
-    assert.equal(await now(), 100)
+    assert.equal(Number(await s.inputValue()), was + 1)
   }],
 ]
-for (const id of ["glass-button", "mercury-button", "crystal-dial", "glass-tabs", "glass-switch", "glass-slider", "basket", "take-apart", "balloon-text"]) {
+for (const id of ["black-hole", "fur-button", "plug", "combination-lock", "ferro-slider", "glass-tabs", "glass-switch", "glass-slider", "basket", "take-apart", "balloon-text"]) {
   all.push([id, "small phone and reduced motion", { ...phone, viewport: { width: 360, height: 700 }, reducedMotion: "reduce" }, async () => {}])
   all.push([id, "a finger moving down over it scrolls the page", phone, async (page) => {
     await page.evaluate(() => document.body.style.setProperty("padding-bottom", "900px"))

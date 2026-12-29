@@ -290,84 +290,6 @@
       }
     },
     {
-      "name": "glass-button",
-      "type": "registry:ui",
-      "title": "Glass button",
-      "description": "A thick piece of glass with the words cast inside.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/glass-button.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-glass.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "mercury-button",
-      "type": "registry:ui",
-      "title": "Mercury button",
-      "description": "Liquid metal that splits into two answers.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/mercury-button.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-glass.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "crystal-dial",
-      "type": "registry:ui",
-      "title": "Crystal dial",
-      "description": "A knob cut from one stone.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/lab/ui/crystal-dial.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/lab/hooks/use-glass.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "glass-tabs",
       "type": "registry:ui",
       "title": "Glass tabs",
@@ -441,6 +363,136 @@
         },
         {
           "path": "registry/lab/hooks/use-glass.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "black-hole",
+      "type": "registry:ui",
+      "title": "Black hole",
+      "description": "A bin that pulls files in and stretches them. Comes with undo.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/black-hole.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "fur-button",
+      "type": "registry:ui",
+      "title": "Fur button",
+      "description": "A button covered in fur that you can stroke.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/fur-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "plug",
+      "type": "registry:ui",
+      "title": "Plug",
+      "description": "A cable you plug into a socket to connect something.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/plug.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "combination-lock",
+      "type": "registry:ui",
+      "title": "Combination lock",
+      "description": "A code field with number rings on a padlock.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/combination-lock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "ferro-slider",
+      "type": "registry:ui",
+      "title": "Ferrofluid slider",
+      "description": "Magnetic liquid whose spikes grow with the value.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/lab/ui/ferro-slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lab/hooks/use-stage.ts",
           "type": "registry:hook"
         }
       ]
@@ -541,12 +593,14 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
-        "@mottl/glass-button",
-        "@mottl/mercury-button",
-        "@mottl/crystal-dial",
         "@mottl/glass-tabs",
         "@mottl/glass-switch",
         "@mottl/glass-slider",
+        "@mottl/black-hole",
+        "@mottl/fur-button",
+        "@mottl/plug",
+        "@mottl/combination-lock",
+        "@mottl/ferro-slider",
         "@mottl/take-apart",
         "@mottl/basket",
         "@mottl/balloon-text"

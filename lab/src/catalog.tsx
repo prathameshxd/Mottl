@@ -14,9 +14,11 @@ export interface CatalogItem {
 }
 
 export const items: CatalogItem[] = [
-  { id: "glass-button", name: "Glass button", text: "The words are cast inside a thick piece of glass, which bends the photo under it. It leans after your pointer, and a press lights it from within.", uses: ["Three.js"], Demo: Demo.GlassButtonDemo },
-  { id: "mercury-button", name: "Mercury button", text: "Liquid metal for things you can't undo. Press it and it pulls apart into two answers.", uses: ["Three.js"], half: true, Demo: Demo.MercuryButtonDemo },
-  { id: "crystal-dial", name: "Crystal dial", text: "A knob cut from one stone. Turn it up and the stone burns brighter.", uses: ["Three.js"], half: true, Demo: Demo.CrystalDialDemo },
+  { id: "black-hole", name: "Black hole", text: "A bin for files. Bring one close and it bends, let go and it is pulled in like a noodle. You can still get it back.", uses: ["Three.js"], Demo: Demo.BlackHoleDemo },
+  { id: "fur-button", name: "Fur button", text: "Stroke it and the fur lies down along your finger, with the word dyed into it. Press it and somebody looks out.", uses: ["Three.js"], Demo: Demo.FurButtonDemo },
+  { id: "plug", name: "Plug", text: "Connect two things for real. Pull the plug into the socket and light runs through the cable, pull it out and it swings loose.", uses: ["Three.js"], Demo: Demo.PlugDemo },
+  { id: "combination-lock", name: "Combination lock", text: "A code field with rings you turn, or just type. Get it right and the lock jumps open.", uses: ["Three.js"], Demo: Demo.CombinationLockDemo },
+  { id: "ferro-slider", name: "Ferrofluid slider", text: "Black magnetic liquid. The further you pull it, the taller its spikes.", uses: ["Three.js"], Demo: Demo.FerroSliderDemo },
   { id: "glass-tabs", name: "Glass tabs", text: "One piece of glass slides over the words. Pull it slowly and watch them bend.", uses: ["Three.js"], Demo: Demo.GlassTabsDemo },
   { id: "glass-switch", name: "Glass switch", text: "A glass pebble in a groove. Turn it on and it lights up from inside.", uses: ["Three.js"], half: true, Demo: Demo.GlassSwitchDemo },
   { id: "glass-slider", name: "Glass slider", text: "A loupe on a printed scale. It shows the exact number, and stretches when you throw it.", uses: ["Three.js"], half: true, Demo: Demo.GlassSliderDemo },

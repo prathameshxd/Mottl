@@ -4,9 +4,11 @@ React components that need real 3D or physics. This is a trial: the package is n
 
 | Component | What it is for | Needs |
 | --- | --- | --- |
-| Glass button | A button on a photo | `three` |
-| Mercury button | Something you can't undo, asked twice | `three` |
-| Crystal dial | Setting a value by turning | `three` |
+| Black hole | Deleting files, with undo | `three` |
+| Fur button | Follow, like, subscribe | `three` |
+| Plug | Connecting an account | `three` |
+| Combination lock | Entering a code | `three` |
+| Ferrofluid slider | Volume, strength | `three` |
 | Glass tabs | Switching between views | `three` |
 | Glass switch | On and off | `three` |
 | Glass slider | Picking an exact number | `three` |
@@ -17,8 +19,8 @@ React components that need real 3D or physics. This is a trial: the package is n
 Every other Mottl package has no animation library. Keep it that way: nothing outside this folder may import from here.
 
 - `registry/lab/ui`: the components
-- `registry/lab/hooks/use-glass.ts`: the glass, crystal and liquid metal. One renderer draws every piece on the page, so you can use as many as you like
-- `registry/lab/hooks/use-stage.ts`: renderer, lamps, size and pointer. It starts when the component comes near the screen and stops drawing when nothing moves
+- `registry/lab/hooks/use-glass.ts`: the glass. One renderer draws every piece on the page, so you can use as many as you like
+- `registry/lab/hooks/use-stage.ts`: one shared renderer for all 3D pieces, lamps, size and pointer. It starts when the component comes near the screen and stops drawing when nothing moves
 - `registry/lab/hooks/physics.ts`: loads Rapier the first time something needs to fall
 - `src/things.ts`, `src/lens.ts`: the sample objects, all made in code. Use your own GLB files in the same places
 

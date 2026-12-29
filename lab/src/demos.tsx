@@ -3,15 +3,16 @@ import * as React from "react"
 import { RollingNumber } from "@/registry/buttons/ui/rolling-number"
 import { BalloonText } from "@/registry/lab/ui/balloon-text"
 import { Basket, type BasketItem } from "@/registry/lab/ui/basket"
-import { CrystalDial } from "@/registry/lab/ui/crystal-dial"
-import { GlassButton } from "@/registry/lab/ui/glass-button"
+import { BlackHole, type BlackHoleItem } from "@/registry/lab/ui/black-hole"
+import { CombinationLock } from "@/registry/lab/ui/combination-lock"
+import { FerroSlider } from "@/registry/lab/ui/ferro-slider"
+import { FurButton } from "@/registry/lab/ui/fur-button"
 import { GlassSlider } from "@/registry/lab/ui/glass-slider"
 import { GlassSwitch } from "@/registry/lab/ui/glass-switch"
 import { GlassTabs } from "@/registry/lab/ui/glass-tabs"
-import { MercuryButton } from "@/registry/lab/ui/mercury-button"
+import { Plug } from "@/registry/lab/ui/plug"
 import { TakeApart } from "@/registry/lab/ui/take-apart"
 import { lensParts } from "./lens"
-import stairs from "../../cards-carousels/src/photos/blue-stairs.webp"
 import spiral from "../../cards-carousels/src/photos/warm-spiral.webp"
 import * as things from "./things"
 
@@ -73,27 +74,7 @@ export function BalloonTextDemo() {
 
 const stage = "relative isolate grid min-h-80 place-items-center overflow-hidden rounded-[2rem] p-6 sm:p-10"
 
-export function GlassButtonDemo() {
-  const photo = React.useRef<HTMLImageElement>(null)
-  const [saved, setSaved] = React.useState(false)
-  return (
-    <div className={stage} style={{ minHeight: "27rem" }}>
-      <img ref={photo} src={stairs} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
-      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-7">
-        <GlassButton behind={photo} className="h-20 px-12 text-2xl text-white">Book a table</GlassButton>
-        <GlassButton behind={photo} tint="#ffb13d" aria-pressed={saved} onClick={() => setSaved(!saved)} className="h-20 px-10 text-2xl text-[#2a1600]">{saved ? "Saved" : "Save"}</GlassButton>
-      </div>
-    </div>
-  )
-}
 
-export function MercuryButtonDemo() {
-  return (
-    <div className={stage} style={{ background: "#ff3d2e", color: "#fff" }}>
-      <MercuryButton onConfirm={() => {}}>Delete project</MercuryButton>
-    </div>
-  )
-}
 
 export function GlassSwitchDemo() {
   const [on, setOn] = React.useState({ wifi: true, night: false })
@@ -133,11 +114,58 @@ export function GlassTabsDemo() {
   )
 }
 
-export function CrystalDialDemo() {
-  const [value, setValue] = React.useState(64)
+
+export function FurButtonDemo() {
+  const [on, setOn] = React.useState(false)
   return (
-    <div className={stage} style={{ background: "#121114", color: "#f6f1e8" }}>
-      <CrystalDial label="Lamp" value={value} onValueChange={setValue} format={(v) => `${v}%`} />
+    <div className={stage} style={{ background: "#ffd9c7", color: "#2a0d14", minHeight: "24rem" }}>
+      <FurButton on={on} onClick={() => setOn(!on)} className="h-28 px-14 text-5xl sm:h-32 sm:px-16 sm:text-6xl">{on ? "Following" : "Follow"}</FurButton>
     </div>
+  )
+}
+
+export function FerroSliderDemo() {
+  const [value, setValue] = React.useState(72)
+  return (
+    <div className={stage} style={{ background: "#d3ff4a", color: "#141a02" }}>
+      <div className="w-full max-w-[58rem]">
+        <p className="flex items-baseline justify-between text-2xl font-semibold tracking-[-0.02em]">Volume<span className="text-5xl tabular-nums tracking-[-0.04em]">{value}</span></p>
+        <FerroSlider label="Volume" value={value} onValueChange={setValue} format={(v) => `${v} per cent`} />
+      </div>
+    </div>
+  )
+}
+
+const files: BlackHoleItem[] = [
+  { id: "a", name: "final-final-v7.fig", note: "84 MB", color: "#ffb8d9" },
+  { id: "b", name: "Screenshot 214.png", note: "2.1 MB", color: "#c9f26b" },
+  { id: "c", name: "old-logo.svg", note: "12 KB", color: "#a9c8ff" },
+  { id: "d", name: "Untitled 9.doc", note: "0 KB", color: "#f4efe6" },
+]
+export function BlackHoleDemo() {
+  const [list, setList] = React.useState(files)
+  return (
+    <BlackHole items={list} onDelete={(f) => setList((l) => l.filter((x) => x.id !== f.id))} onUndo={(f) => setList((l) => files.filter((x) => x.id === f.id || l.some((y) => y.id === x.id)))}>
+      <p className="text-2xl font-semibold tracking-[-0.02em]">{list.length ? "Drag a file in" : "Nothing left"}</p>
+    </BlackHole>
+  )
+}
+
+export function PlugDemo() {
+  const [on, setOn] = React.useState(false)
+  return (
+    <Plug label="Connect your calendar" checked={on} onCheckedChange={setOn}>
+      <p className="text-2xl font-semibold tracking-[-0.02em] text-white">{on ? "Calendar connected" : "Connect your calendar"}</p>
+    </Plug>
+  )
+}
+
+export function CombinationLockDemo() {
+  const [code, setCode] = React.useState("2019")
+  const open = code === "2026"
+  return (
+    <CombinationLock label="Code" value={code} onValueChange={setCode} open={open}>
+      <p role="status" className="text-2xl font-semibold tracking-[-0.02em] text-[#2b0416]">{open ? "You're in" : "Which year is it?"}</p>
+    </CombinationLock>
   )
 }
