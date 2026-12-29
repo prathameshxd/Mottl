@@ -52,6 +52,8 @@ export function Home() {
           {shown.map(({ span, ...entry }) => <Tile key={entry.item.id} {...entry} className={span} onPick={() => setPicked(entry)} />)}
         </ul>
       </section>
+      {/* High up on purpose: not everyone scrolls to the end. */}
+      <div className="pt-20 lg:pt-32"><GiveStar headClass={head} /></div>
       <Flight />
       <section aria-labelledby="run" className={cn(section, "relative z-10 !pt-0")}>
         <h2 id="run" className={cn(head, "max-w-[16ch]")}>One prompt, and it’s in your app</h2>
@@ -64,7 +66,6 @@ export function Home() {
         <WholeApp />
       </section>
       <section aria-labelledby="smash" className="mx-auto max-w-[84rem] px-4 pb-24 pt-24 sm:px-6 lg:pb-36 lg:pt-40"><Smash headClass={head} /></section>
-      <GiveStar headClass={head} />
     </>
   )
 }
