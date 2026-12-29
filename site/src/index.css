@@ -3,6 +3,7 @@
 @import "../../buttons/src/tokens.css";
 @import "../../cards-carousels/src/tokens.css";
 @import "../../mobile-components/src/tokens.css";
+@import "../../landing-sections/src/tokens.css";
 @source "../../agentic-components/registry";
 @source "../../agentic-components/src";
 @source "../../buttons/registry";
@@ -11,6 +12,8 @@
 @source "../../cards-carousels/src";
 @source "../../mobile-components/registry";
 @source "../../mobile-components/src";
+@source "../../landing-sections/registry";
+@source "../../landing-sections/src";
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

@@ -11,6 +11,7 @@ import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
 import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { SentenceHeroDemo } from "../../landing-sections/src/demos"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -23,6 +24,7 @@ export function Doors({ names }: { names?: boolean }) {
       <Door id="mobile" names={names} className="lg:col-span-12"><Thumbs /></Door>
       <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
       <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
+      <Door id="sections" names={names} className="lg:col-span-12"><SentenceHeroDemo /></Door>
       <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
     </ul>
   )

@@ -4,7 +4,7 @@ One site for every package. It imports the real components from the package fold
 
 - `src/home.tsx`: the landing page. `shown` lists the components on the first screen
 - `src/example-run.tsx`: the example of an agent adding a component
-- `src/doors.tsx`: the four packages, each shown by its own components
+- `src/doors.tsx`: the packages, each shown by its own components
 - `src/browse.tsx`: the page for picking a package
 - `src/search.tsx`: search, over any page. `uses` holds extra search words, one entry per component
 - `src/package-page.tsx`: the page for one package

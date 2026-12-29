@@ -21,6 +21,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 | [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header, Pull refresh |
 | [Buttons](buttons) | 30 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
 | [Cards and carousels](cards-carousels) | 32 cards and carousels, among them Product, Pricing, Profile, Event, Projector, Magazine and Spread |
+| [Landing sections](landing-sections) | Sentence hero, Opening hero, Site header, Logo story, Feature board, Steps path, Crossed out, Pricing scale, Voices, Ask list, Ticket waitlist, Gather call, Tall footer |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 
 They use the same colour names as shadcn, so they take on a theme you already have. Each works from the keyboard and respects the reduced motion setting.
@@ -37,4 +38,4 @@ Only `site` needs an install. It imports the packages straight from their folder
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The sample photos are from Unsplash and keep the [Unsplash licence](https://unsplash.com/license), with every photographer named in the [photo credits](cards-carousels/src/photos/CREDITS.md). The fonts are Funnel Display, Hanken Grotesk and Geist Mono. They load from Google Fonts and keep their own licences.
+The code is under the [MIT licence](LICENSE). The sample photos are from Unsplash and keep the [Unsplash licence](https://unsplash.com/license), with every photographer named in the [photo credits](cards-carousels/src/photos/CREDITS.md). The landing sections add photos from Pexels under the [Pexels licence](https://www.pexels.com/license/), with their own [credits](landing-sections/src/photos/CREDITS.md). The fonts are Funnel Display, Hanken Grotesk and Geist Mono, plus Anton, Newsreader and Young Serif in the landing sections. They load from Google Fonts and keep their own licences.
