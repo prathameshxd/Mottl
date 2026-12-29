@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "charts",
+  "title": "Charts and data",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@mottl/line-chart",
+    "@mottl/live-line",
+    "@mottl/bar-chart",
+    "@mottl/forecast",
+    "@mottl/donut",
+    "@mottl/day-clock",
+    "@mottl/activity-calendar",
+    "@mottl/ranking",
+    "@mottl/bubbles",
+    "@mottl/money-flow",
+    "@mottl/number-tile",
+    "@mottl/goal-rings",
+    "@mottl/gauge",
+    "@mottl/funnel",
+    "@mottl/treemap",
+    "@mottl/data-table",
+    "@mottl/board",
+    "@mottl/schedule"
+  ],
+  "files": [],
+  "type": "registry:block"
+}

@@ -99,10 +99,10 @@ export function PackagePage({ pack }: { pack: Package }) {
         </div>
       </section>
 
-      <nav aria-label="Other packages" className="mx-auto grid max-w-[84rem] gap-4 px-4 pb-16 sm:grid-cols-2 lg:grid-cols-4 sm:px-6 lg:pb-24">
+      <nav aria-label="Other packages" className="mx-auto grid max-w-[84rem] gap-4 px-4 pb-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:pb-24">
         {packages.filter((p) => p !== pack).map((p) => (
-          <a key={p.id} href={`#${p.id}`} className="group rounded-[2rem] bg-muted px-6 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-card lg:px-10 lg:py-14">
-            <span className="block max-w-[12ch] text-4xl font-semibold leading-[0.98] tracking-[-0.04em] transition-transform duration-500 ease-spring group-hover:translate-x-2 motion-reduce:transition-none">{p.name}</span>
+          <a key={p.id} href={`#${p.id}`} className="group rounded-[2rem] bg-muted px-6 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-card lg:px-8 lg:py-12">
+            <span className="block max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-0.04em] transition-transform duration-500 ease-spring group-hover:translate-x-2 motion-reduce:transition-none">{p.name}</span>
             <span className="mt-3 block text-lg text-muted-foreground">{p.items.length} components</span>
           </a>
         ))}

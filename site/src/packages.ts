@@ -6,6 +6,8 @@ import { items as buttons } from "../../buttons/src/catalog"
 import buttonsCss from "../../buttons/src/tokens.css?raw"
 import { items as cards } from "../../cards-carousels/src/catalog"
 import cardsCss from "../../cards-carousels/src/tokens.css?raw"
+import { items as charts } from "../../charts-data/src/catalog"
+import chartsCss from "../../charts-data/src/tokens.css?raw"
 import { items as sections } from "../../landing-sections/src/catalog"
 import sectionsCss from "../../landing-sections/src/tokens.css?raw"
 import { items as inputs } from "../../inputs/src/catalog"
@@ -82,6 +84,16 @@ export const packages: Package[] = [
     items: own(cards),
     css: cardsCss,
     hooks: raw(import.meta.glob("../../cards-carousels/registry/cards/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "charts",
+    name: "Charts and data",
+    short: "Charts",
+    text: "Numbers you can touch. Slide along them, open them up, throw them around.",
+    cover: "line-chart",
+    items: own(charts),
+    css: chartsCss,
+    hooks: raw(import.meta.glob("../../charts-data/registry/charts/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "sections",
