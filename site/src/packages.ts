@@ -51,7 +51,7 @@ export const packages: Package[] = [
     id: "buttons",
     name: "Buttons",
     short: "Buttons",
-    text: "Every press gets an answer straight away. Pull them, poke them, shred them.",
+    text: "Every press gets an answer straight away. Poke them, break them, unzip them.",
     cover: "jelly-button",
     items: own(buttons),
     css: buttonsCss,

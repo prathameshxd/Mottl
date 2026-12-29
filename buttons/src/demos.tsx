@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, Bell, Check, Download, Link2, Mail, MessageCircle, Plus, Send, Share2, Trash2 } from "lucide-react"
+import { ArrowRight, Bell, Check, Copy, Download, EyeOff, Globe, Link2, Mail, MessageCircle, Plus, Send, Share2, Sparkles, Trash2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { ActionButton } from "@/registry/buttons/ui/action-button"
@@ -17,6 +17,21 @@ import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { RollingNumber } from "@/registry/buttons/ui/rolling-number"
 import { ShredButton } from "@/registry/buttons/ui/shred-button"
 import { SplitButton } from "@/registry/buttons/ui/split-button"
+import { PlaneButton } from "@/registry/buttons/ui/plane-button"
+import { FingerprintButton } from "@/registry/buttons/ui/fingerprint-button"
+import { ReceiptButton } from "@/registry/buttons/ui/receipt-button"
+import { GlassButton } from "@/registry/buttons/ui/glass-button"
+import { PourButton } from "@/registry/buttons/ui/pour-button"
+import { ZipButton } from "@/registry/buttons/ui/zip-button"
+import { HeatButton } from "@/registry/buttons/ui/heat-button"
+import { VinylButton } from "@/registry/buttons/ui/vinyl-button"
+import { FuseButton } from "@/registry/buttons/ui/fuse-button"
+import { GuardButton } from "@/registry/buttons/ui/guard-button"
+import { NeedleButton } from "@/registry/buttons/ui/needle-button"
+import { PeelButton } from "@/registry/buttons/ui/peel-button"
+import { ShutterButton } from "@/registry/buttons/ui/shutter-button"
+import { CoinButton } from "@/registry/buttons/ui/coin-button"
+import { ScratchButton } from "@/registry/buttons/ui/scratch-button"
 import { Choice } from "./site"
 
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
@@ -163,6 +178,118 @@ export function ButtonDemo() {
         <Button size={s} variant="destructive"><Trash2 aria-hidden="true" />Delete</Button>
       </div>
       <Choice label="Button size" options={["small", "medium", "large"]} value={size} onChange={setSize} />
+    </Stage>
+  )
+}
+
+export function PlaneButtonDemo() {
+  return <Stage className="min-h-[24rem]"><PlaneButton label="Send message" sentLabel="On its way" resetAfter={1800} /></Stage>
+}
+
+export function ReceiptButtonDemo() {
+  return (
+    <Stage className="min-h-[27rem] justify-start sm:pt-10">
+      <ReceiptButton label="Pay ₹2,480" title="Corner Bakery" lines={[{ name: "Sourdough", price: "₹380" }, { name: "Almond cake", price: "₹1,650" }, { name: "Filter coffee", price: "₹450" }]} total="₹2,480" />
+    </Stage>
+  )
+}
+
+export function ZipButtonDemo() {
+  const [open, setOpen] = React.useState(false)
+  return <Stage><ZipButton open={open} onOpenChange={setOpen} label="Open the bag"><Sparkles aria-hidden="true" />You’re in</ZipButton></Stage>
+}
+
+export function GuardButtonDemo() {
+  return <Stage className="min-h-[24rem]"><GuardButton label="Launch" doneLabel="Lift off" /></Stage>
+}
+
+export function FuseButtonDemo() {
+  return <Stage className="min-h-[24rem]"><FuseButton label="Delete album" icon={<Trash2 aria-hidden="true" />} /></Stage>
+}
+
+export function PourButtonDemo() {
+  const [done, setDone] = React.useState(0)
+  const [going, setGoing] = React.useState(false)
+  React.useEffect(() => {
+    if (!going) return
+    const t = setInterval(() => setDone((d) => Math.min(1, d + 0.02 + Math.random() * 0.05)), 170)
+    return () => clearInterval(t)
+  }, [going])
+  React.useEffect(() => {
+    if (done === 1) setGoing(false)
+  }, [done])
+  return (
+    <Stage>
+      <PourButton
+        progress={done}
+        label={done === 1 ? "Downloaded" : going ? `${Math.round(done * 100)}%` : "Download"}
+        icon={done === 1 ? <Check aria-hidden="true" /> : going ? undefined : <Download aria-hidden="true" />}
+        onClick={() => {
+          if (going) return
+          setDone(0)
+          if (done !== 1) setGoing(true)
+        }}
+      />
+    </Stage>
+  )
+}
+
+export function PeelButtonDemo() {
+  return <Stage><PeelButton label="Copy link" icon={<Copy aria-hidden="true" />} underLabel="Copied" resetAfter={2400} /></Stage>
+}
+
+export function ScratchButtonDemo() {
+  const [round, setRound] = React.useState(0)
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Stage className="gap-6">
+      <ScratchButton key={round} label="Scratch for 20% off" onReveal={() => setOpen(true)}>CHAI20</ScratchButton>
+      <Button variant="ghost" className={cn(!open && "invisible")} onClick={() => { setOpen(false); setRound(round + 1) }}>New card</Button>
+    </Stage>
+  )
+}
+
+export function HeatButtonDemo() {
+  return <Stage><HeatButton>Warm it up</HeatButton></Stage>
+}
+
+export function NeedleButtonDemo() {
+  return <Stage><NeedleButton className="h-40 w-full max-w-2xl px-6">Find my way</NeedleButton></Stage>
+}
+
+export function VinylButtonDemo() {
+  const [playing, setPlaying] = React.useState(false)
+  return (
+    <Stage>
+      <VinylButton
+        playing={playing}
+        onPlayingChange={setPlaying}
+        title="Slow Monsoon"
+        artist="Paper Lanterns"
+        cover={<svg viewBox="0 0 64 64" className="block"><rect width="64" height="64" fill="#f0492e" /><circle cx="32" cy="30" r="17" fill="#ffd9a0" /><path d="M0 38h64v26H0z" fill="#17306b" /><path d="M0 44h64M0 50h64M0 56h64" stroke="#ffd9a0" strokeWidth="1.6" strokeDasharray="11 5" /></svg>}
+      />
+    </Stage>
+  )
+}
+
+export function ShutterButtonDemo() {
+  const [on, setOn] = React.useState(false)
+  return <Stage><ShutterButton on={on} onChange={setOn} offLabel={<><Globe aria-hidden="true" />Public</>} onLabel={<><EyeOff aria-hidden="true" />Private</>} /></Stage>
+}
+
+export function GlassButtonDemo() {
+  return <Stage className="min-h-[27rem]"><GlassButton label="Break in emergency" brokenLabel="Help is coming" resetAfter={3200} /></Stage>
+}
+
+export function FingerprintButtonDemo() {
+  return <Stage className="min-h-[24rem]"><FingerprintButton label="Hold to pay" detail="₹12,400 to Asha" confirmedLabel="Paid" /></Stage>
+}
+
+export function CoinButtonDemo() {
+  const [n, setN] = React.useState(0)
+  return (
+    <Stage className="min-h-[24rem] pt-28" note={<span className="inline-flex items-baseline gap-1.5">Tips so far <RollingNumber value={n * 50} format={rupees} locale="en-IN" className="font-medium text-foreground" /></span>}>
+      <CoinButton label="Leave a tip" onLand={() => setN((x) => x + 1)} />
     </Stage>
   )
 }
