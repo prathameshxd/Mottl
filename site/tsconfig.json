@@ -10,6 +10,7 @@
       "@/registry/inputs/*": ["../inputs/registry/inputs/*"],
       "@/registry/menus/*": ["../menus-popups/registry/menus/*"],
       "@/registry/mobile/*": ["../mobile-components/registry/mobile/*"],
+      "@/registry/sections/*": ["../landing-sections/registry/sections/*"],
       "@/*": ["./*"],
       "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"],
       "react-dom": ["./node_modules/@types/react-dom"], "react-dom/*": ["./node_modules/@types/react-dom/*"],

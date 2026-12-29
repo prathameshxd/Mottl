@@ -15,6 +15,7 @@ import { MoodSlider } from "@/registry/inputs/ui/mood-slider"
 import { Select } from "@/registry/inputs/ui/select"
 import { Switch } from "@/registry/inputs/ui/switch"
 import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { SentenceHeroDemo } from "../../landing-sections/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
 
@@ -28,6 +29,7 @@ export function Doors({ names }: { names?: boolean }) {
       <Door id="mobile" names={names} className="lg:col-span-12"><Thumbs /></Door>
       <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
       <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
+      <Door id="sections" names={names} className="lg:col-span-12"><SentenceHeroDemo /></Door>
       <Door id="inputs" names={names} className="lg:col-span-12"><Desk /></Door>
       <Door id="menus" names={names} className="lg:col-span-12"><Around /></Door>
       <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
