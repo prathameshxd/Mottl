@@ -1,6 +1,6 @@
 # Mottl buttons
 
-Fifteen React buttons, from an everyday one to a shredder and a departure board. React 19, Tailwind 4, no animation library.
+Thirty React components, from an everyday button to a paper plane, a pane of glass and a receipt printer. React 19, Tailwind 4, no animation library.
 
 - `registry/buttons/ui`: the components
 - `src/catalog.tsx`: every component with its name, text, source and demo, for the website
