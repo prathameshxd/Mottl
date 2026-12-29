@@ -20,6 +20,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 | --- | --- |
 | [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header, Pull refresh |
 | [Buttons](buttons) | 30 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
+| [Inputs](inputs) | 20 components, among them Card details, Date range, Colour picker, File drop, Code field, Select and Signature |
 | [Cards and carousels](cards-carousels) | 32 cards and carousels, among them Product, Pricing, Profile, Event, Projector, Magazine and Spread |
 | [Menus and pop-ups](menus-popups) | 14 components, among them Command search, Dropdown, Site menu, Dock, Sidebar, Dialog, Toast, Tour and Cookie notice |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |

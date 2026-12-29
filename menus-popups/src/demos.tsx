@@ -67,7 +67,7 @@ export function CommandSearchDemo() {
     <Stage colors={{ paper: "#e9e4da", ink: "#1b1c22", key: "#1b1c22" }} className="min-h-[38rem]">
       {views.map((v) => <Img key={v.id} id={v.id} className={cn("absolute inset-0 size-full transition-opacity duration-1000", view !== v.id && "opacity-0")} />)}
       <div className="relative mx-auto mt-[7%] w-full max-w-[34rem] px-4">
-        <button type="button" onClick={() => setOpen(true)} className="flex h-[4.5rem] w-full items-center gap-3.5 rounded-[1.6rem] bg-popover/85 px-6 text-[1.4rem] font-medium tracking-[-0.025em] text-muted-foreground shadow-[0_24px_50px_-24px_rgb(0_0_0/0.5)] outline-none backdrop-blur-xl focus-visible:ring-2 focus-visible:ring-ring">
+        <button type="button" onClick={() => setOpen(true)} className={cn("flex h-[4.5rem] w-full items-center gap-3.5 rounded-[1.6rem] bg-popover/85 px-6 text-[1.4rem] font-medium tracking-[-0.025em] text-muted-foreground shadow-[0_24px_50px_-24px_rgb(0_0_0/0.5)] outline-none backdrop-blur-xl focus-visible:ring-2 focus-visible:ring-ring transition-opacity duration-200", open && "opacity-0")}>
           <Search aria-hidden="true" className="size-[22px]" />What do you need?
         </button>
         <p role="status" className="mt-4 text-center font-medium">{said ? <span key={said} className="inline-block rounded-full bg-popover px-4 py-2 ui-pop">{said}</span> : null}</p>

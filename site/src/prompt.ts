@@ -1,5 +1,5 @@
 import utilsSrc from "@/lib/utils.ts?raw"
-import type { Item, Package } from "./packages"
+import { packages, type Item, type Package } from "./packages"
 
 export interface NeededFile {
   name: string
@@ -11,12 +11,14 @@ export interface NeededFile {
 export function needs(pack: Package, src: string) {
   const list: NeededFile[] = []
   const seen = new Set<string>()
+  // Its own package first, then the others: Card details is drawn with Bank card.
+  const all = [pack, ...packages.filter((p) => p !== pack)]
   const read = (code: string) => {
     for (const [, kind, id] of code.matchAll(/from "@\/(components\/ui|hooks)\/([\w-]+)"/g)) {
       if (seen.has(id)) continue
       seen.add(id)
-      const part = pack.items.find((i) => i.id === id)
-      const found = kind === "hooks" ? pack.hooks[id] : part?.src
+      const part = all.flatMap((p) => p.items).find((i) => i.id === id)
+      const found = kind === "hooks" ? all.find((p) => p.hooks[id])?.hooks[id] : part?.src
       if (!found) continue
       list.push({ name: part?.name ?? id, path: `${kind}/${id}.${kind === "hooks" ? "ts" : "tsx"}`, code: found })
       read(found)
