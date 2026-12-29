@@ -4,12 +4,12 @@ import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { VoicePill, type VoicePillState } from "@/registry/agentic/ui/voice-pill"
 import { usePretendVoice } from "../../agentic-components/src/demos"
-import { About } from "./about"
-import { ChangeIt } from "./change-it"
 import { ExampleRun } from "./example-run"
+import { Flight } from "./flight"
 import { packages, total, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { CopyButton } from "./site"
+import { Smash } from "./smash"
 import { WholeApp } from "./whole-app"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -50,8 +50,8 @@ export function Home() {
           {shown.map(({ span, ...entry }) => <Tile key={entry.item.id} {...entry} className={span} onPick={() => setPicked(entry)} />)}
         </ul>
       </section>
-      <About />
-      <section aria-labelledby="run" className={section}>
+      <Flight />
+      <section aria-labelledby="run" className={cn(section, "relative z-10 !pt-0")}>
         <h2 id="run" className={cn(head, "max-w-[16ch]")}>One prompt, and it’s in your app</h2>
         <p className={cn(lead, "mb-8 lg:mb-12")}>The prompt carries every file, the colours and the steps, so your agent has nothing to look up. This is an example of what it does with one.</p>
         <ExampleRun />
@@ -61,7 +61,7 @@ export function Home() {
         <p className={cn(lead, "mb-6")}>The listening bar is made up, but every piece in it works. Use it, then take it apart and open any one of them.</p>
         <WholeApp />
       </section>
-      <section aria-labelledby="change" className="mx-auto max-w-[84rem] px-4 pb-24 pt-24 sm:px-6 lg:pb-36 lg:pt-40"><ChangeIt headClass={head} /></section>
+      <section aria-labelledby="smash" className="mx-auto max-w-[84rem] px-4 pb-24 pt-24 sm:px-6 lg:pb-36 lg:pt-40"><Smash headClass={head} /></section>
     </>
   )
 }
