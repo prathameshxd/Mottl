@@ -368,7 +368,8 @@ export function GiveStar({ headClass }: { headClass: string }) {
     setTimeout(() => {
       const tab = window.open(REPO, "_blank")
       if (tab) tab.opener = null
-      else location.assign(REPO)
+      // Popups can be off. A page shown inside another one, such as a preview, stays where it is.
+      else if (self === top) location.assign(REPO)
     }, 850)
   }
 
