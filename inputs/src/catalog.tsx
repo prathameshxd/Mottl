@@ -2,8 +2,6 @@ import type { ComponentType } from "react"
 
 import cardDetailsSrc from "@/registry/inputs/ui/card-details.tsx?raw"
 import dateRangeSrc from "@/registry/inputs/ui/date-range.tsx?raw"
-import colorPickerSrc from "@/registry/inputs/ui/color-picker.tsx?raw"
-import moodSliderSrc from "@/registry/inputs/ui/mood-slider.tsx?raw"
 import priceRangeSrc from "@/registry/inputs/ui/price-range.tsx?raw"
 import fileDropSrc from "@/registry/inputs/ui/file-drop.tsx?raw"
 import stepFormSrc from "@/registry/inputs/ui/step-form.tsx?raw"
@@ -38,8 +36,6 @@ const installed = (src: string) => src.replace(/@\/registry\/[\w-]+\/ui\//g, "@/
 export const items: CatalogItem[] = [
   { id: "card-details", name: "Card details", text: "A bank card that fills in as you type, and turns over when you reach the security code.", src: installed(cardDetailsSrc), span: "lg:col-span-5", Demo: Demo.CardDetailsDemo },
   { id: "date-range", name: "Date range", text: "The band between two dates stretches as you drag it. Two taps work too.", src: installed(dateRangeSrc), span: "lg:col-span-7", Demo: Demo.DateRangeDemo },
-  { id: "color-picker", name: "Colour picker", text: "A field of dots, each one a colour. They swell under your finger like a lens.", src: installed(colorPickerSrc), span: "lg:col-span-7", Demo: Demo.ColorPickerDemo },
-  { id: "mood-slider", name: "Mood slider", text: "One face on a spring, from awful to brilliant. Flick it fast and it looks surprised.", src: installed(moodSliderSrc), span: "lg:col-span-5", Demo: Demo.MoodSliderDemo },
   { id: "price-range", name: "Price range", text: "Two handles under a hill of dots. Whatever falls outside the range shrinks away.", src: installed(priceRangeSrc), span: "lg:col-span-12", Demo: Demo.PriceRangeDemo },
   { id: "file-drop", name: "File drop", text: "Files land in a tray as a loose stack of paper, and their colour rises as they upload.", src: installed(fileDropSrc), span: "lg:col-span-6", Demo: Demo.FileDropDemo },
   { id: "step-form", name: "Step form", text: "One question at a time. Each answer folds into a line you can open again.", src: installed(stepFormSrc), span: "lg:col-span-6", Demo: Demo.StepFormDemo },

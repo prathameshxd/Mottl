@@ -57,8 +57,6 @@ const items = [
   },
   ui("card-details", "Card details", "A bank card that fills in as you type and turns over for the code.", { needs: ["bank-card", "text-field"] }),
   ui("date-range", "Date range", "A calendar with a band you stretch between two dates.", { icons: true }),
-  ui("color-picker", "Colour picker", "A field of coloured dots that swell under your finger.", { hooks: ["use-slide"], icons: true }),
-  ui("mood-slider", "Mood slider", "One springy face, from awful to brilliant.", { hooks: ["use-slide", "use-spring"] }),
   ui("price-range", "Price range", "Two handles under a hill of dots.", { hooks: ["use-slide"] }),
   ui("file-drop", "File drop", "A paper tray that files land in, with upload progress.", { icons: true }),
   ui("step-form", "Step form", "One question at a time. Answers fold into lines.", { icons: true }),

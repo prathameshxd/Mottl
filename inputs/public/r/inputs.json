@@ -6,8 +6,6 @@
   "registryDependencies": [
     "@mottl/card-details",
     "@mottl/date-range",
-    "@mottl/color-picker",
-    "@mottl/mood-slider",
     "@mottl/price-range",
     "@mottl/file-drop",
     "@mottl/step-form",
