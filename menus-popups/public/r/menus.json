@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menus",
+  "title": "Menus and pop-ups",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@mottl/command-search",
+    "@mottl/dropdown",
+    "@mottl/site-menu",
+    "@mottl/ring-menu",
+    "@mottl/folder-tabs",
+    "@mottl/peek-menu",
+    "@mottl/hang-tag",
+    "@mottl/dock",
+    "@mottl/sidebar",
+    "@mottl/dialog",
+    "@mottl/toast",
+    "@mottl/tour",
+    "@mottl/contents-rail",
+    "@mottl/cookie-notice"
+  ],
+  "files": [],
+  "type": "registry:block"
+}
