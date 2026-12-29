@@ -74,7 +74,9 @@ export const photo = (id: PhotoId): Photo => all[id]
 export const photos = {
   card: ["shadow-play", "noon-stairs"],
   expand: ["red-wall", "small-in-the-frame", "dark-oranges"],
-  deck: ["wide-stripes", "tomatoes-uncut", "white-circle", "yellow-knit", "long-coat"],
+  coaster: ["wide-stripes", "flamingo", "red-wall", "yellow-knit", "tomatoes-uncut", "shadow-play", "black-tulip", "long-coat", "red-fortress"],
+  slinky: ["green-satin", "flamingo", "blue-stairs", "dark-oranges", "white-circle", "wide-stripes"],
+  juggle: ["shadow-play", "blue-stairs", "tomatoes-uncut", "yellow-knit", "noon-stairs", "flamingo", "long-coat"],
   spread: ["warm-spiral", "blurred-step", "green-satin", "late-grapes", "brown-wall"],
   projector: ["flamingo", "warm-spiral", "still-lake", "green-satin", "one-swimmer", "late-grapes"],
   billboard: ["one-swimmer", "red-fortress", "flamingo", "warm-spiral", "still-lake"],

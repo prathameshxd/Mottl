@@ -11,7 +11,6 @@ import { Dock, type DockItem } from "@/registry/menus/ui/dock"
 import { Dropdown, type DropdownItem } from "@/registry/menus/ui/dropdown"
 import { FolderTabs, type Folder } from "@/registry/menus/ui/folder-tabs"
 import { HangTag } from "@/registry/menus/ui/hang-tag"
-import { PeekMenu } from "@/registry/menus/ui/peek-menu"
 import { RingMenu } from "@/registry/menus/ui/ring-menu"
 import { SiteMenu } from "@/registry/menus/ui/site-menu"
 import { toast, Toasts } from "@/registry/menus/ui/toast"
@@ -245,29 +244,6 @@ const folders: Folder[] = [
 export function FolderTabsDemo() {
   const [value, setValue] = React.useState("brief")
   return <Stage colors={{ paper: "#4a3b30", ink: "#1d1a16" }} className="min-h-[36rem] p-4 sm:px-10 sm:pb-10 sm:pt-4"><FolderTabs label="Casa Aldo" folders={folders} value={value} onValueChange={setValue} className="flex-1" /></Stage>
-}
-
-/* Peek menu: an architecture studio */
-
-const full = "relative flex min-h-full flex-col justify-end p-6 @2xl:p-10"
-const huge = "relative text-[clamp(3rem,11cqw,7.5rem)] font-semibold leading-[0.86] tracking-[-0.065em]"
-const pages: Record<string, { label: string; page: React.ReactNode }> = {
-  home: { label: "Home", page: <div className={cn(full, "text-white")}><Img id="noon-stairs" className="absolute inset-0 size-full" style={{ objectPosition: "50% 30%" }} /><span className="absolute left-6 top-7 text-2xl font-semibold tracking-[-0.05em] text-[#14202c] @2xl:left-10 @2xl:top-9">orsa</span><h3 className={huge}>We build<br />with shade</h3></div> },
-  work: { label: "Work", page: <div className={cn(full, "bg-[#0e2a2c] text-[#ffd9bd]")}><Img id="warm-spiral" className="absolute inset-x-6 top-24 h-[52%] w-[calc(100%-3rem)] rounded-3xl @2xl:inset-x-10 @2xl:w-[calc(100%-5rem)]" /><h3 className={huge}>Concert hall, Aarhus</h3></div> },
-  studio: { label: "Studio", page: <div className={cn(full, "bg-[#e9e7ec] text-[#26232d]")}><Img id="white-circle" className="absolute inset-0 size-full mix-blend-multiply" /><h3 className={huge}>Nine people,<br />one table</h3></div> },
-  journal: { label: "Journal", page: <div className={cn(full, "bg-[#f0a500] text-[#2a1600]")}><div className="absolute inset-x-6 top-24 space-y-3 text-xl font-semibold tracking-[-0.03em] @2xl:inset-x-10 @2xl:text-3xl">{["Why we draw at noon", "A wall is a clock", "Notes on a cheap window"].map((t) => <p key={t} className="border-b border-current/30 pb-3">{t}</p>)}</div><h3 className={huge}>Journal</h3></div> },
-  contact: { label: "Contact", page: <div className={cn(full, "bg-[#1f4bd8] text-white")}><h3 className={huge}>Come and<br />sit down</h3><p className="relative mt-6 text-xl font-medium">14 Harbour Row, open from ten</p></div> },
-}
-export function PeekMenuDemo() {
-  const [open, setOpen] = React.useState(true)
-  const [at, setAt] = React.useState("home")
-  return (
-    <Stage colors={{ paper: "#ffffff", ink: "#161616", key: "#e8431f", onKey: "#fff3e6" }} className="min-h-[42rem]">
-      <PeekMenu open={open} onOpenChange={setOpen} value={at} onValueChange={setAt} items={Object.entries(pages).map(([id, p]) => ({ id, label: p.label, preview: <div className="@container size-full">{p.page}</div> }))} footer={<p className="hidden font-medium leading-snug @2xl:block">14 Harbour Row<br />hello@orsa.example</p>}>
-        <div className="@container size-full">{pages[at].page}</div>
-      </PeekMenu>
-    </Stage>
-  )
 }
 
 /* Hang tag: tools for one photo */
