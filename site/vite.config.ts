@@ -6,17 +6,17 @@ import { defineConfig, type Plugin } from "vite"
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 /**
- * What the page may load: its own files and nothing else. Code that gets in some other way
+ * What the page may load: its own files, and Umami, which counts visitors. Code that gets in some other way
  * can't run and can't send anything out. A new outside service has to be added here first.
  */
 const policy = [
   "default-src 'none'",
-  "script-src 'self'",
+  "script-src 'self' https://cloud.umami.is/script.js",
   // Some components carry their own <style>, so styles may be inline.
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://gateway.umami.is",
   "base-uri 'none'",
   "form-action 'none'",
   "upgrade-insecure-requests",

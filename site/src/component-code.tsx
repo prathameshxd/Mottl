@@ -13,7 +13,7 @@ export function ComponentCode({ pack, item, open, onOpenChange }: { pack: Packag
       title={item?.name ?? "Code"}
       description={item ? `components/ui/${item.id}.tsx` : undefined}
       className="sm:w-[44rem]"
-      footer={item ? <CopyButton key={item.id} solid text={item.src} className="flex-1">Copy code</CopyButton> : null}
+      footer={item ? <CopyButton key={item.id} solid text={item.src} counts={{ what: "Copy code", component: item.name }} className="flex-1">Copy code</CopyButton> : null}
     >
       {also.length ? (
         <div className="mb-4">

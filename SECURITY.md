@@ -4,8 +4,8 @@ Found a hole in the site or in a component? Please don't open a public issue. Us
 
 ## How the site is kept safe
 
-- It is a set of static files. There is no server of ours, no database, no accounts, no cookies and no tracking.
-- A content policy in the page lets it load its own files and nothing else (`policy` in `site/vite.config.ts`).
+- It is a set of static files. There is no server of ours, no database, no accounts and no cookies. Visits and copied prompts are counted with Umami, without names or cookies.
+- A content policy in the page lets it load its own files, the visitor counter from Umami, and nothing else (`policy` in `site/vite.config.ts`).
 - Fonts come from the site itself, so no other company sees who visits.
 - The deploy builds with read-only access. Only a second job, which runs no outside code, can publish.
 - Actions are pinned to an exact commit, npm install scripts are off, and every pull request is checked for known holes and for packages with a wrong signature.
