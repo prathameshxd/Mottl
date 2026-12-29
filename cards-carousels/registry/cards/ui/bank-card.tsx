@@ -35,6 +35,8 @@ export interface BankCardProps extends React.ComponentProps<"div"> {
   /** Use sample or masked digits. Never a full real number. */
   number: string
   expires: string
+  /** The digits on the signature strip. Sample ones only. */
+  code?: string
   kind?: string
   material?: BankCardMaterial
   /** Shows the magnetic stripe side. */
@@ -42,7 +44,7 @@ export interface BankCardProps extends React.ComponentProps<"div"> {
 }
 
 /** Sized by its width, at the true proportions of a payment card: 85.6 by 54 mm. */
-export function BankCard({ bank, holder, number, expires, kind = "debit", material = "matte", flipped = false, className, ...props }: BankCardProps) {
+export function BankCard({ bank, holder, number, expires, code = "000", kind = "debit", material = "matte", flipped = false, className, ...props }: BankCardProps) {
   const m = materials[material]
   const side = cn("absolute inset-0 overflow-hidden rounded-[3.7cqw] [backface-visibility:hidden]", m.base)
   const surface = (
@@ -78,7 +80,7 @@ export function BankCard({ bank, holder, number, expires, kind = "debit", materi
             <span className="absolute inset-x-0 top-[6cqw] h-[12.5cqw] bg-[linear-gradient(#171412,#2d2825_45%,#120f0e)]" />
             <span className="absolute left-[6.2cqw] top-[24cqw] flex h-[8.4cqw] w-[62cqw] items-center justify-end bg-[repeating-linear-gradient(-14deg,#fff_0_0.8cqw,#e6e2d8_0.8cqw_1.3cqw)] pr-[2.4cqw] text-neutral-900">
               <span className="absolute left-[3cqw] font-[cursive] text-[4.6cqw] italic">{holder}</span>
-              <span className="bg-white px-[1.4cqw] font-mono text-[3.8cqw]">000</span>
+              <span className="bg-white px-[1.4cqw] font-mono text-[3.8cqw]">{code}</span>
             </span>
             <span className="absolute bottom-[6cqw] left-[6.2cqw] w-[58cqw] text-[2.7cqw] leading-[1.45]">Sample card. If you find it, hand it to any {bank} branch, or call the number on our site.</span>
             <BankMark className="absolute bottom-[5.4cqw] right-[6.2cqw] h-[8.4cqw]" />
