@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@source "../registry";
+@source "../../cards-carousels/registry";
+@source "../../buttons/registry";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  html { color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--input) transparent; }
+  html.dark { color-scheme: dark; }
+  body { background: var(--background); color: var(--foreground); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  ::selection { background: color-mix(in oklch, var(--foreground) 24%, transparent); }
+  textarea { caret-color: var(--foreground); }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled) { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}

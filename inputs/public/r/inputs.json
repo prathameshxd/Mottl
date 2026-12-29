@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inputs",
+  "title": "Inputs",
+  "description": "Every component in the set.",
+  "registryDependencies": [
+    "@mottl/card-details",
+    "@mottl/date-range",
+    "@mottl/color-picker",
+    "@mottl/mood-slider",
+    "@mottl/price-range",
+    "@mottl/file-drop",
+    "@mottl/step-form",
+    "@mottl/code-field",
+    "@mottl/password-field",
+    "@mottl/text-field",
+    "@mottl/select",
+    "@mottl/tag-picker",
+    "@mottl/star-rating",
+    "@mottl/time-slots",
+    "@mottl/choice-cards",
+    "@mottl/slider",
+    "@mottl/switch",
+    "@mottl/text-area",
+    "@mottl/signature",
+    "@mottl/checkbox"
+  ],
+  "files": [],
+  "type": "registry:block"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-area",
+  "title": "Text area",
+  "description": "Grows with the text and marks what is over the limit.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@mottl/base",
+    "@mottl/text-field"
+  ],
+  "files": [
+    {
+      "path": "registry/inputs/ui/text-area.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { FieldFrame, FieldLabel } from \"@/registry/inputs/ui/text-field\"\n\nexport interface TextAreaProps extends Omit<React.ComponentProps<\"textarea\">, \"value\" | \"onChange\" | \"placeholder\" | \"maxLength\"> {\n  label: string\n  value: string\n  onValueChange: (value: string) => void\n  /** How many letters fit. People can go over it, and see exactly what to cut. */\n  limit?: number\n}\n\nconst DOTS = 12\nconst type = \"whitespace-pre-wrap [overflow-wrap:anywhere] px-4 pb-12 pt-4 text-[17px] leading-relaxed\"\n\n/** Grows with the text. A ring of dots fills up as you write, and anything past the limit is marked. */\nexport function TextArea({ label, value, onValueChange, limit = 280, className, id, rows = 3, ...props }: TextAreaProps) {\n  const auto = React.useId()\n  const name = id ?? auto\n  const left = limit - value.length\n  const full = Math.min(1, value.length / limit)\n  return (\n    <div data-slot=\"text-area\" data-over={left < 0} className={cn(\"relative grid w-full text-left\", className)}>\n      <span aria-hidden=\"true\" className=\"absolute inset-0 rounded-2xl bg-card dark:bg-background\" />\n      {/* The same text underneath sets the height and carries the marks. */}\n      <div aria-hidden=\"true\" style={{ minHeight: `calc(${rows} * 1.75rem + 4rem)` }} className={cn(type, \"relative text-transparent [grid-area:1/1]\")}>\n        {value.slice(0, limit)}\n        <mark className=\"rounded-[4px] bg-destructive/20 text-transparent [box-decoration-break:clone]\">{value.slice(limit)}</mark>{\"\\u200b\"}\n      </div>\n      <textarea\n        id={name}\n        value={value}\n        placeholder=\" \"\n        onChange={(e) => onValueChange(e.target.value)}\n        aria-invalid={left < 0 || undefined}\n        aria-describedby={`${name}-left`}\n        className={cn(type, \"peer absolute inset-0 size-full resize-none overflow-hidden rounded-2xl bg-transparent outline-none\")}\n        {...props}\n      />\n      <FieldFrame invalid={left < 0} />\n      <FieldLabel htmlFor={name} invalid={left < 0}>{label}</FieldLabel>\n      <div className={cn(\"pointer-events-none absolute bottom-3 right-3.5 flex items-center gap-2.5 text-[15px] tabular-nums transition-colors duration-300\", left < 0 ? \"text-destructive\" : \"text-muted-foreground\")}>\n        <span key={left < 0 ? \"over\" : \"ok\"} aria-hidden=\"true\" className={cn(\"transition-opacity duration-300\", left > limit * 0.2 && \"opacity-0\", left < 0 && \"font-semibold ui-pop\")}>{left}</span>\n        <svg viewBox=\"0 0 28 28\" aria-hidden=\"true\" className={cn(\"size-7 transition-[rotate,scale] duration-700 ease-spring motion-reduce:transition-none\", left < 0 && \"rotate-90 scale-110\")}>\n          {Array.from({ length: DOTS }, (_, i) => {\n            const on = left < 0 || full * DOTS > i + 0.02\n            const turn = (i / DOTS) * Math.PI * 2 - Math.PI / 2\n            return <circle key={i} cx={14 + Math.cos(turn) * 10.5} cy={14 + Math.sin(turn) * 10.5} r=\"2.1\" fill=\"currentColor\" style={{ scale: on ? 1 : 0.55, opacity: on ? 1 : 0.35 }} className=\"[transform-box:fill-box] [transform-origin:center] transition-[scale,opacity] duration-500 ease-bounce motion-reduce:transition-none\" />\n          })}\n        </svg>\n      </div>\n      <span id={`${name}-left`} className=\"sr-only\">{left < 0 ? `${-left} letters too long` : `Up to ${limit} letters`}</span>\n      <span role=\"status\" className=\"sr-only\">{left < 0 ? \"Too long\" : left <= 20 ? \"Almost full\" : \"\"}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
