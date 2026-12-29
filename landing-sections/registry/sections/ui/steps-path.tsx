@@ -40,9 +40,11 @@ export function StepsPath({ title, text, items, as: Title = "h2", className }: S
     let x = s.left + s.width / 2 - box.left
     let y = s.top + s.height / 2 - box.top
     let d = `M${x} ${y}`
-    list.current!.querySelectorAll("[data-stop]").forEach((el) => {
+    list.current!.querySelectorAll("[data-stop]").forEach((el, i) => {
       const b = el.getBoundingClientRect()
-      const [nx, top, bottom] = [b.left + b.width / 2 - box.left, b.top - box.top, b.bottom - box.top]
+      // With the words below the picture, the line keeps to the outer edge and runs past them.
+      const share = b.width < box.width * 0.6 ? 0.5 : i % 2 ? 0.08 : 0.92
+      const [nx, top, bottom] = [b.left + b.width * share - box.left, b.top - box.top, Math.max(b.bottom, el.parentElement!.getBoundingClientRect().bottom) - box.top]
       const bend = (top - y) * 0.62
       d += `C${x} ${y + bend} ${nx} ${top - bend} ${nx} ${top}L${nx} ${bottom}`
       x = nx
@@ -103,7 +105,7 @@ export function StepsPath({ title, text, items, as: Title = "h2", className }: S
                     <span aria-hidden="true" className={cn("absolute inset-0 bg-muted transition-opacity duration-700 motion-reduce:transition-none", on ? "opacity-0" : "opacity-70")} />
                   </div>
                 </div>
-                <div className={cn("relative w-fit bg-background py-2 transition-opacity duration-700 motion-reduce:transition-none", on ? "opacity-100" : "opacity-55")}>
+                <div className={cn("relative w-fit py-2 transition-opacity duration-700 motion-reduce:transition-none", flip ? "@max-3xl:pr-[22%]" : "@max-3xl:pl-[22%]", on ? "opacity-100" : "opacity-55")}>
                   <h4 className="max-w-[14ch] text-balance text-[clamp(2rem,4.4cqw,3.25rem)] leading-[1.02] tracking-[-0.025em] font-(family-name:--font-heading)">{s.title}</h4>
                   <p className="mt-3 max-w-[36ch] text-pretty text-lg leading-snug">{s.text}</p>
                 </div>

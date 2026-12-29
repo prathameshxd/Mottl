@@ -42,6 +42,8 @@ export default defineConfig({
       { find: "@/registry/agentic", replacement: at("../agentic-components/registry/agentic") },
       { find: "@/registry/buttons", replacement: at("../buttons/registry/buttons") },
       { find: "@/registry/cards", replacement: at("../cards-carousels/registry/cards") },
+      { find: "@/registry/inputs", replacement: at("../inputs/registry/inputs") },
+      { find: "@/registry/menus", replacement: at("../menus-popups/registry/menus") },
       { find: "@/registry/mobile", replacement: at("../mobile-components/registry/mobile") },
       { find: "@/registry/sections", replacement: at("../landing-sections/registry/sections") },
       { find: /^@\//, replacement: at("./") },
