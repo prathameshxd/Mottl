@@ -91,9 +91,9 @@ function App() {
             {NAME}
           </a>
           <nav aria-label="Packages" className="ml-auto flex sm:gap-2">
-            <a href="#components" aria-current={route.page === "components" ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors md:hidden", ring, route.page === "components" ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>Packages</a>
+            <a href="#components" aria-current={route.page === "components" ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors lg:hidden", ring, route.page === "components" ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>Packages</a>
             {packages.map((p) => (
-              <a key={p.id} href={`#${p.id}`} aria-current={route.pack === p ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium transition-colors max-md:hidden", ring, route.pack === p ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>{p.short}</a>
+              <a key={p.id} href={`#${p.id}`} aria-current={route.pack === p ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-lg:hidden xl:px-4", ring, route.pack === p ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>{p.short}</a>
             ))}
           </nav>
           <button type="button" aria-label="Search the components" onClick={search} className={cn("grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:ml-2", ring)}>

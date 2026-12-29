@@ -11,6 +11,7 @@ import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
 import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -23,6 +24,7 @@ export function Doors({ names }: { names?: boolean }) {
       <Door id="mobile" names={names} className="lg:col-span-12"><Thumbs /></Door>
       <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
       <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
+      <Door id="charts" names={names} className="lg:col-span-12"><Dials /></Door>
       <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
     </ul>
   )
@@ -35,6 +37,17 @@ function Thumbs() {
       <div className="-mb-36 hidden min-w-0 shrink-0 basis-[21.5rem] translate-y-14 lg:block"><WheelPickerPhone start="17" /></div>
       <div className="-mb-36 min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
       <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><LevelSliderPhone /></div>
+    </div>
+  )
+}
+
+/** Three charts side by side. Phones get the first one. */
+function Dials() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+      <div className="flex min-w-0 lg:col-span-5"><LineChartDemo /></div>
+      <div className="flex min-w-0 max-md:hidden lg:col-span-4"><DayClockDemo /></div>
+      <div className="flex min-w-0 max-lg:hidden lg:col-span-3"><LiveLineDemo /></div>
     </div>
   )
 }
