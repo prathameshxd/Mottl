@@ -49,7 +49,7 @@ export const packages: Package[] = [
     id: "mobile",
     name: "Mobile",
     short: "Mobile",
-    text: "The parts every phone app needs, made to feel good under a thumb. Try them in the phones.",
+    text: "The parts every phone app needs, made to feel good under a thumb. Tap them, pull them, flick them.",
     cover: "mini-player",
     items: own(mobile),
     css: mobileCss,

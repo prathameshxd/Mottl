@@ -272,18 +272,73 @@ await test("amount pad: type, limit, clear, pay", pc, async (page, at) => {
   await shot(s, "amount-sent")
   assert.match(await s.innerText(), /Kabir has your ₹8/)
 })
-await test("tab bar: folds on scroll, opens on tap", pc, async (page, at) => {
+await test("tab bar: folds, opens on tap", pc, async (page, at) => {
   const s = at("tab-bar")
   const bar = s.locator("[data-slot=tab-bar]")
-  await s.locator("article").first().hover()
-  await page.mouse.wheel(0, 300)
+  await s.getByRole("button", { name: /Fold it/ }).click()
   await wait(page, 900)
   assert.equal(Math.round((await bar.boundingBox()).width), 64)
-  await shot(s, "tabs-folded")
   await bar.getByRole("button", { name: "Today" }).click()
   await wait(page, 900)
   assert.ok((await bar.boundingBox()).width > 260)
 })
+for (const [kind, options] of [["mouse", pc], ["touch", phone], ["still", { ...phone, reducedMotion: "reduce" }]])
+  await test(`tab bars ${kind}: every tab in every bar can be picked`, options, async (page, at) => {
+    for (const id of ["tab-bar", "notch-bar", "split-bar", "spotlight-bar", "turn-bar", "create-bar"]) {
+      const bar = at(id).locator(`[data-slot=${id}]`)
+      const names = (await bar.locator("button:not([inert] *)").evaluateAll((all) => all.map((e) => e.getAttribute("aria-label") ?? e.textContent))).filter((n) => n !== "Create")
+      assert.ok(names.length >= 4, id)
+      for (const n of names) {
+        const b = bar.getByRole("button", { name: n.split(",")[0] })
+        const box = await b.boundingBox()
+        assert.ok(box.width >= 44 && box.height >= 44, `${id} ${n} is big enough to press`)
+        if (options === pc) await b.click()
+        else await b.tap()
+        assert.match(await b.getAttribute("aria-current"), /page/, `${id} ${n}`)
+        assert.equal(await bar.locator("[aria-current]").count(), 1)
+      }
+      await wait(page, 900)
+      await shot(at(id), `${id}-${kind}`)
+    }
+  })
+await test("create bar: keyboard opens it, picks, and Escape gives focus back", pc, async (page, at) => {
+  const s = at("create-bar")
+  const plus = s.locator("[data-slot=create-bar] [aria-expanded]")
+  await plus.focus()
+  await page.keyboard.press("Enter")
+  await wait(page, 700)
+  assert.equal(await plus.getAttribute("aria-expanded"), "true")
+  await shot(s, "create-open")
+  await page.keyboard.press("Escape")
+  assert.equal(await plus.getAttribute("aria-expanded"), "false")
+  assert.equal(await plus.evaluate((e) => e === document.activeElement), true)
+  await page.keyboard.press("Enter")
+  await s.getByRole("button", { name: "Photo" }).focus()
+  await page.keyboard.press("Enter")
+  assert.equal(await s.getByRole("status").textContent(), "Camera, action")
+})
+for (const [kind, options] of [["mouse", pc], ["touch", phone], ["still", { ...pc, reducedMotion: "reduce" }]])
+  await test(`paid ${kind}: all three finish, play again, and the receipt tears`, options, async (page, at) => {
+    for (const [id, sum] of [["paid-dots", "₹1,250"], ["paid-receipt", "₹840"], ["paid-coin", "₹5,000"]]) {
+      const s = at(id)
+      await s.scrollIntoViewIfNeeded()
+      await s.getByText(sum).first().waitFor()
+      const again = s.getByRole("button", { name: "Play it again" })
+      await again.click()
+      await wait(page, kind === "still" ? 400 : 3300)
+      await shot(s, `${id}-${kind}`)
+      const [btn, inner] = [await again.boundingBox(), await s.locator(`[data-slot=${id}]`).boundingBox()]
+      assert.ok(btn.y + btn.height <= inner.y + inner.height, `${id} fits its phone`)
+    }
+    const [x, y] = await middle(at("paid-receipt").getByText("Cardamom bun"))
+    if (options === phone) await (await finger(page)).drag(x, y, 0, 230)
+    else { await drag(page, x, y, 0, 230); await page.mouse.up() }
+    await wait(page, 900)
+    assert.equal(await at("paid-receipt").locator("[data-slot=paid-receipt]").getAttribute("data-torn"), "true")
+    await at("paid-receipt").getByRole("button", { name: "Print another" }).click()
+    await wait(page, 300)
+    assert.equal(await at("paid-receipt").locator("[data-slot=paid-receipt]").getAttribute("data-torn"), "false")
+  })
 await test("keyboard: every component works without a pointer", { ...pc, reducedMotion: "reduce" }, async (page, at) => {
   const wheel = at("wheel-picker").getByRole("listbox", { name: "Hour" })
   await wheel.focus()

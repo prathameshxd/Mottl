@@ -18,7 +18,7 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 
 | Package | Components |
 | --- | --- |
-| [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Tab bar, Swipe row, Stretch header, Pull refresh |
+| [Mobile](mobile-components) | Mini player, Wheel picker, Press menu, Level slider, Bottom sheet, Amount pad, Photo viewer, Day picker, Swipe row, Stretch header, Pull refresh, Tab bar, Notch bar, Split bar, Spotlight bar, Turn bar, Create bar, Paid dots, Paid receipt, Paid coin |
 | [Buttons](buttons) | 30 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
 | [Inputs](inputs) | 20 components, among them Card details, Date range, Colour picker, File drop, Code field, Select and Signature |
 | [Cards and carousels](cards-carousels) | 32 cards and carousels, among them Product, Pricing, Profile, Event, Projector, Magazine and Spread |
