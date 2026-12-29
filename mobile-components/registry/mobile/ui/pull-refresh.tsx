@@ -52,6 +52,7 @@ export function PullRefresh({ onRefresh, children, dots = "text-foreground", ins
   }
 
   async function refresh() {
+    if (busy) return
     setState("Refreshing")
     pull.to(HOLD)
     try {
@@ -91,6 +92,7 @@ export function PullRefresh({ onRefresh, children, dots = "text-foreground", ins
           </span>
         ))}
       </div>
+      <button type="button" onClick={refresh} className="sr-only z-20 rounded-full bg-primary font-medium text-primary-foreground outline-none focus-visible:not-sr-only focus-visible:absolute focus-visible:right-4 focus-visible:top-4 focus-visible:h-11 focus-visible:px-5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Refresh</button>
       <div ref={list} className="relative h-full overflow-y-auto [scrollbar-width:none]">{children}</div>
       <span role="status" className="sr-only">{state}</span>
     </div>

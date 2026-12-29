@@ -48,7 +48,7 @@ export const packages: Package[] = [
     name: "Mobile",
     short: "Mobile",
     text: "The parts every phone app needs, made to feel good under a thumb. Tap them, pull them, flick them.",
-    cover: "mini-player",
+    cover: "press-menu",
     items: own(mobile),
     css: mobileCss,
     hooks: raw(import.meta.glob("../../mobile-components/registry/mobile/hooks/*", { query: "?raw", import: "default", eager: true })),

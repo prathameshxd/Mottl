@@ -241,62 +241,6 @@
       }
     },
     {
-      "name": "mini-player",
-      "type": "registry:ui",
-      "title": "Mini player",
-      "description": "A small music bar that pulls up into a full player.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/mini-player.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "wheel-picker",
-      "type": "registry:ui",
-      "title": "Wheel picker",
-      "description": "A spinning drum for times, dates and short lists.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/wheel-picker.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "press-menu",
       "type": "registry:ui",
       "title": "Press menu",
@@ -366,31 +310,6 @@
       ]
     },
     {
-      "name": "stretch-header",
-      "type": "registry:ui",
-      "title": "Stretch header",
-      "description": "A photo header that stretches and collapses.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/stretch-header.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "pull-refresh",
       "type": "registry:ui",
       "title": "Pull refresh",
@@ -411,6 +330,171 @@
         },
         {
           "path": "registry/mobile/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pull-drop",
+      "type": "registry:ui",
+      "title": "Pull drop",
+      "description": "Pull to refresh with a drop of liquid that hangs, lets go and hops.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/mobile/ui/pull-drop.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/mobile/hooks/haptics.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-pull.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pull-eyes",
+      "type": "registry:ui",
+      "title": "Pull eyes",
+      "description": "Pull to refresh with somebody peeking over the page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/mobile/ui/pull-eyes.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/mobile/hooks/haptics.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-pull.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pull-wave",
+      "type": "registry:ui",
+      "title": "Pull wave",
+      "description": "Pull to refresh with soft layers that bend under the thumb.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/mobile/ui/pull-wave.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/mobile/hooks/haptics.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-pull.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pull-blind",
+      "type": "registry:ui",
+      "title": "Pull blind",
+      "description": "Pull to refresh with a window blind that opens onto the sky.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/mobile/ui/pull-blind.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/mobile/hooks/haptics.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-pull.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-spring.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pull-clock",
+      "type": "registry:ui",
+      "title": "Pull clock",
+      "description": "Pull to refresh with a clock that winds back and races to now.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/mobile/ui/pull-clock.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/mobile/hooks/haptics.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-drag.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/mobile/hooks/use-pull.ts",
           "type": "registry:hook"
         },
         {
@@ -616,13 +700,15 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
-        "@mottl/mini-player",
-        "@mottl/wheel-picker",
         "@mottl/press-menu",
         "@mottl/amount-pad",
         "@mottl/tab-bar",
-        "@mottl/stretch-header",
         "@mottl/pull-refresh",
+        "@mottl/pull-drop",
+        "@mottl/pull-eyes",
+        "@mottl/pull-wave",
+        "@mottl/pull-blind",
+        "@mottl/pull-clock",
         "@mottl/notch-bar",
         "@mottl/split-bar",
         "@mottl/spotlight-bar",

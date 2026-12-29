@@ -11,7 +11,7 @@ import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
 import { SignatureDemo, SwitchDemo } from "../../inputs/src/demos"
-import { MiniPlayerPhone, PullRefreshPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
+import { AmountPadPhone, PressMenuPhone } from "../../mobile-components/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
@@ -34,13 +34,12 @@ export function Doors({ names }: { names?: boolean }) {
   )
 }
 
-/** Three phones standing on the edge of the tile, each one live. */
+/** Two phones standing on the edge of the tile, each one live. */
 function Thumbs() {
   return (
     <div className="flex justify-center gap-4 overflow-hidden rounded-[2rem] bg-muted px-4 pt-10 sm:gap-8 lg:gap-12 lg:pt-16 dark:bg-card">
-      <div className="-mb-36 hidden min-w-0 shrink-0 basis-[21.5rem] translate-y-14 lg:block"><WheelPickerPhone start="17" /></div>
-      <div className="-mb-36 min-w-0 basis-[21.5rem]"><MiniPlayerPhone start /></div>
-      <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><PullRefreshPhone /></div>
+      <div className="-mb-36 min-w-0 basis-[21.5rem]"><AmountPadPhone start="1250" /></div>
+      <div className="-mb-36 hidden min-w-0 basis-[21.5rem] md:block lg:translate-y-14"><PressMenuPhone /></div>
     </div>
   )
 }
