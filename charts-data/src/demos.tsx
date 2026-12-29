@@ -170,7 +170,7 @@ export function ActivityCalendarDemo() {
 
 // Ranking
 
-const songs = [["a", "Monsoon radio"], ["b", "Green apple"], ["c", "Paper boats"], ["d", "Slow local"], ["e", "Marigold"], ["f", "Night bus"]].map(([id, label]) => ({ id, label }))
+const songs = [["a", "Monsoon"], ["b", "Green apple"], ["c", "Paper boats"], ["d", "Slow local"], ["e", "Marigold"], ["f", "Night bus"]].map(([id, label]) => ({ id, label }))
 const plays: Record<string, number[]> = {
   a: [120, 340, 690, 980, 1190, 1320, 1410, 1480, 1540],
   b: [610, 720, 800, 860, 930, 1150, 1520, 1980, 2460],

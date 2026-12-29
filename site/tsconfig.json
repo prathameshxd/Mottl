@@ -8,6 +8,8 @@
       "@/registry/buttons/*": ["../buttons/registry/buttons/*"],
       "@/registry/cards/*": ["../cards-carousels/registry/cards/*"],
       "@/registry/charts/*": ["../charts-data/registry/charts/*"],
+      "@/registry/inputs/*": ["../inputs/registry/inputs/*"],
+      "@/registry/menus/*": ["../menus-popups/registry/menus/*"],
       "@/registry/mobile/*": ["../mobile-components/registry/mobile/*"],
       "@/*": ["./*"],
       "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"],

@@ -10,8 +10,13 @@ import { MagneticButton } from "@/registry/buttons/ui/magnetic-button"
 import { QuantityButton } from "@/registry/buttons/ui/quantity-button"
 import { RollButton } from "@/registry/buttons/ui/roll-button"
 import { BankCard } from "@/registry/cards/ui/bank-card"
+import { ColorPicker } from "@/registry/inputs/ui/color-picker"
+import { MoodSlider } from "@/registry/inputs/ui/mood-slider"
+import { Select } from "@/registry/inputs/ui/select"
+import { Switch } from "@/registry/inputs/ui/switch"
 import { LevelSliderPhone, MiniPlayerPhone, WheelPickerPhone } from "../../mobile-components/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
+import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { packages } from "./packages"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -25,6 +30,8 @@ export function Doors({ names }: { names?: boolean }) {
       <Door id="buttons" names={names} className="lg:col-span-5"><ButtonPile /></Door>
       <Door id="cards" names={names} className="lg:col-span-7"><CardFan /></Door>
       <Door id="charts" names={names} className="lg:col-span-12"><Dials /></Door>
+      <Door id="inputs" names={names} className="lg:col-span-12"><Desk /></Door>
+      <Door id="menus" names={names} className="lg:col-span-12"><Around /></Door>
       <Door id="agentic" names={names} className="lg:col-span-12"><Team /></Door>
     </ul>
   )
@@ -72,6 +79,31 @@ function Door({ id, names, className, children }: { id: string; names?: boolean;
     </li>
   )
 }
+
+/** A few inputs side by side, all of them live. */
+function Desk() {
+  const [colour, setColour] = React.useState("#2b50d8")
+  const [mood, setMood] = React.useState(86)
+  const [brew, setBrew] = React.useState("Filter")
+  const [night, setNight] = React.useState(true)
+  return (
+    <div className="grid gap-10 rounded-[2rem] bg-muted px-5 py-10 sm:p-10 md:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr] lg:items-center lg:gap-14 lg:p-14 dark:bg-card">
+      <ColorPicker label="Colour" value={colour} onValueChange={setColour} className="max-md:hidden" />
+      <MoodSlider label="How are you?" value={mood} onValueChange={setMood} />
+      <div className="grid justify-items-center gap-12 md:max-lg:col-span-2 md:max-lg:grid-cols-2 md:max-lg:items-center">
+        <Switch look="sky" aria-label="Night" checked={night} onCheckedChange={setNight} className="my-6 scale-[1.9]" />
+        <Select label="Coffee" value={brew} onValueChange={setBrew} options={["Espresso", "Moka pot", "Filter", "French press"].map((l) => ({ value: l, label: l }))} />
+      </div>
+    </div>
+  )
+}
+/** Folders to pull out, and a dock to run a pointer over. */
+const Around = () => (
+  <div className="grid gap-4 lg:grid-cols-12">
+    <div className="hidden min-w-0 lg:col-span-7 lg:flex"><FolderTabsDemo /></div>
+    <div className="flex min-w-0 lg:col-span-5"><DockDemo /></div>
+  </div>
+)
 
 function ButtonPile() {
   const [liked, setLiked] = React.useState(true)

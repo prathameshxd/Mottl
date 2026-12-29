@@ -8,6 +8,10 @@ import { items as cards } from "../../cards-carousels/src/catalog"
 import cardsCss from "../../cards-carousels/src/tokens.css?raw"
 import { items as charts } from "../../charts-data/src/catalog"
 import chartsCss from "../../charts-data/src/tokens.css?raw"
+import { items as inputs } from "../../inputs/src/catalog"
+import inputsCss from "../../inputs/src/tokens.css?raw"
+import { items as menus } from "../../menus-popups/src/catalog"
+import menusCss from "../../menus-popups/src/tokens.css?raw"
 import { items as mobile } from "../../mobile-components/src/catalog"
 import mobileCss from "../../mobile-components/src/tokens.css?raw"
 
@@ -60,6 +64,16 @@ export const packages: Package[] = [
     hooks: raw(import.meta.glob("../../buttons/registry/buttons/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
+    id: "inputs",
+    name: "Inputs",
+    short: "Inputs",
+    text: "Everything people type, pick, slide, drop or sign. Fill them in and see what they do.",
+    cover: "mood-slider",
+    items: own(inputs),
+    css: inputsCss,
+    hooks: raw(import.meta.glob("../../inputs/registry/inputs/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
     id: "cards",
     name: "Cards and carousels",
     short: "Cards",
@@ -78,6 +92,16 @@ export const packages: Package[] = [
     items: own(charts),
     css: chartsCss,
     hooks: raw(import.meta.glob("../../charts-data/registry/charts/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "menus",
+    name: "Menus and pop-ups",
+    short: "Menus",
+    text: "Ways to get around, and to ask, tell and show. Each one sits in a small app, so you can use it for real.",
+    cover: "dock",
+    items: own(menus),
+    css: menusCss,
+    hooks: raw(import.meta.glob("../../menus-popups/registry/menus/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",
