@@ -93,7 +93,7 @@ export function CookieNotice({ open, options, onSave, title = "Cookies?", text =
               )
             })}
           </g>
-          {eaten ? Array.from({ length: 9 }, (_, i) => <circle key={`${eaten}-${i}`} cx={78 - eaten * 11} cy={18 + eaten * 13} r={1.3 + (i % 3)} fill="#c98a3d" className="animate-[ui-crumb_640ms_ease-in_both]" style={{ "--cx": `${(i - 4) * 9}px`, "--cy": `${46 + (i % 4) * 16}px` } as React.CSSProperties} />) : null}
+          {eaten ? Array.from({ length: 9 }, (_, i) => <circle key={`${eaten}-${i}`} cx={78 - eaten * 11} cy={18 + eaten * 13} r={1.3 + (i % 3)} fill="#c98a3d" className="animate-[ui-cookie-crumb_640ms_ease-in_both]" style={{ "--cx": `${(i - 4) * 9}px`, "--cy": `${46 + (i % 4) * 16}px` } as React.CSSProperties} />) : null}
         </svg>
         <h2 className="pb-1 text-[1.75rem] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
       </div>

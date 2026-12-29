@@ -210,12 +210,12 @@ export function Dropdown({ children, items, label, align = "start", width = 272,
             if (row && !row.disabled && row !== document.activeElement) row.focus({ preventScroll: true })
           }}
           style={slide(old?.way ?? 0, false)}
-          className="relative p-1.5 motion-reduce:animate-none animate-[ui-slide_420ms_var(--ease-agent)]"
+          className="relative p-1.5 motion-reduce:animate-none animate-[ui-menu-in_420ms_var(--ease-agent)]"
         >
           <span ref={mark} aria-hidden="true" className="absolute rounded-xl bg-accent opacity-0" />
           {draw(path, true)}
         </div>
-        {old ? <div aria-hidden="true" inert style={slide(old.way, true)} className="absolute inset-x-0 top-0 p-1.5 motion-reduce:hidden animate-[ui-slide-out_260ms_var(--ease-agent)_both]">{draw(old.path, false)}</div> : null}
+        {old ? <div aria-hidden="true" inert style={slide(old.way, true)} className="absolute inset-x-0 top-0 p-1.5 motion-reduce:hidden animate-[ui-menu-out_260ms_var(--ease-agent)_both]">{draw(old.path, false)}</div> : null}
       </div>
     </div>
   )

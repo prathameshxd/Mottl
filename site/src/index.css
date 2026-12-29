@@ -2,6 +2,7 @@
 @import "../../agentic-components/src/tokens.css";
 @import "../../buttons/src/tokens.css";
 @import "../../cards-carousels/src/tokens.css";
+@import "../../menus-popups/src/tokens.css";
 @import "../../mobile-components/src/tokens.css";
 @source "../../agentic-components/registry";
 @source "../../agentic-components/src";
@@ -9,6 +10,8 @@
 @source "../../buttons/src";
 @source "../../cards-carousels/registry";
 @source "../../cards-carousels/src";
+@source "../../menus-popups/registry";
+@source "../../menus-popups/src";
 @source "../../mobile-components/registry";
 @source "../../mobile-components/src";
 @custom-variant dark (&:is(.dark *));

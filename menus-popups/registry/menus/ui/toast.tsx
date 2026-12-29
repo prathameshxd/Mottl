@@ -127,7 +127,7 @@ function Row({ entry, style, className, paused, shown, blob }: { entry: Entry; s
           {entry.icon ?? (tone === "bad" ? <TriangleAlert /> : <Check strokeWidth={2.8} />)}
           {/* The time left. When it runs out, the message goes. */}
           <svg viewBox="0 0 44 44" className="absolute -inset-1 size-12! -rotate-90" fill="none">
-            <circle cx="22" cy="22" r="20.5" pathLength="1" stroke="var(--background)" strokeOpacity="0.55" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="1" style={{ animation: `ui-drain ${life}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} onAnimationEnd={() => dismiss(entry.id)} />
+            <circle cx="22" cy="22" r="20.5" pathLength="1" stroke="var(--background)" strokeOpacity="0.55" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="1" style={{ animation: `ui-toast-life ${life}ms linear forwards`, animationPlayState: paused ? "paused" : "running" }} onAnimationEnd={() => dismiss(entry.id)} />
           </svg>
         </span>
         <span className="min-w-0 flex-1 leading-tight tracking-[-0.01em]">

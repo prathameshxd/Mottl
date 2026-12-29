@@ -6,6 +6,8 @@ import { items as buttons } from "../../buttons/src/catalog"
 import buttonsCss from "../../buttons/src/tokens.css?raw"
 import { items as cards } from "../../cards-carousels/src/catalog"
 import cardsCss from "../../cards-carousels/src/tokens.css?raw"
+import { items as menus } from "../../menus-popups/src/catalog"
+import menusCss from "../../menus-popups/src/tokens.css?raw"
 import { items as mobile } from "../../mobile-components/src/catalog"
 import mobileCss from "../../mobile-components/src/tokens.css?raw"
 
@@ -66,6 +68,16 @@ export const packages: Package[] = [
     items: own(cards),
     css: cardsCss,
     hooks: raw(import.meta.glob("../../cards-carousels/registry/cards/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "menus",
+    name: "Menus and pop-ups",
+    short: "Menus",
+    text: "Ways to get around, and to ask, tell and show. Each one sits in a small app, so you can use it for real.",
+    cover: "dock",
+    items: own(menus),
+    css: menusCss,
+    hooks: raw(import.meta.glob("../../menus-popups/registry/menus/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",

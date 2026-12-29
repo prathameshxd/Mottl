@@ -130,7 +130,7 @@
     opacity: 1;
   }
 }
-@keyframes ui-slide {
+@keyframes ui-menu-in {
   from {
     transform: translateX(var(--from));
     opacity: 0;
@@ -140,7 +140,7 @@
     opacity: 1;
   }
 }
-@keyframes ui-slide-out {
+@keyframes ui-menu-out {
   from {
     transform: none;
     opacity: 1;
@@ -150,7 +150,7 @@
     opacity: 0;
   }
 }
-@keyframes ui-drain {
+@keyframes ui-toast-life {
   from {
     stroke-dashoffset: 0;
   }
@@ -158,7 +158,7 @@
     stroke-dashoffset: 1;
   }
 }
-@keyframes ui-crumb {
+@keyframes ui-cookie-crumb {
   from {
     transform: none;
     opacity: 1;
