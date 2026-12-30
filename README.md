@@ -19,6 +19,16 @@ React components your coding agent can add from one pasted prompt. Built for Rea
 
 The prompt carries every file, the colours and the steps, so your agent has nothing to look up. To do it by hand, press **Get code** instead.
 
+### With the shadcn command
+
+In a project that uses [shadcn/ui](https://ui.shadcn.com/docs/installation), one command does it:
+
+```sh
+npx shadcn@latest add https://mottl.js.org/r/hold-button.json
+```
+
+Every component's page has its own command. It adds the component, the files it needs and only the colour names you don't have yet, so your theme stays as it is. A few share a name with shadcn's own, such as `button` and `dialog`. If you have that file already, it asks before it replaces it.
+
 ### For agents
 
 [mottl.js.org/llms.txt](https://mottl.js.org/llms.txt) lists every component. Each has a text file with its steps and full code, such as [hold-button.md](https://mottl.js.org/buttons/hold-button.md). You can also just say: "Add the Hold button from https://mottl.js.org/llms.txt to this project."

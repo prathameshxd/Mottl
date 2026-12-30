@@ -25,7 +25,3 @@ Greys carry almost everything. Blue (`signal`) only means "it's your turn". Gree
 - `npm run build`: build it into one file, `dist/index.html`
 - `npm run registry`: write the installable files to `public/r`
 - `node tests/check.mjs`: browser checks, with `npx vite preview --port 4173` running
-
-## Before publishing
-
-`@agentic` is a placeholder. Once you pick a name and an address, change `NS`, `name` and `homepage` in `scripts/generate.mjs`, then run `npm run registry`. The one-line shadcn install still needs a full test from the public address.

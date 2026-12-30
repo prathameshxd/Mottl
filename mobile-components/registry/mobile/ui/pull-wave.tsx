@@ -11,8 +11,6 @@ export interface PullWaveProps {
   children: React.ReactNode
   /** Colour of each layer, from the back to the front, as text classes. */
   layers?: string[]
-  /** Space above the drawing, for a status bar. */
-  inset?: number
   /** The page that gets pulled, as classes. */
   page?: string
   /** What is behind the page, as classes. */
@@ -22,7 +20,7 @@ export interface PullWaveProps {
 const STEPS = 28
 
 /** The top of the page is soft. It bends under your thumb in layers, wobbles when you let go, and rolls until the news is in. */
-export function PullWave({ onRefresh, children, layers = ["text-primary/30", "text-primary/60", "text-primary"], inset = 0, page, className }: PullWaveProps) {
+export function PullWave({ onRefresh, children, layers = ["text-primary/30", "text-primary/60", "text-primary"], page, className }: PullWaveProps) {
   const root = React.useRef<HTMLDivElement>(null)
   const list = React.useRef<HTMLDivElement>(null)
   const sheet = React.useRef<SVGSVGElement>(null)

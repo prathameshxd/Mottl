@@ -19,10 +19,11 @@ One site for every package. It imports the real components from the package fold
 - `src/package-page.tsx`: the page for one package
 - `src/prompt.ts`: builds the message people paste to their coding agent, with every file the component needs
 - `src/packages.ts`: the list of packages
+- `src/registry.ts`: what `npx shadcn add` installs, made from the same list. The build writes it to `dist/r`, and `node registry-check.mjs` checks it
 
 ## Add a package
 
-It needs `src/catalog.tsx` (exports `items`), `src/tokens.css` and `registry/<name>/ui`. Then add one entry in `src/packages.ts`, one alias in `vite.config.ts` and in `tsconfig.json`, three lines in `src/index.css`, a door in `src/doors.tsx` and search words in `src/search.tsx`.
+It needs `src/catalog.tsx` (exports `items`), `src/tokens.css` and `registry/<name>/ui`. Then add one entry in `src/packages.ts`, one alias in `vite.config.ts` and in `tsconfig.json`, three lines in `src/index.css`, one line in `src/registry.ts`, a door in `src/doors.tsx` and search words in `src/search.tsx`.
 
 ## Commands
 

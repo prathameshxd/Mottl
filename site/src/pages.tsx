@@ -5,7 +5,8 @@ import { App } from "./app"
 import type { Route } from "./go"
 import { GUIDE } from "./community"
 import { packages, places, total } from "./packages"
-import { agentPrompt } from "./prompt"
+import { address, agentPrompt, install } from "./prompt"
+import { registry } from "./registry"
 
 /**
  * Runs while the site is built, see pages.mjs. Most AI agents don't run a page's code, so every
@@ -44,6 +45,7 @@ const name = (id: string, own: string) => (alias(id, own) ? `${own} (${alias(id,
 
 export const files = () => ({
   ...Object.fromEntries(packages.flatMap((pack) => pack.items.map((item) => [`${pack.id}/${item.id}.md`, agentPrompt(pack, item)]))),
+  ...registry(),
   "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${SITE}${about(r).path}</loc></url>`).join("\n")}\n</urlset>\n`,
   "robots.txt": `# Search engines and AI agents are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`,
   "llms.txt": `# Mottl
@@ -51,6 +53,8 @@ export const files = () => ({
 > ${total} free, animated React components for React 19 and Tailwind CSS 4. Each link below is a text file with everything needed to add that component to a project: the steps, the full code and the colours. No account, no package to install from us, MIT licence.
 
 To add a component, open its link and follow the steps in it. To show it to a person first, open the same address without \`.md\` and with a slash at the end.
+
+In a project that has shadcn/ui set up, \`${install("hold-button")}\` does the same in one command. Swap in the name of any component from the links below. It keeps the project's colours. All of them are listed in ${address("registry")}
 
 ${packages.map((p) => `## ${p.name}\n\n${p.text}\n\n${p.items.map((i) => `- [${name(i.id, i.name)}](${SITE}${p.id}/${i.id}.md): ${i.text}${i.by ? ` Made by ${i.by.name}, ${i.by.link}` : ""}`).join("\n")}`).join("\n\n")}
 
