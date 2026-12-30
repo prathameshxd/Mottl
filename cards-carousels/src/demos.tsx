@@ -27,6 +27,7 @@ import { Letter } from "@/registry/cards/ui/letter"
 import { Magazine } from "@/registry/cards/ui/magazine"
 import { PopUp } from "@/registry/cards/ui/pop-up"
 import { Projector } from "@/registry/cards/ui/projector"
+import type { ReelProps } from "@/registry/cards/ui/reel-frame"
 import { Slinky } from "@/registry/cards/ui/slinky"
 import { Spread } from "@/registry/cards/ui/spread"
 import { TiltCard, TiltLayer } from "@/registry/cards/ui/tilt-card"
@@ -222,6 +223,24 @@ export function HelixDemo() {
   const [value, setValue] = React.useState<string>(photos.helix[0])
   return <Helix className="bg-muted dark:bg-card" label="Prints" value={value} onValueChange={setValue} items={withMedia(photos.helix)} />
 }
+
+// The four with real 3D scenes. The website loads them only on a page that shows them.
+const CubeWall = React.lazy(() => import("@/registry/cards/ui/cube-wall").then((m) => ({ default: m.CubeWall })))
+const Pillows = React.lazy(() => import("@/registry/cards/ui/pillows").then((m) => ({ default: m.Pillows })))
+const Ribbon = React.lazy(() => import("@/registry/cards/ui/ribbon").then((m) => ({ default: m.Ribbon })))
+const Shatter = React.lazy(() => import("@/registry/cards/ui/shatter").then((m) => ({ default: m.Shatter })))
+function ReelDemo({ of: Carousel, ids }: { of: React.ComponentType<ReelProps>; ids: readonly PhotoId[] }) {
+  const [value, setValue] = React.useState<string>(ids[0])
+  return (
+    <React.Suspense fallback={<div className="h-[30rem] rounded-[2rem] bg-muted sm:h-[38rem] dark:bg-card" />}>
+      <Carousel label="Prints" value={value} onValueChange={setValue} items={ids.map((id) => ({ id, title: photo(id).title, src: photo(id).src, focus: photo(id).focus }))} />
+    </React.Suspense>
+  )
+}
+export const CubeWallDemo = () => <ReelDemo of={CubeWall} ids={photos.cubes} />
+export const PillowsDemo = () => <ReelDemo of={Pillows} ids={photos.pillows} />
+export const RibbonDemo = () => <ReelDemo of={Ribbon} ids={photos.ribbon} />
+export const ShatterDemo = () => <ReelDemo of={Shatter} ids={photos.shatter} />
 
 const Full = ({ id }: { id: PhotoId }) => <span className="absolute inset-0 [&>img]:size-full [&>img]:object-cover"><Photo id={id} /></span>
 /** The pages of a made up magazine. Sizes follow the page's width. */

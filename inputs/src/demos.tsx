@@ -23,6 +23,10 @@ import { TextField } from "@/registry/inputs/ui/text-field"
 import { TimeSlots, type TimeSlot } from "@/registry/inputs/ui/time-slots"
 import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 
+// The glass is drawn by long shaders, so the website loads them only on a page that shows them.
+const GlassSlider = React.lazy(() => import("@/registry/inputs/ui/glass-slider").then((m) => ({ default: m.GlassSlider })))
+const GlassSwitch = React.lazy(() => import("@/registry/inputs/ui/glass-switch").then((m) => ({ default: m.GlassSwitch })))
+
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
 const money = (n: number) => new Intl.NumberFormat("en-IN", rupees).format(n)
 
@@ -278,6 +282,31 @@ export function SwitchDemo() {
           {["Wake me gently", "Then loudly"].map((l, i) => <label key={l} className="flex min-h-12 cursor-pointer items-center gap-4"><Switch defaultChecked={!i} />{l}</label>)}
         </div>
       </div>
+    </Stage>
+  )
+}
+
+export function GlassSliderDemo() {
+  const [value, setValue] = React.useState(62)
+  return (
+    <Stage style={scene("#ffc93d", "#2a1d00")}>
+      <div className="w-full max-w-[36rem]">
+        <p className="px-10 text-3xl font-semibold tracking-[-0.03em]">Brightness</p>
+        <React.Suspense fallback={<div className="mt-3 h-24" />}><GlassSlider label="Brightness" value={value} onValueChange={setValue} format={(v) => `${v} per cent`} className="mt-3" /></React.Suspense>
+      </div>
+    </Stage>
+  )
+}
+
+export function GlassSwitchDemo() {
+  const [on, setOn] = React.useState({ heat: true, night: false })
+  const row = "flex items-center justify-between gap-6 text-2xl font-semibold tracking-[-0.025em]"
+  return (
+    <Stage style={scene("#16161a", "#f4f1ea")}>
+      <React.Suspense fallback={null}><div className="grid w-full max-w-80 gap-10">
+        <div className={row}>Heating<GlassSwitch label="Heating" checked={on.heat} onCheckedChange={(heat) => setOn({ ...on, heat })} /></div>
+        <div className={row}>Night light<GlassSwitch label="Night light" colors={["#34353b", "#4d6bff"]} checked={on.night} onCheckedChange={(night) => setOn({ ...on, night })} /></div>
+      </div></React.Suspense>
     </Stage>
   )
 }

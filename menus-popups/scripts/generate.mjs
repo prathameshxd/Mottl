@@ -60,6 +60,7 @@ const items = [
   ui("site-menu", "Site menu", "Website navigation with one panel that changes shape.", { hooks: ["use-glide"], icons: true }),
   ui("ring-menu", "Ring menu", "A right click menu in a circle."),
   ui("folder-tabs", "Folder tabs", "Tabs made of paper folders."),
+  ui("glass-tabs", "Glass tabs", "One piece of glass that slides over the words.", { hooks: ["use-glass", "shader"] }),
   ui("hang-tag", "Hang tag", "A tooltip that swings on a string.", { hooks: ["use-spring"] }),
   ui("dock", "Dock", "A dock with a shelf that swells under the pointer."),
   ui("dialog", "Dialog", "A dialog that grows out of its button."),

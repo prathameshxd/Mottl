@@ -246,6 +246,23 @@ export function FolderTabsDemo() {
   return <Stage colors={{ paper: "#4a3b30", ink: "#1d1a16" }} className="min-h-[36rem] p-4 sm:px-10 sm:pb-10 sm:pt-4"><FolderTabs label="Casa Aldo" folders={folders} value={value} onValueChange={setValue} className="flex-1" /></Stage>
 }
 
+// The glass is drawn by a long shader, so the website loads it only on a page that shows it.
+const GlassTabs = React.lazy(() => import("@/registry/menus/ui/glass-tabs").then((m) => ({ default: m.GlassTabs })))
+
+/* Glass tabs: places to go, on their own photos */
+
+const places = [{ id: "one-swimmer", name: "Sea" }, { id: "still-lake", name: "Lake" }, { id: "dune-line", name: "Dunes" }, { id: "warm-spiral", name: "City" }] as const
+export function GlassTabsDemo() {
+  const view = React.useRef<HTMLImageElement>(null)
+  const [value, setValue] = React.useState<(typeof places)[number]["id"]>("still-lake")
+  return (
+    <Stage colors={{ paper: "#1c2426", ink: "#ffffff" }} className="min-h-[32rem] items-center justify-end p-4 pb-8 sm:pb-12">
+      <img ref={view} src={photo(value).src} alt="" draggable={false} className="absolute inset-0 -z-10 size-full object-cover" />
+      <React.Suspense fallback={<div className="h-16" />}><div className="rounded-full bg-black/45"><GlassTabs label="Where to" options={places} value={value} onValueChange={(id) => setValue(id as typeof value)} behind={view} /></div></React.Suspense>
+    </Stage>
+  )
+}
+
 /* Hang tag: tools for one photo */
 
 export function HangTagDemo() {

@@ -7,7 +7,7 @@ import { ComponentCode } from "./component-code"
 import { By } from "./contributors"
 import { to, toItem } from "./go"
 import { countOf, packages, type Item, type Package } from "./packages"
-import { agentPrompt } from "./prompt"
+import { agentPrompt, needs, packagesFor } from "./prompt"
 import { Request } from "./request"
 import { CopyButton, count, SmallButton } from "./site"
 
@@ -17,6 +17,8 @@ export function PackagePage({ pack }: { pack: Package }) {
   const [code, setCode] = React.useState<Item | null>(null)
   const [open, setOpen] = React.useState(false)
   const [here, setHere] = React.useState(pack.items[0].id)
+  /** The ones that are real 3D scenes. */
+  const solid = pack.items.filter((i) => needs(pack, i.src).some((f) => packagesFor(f.code).dependencies.includes("three")))
 
   React.useEffect(() => {
     const seen = new IntersectionObserver(
@@ -80,7 +82,7 @@ export function PackagePage({ pack }: { pack: Package }) {
             <p className="mt-4 max-w-[42ch] text-pretty text-muted-foreground">For any React 19 project with Tailwind 4. The components use shadcn colour names, so they take on a theme you already have.</p>
           </div>
           <ol className="divide-y divide-border border-y border-border">
-            <Step title="Install the helpers" text="Icons, plus two small tools for class names." copy="npm install lucide-react clsx tailwind-merge" label="Copy command" />
+            <Step title="Install the helpers" text={`Icons, plus two small tools for class names.${solid.length ? ` ${solid.map((i) => i.name).join(", ").replace(/, ([^,]*)$/, " and $1")} also need three and @types/three.` : ""}`} copy="npm install lucide-react clsx tailwind-merge" label="Copy command" />
             <Step title="Add the class name helper" text="Save it as lib/utils.ts. Skip this if you already use shadcn." copy={utilsSrc} label="Copy helper" />
             <Step title="Add the colours and motion" text="Paste this into your main CSS file, after the Tailwind import." copy={pack.css} label="Copy CSS" />
             <Step title="Add a component" text="Press Get code on any of them. It lists every other file that component needs." />

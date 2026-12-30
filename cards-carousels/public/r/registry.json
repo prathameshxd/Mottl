@@ -773,6 +773,160 @@
       ]
     },
     {
+      "name": "reel-frame",
+      "type": "registry:ui",
+      "title": "Reel frame",
+      "description": "The words, keys and buttons around a 3D carousel.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/reel-frame.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-reel.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "cube-wall",
+      "type": "registry:ui",
+      "title": "Cube wall",
+      "description": "150 cubes with a different picture on every side.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/reel-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/cube-wall.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-reel.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "pillows",
+      "type": "registry:ui",
+      "title": "Pillows",
+      "description": "Pictures on fat cushions that squash into each other.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/reel-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/pillows.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-reel.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "ribbon",
+      "type": "registry:ui",
+      "title": "Ribbon",
+      "description": "Pictures printed on one long ribbon that winds through the room.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/reel-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/ribbon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-reel.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "shatter",
+      "type": "registry:ui",
+      "title": "Shatter",
+      "description": "Pictures of glass that burst where you touch them.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/reel-frame"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/shatter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/cards/hooks/use-reel.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/cards/hooks/use-stage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:ui",
       "title": "Tilt card",
@@ -836,6 +990,11 @@
         "@mottl/expand-card",
         "@mottl/spread",
         "@mottl/bank-card",
+        "@mottl/reel-frame",
+        "@mottl/cube-wall",
+        "@mottl/pillows",
+        "@mottl/ribbon",
+        "@mottl/shatter",
         "@mottl/tilt-card",
         "@mottl/wallet"
       ]

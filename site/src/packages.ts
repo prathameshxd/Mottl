@@ -49,6 +49,8 @@ const raw = (files: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(files).map(([path, code]) => [path.split("/").pop()!.replace(/\.tsx?$/, ""), portable(String(code))]))
 const own = (items: Item[]) => items.map((i) => ({ ...i, src: portable(i.src) }))
 
+// Shader and use-glass are the same files in three packages, so only the copies in Inputs are read. See needs() in prompt.ts.
+
 /** To add a package: one entry here, one alias in vite.config.ts and tsconfig.json, three lines in index.css. */
 export const packages: Package[] = [
   {
@@ -105,11 +107,11 @@ export const packages: Package[] = [
     id: "loaders",
     name: "Loaders",
     short: "Loaders",
-    text: "Ten that work inside your buttons, cards, fields and photos, and eleven to look at. Each has a proper ending.",
+    text: "Ten that work inside your buttons, cards, fields and photos, and twelve to look at. Each has a proper ending.",
     cover: "uncurl",
     items: own(loaders),
     css: loadersCss,
-    hooks: raw(import.meta.glob("../../loaders/registry/loaders/hooks/*", { query: "?raw", import: "default", eager: true })),
+    hooks: raw(import.meta.glob(["../../loaders/registry/loaders/hooks/*", "!**/shader.ts"], { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "menus",
@@ -119,7 +121,7 @@ export const packages: Package[] = [
     cover: "dock",
     items: own(menus),
     css: menusCss,
-    hooks: raw(import.meta.glob("../../menus-popups/registry/menus/hooks/*", { query: "?raw", import: "default", eager: true })),
+    hooks: raw(import.meta.glob(["../../menus-popups/registry/menus/hooks/*", "!**/{shader,use-glass}.ts"], { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",

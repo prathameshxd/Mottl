@@ -35,6 +35,12 @@ export function needs(pack: Package, src: string) {
   return list
 }
 
+/** What has to be installed from npm for this code to run, and to check its types. */
+export function packagesFor(code: string) {
+  const three = /["']three["'/]/.test(code)
+  return { dependencies: [...(code.includes('"lucide-react"') ? ["lucide-react"] : []), ...(three ? ["three"] : [])], devDependencies: three ? ["@types/three"] : [] }
+}
+
 /** Where `npx shadcn add` finds a component. The whole address works in every project, also where nobody has set up "@mottl". */
 export const address = (name: string) => `${SITE}r/${name}.json`
 export const install = (name: string) => `npx shadcn@latest add ${address(name)}`
@@ -47,7 +53,7 @@ const block = (path: string, code: string) => `### ${path}\n\n\`\`\`${path.split
  */
 export function agentPrompt(pack: Package, item: Item, ask?: string) {
   const files = [{ path: `components/ui/${item.id}.tsx`, code: item.src }, ...needs(pack, item.src)]
-  const icons = files.some((f) => f.code.includes('"lucide-react"'))
+  const { dependencies, devDependencies } = packagesFor(files.map((f) => f.code).join("\n"))
   return `${ask ?? `Add the ${item.name} from Mottl to this project.`}
 
 Use the Mottl component below, called ${item.name}${item.by ? `, made by ${item.by.name} (${item.by.link})` : ""}. ${item.text}
@@ -55,7 +61,7 @@ Use the Mottl component below, called ${item.name}${item.by ? `, made by ${item.
 How to add it:
 
 1. It needs React 19, TypeScript and Tailwind CSS 4. If any of these is missing, ask me before you add it.
-2. Install what is missing: \`npm install clsx tailwind-merge${icons ? " lucide-react" : ""}\`.
+2. Install what is missing: \`npm install clsx tailwind-merge${dependencies.map((d) => ` ${d}`).join("")}\`${devDependencies.length ? `, and \`npm install -D ${devDependencies.join(" ")}\`` : ""}.
 3. Create the files below with this exact code. \`@/\` is the project's source folder. If the project uses another alias, change only the import paths. Keep files that already exist and match, such as \`lib/utils.ts\`.
 4. Add \`mottl.css\` next to the main CSS file and import it there, after Tailwind. If the project already sets colours with the same names, as shadcn does, keep the project's values and add only the names that are missing.
 5. Put the component where I asked for it. If I didn't say where, show me the import and one example.

@@ -28,12 +28,13 @@ ${rules(css)}
 )
 
 const hook = (name) => ({ path: `registry/cards/hooks/${name}.ts`, type: "registry:hook" })
-const ui = (name, title, description, { needs = [], hooks = [], icons = false } = {}) => ({
+const ui = (name, title, description, { needs = [], hooks = [], icons = false, three = false } = {}) => ({
   name,
   type: "registry:ui",
   title,
   description,
-  dependencies: icons ? ["lucide-react"] : [],
+  dependencies: icons ? ["lucide-react"] : three ? ["three"] : [],
+  ...(three ? { devDependencies: ["@types/three"] } : {}),
   registryDependencies: ["utils", `${NS}/base`, ...needs.map((d) => `${NS}/${d}`)],
   files: [{ path: `registry/cards/ui/${name}.tsx`, type: "registry:ui" }, ...hooks.map(hook)],
 })
@@ -78,6 +79,11 @@ const items = [
   ui("expand-card", "Expand card", "A card that grows out of its place into a full view.", { icons: true }),
   ui("spread", "Spread", "A long folded print. Tap a picture and it unfolds, or pull the paper along."),
   ui("bank-card", "Bank card", "A payment card in brushed metal, matte, gloss or foil, which turns over."),
+  ui("reel-frame", "Reel frame", "The words, keys and buttons around a 3D carousel.", { hooks: ["use-reel", "use-stage"], three: true }),
+  ui("cube-wall", "Cube wall", "150 cubes with a different picture on every side.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
+  ui("pillows", "Pillows", "Pictures on fat cushions that squash into each other.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
+  ui("ribbon", "Ribbon", "Pictures printed on one long ribbon that winds through the room.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
+  ui("shatter", "Shatter", "Pictures of glass that burst where you touch them.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
   ui("tilt-card", "Tilt card", "Leans towards the pointer while a foil of dots catches the light."),
   ui("wallet", "Wallet", "A pile of cards. Tap one and it jumps out."),
 ]

@@ -615,6 +615,31 @@
       ]
     },
     {
+      "name": "mercury",
+      "type": "registry:ui",
+      "title": "Mercury",
+      "description": "Drops of liquid metal. They run together, and at the end they pour into a tick.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/mercury.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/loaders/hooks/use-loader.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/loaders/hooks/shader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "soap-bubble",
       "type": "registry:ui",
       "title": "Soap bubble",
@@ -702,6 +727,7 @@
         "@mottl/marbling",
         "@mottl/singing-sand",
         "@mottl/fireflies",
+        "@mottl/mercury",
         "@mottl/soap-bubble",
         "@mottl/snowflake",
         "@mottl/sundial"
