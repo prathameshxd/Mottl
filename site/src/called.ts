@@ -29,6 +29,8 @@ export const called: Record<string, string> = {
 
   "word-ghosts": "text skeleton loader", "flat-button": "submit button with progress", "letter-swap": "animated status text", "uncurl": "spinner to progress bar", "patient-switch": "async toggle switch", "mosaic": "progressive image loader", "rug-card": "card with a loading border", "caret-field": "username availability field", "leapfrog": "three dots loader", "step-wheel": "step by step progress", "slit-film": "scanimation loader", "pin-art": "3D pin art percentage loader", "kolam": "line drawing loader", "birds": "birds on a wire loading screen", "viewpoint": "3D text loader", "marbling": "ink marbling loader", "singing-sand": "Chladni pattern particle loader", "fireflies": "firefly full screen loader", "mercury": "liquid metal loader", "soap-bubble": "iridescent bubble loader", "snowflake": "growing snowflake loader", "sundial": "loading text with a moving shadow",
 
+  "doodle-avatar": "animated hand-drawn avatar", "slot-avatar": "animated geometric avatar", "engraved-avatar": "line art portrait avatar", "noodle-avatar": "animated creature avatar",
+
   "voice-pill": "voice input for AI apps", "agent-island": "AI agent status island", "plus-menu": "floating action menu", "effort-switch": "AI reasoning effort switch", "update-stack": "stacked notifications", "morph": "shape morph animation", "dot-field": "AI agent orb made of dots", "approval": "AI agent approval card", "crew": "multi-agent status list", "slide-to-approve": "slide to confirm",
   "question": "AI agent question card", "image-reveal": "AI image loading animation", "voice-button": "voice button with a live level", "prompt-box": "AI chat input", "tool-call": "AI tool call display", "status-mark": "dot matrix status icon", "rewind": "AI agent timeline scrubber", "context-meter": "context window meter", "plan": "AI agent plan with steps", "streaming-reply": "streaming AI chat message",
   "dot-text": "dot matrix text", "thinking": "AI thinking indicator", "agent-sheet": "bottom sheet and side panel",
@@ -43,6 +45,7 @@ export const packageCalled: Record<string, string> = {
   charts: "React charts and data components",
   loaders: "Animated React loaders",
   menus: "React menus, dialogs and toasts",
+  avatars: "Animated React avatars and profile pictures",
   agentic: "React components for AI agents and chat",
   community: "React components from the community",
 }

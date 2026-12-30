@@ -67,6 +67,14 @@ const drawings: Record<string, Draw> = {
     if (row === undefined) return 0
     return row === at ? ink(box(x + 1.5, y - row, 6, 1.1, 0.8)) : ink(box(x + 2.5, y - row, 5, 0.2, 0.1))
   },
+  // Somebody ducks out of the picture and pops up again.
+  avatars: (x, y, t) => {
+    const down = sway(Math.min(1, t * 1.5)) * 7
+    const head = disc(x, y + 1.8 - down, 3.1)
+    const eyes = Math.min(...[-1, 1].map((at) => box(x - at, y + 2 - down, 0.4, t > 0.76 && t < 0.86 ? 0.05 : 0.5, 0.1)))
+    const body = disc(x, (y - 7.4 - down * 0.5) * 1.1, 5.6)
+    return Math.max(clamp(ink(head) - ink(eyes)), ink(body))
+  },
   // Whoever is doing the work looks left, looks right, and blinks.
   agentic: (x, y, t) => {
     const look = Math.sin(t * Math.PI * 2) * 1.6

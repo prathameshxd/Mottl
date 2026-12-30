@@ -3,6 +3,10 @@ import { ArrowRight, Bell, Check, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Crew, type CrewMember } from "@/registry/agentic/ui/crew"
+import { DoodleAvatar } from "@/registry/avatars/ui/doodle-avatar"
+import { EngravedAvatar } from "@/registry/avatars/ui/engraved-avatar"
+import { NoodleAvatar } from "@/registry/avatars/ui/noodle-avatar"
+import { SlotAvatar } from "@/registry/avatars/ui/slot-avatar"
 import { DustButton } from "@/registry/buttons/ui/dust-button"
 import { FlipButton } from "@/registry/buttons/ui/flip-button"
 import { LikeButton } from "@/registry/buttons/ui/like-button"
@@ -36,6 +40,7 @@ const covers: { id: string; className: string; Cover: React.ComponentType }[] = 
   { id: "charts", className: "lg:col-span-12", Cover: Dials },
   { id: "loaders", className: "lg:col-span-12", Cover: Waits },
   { id: "menus", className: "lg:col-span-12", Cover: Around },
+  { id: "avatars", className: "lg:col-span-12", Cover: Crowd },
   { id: "agentic", className: "lg:col-span-12", Cover: Team },
 ]
 
@@ -138,6 +143,17 @@ function ButtonPile() {
 
 function Prints() {
   return <div className="flex min-w-0 flex-1"><JuggleDemo /></div>
+}
+
+/** Three of each set, all alive. They look at the pointer. */
+const crowd = [DoodleAvatar, SlotAvatar, EngravedAvatar, NoodleAvatar, SlotAvatar, NoodleAvatar, DoodleAvatar, EngravedAvatar, EngravedAvatar, DoodleAvatar, NoodleAvatar, SlotAvatar]
+const names = ["Ines", "Lucia", "Zoe", "Kofi", "Goran", "Priya", "Aarav", "Omar", "Ivo", "Yuki", "Jaya", "Tom"]
+function Crowd() {
+  return (
+    <div aria-hidden="true" className={cn(surface, "grid grid-cols-3 gap-x-5 gap-y-9 px-5 pb-8 pt-14 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-14 sm:px-10 sm:pb-12 sm:pt-20 lg:grid-cols-6 lg:px-14 lg:pb-16")}>
+      {crowd.map((Avatar, i) => <Avatar key={i} name={names[i]} label="" className="block aspect-square size-auto w-full" />)}
+    </div>
+  )
 }
 
 const team: CrewMember[] = [
