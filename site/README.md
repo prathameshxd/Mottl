@@ -14,6 +14,8 @@ One site for every package. It imports the real components from the package fold
 - `src/contributors.tsx`: the wall of contributors, the "by" line and the submit button
 - `src/face.tsx`: the face of a contributor, drawn in dots from their handle
 - `src/doors.tsx`: the packages, each shown by its own components
+- `src/package-menu.tsx`: Components in the top bar, and the wall of packages under it. It reads `src/packages.ts`, so a new package shows up by itself. Past twelve, the tiles get smaller
+- `src/pictures.ts`: the small picture of each package in that wall, drawn in dots. A package without one gets the first two letters of its name
 - `src/browse.tsx`: the page for picking a package
 - `src/search.tsx`: search, over any page. `uses` holds extra search words, one entry per component
 - `src/package-page.tsx`: the page for one package
@@ -23,7 +25,7 @@ One site for every package. It imports the real components from the package fold
 
 ## Add a package
 
-It needs `src/catalog.tsx` (exports `items`), `src/tokens.css` and `registry/<name>/ui`. Then add one entry in `src/packages.ts`, one alias in `vite.config.ts` and in `tsconfig.json`, three lines in `src/index.css`, one line in `src/registry.ts`, a door in `src/doors.tsx` and search words in `src/search.tsx`.
+It needs `src/catalog.tsx` (exports `items`), `src/tokens.css` and `registry/<name>/ui`. Then add one entry in `src/packages.ts`, one alias in `vite.config.ts` and in `tsconfig.json`, three lines in `src/index.css`, one line in `src/registry.ts`, a door in `src/doors.tsx` and search words in `src/search.tsx`. A picture in `src/pictures.ts` is optional.
 
 ## Commands
 
