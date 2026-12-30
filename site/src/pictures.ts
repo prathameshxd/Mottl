@@ -75,6 +75,15 @@ const drawings: Record<string, Draw> = {
     const body = disc(x, (y - 7.4 - down * 0.5) * 1.1, 5.6)
     return Math.max(clamp(ink(head) - ink(eyes)), ink(body))
   },
+  // A cart rolls away with nothing in it, and comes back the same.
+  empty: (x, y, t) => {
+    const at = x - (t < 0.5 ? (t * 2) ** 2 * 18 : -18 * (2 - t * 2) ** 2)
+    const lean = (y + 1) * 0.35
+    const basket = box(at - 0.4 + lean, y + 1, 4.6, 2.4, 0.3)
+    const handle = box(at - 6.4, y + 4, 1.5, 0.3, 0.2)
+    const wheels = Math.min(disc(at + 2.6, y - 4, 0.85), disc(at - 3.4, y - 4, 0.85))
+    return Math.max(ink(line(basket, 0.45)), ink(handle), ink(wheels))
+  },
   // Whoever is doing the work looks left, looks right, and blinks.
   agentic: (x, y, t) => {
     const look = Math.sin(t * Math.PI * 2) * 1.6

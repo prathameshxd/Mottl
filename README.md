@@ -45,6 +45,7 @@ Every component's page has its own command. It adds the component, the files it 
 | [Loaders](loaders) | 22 loading animations: ten for buttons, switches, fields, cards, photos and text, among them Word ghosts, Flat button and Uncurl, and twelve to look at |
 | [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Glass tabs, Dock, Dialog, Toast and Cookie notice |
 | [Avatars](avatars) | Four sets of living profile pictures: Doodle, Slot, Engraved and Noodle. The same name always gets the same face |
+| [Empty states](empty-states) | Five moving scenes for when there is nothing to show: Wrong fetch for no results, Stray cart, Semaphore for offline, Idle post for no messages and Wrong floor for 404 |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 
 They use the same colour names as shadcn, so they take on a theme you already have. Each works from the keyboard and respects the reduced motion setting.

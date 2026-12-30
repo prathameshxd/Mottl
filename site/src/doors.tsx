@@ -7,6 +7,11 @@ import { DoodleAvatar } from "@/registry/avatars/ui/doodle-avatar"
 import { EngravedAvatar } from "@/registry/avatars/ui/engraved-avatar"
 import { NoodleAvatar } from "@/registry/avatars/ui/noodle-avatar"
 import { SlotAvatar } from "@/registry/avatars/ui/slot-avatar"
+import { IdlePost } from "@/registry/empty/ui/idle-post"
+import { Semaphore } from "@/registry/empty/ui/semaphore"
+import { StrayCart } from "@/registry/empty/ui/stray-cart"
+import { WrongFetch } from "@/registry/empty/ui/wrong-fetch"
+import { WrongFloor } from "@/registry/empty/ui/wrong-floor"
 import { DustButton } from "@/registry/buttons/ui/dust-button"
 import { FlipButton } from "@/registry/buttons/ui/flip-button"
 import { LikeButton } from "@/registry/buttons/ui/like-button"
@@ -41,6 +46,7 @@ const covers: { id: string; className: string; Cover: React.ComponentType }[] = 
   { id: "loaders", className: "lg:col-span-12", Cover: Waits },
   { id: "menus", className: "lg:col-span-12", Cover: Around },
   { id: "avatars", className: "lg:col-span-12", Cover: Crowd },
+  { id: "empty", className: "lg:col-span-12", Cover: Nothing },
   { id: "agentic", className: "lg:col-span-12", Cover: Team },
 ]
 
@@ -152,6 +158,19 @@ function Crowd() {
   return (
     <div aria-hidden="true" className={cn(surface, "grid grid-cols-3 gap-x-5 gap-y-9 px-5 pb-8 pt-14 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-14 sm:px-10 sm:pb-12 sm:pt-20 lg:grid-cols-6 lg:px-14 lg:pb-16")}>
       {crowd.map((Avatar, i) => <Avatar key={i} name={names[i]} label="" className="block aspect-square size-auto w-full" />)}
+    </div>
+  )
+}
+
+/** All five scenes. Phones get the first three. */
+function Nothing() {
+  return (
+    <div aria-hidden="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <WrongFetch className="lg:col-span-3" pictureClassName="aspect-[3/2]" />
+      <StrayCart className="lg:col-span-3" pictureClassName="aspect-[3/2]" />
+      <IdlePost className="lg:col-span-2" />
+      <WrongFloor className="max-sm:hidden lg:col-span-2" />
+      <Semaphore message="Hello" className="max-lg:hidden lg:col-span-2" />
     </div>
   )
 }

@@ -90,7 +90,7 @@ const links = new Map()
 function submission(id) {
   const where = `community/${id}`
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id) || id.length > 32) return wrong(where, "name the folder in small letters with hyphens, such as folding-map")
-  if (["submit", "contributors", "request", "registry", "theme", "mobile", "buttons", "inputs", "cards", "charts", "loaders", "menus", "avatars", "agentic", "community"].includes(id)) wrong(where, "Mottl uses this name for something else. Pick another")
+  if (["submit", "contributors", "request", "registry", "theme", "mobile", "buttons", "inputs", "cards", "charts", "loaders", "menus", "avatars", "empty", "agentic", "community"].includes(id)) wrong(where, "Mottl uses this name for something else. Pick another")
   if (taken.has(id)) wrong(where, "Mottl already has a component with this name. Pick another")
   const wanted = ["about.json", "demo.tsx", `${id}.tsx`]
   const found = fs.readdirSync(path.join(here, id))
