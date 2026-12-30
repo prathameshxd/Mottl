@@ -4,6 +4,7 @@
 @import "../../cards-carousels/src/tokens.css";
 @import "../../charts-data/src/tokens.css";
 @import "../../inputs/src/tokens.css";
+@import "../../loaders/src/tokens.css";
 @import "../../menus-popups/src/tokens.css";
 @import "../../mobile-components/src/tokens.css";
 @source "../../agentic-components/registry";
@@ -16,6 +17,8 @@
 @source "../../charts-data/src";
 @source "../../inputs/registry";
 @source "../../inputs/src";
+@source "../../loaders/registry";
+@source "../../loaders/src";
 @source "../../menus-popups/registry";
 @source "../../menus-popups/src";
 @source "../../mobile-components/registry";

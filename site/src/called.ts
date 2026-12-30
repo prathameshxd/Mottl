@@ -26,6 +26,8 @@ export const called: Record<string, string> = {
 
   "command-search": "command palette", "dropdown": "nested dropdown menu", "site-menu": "mega menu", "ring-menu": "radial context menu", "folder-tabs": "folder tabs", "hang-tag": "swinging tooltip", "dock": "macOS style dock", "dialog": "morphing dialog", "toast": "toast notifications", "cookie-notice": "cookie consent banner",
 
+  "word-ghosts": "text skeleton loader", "flat-button": "submit button with progress", "letter-swap": "animated status text", "uncurl": "spinner to progress bar", "patient-switch": "async toggle switch", "mosaic": "progressive image loader", "rug-card": "card with a loading border", "caret-field": "username availability field", "leapfrog": "three dots loader", "step-wheel": "step by step progress", "slit-film": "scanimation loader", "pin-art": "3D pin art percentage loader", "kolam": "line drawing loader", "birds": "birds on a wire loading screen", "viewpoint": "3D text loader", "marbling": "ink marbling loader", "singing-sand": "Chladni pattern particle loader", "fireflies": "firefly full screen loader", "soap-bubble": "iridescent bubble loader", "snowflake": "growing snowflake loader", "sundial": "loading text with a moving shadow",
+
   "voice-pill": "voice input for AI apps", "agent-island": "AI agent status island", "plus-menu": "floating action menu", "effort-switch": "AI reasoning effort switch", "update-stack": "stacked notifications", "morph": "shape morph animation", "dot-field": "AI agent orb made of dots", "approval": "AI agent approval card", "crew": "multi-agent status list", "slide-to-approve": "slide to confirm",
   "question": "AI agent question card", "image-reveal": "AI image loading animation", "voice-button": "voice button with a live level", "prompt-box": "AI chat input", "tool-call": "AI tool call display", "status-mark": "dot matrix status icon", "rewind": "AI agent timeline scrubber", "context-meter": "context window meter", "plan": "AI agent plan with steps", "streaming-reply": "streaming AI chat message",
   "dot-text": "dot matrix text", "thinking": "AI thinking indicator", "agent-sheet": "bottom sheet and side panel",
@@ -38,6 +40,7 @@ export const packageCalled: Record<string, string> = {
   inputs: "React form and input components",
   cards: "React cards and 3D carousels",
   charts: "React charts and data components",
+  loaders: "Animated React loaders",
   menus: "React menus, dialogs and toasts",
   agentic: "React components for AI agents and chat",
   community: "React components from the community",
