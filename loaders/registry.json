@@ -241,10 +241,10 @@
       }
     },
     {
-      "name": "kintsugi",
+      "name": "word-ghosts",
       "type": "registry:ui",
-      "title": "Golden repair",
-      "description": "A broken bowl comes back together piece by piece, and gold runs into the cracks. For restoring, repairing and trying again.",
+      "title": "Word ghosts",
+      "description": "A placeholder with the exact shape of your content, word for word. When it comes, every bar slides to its own word and opens.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -252,7 +252,66 @@
       ],
       "files": [
         {
-          "path": "registry/loaders/ui/kintsugi.tsx",
+          "path": "registry/loaders/ui/word-ghosts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/loaders/hooks/use-frames.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "flat-button",
+      "type": "registry:ui",
+      "title": "Flat button",
+      "description": "Press it and the word is squashed flat. As the work goes on, the letters of the next word get up one by one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/flat-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/loaders/hooks/use-frames.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "letter-swap",
+      "type": "registry:ui",
+      "title": "Letter swap",
+      "description": "Says what is happening now. Letters the next word can use move over, and the rest drop into the dots and come out again.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/letter-swap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "uncurl",
+      "type": "registry:ui",
+      "title": "Uncurl",
+      "description": "A spinner until it knows how far it is. Then the ring snaps open into a progress bar, and curls up again around a tick.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/uncurl.tsx",
           "type": "registry:ui"
         },
         {
@@ -262,10 +321,10 @@
       ]
     },
     {
-      "name": "dandelion",
+      "name": "patient-switch",
       "type": "registry:ui",
-      "title": "Dandelion",
-      "description": "A hundred seeds, one for every percent. They sail off one by one, and at the end it blooms again.",
+      "title": "Patient switch",
+      "description": "A switch that waits for the server. The handle reaches for the other side and pulls, but lands only once it’s saved.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -273,7 +332,28 @@
       ],
       "files": [
         {
-          "path": "registry/loaders/ui/dandelion.tsx",
+          "path": "registry/loaders/ui/patient-switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/loaders/hooks/use-frames.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "mosaic",
+      "type": "registry:ui",
+      "title": "Mosaic",
+      "description": "For pictures. One tile falls apart into four, and those into four, busiest parts first, until it’s a photo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/mosaic.tsx",
           "type": "registry:ui"
         },
         {
@@ -283,10 +363,10 @@
       ]
     },
     {
-      "name": "loom",
+      "name": "rug-card",
       "type": "registry:ui",
-      "title": "Loom",
-      "description": "A cloth woven row by row. The shuttle carries the thread, the comb beats it down, and the finished piece comes off the loom.",
+      "title": "Rug card",
+      "description": "Something runs round under the edge of the card while it works, and leaves a line where it has been.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -294,7 +374,7 @@
       ],
       "files": [
         {
-          "path": "registry/loaders/ui/loom.tsx",
+          "path": "registry/loaders/ui/rug-card.tsx",
           "type": "registry:ui"
         },
         {
@@ -304,10 +384,10 @@
       ]
     },
     {
-      "name": "tightrope",
+      "name": "caret-field",
       "type": "registry:ui",
-      "title": "Tightrope",
-      "description": "Someone small walks the rope from 0 to 100. When loading gets stuck they stop and wobble.",
+      "title": "Caret field",
+      "description": "Stop typing and the caret steps out, reads what you wrote letter by letter, and comes back as a tick or with what’s wrong.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -315,11 +395,53 @@
       ],
       "files": [
         {
-          "path": "registry/loaders/ui/tightrope.tsx",
+          "path": "registry/loaders/ui/caret-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/loaders/hooks/use-frames.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "leapfrog",
+      "type": "registry:ui",
+      "title": "Leapfrog",
+      "description": "Three dots that jump over each other. When it’s done they become the three corners of a tick.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/leapfrog.tsx",
           "type": "registry:ui"
         },
         {
           "path": "registry/loaders/hooks/use-loader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "step-wheel",
+      "type": "registry:ui",
+      "title": "Step wheel",
+      "description": "Steps on a heavy wheel. Each finished one rolls away with a tick, and the wheel strains against the next.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/loaders/ui/step-wheel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/loaders/hooks/use-frames.ts",
           "type": "registry:hook"
         }
       ]
@@ -562,10 +684,16 @@
       "description": "Every component in the set.",
       "files": [],
       "registryDependencies": [
-        "@mottl/kintsugi",
-        "@mottl/dandelion",
-        "@mottl/loom",
-        "@mottl/tightrope",
+        "@mottl/word-ghosts",
+        "@mottl/flat-button",
+        "@mottl/letter-swap",
+        "@mottl/uncurl",
+        "@mottl/patient-switch",
+        "@mottl/mosaic",
+        "@mottl/rug-card",
+        "@mottl/caret-field",
+        "@mottl/leapfrog",
+        "@mottl/step-wheel",
         "@mottl/slit-film",
         "@mottl/pin-art",
         "@mottl/kolam",
