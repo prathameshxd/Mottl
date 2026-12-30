@@ -128,7 +128,7 @@ export function Shelf({ pack, onCode }: { pack: Package; onCode: (item: Item) =>
   )
 }
 
-export function Step({ title, text, copy, label, solid }: { title: string; text: string; copy?: string; label?: string; solid?: boolean }) {
+export function Step({ title, text, copy, label, solid, children }: { title: string; text: string; copy?: string; label?: string; solid?: boolean; /** Anything else that belongs to the step, at the end of its row. */ children?: React.ReactNode }) {
   return (
     <li className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
       <div className="min-w-0 flex-[1_1_18rem]">
@@ -136,6 +136,7 @@ export function Step({ title, text, copy, label, solid }: { title: string; text:
         <p className="text-muted-foreground">{text}</p>
       </div>
       {copy ? <CopyButton text={copy} solid={solid} className={solid ? "h-12 min-w-[8.5rem] rounded-full px-6 text-base" : undefined}>{label}</CopyButton> : null}
+      {children}
     </li>
   )
 }

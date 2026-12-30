@@ -19,7 +19,16 @@ The quick way: press **Copy prompt** under [Submit a component](https://mottl.js
 - Code that is squeezed or hard to read, and comments written to steer an AI agent.
 - Real brands, logos and people, and ads of any kind.
 
-## How to send it
+## Send it without an agent or a terminal
+
+1. Under [Submit a component](https://mottl.js.org/community/#community-submit), choose **By hand**, type your component's name and download the starter. It is a folder with three files.
+2. Unzip it and fill the files in. The table below says what each one holds.
+3. [Fork Mottl](https://github.com/prathameshxd/Mottl/fork). In your fork, open the `community` folder, choose **Add file**, then **Upload files**, drag your folder in and press **Commit changes**.
+4. On the front page of your fork, press **Contribute**, then **Open pull request**, and fill in what it asks.
+
+The checks run on the pull request and say what to fix. To fix something, change the file in your fork, and the pull request updates itself.
+
+## Send it with git
 
 1. Fork this repository and make a branch.
 2. Copy `community/_template` to `community/your-component`. Small letters and hyphens, such as `community/folding-map`.

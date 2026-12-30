@@ -47,6 +47,9 @@ for (const item of community.items) {
 
 export const GUIDE = "https://github.com/prathameshxd/Mottl/blob/main/CONTRIBUTING.md"
 
+/** Where someone makes their own copy of Mottl on GitHub, to upload a folder to. */
+export const FORK = "https://github.com/prathameshxd/Mottl/fork"
+
 /** What people paste into their agent to send a component in. */
 export const submitPrompt = `Help me send one of my own React components to Mottl, an open library of React and Tailwind CSS components: https://github.com/prathameshxd/Mottl
 
