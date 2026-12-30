@@ -40,4 +40,5 @@ export const packageCalled: Record<string, string> = {
   charts: "React charts and data components",
   menus: "React menus, dialogs and toasts",
   agentic: "React components for AI agents and chat",
+  community: "React components from the community",
 }

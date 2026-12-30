@@ -17,5 +17,5 @@
       "lucide-react": ["./node_modules/lucide-react"]
     }
   },
-  "include": ["src", "lib"]
+  "include": ["src", "lib", "../community"]
 }

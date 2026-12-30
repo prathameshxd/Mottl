@@ -7,10 +7,12 @@ import { Footer } from "./footer"
 import { Mark } from "./mark"
 import { Home } from "./home"
 import { about, SITE } from "./about"
+import { community } from "./community"
+import { CommunityPage } from "./community-page"
 import { ComponentPage } from "./component-page"
 import { readRoute, stay, to, type Route } from "./go"
 import { PackagePage } from "./package-page"
-import { packages } from "./packages"
+import { places } from "./packages"
 import { SearchBox } from "./search"
 import { count } from "./site"
 import { REPO } from "./star"
@@ -88,7 +90,7 @@ export function App({ at }: { at?: Route }) {
         document.fonts.ready.then(() => requestAnimationFrame(() => Math.abs(scrollY - at) < 300 && target.scrollIntoView({ behavior: "instant" })))
       }
       // A short ring says "this one" when you arrive from search or another page.
-      if (route.pack) target.firstElementChild?.animate([{ boxShadow: "0 0 0 3px var(--ring)" }, { boxShadow: "0 0 0 3px var(--ring)", offset: 0.6 }, { boxShadow: "0 0 0 3px transparent" }], { duration: 1600 })
+      if (route.pack && (route.pack !== community || target.dataset.item)) target.firstElementChild?.animate([{ boxShadow: "0 0 0 3px var(--ring)" }, { boxShadow: "0 0 0 3px var(--ring)", offset: 0.6 }, { boxShadow: "0 0 0 3px transparent" }], { duration: 1600 })
     }
     else scrollTo({ top: 0, behavior: "instant" })
   }, [route, place])
@@ -116,7 +118,7 @@ export function App({ at }: { at?: Route }) {
           </a>
           <nav aria-label="Packages" className="ml-auto flex">
             <a href={to("components")} aria-current={route.page === "components" ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors lg:hidden", ring, route.page === "components" ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>Packages</a>
-            {packages.map((p) => (
+            {places.map((p) => (
               <a key={p.id} href={to(p.id)} aria-current={route.pack === p ? "page" : undefined} className={cn("flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-lg:hidden", ring, route.pack === p ? "bg-muted" : "text-muted-foreground hover:text-foreground")}>{p.short}</a>
             ))}
           </nav>
@@ -136,7 +138,7 @@ export function App({ at }: { at?: Route }) {
           </button>
         </div>
       </header>
-      <main>{route.pack && route.item ? <ComponentPage key={route.item.id} pack={route.pack} item={route.item} /> : route.pack ? <PackagePage key={route.pack.id} pack={route.pack} /> : route.page === "components" ? <Browse onSearch={search} /> : <Home />}</main>
+      <main>{route.pack && route.item ? <ComponentPage key={route.item.id} pack={route.pack} item={route.item} /> : route.pack === community ? <CommunityPage /> : route.pack ? <PackagePage key={route.pack.id} pack={route.pack} /> : route.page === "components" ? <Browse onSearch={search} /> : <Home />}</main>
       <Footer />
       <SearchBox open={searching} onOpenChange={setSearching} />
     </>

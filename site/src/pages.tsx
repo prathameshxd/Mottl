@@ -3,7 +3,8 @@ import { renderToString } from "react-dom/server"
 import { about, alias, SITE } from "./about"
 import { App } from "./app"
 import type { Route } from "./go"
-import { packages, total } from "./packages"
+import { GUIDE } from "./community"
+import { packages, places, total } from "./packages"
 import { agentPrompt } from "./prompt"
 
 /**
@@ -13,7 +14,7 @@ import { agentPrompt } from "./prompt"
 const routes: Route[] = [
   { page: "home", hash: "" },
   { page: "components", hash: "" },
-  ...packages.flatMap((pack): Route[] => [{ page: "package", pack, hash: "" }, ...pack.items.map((item): Route => ({ page: "component", pack, item, hash: "" }))]),
+  ...places.flatMap((pack): Route[] => [{ page: "package", pack, hash: "" }, ...pack.items.map((item): Route => ({ page: "component", pack, item, hash: "" }))]),
 ]
 
 export { SITE }
@@ -28,6 +29,7 @@ function facts(route: Route) {
     list.push({
       "@type": "SoftwareSourceCode", name: route.item.name, alternateName: alias(route.item.id, route.item.name), description: route.item.text, url,
       programmingLanguage: "TypeScript", runtimePlatform: "React 19", codeRepository: "https://github.com/prathameshxd/Mottl", license: "https://opensource.org/license/mit", isAccessibleForFree: true,
+      ...(route.item.by ? { author: { "@type": "Person", name: route.item.by.name, url: route.item.by.link } } : {}),
     })
   if (route.pack) {
     const steps = [["Packages", "components/"], [route.pack.name, `${route.pack.id}/`], ...(route.item ? [[route.item.name, path]] : [])]
@@ -50,11 +52,12 @@ export const files = () => ({
 
 To add a component, open its link and follow the steps in it. To show it to a person first, open the same address without \`.md\` and with a slash at the end.
 
-${packages.map((p) => `## ${p.name}\n\n${p.text}\n\n${p.items.map((i) => `- [${name(i.id, i.name)}](${SITE}${p.id}/${i.id}.md): ${i.text}`).join("\n")}`).join("\n\n")}
+${packages.map((p) => `## ${p.name}\n\n${p.text}\n\n${p.items.map((i) => `- [${name(i.id, i.name)}](${SITE}${p.id}/${i.id}.md): ${i.text}${i.by ? ` Made by ${i.by.name}, ${i.by.link}` : ""}`).join("\n")}`).join("\n\n")}
 
 ## More
 
 - [All packages, live](${SITE}components/)
+- [Send in a component of your own](${GUIDE}): the rules, and how to open the pull request
 - [Code on GitHub](https://github.com/prathameshxd/Mottl)
 `,
 })

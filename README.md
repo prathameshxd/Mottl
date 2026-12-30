@@ -37,6 +37,10 @@ The prompt carries every file, the colours and the steps, so your agent has noth
 
 They use the same colour names as shadcn, so they take on a theme you already have. Each works from the keyboard and respects the reduced motion setting.
 
+## Send in your own
+
+Made a component people should have? [Send it in](CONTRIBUTING.md). If it goes in, it goes live with your name on it, and you join the contributors.
+
 ## Run it
 
 ```sh

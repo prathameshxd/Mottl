@@ -20,6 +20,7 @@
 @source "../../menus-popups/src";
 @source "../../mobile-components/registry";
 @source "../../mobile-components/src";
+@source "../../community";
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

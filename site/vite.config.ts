@@ -22,11 +22,17 @@ const policy = [
   "upgrade-insecure-requests",
 ].join("; ")
 
+/**
+ * For the preview of a pull request (PREVIEW=1). Its scripts are inside the page, and it can't reach anything at all,
+ * because it holds code nobody has read yet.
+ */
+const previewPolicy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'"
+
 // Only in the build that goes live: the dev server needs inline scripts.
-const contentPolicy = (): Plugin => ({
+const contentPolicy = (content: string): Plugin => ({
   name: "content-policy",
   apply: "build",
-  transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: policy }, injectTo: "head-prepend" }],
+  transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content }, injectTo: "head-prepend" }],
 })
 
 // `npm run build:one` puts everything inside index.html, for a preview that is a single file.
@@ -55,7 +61,7 @@ const singleFile = (): Plugin => ({
 
 export default defineConfig(({ mode, isSsrBuild }) => ({
   base: "./",
-  plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile()] : [contentPolicy()])],
+  plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile(), ...(process.env.PREVIEW ? [contentPolicy(previewPolicy)] : [])] : [contentPolicy(policy)])],
   build: { assetsInlineLimit: mode === "one" ? 20_000_000 : 0, chunkSizeWarningLimit: 20_000,
     // React and the like change rarely, so returning visitors keep them.
     ...(mode === "one" || isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },

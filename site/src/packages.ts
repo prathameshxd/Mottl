@@ -14,6 +14,7 @@ import { items as menus } from "../../menus-popups/src/catalog"
 import menusCss from "../../menus-popups/src/tokens.css?raw"
 import { items as mobile } from "../../mobile-components/src/catalog"
 import mobileCss from "../../mobile-components/src/tokens.css?raw"
+import { community } from "./community"
 
 export interface Item {
   id: string
@@ -22,6 +23,10 @@ export interface Item {
   src: string
   span: string
   Demo: React.ComponentType
+  /** Only on components from the community: who made it, its plain name, and extra search words. */
+  by?: { name: string; link: string }
+  called?: string
+  uses?: string
 }
 export interface Package {
   /** Used in the address: /buttons/, /buttons/hold-button/. */
@@ -115,6 +120,15 @@ export const packages: Package[] = [
     hooks: raw(import.meta.glob("../../agentic-components/registry/agentic/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
 ]
+
+// A shelf with nothing on it isn't a package yet. Its page is there all the same, to say how to fill it.
+community.items = own(community.items)
+if (community.items.length) packages.push(community)
+
+/** Every page of this kind, with or without components on it. */
+export const places = packages.includes(community) ? packages : [...packages, community]
+
+export const countOf = (pack: Package) => `${pack.items.length} ${pack.items.length === 1 ? "component" : "components"}`
 
 /** Said as "140+". It counts itself, and moves up at each ten. */
 export const total = `${Math.floor(packages.reduce((n, p) => n + p.items.length, 0) / 10) * 10}+`

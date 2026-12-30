@@ -1,0 +1,10 @@
+{
+  "name": "My component",
+  "text": "One or two plain sentences on what it does and what makes it different.",
+  "called": "what people would search for, such as animated toggle",
+  "words": "other search words with spaces between",
+  "by": {
+    "name": "Your name",
+    "link": "https://github.com/your-name"
+  }
+}

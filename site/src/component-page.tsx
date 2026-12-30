@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { alias } from "./about"
 import { ComponentCode } from "./component-code"
+import { By } from "./contributors"
 import { root, to, toItem } from "./go"
 import { packages, type Item, type Package } from "./packages"
 import { agentPrompt, needs } from "./prompt"
@@ -24,6 +25,7 @@ export function ComponentPage({ pack, item }: { pack: Package; item: Item }) {
           <div>
             <h1 className="max-w-[14ch] text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">{item.name}</h1>
             <p className="mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl">{plain ? <span className="text-foreground">{plain} for React and Tailwind. </span> : null}{item.text}</p>
+            <By item={item} className="mt-3 text-lg" />
           </div>
           <div className="flex flex-wrap gap-2">
             <CopyButton solid text={agentPrompt(pack, item)} counts={{ what: "Copy prompt", component: item.name }} className="h-12 min-w-[8.5rem] rounded-full px-6 text-base">Copy prompt</CopyButton>
@@ -47,18 +49,18 @@ export function ComponentPage({ pack, item }: { pack: Package; item: Item }) {
         </div>
       </section>
 
-      <nav aria-labelledby="more" className="mx-auto max-w-[84rem] px-4 pb-20 sm:px-6 lg:pb-28">
-        <h2 id="more" className="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">More in {pack.name}</h2>
+      <nav aria-labelledby={pack.items.length > 1 ? "more" : undefined} aria-label="Other components" className="mx-auto max-w-[84rem] px-4 pb-20 sm:px-6 lg:pb-28">
+        {pack.items.length > 1 ? <><h2 id="more" className="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">More in {pack.name}</h2>
         <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {pack.items.filter((i) => i !== item).map((i) => (
             <li key={i.id} className="border-t border-border">
               <a href={toItem(pack, i)} className={cn("group block h-full py-4", ring)}>
                 <span className="block text-lg font-medium underline-offset-4 group-hover:underline">{i.name}</span>
-                <span className="block text-muted-foreground">{alias(i.id, i.name) ?? pack.name}</span>
+                <span className="block text-muted-foreground">{alias(i.id, i.name) ?? pack.name}{i.by ? `, by ${i.by.name}` : ""}</span>
               </a>
             </li>
           ))}
-        </ul>
+        </ul></> : null}
         <p className="mt-10 text-muted-foreground">Other packages: {packages.filter((p) => p !== pack).map((p, i, all) => <React.Fragment key={p.id}><a href={to(p.id)} className={cn("rounded font-medium text-foreground underline underline-offset-4", ring)}>{p.name}</a>{i < all.length - 1 ? ", " : ""}</React.Fragment>)}</p>
       </nav>
 

@@ -4,8 +4,9 @@ import { ArrowLeft } from "lucide-react"
 import { cn } from "@/lib/utils"
 import utilsSrc from "@/lib/utils.ts?raw"
 import { ComponentCode } from "./component-code"
+import { By } from "./contributors"
 import { to, toItem } from "./go"
-import { packages, type Item, type Package } from "./packages"
+import { countOf, packages, type Item, type Package } from "./packages"
 import { agentPrompt } from "./prompt"
 import { Request } from "./request"
 import { CopyButton, count, SmallButton } from "./site"
@@ -68,21 +69,7 @@ export function PackagePage({ pack }: { pack: Package }) {
         </nav>
 
         <div className="grid min-w-0 gap-x-5 gap-y-14 py-8 lg:grid-cols-12 lg:gap-y-20 lg:py-12">
-          {pack.items.map((s) => (
-            <section key={s.id} id={`${pack.id}-${s.id}`} data-item={s.id} aria-labelledby={`${s.id}-name`} className={cn("flex min-w-0 scroll-mt-32 flex-col lg:scroll-mt-24", s.span)}>
-              <s.Demo />
-              <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-3">
-                <div className="min-w-[14rem] flex-1">
-                  <h2 id={`${s.id}-name`} className="text-2xl font-semibold tracking-[-0.025em]"><a href={toItem(pack, s)} className={cn("rounded-lg underline-offset-4 hover:underline", ring)}>{s.name}</a></h2>
-                  <p className="mt-1 max-w-[56ch] text-pretty text-muted-foreground lg:min-h-12">{s.text}</p>
-                </div>
-                <div className="flex shrink-0 gap-2">
-                  <CopyButton solid text={agentPrompt(pack, s)} counts={{ what: "Copy prompt", component: s.name }} aria-label={`Copy a prompt for ${s.name}`} className="rounded-full">Copy prompt</CopyButton>
-                  <SmallButton aria-label={`Get the ${s.name} code`} className="shrink-0 rounded-full" onClick={() => { setCode(s); setOpen(true); count("Get code", s.name) }}>Get code</SmallButton>
-                </div>
-              </div>
-            </section>
-          ))}
+          <Shelf pack={pack} onCode={(item) => { setCode(item); setOpen(true) }} />
         </div>
       </div>
 
@@ -107,7 +94,7 @@ export function PackagePage({ pack }: { pack: Package }) {
         {packages.filter((p) => p !== pack).map((p) => (
           <a key={p.id} href={to(p.id)} className="group rounded-[2rem] bg-muted px-6 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-card lg:px-8 lg:py-12">
             <span className="block max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-0.04em] transition-transform duration-500 ease-spring group-hover:translate-x-2 motion-reduce:transition-none">{p.name}</span>
-            <span className="mt-3 block text-lg text-muted-foreground">{p.items.length} components</span>
+            <span className="mt-3 block text-lg text-muted-foreground">{countOf(p)}</span>
           </a>
         ))}
       </nav>
@@ -117,14 +104,38 @@ export function PackagePage({ pack }: { pack: Package }) {
   )
 }
 
-function Step({ title, text, copy, label }: { title: string; text: string; copy?: string; label?: string }) {
+/** Every component of a package, live, with its two buttons. */
+export function Shelf({ pack, onCode }: { pack: Package; onCode: (item: Item) => void }) {
+  return (
+    <>
+      {pack.items.map((s) => (
+        <section key={s.id} id={`${pack.id}-${s.id}`} data-item={s.id} aria-labelledby={`${s.id}-name`} className={cn("flex min-w-0 scroll-mt-32 flex-col lg:scroll-mt-24", s.span)}>
+          <s.Demo />
+          <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-3">
+            <div className="min-w-[14rem] flex-1">
+              <h2 id={`${s.id}-name`} className="text-2xl font-semibold tracking-[-0.025em]"><a href={toItem(pack, s)} className={cn("rounded-lg underline-offset-4 hover:underline", ring)}>{s.name}</a></h2>
+              <p className="mt-1 max-w-[56ch] text-pretty text-muted-foreground lg:min-h-12">{s.text}</p>
+              <By item={s} className="mt-1" />
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <CopyButton solid text={agentPrompt(pack, s)} counts={{ what: "Copy prompt", component: s.name }} aria-label={`Copy a prompt for ${s.name}`} className="rounded-full">Copy prompt</CopyButton>
+              <SmallButton aria-label={`Get the ${s.name} code`} className="shrink-0 rounded-full" onClick={() => { onCode(s); count("Get code", s.name) }}>Get code</SmallButton>
+            </div>
+          </div>
+        </section>
+      ))}
+    </>
+  )
+}
+
+export function Step({ title, text, copy, label, solid }: { title: string; text: string; copy?: string; label?: string; solid?: boolean }) {
   return (
     <li className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
       <div className="min-w-0 flex-[1_1_18rem]">
         <h3 className="font-medium">{title}</h3>
         <p className="text-muted-foreground">{text}</p>
       </div>
-      {copy ? <CopyButton text={copy}>{label}</CopyButton> : null}
+      {copy ? <CopyButton text={copy} solid={solid} className={solid ? "h-12 min-w-[8.5rem] rounded-full px-6 text-base" : undefined}>{label}</CopyButton> : null}
     </li>
   )
 }
