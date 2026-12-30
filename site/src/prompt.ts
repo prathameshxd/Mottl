@@ -45,7 +45,7 @@ export function agentPrompt(pack: Package, item: Item, ask?: string) {
   const icons = files.some((f) => f.code.includes('"lucide-react"'))
   return `${ask ?? `Add the ${item.name} from Mottl to this project.`}
 
-Use the Mottl component below, called ${item.name}. ${item.text}
+Use the Mottl component below, called ${item.name}${item.by ? `, made by ${item.by.name} (${item.by.link})` : ""}. ${item.text}
 
 How to add it:
 

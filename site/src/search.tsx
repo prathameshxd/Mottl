@@ -3,7 +3,7 @@ import { ArrowRight, Search, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { go, to } from "./go"
-import { packages, type Package } from "./packages"
+import { countOf, packages, type Package } from "./packages"
 
 /** Words people search with that a component's own text doesn't use. */
 export const uses: Record<string, string> = {
@@ -46,15 +46,15 @@ interface Hit {
 
 /** A package first when its name fits, then its components, best match on top. */
 function look(find: string): Hit[] {
-  const whole = (pack: Package): Hit => ({ to: pack.id, name: pack.name, text: `${pack.items.length} components`, pack, whole: true })
+  const whole = (pack: Package): Hit => ({ to: pack.id, name: pack.name, text: countOf(pack), pack, whole: true })
   const words = find.trim().toLowerCase().split(/\s+/).filter(Boolean)
   if (!words.length) return packages.map(whole)
   const hits = packages.flatMap((pack) =>
     pack.items.map((item) => {
       const name = item.name.toLowerCase()
-      const rest = `${name} ${item.text} ${pack.name} ${uses[item.id] ?? ""}`.toLowerCase()
-      const score = !words.every((w) => rest.includes(w)) ? 0 : name.startsWith(words[0]) ? 4 : words.every((w) => name.includes(w)) ? 3 : words.every((w) => (uses[item.id] ?? "").includes(w)) ? 2 : 1
-      return { score, hit: { to: `${pack.id}-${item.id}`, name: item.name, text: item.text, pack } }
+      const rest = `${name} ${item.text} ${pack.name} ${uses[item.id] ?? item.uses ?? ""} ${item.called ?? ""} ${item.by?.name ?? ""}`.toLowerCase()
+      const score = !words.every((w) => rest.includes(w)) ? 0 : name.startsWith(words[0]) ? 4 : words.every((w) => name.includes(w)) ? 3 : words.every((w) => (uses[item.id] ?? item.uses ?? "").includes(w)) ? 2 : 1
+      return { score, hit: { to: `${pack.id}-${item.id}`, name: item.name, text: item.by ? `By ${item.by.name}. ${item.text}` : item.text, pack } }
     }),
   )
   return [

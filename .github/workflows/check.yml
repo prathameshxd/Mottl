@@ -1,5 +1,7 @@
 name: Check
 
+# Anyone can send a pull request, so this runs code nobody has read yet. That is why it is "pull_request" and never
+# "pull_request_target", why it can only read the repository, and why no secret is used here.
 on:
   pull_request:
 
@@ -21,11 +23,28 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+          # The merge and the commit before it, to see what this pull request changes.
+          fetch-depth: 2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
+      # Reads a sent-in component before anything of it runs. The checker is the one from main, so a submission
+      # can't bring its own. Pull requests from this repository may change the checker and the rest of the site.
+      - name: Check community components
+        working-directory: .
+        env:
+          FROM_FORK: ${{ github.event.pull_request.head.repo.fork }}
+        run: |
+          git diff --name-only --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+          if [ "$FROM_FORK" = "true" ]; then
+            git show HEAD^1:community/check.mjs > community/check.mjs
+            node community/check.mjs --changed "$RUNNER_TEMP/changed.txt"
+            git checkout -- community/check.mjs
+          else
+            node community/check.mjs
+          fi
       - run: npm ci --ignore-scripts
       # Known holes, and packages that are not what their author published.
       - run: npm audit --audit-level=high
@@ -35,3 +54,35 @@ jobs:
       - run: grep -q "Content-Security-Policy" dist/index.html
       # Search engines and AI agents read these, so they must hold real text.
       - run: grep -q "Hold button" dist/buttons/hold-button/index.html && grep -q "hold-button.md" dist/llms.txt && grep -q "buttons/hold-button/" dist/sitemap.xml
+      - run: grep -q "Submit a component" dist/community/index.html && node ../community/check.mjs --built dist
+      # The whole site in one file, to try before deciding. It opens in the browser from this run's page, for people
+      # signed in to GitHub, on an address of GitHub's that has nothing to do with mottl.js.org.
+      - run: npm run build:one
+        env:
+          PREVIEW: "1"
+      - run: mv dist-one/index.html dist-one/mottl-preview.html
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        id: preview
+        with:
+          path: site/dist-one/mottl-preview.html
+          archive: false
+          retention-days: 30
+      - name: Link the preview
+        working-directory: .
+        env:
+          PREVIEW: ${{ steps.preview.outputs.artifact-url }}
+        run: |
+          {
+            echo "## [Open the preview]($PREVIEW)"
+            echo
+            # The names passed the checker, so they are small letters and hyphens.
+            for id in $(sed -nE 's#^community/([a-z][a-z0-9-]*)/.*#\1#p' "$RUNNER_TEMP/changed.txt" | sort -u); do
+              echo "- [$id]($PREVIEW#community-$id)"
+            done
+            echo
+            echo "Files this pull request changes:"
+            echo
+            echo '```'
+            tr -d '`' < "$RUNNER_TEMP/changed.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

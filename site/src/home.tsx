@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { VoicePill, type VoicePillState } from "@/registry/agentic/ui/voice-pill"
 import { usePretendVoice } from "../../agentic-components/src/demos"
+import { Contributors } from "./contributors"
 import { ExampleRun } from "./example-run"
 import { Flight } from "./flight"
 import { to } from "./go"
@@ -65,6 +66,7 @@ export function Home() {
         <p className={cn(lead, "mb-6")}>The listening bar is made up, but every piece in it works. Use it, then take it apart and open any one of them.</p>
         <WholeApp />
       </section>
+      <div className="pt-24 lg:pt-40"><Contributors id="contributors" headClass={head} /></div>
       <section aria-labelledby="smash" className="mx-auto max-w-[84rem] px-4 pb-24 pt-24 sm:px-6 lg:pb-36 lg:pt-40"><Smash headClass={head} /></section>
     </>
   )

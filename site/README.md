@@ -9,6 +9,10 @@ One site for every package. It imports the real components from the package fold
 - `src/smash.tsx`: a component to wreck, and the four small agents that rebuild it
 - `src/request.tsx`: the box at the end of a package where people ask for a component. It opens a GitHub issue
 - `src/footer.tsx`: the footer, with the name drawn in dots
+- `src/community.ts`: reads every folder in `community/`, and works out who the contributors are
+- `src/community-page.tsx`: the components people sent in, and how to send one
+- `src/contributors.tsx`: the wall of contributors, the "by" line and the submit button
+- `src/face.tsx`: the face of a contributor, drawn in dots from their handle
 - `src/doors.tsx`: the packages, each shown by its own components
 - `src/browse.tsx`: the page for picking a package
 - `src/search.tsx`: search, over any page. `uses` holds extra search words, one entry per component

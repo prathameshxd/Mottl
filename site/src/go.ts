@@ -1,4 +1,4 @@
-import { packages, type Item, type Package } from "./packages"
+import { packages, places, type Item, type Package } from "./packages"
 
 /** The preview is one file with no folders, so there the address stays behind a #. */
 const one = import.meta.env.MODE === "one"
@@ -26,7 +26,7 @@ export function to(place: string) {
   if (one) return `#${place}`
   if (place === "home") return root
   if (place === "components") return `${root}components/`
-  const pack = packages.find((p) => place === p.id || place.startsWith(`${p.id}-`))
+  const pack = places.find((p) => place === p.id || place.startsWith(`${p.id}-`))
   if (!pack) return root
   return `${root}${pack.id}/${place === pack.id ? "" : `#${place}`}`
 }
@@ -38,12 +38,12 @@ export function readRoute(path: string, fragment: string): Route {
   const hash = fragment.replace(/^#/, "")
   const [first, second] = path.startsWith(root) ? path.slice(root.length).replace(/index\.html$/, "").split("/").filter(Boolean) : []
   if (first === "components") return { page: "components", hash }
-  const pack = packages.find((p) => p.id === first)
+  const pack = places.find((p) => p.id === first)
   const item = pack?.items.find((i) => i.id === second)
   if (pack && item) return { page: "component", pack, item, hash }
   if (pack) return { page: "package", pack, hash }
   // Links from before the pages had their own address: #buttons and #buttons-hold-button.
-  const old = packages.find((p) => hash === p.id || hash.startsWith(`${p.id}-`))
+  const old = places.find((p) => hash === p.id || hash.startsWith(`${p.id}-`))
   if (old) return { page: "package", pack: old, hash: hash === old.id ? "" : hash }
   return { page: hash === "components" ? "components" : "home", hash: hash === "components" || hash === "home" ? "" : hash }
 }

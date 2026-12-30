@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react"
 
 import { to } from "./go"
 import { Mark } from "./mark"
-import { packages, total } from "./packages"
+import { places, total } from "./packages"
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -152,10 +152,11 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-5 lg:pt-4">
           <ul aria-label="Packages">
-            {packages.map((p) => <li key={p.id}><a href={to(p.id)} className={link}>{p.name}</a></li>)}
+            {places.map((p) => <li key={p.id}><a href={to(p.id)} className={link}>{p.name}</a></li>)}
           </ul>
           <ul aria-label="More">
             <li><a href={to("home")} className={link}><Mark className="mr-2.5 size-6" />Home</a></li>
+            <li><a href={to("community-submit")} className={link}>Submit a component</a></li>
             <li><a href={to("mobile-request")} className={link}>Ask for a component</a></li>
             <li><a href="https://github.com/prathameshxd/Mottl" className={link}>Code on GitHub</a></li>
             <li><a href="https://github.com/prathameshxd/Mottl/blob/main/LICENSE" className={link}>Free, MIT licence</a></li>

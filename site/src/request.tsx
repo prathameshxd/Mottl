@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
+import { to } from "./go"
 import { packages, type Package } from "./packages"
 
 const ideas = [
@@ -64,6 +65,7 @@ export function Request({ pack }: { pack: Package }) {
             Send the idea<ArrowUpRight aria-hidden="true" className="size-[18px]" />
           </a>
           <p className="max-w-[36ch] text-[15px]">{ready ? "It opens on GitHub with your words filled in. You need a free account there." : "Fill in the first blank to send it."}</p>
+          <a href={to("community-submit")} className="inline-flex min-h-11 items-center rounded-lg text-[15px] font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-white">Made it yourself? Submit it</a>
         </div>
       </div>
     </section>

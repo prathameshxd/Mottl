@@ -18,6 +18,8 @@ import { Phone } from "../../mobile-components/src/phone"
 import { JuggleDemo } from "../../cards-carousels/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
+import { community, contributors } from "./community"
+import { Face, useLooks } from "./face"
 import { to } from "./go"
 import { packages } from "./packages"
 
@@ -39,6 +41,7 @@ export function Doors() {
   return (
     <ul className="grid gap-x-4 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
       {covers.map(({ id, className, Cover }) => <Door key={id} id={id} className={className}><Cover /></Door>)}
+      <CommunityDoor />
     </ul>
   )
 }
@@ -134,4 +137,38 @@ const team: CrewMember[] = [
 ]
 function Team() {
   return <div className={cn(surface, "p-4 sm:p-10 lg:p-14")}><Crew members={team} className="w-full" /></div>
+}
+
+/** The people who sent something in, and seats for the next ones. An empty seat shows a passing face under a pointer. */
+function CommunityDoor() {
+  const box = useLooks()
+  const [passing, setPassing] = React.useState<Record<number, string>>({})
+  const seats = Math.max(6, Math.min(12, Math.ceil((contributors.length + 1) / 6) * 6))
+  return (
+    <li className="flex min-w-0 flex-col lg:col-span-12">
+      <div ref={box} aria-hidden="true" style={{ "--face-empty": "rgb(33 18 79 / 0.1)" } as React.CSSProperties} className="grid grid-cols-3 gap-3 rounded-[2rem] bg-[#d9ccff] p-5 text-[#21124f] sm:grid-cols-6 sm:gap-4 sm:p-8 lg:gap-6 lg:p-14">
+        {Array.from({ length: seats }, (_, i) => (
+          <span
+            key={i}
+            data-face=""
+            onPointerEnter={() => contributors[i] || setPassing((p) => ({ ...p, [i]: `${i}-${Math.random()}` }))}
+            onPointerLeave={() => setPassing((p) => ({ ...p, [i]: "" }))}
+            className="block"
+          >
+            <Face handle={contributors[i]?.handle ?? passing[i] ?? ""} />
+          </span>
+        ))}
+      </div>
+      <a href={to(community.id)} className={cn("group mt-4 flex items-end gap-x-6 gap-y-4 rounded-2xl p-2 max-sm:flex-col max-sm:items-stretch", ring)}>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-[2rem] font-semibold leading-none tracking-[-0.035em] lg:text-[2.5rem]">{community.name}</span>
+          <span className="mt-2.5 block max-w-[46ch] text-pretty text-[17px] leading-snug text-muted-foreground">{community.items.length ? community.text : "Components made by people who use Mottl. Nobody has sent one yet, so the first seat is yours to take."}</span>
+        </span>
+        <span className="inline-flex h-13 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-6 text-[17px] font-semibold text-primary-foreground transition-[scale] duration-500 ease-bounce group-hover:scale-[1.04] group-active:scale-95 motion-reduce:transition-none">
+          {community.items.length ? `Open ${community.items.length === 1 ? "it" : `all ${community.items.length}`}` : "Submit a component"}
+          <ArrowRight aria-hidden="true" className="size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" />
+        </span>
+      </a>
+    </li>
+  )
 }
