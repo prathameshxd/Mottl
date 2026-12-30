@@ -198,7 +198,7 @@ export function Dropdown({ children, items, label, align = "start", width = 272,
           align === "end" ? "right-0" : "left-0",
           up ? "bottom-full mb-2.5" : "top-full mt-2.5",
           up ? (align === "end" ? "origin-bottom-right" : "origin-bottom-left") : align === "end" ? "origin-top-right" : "origin-top-left",
-          open ? "transition-[height,transform,opacity] duration-500 ease-spring" : "scale-[0.82] opacity-0 transition-[transform,opacity] duration-150 ease-in",
+          open ? "transition-[height,scale,opacity] duration-500 ease-spring" : "scale-[0.82] opacity-0 transition-[scale,opacity] duration-150 ease-in",
         )}
       >
         <div
