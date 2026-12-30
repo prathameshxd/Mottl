@@ -28,9 +28,9 @@ for (const { name } of items) {
   const files = item.files ?? []
   if (item.type === "registry:ui" && !files.length) wrong(name, "has no code")
   for (const { path, content } of files)
-    for (const [, from] of content.matchAll(/(?:^import|\bfrom) ["']([^"'\n]+)["'];?$/gm)) {
+    for (const [, from] of content.matchAll(/(?:^import |\bfrom |\bimport\()["']([^"'\n]+)["']/gm)) {
       if (["react", "react-dom", "@/lib/utils"].includes(from)) continue
-      if (from.startsWith("@/hooks/") ? files.some((f) => f.type === "registry:hook" && base(f.path) === base(from)) : from.startsWith("@/components/ui/") ? others.includes(base(from)) : item.dependencies?.includes(from)) continue
+      if (from.startsWith("@/hooks/") ? files.some((f) => f.type === "registry:hook" && base(f.path) === base(from)) : from.startsWith("@/components/ui/") ? others.includes(base(from)) : item.dependencies?.includes(from.split("/")[0])) continue
       wrong(path, `imports "${from}", which isn't installed with ${name}`)
     }
 }

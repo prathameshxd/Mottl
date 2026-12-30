@@ -3,18 +3,19 @@
   "name": "menus",
   "title": "Menus and pop-ups",
   "description": "Every component in the set.",
+  "files": [],
   "registryDependencies": [
     "@mottl/command-search",
     "@mottl/dropdown",
     "@mottl/site-menu",
     "@mottl/ring-menu",
     "@mottl/folder-tabs",
+    "@mottl/glass-tabs",
     "@mottl/hang-tag",
     "@mottl/dock",
     "@mottl/dialog",
     "@mottl/toast",
     "@mottl/cookie-notice"
   ],
-  "files": [],
   "type": "registry:block"
 }

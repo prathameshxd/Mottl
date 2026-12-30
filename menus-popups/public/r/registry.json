@@ -385,6 +385,31 @@
       ]
     },
     {
+      "name": "glass-tabs",
+      "type": "registry:ui",
+      "title": "Glass tabs",
+      "description": "One piece of glass that slides over the words.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/menus/ui/glass-tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/menus/hooks/use-glass.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/menus/hooks/shader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "hang-tag",
       "type": "registry:ui",
       "title": "Hang tag",
@@ -487,6 +512,7 @@
         "@mottl/site-menu",
         "@mottl/ring-menu",
         "@mottl/folder-tabs",
+        "@mottl/glass-tabs",
         "@mottl/hang-tag",
         "@mottl/dock",
         "@mottl/dialog",

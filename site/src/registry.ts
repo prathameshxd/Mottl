@@ -8,7 +8,7 @@ import { css as menusCss, roles as menusRoles, theme as menusTheme } from "../..
 import { css as mobileCss, roles as mobileRoles, theme as mobileTheme } from "../../mobile-components/scripts/tokens.mjs"
 import { SITE } from "./about"
 import { packages, type Package } from "./packages"
-import { address, needs, parts, type NeededFile } from "./prompt"
+import { address, needs, packagesFor, parts, type NeededFile } from "./prompt"
 
 /**
  * What `npx shadcn add` installs, made from the same list of components as the site, so a new one is in it by itself.
@@ -70,6 +70,7 @@ interface Entry {
   description: string
   author?: string
   dependencies?: string[]
+  devDependencies?: string[]
   registryDependencies?: string[]
   files?: { path: string; type: string; content: string }[]
   cssVars?: Record<string, Values>
@@ -85,13 +86,15 @@ function component(pack: Package, id: string, title: string, description: string
   const files = [{ path: `registry/${pack.id}/ui/${id}.tsx`, type: "registry:ui", content: src }]
   for (const f of all.filter(isHook)) files.push({ path: `registry/${pack.id}/${f.path}`, type: "registry:hook", content: f.code })
   const code = files.map((f) => f.content).join("\n")
+  const npm = packagesFor(code)
   return {
     name: id,
     type: "registry:ui",
     title,
     description,
     ...(by ? { author: `${by.name} (${by.link})` } : {}),
-    dependencies: code.includes('"lucide-react"') ? ["lucide-react"] : [],
+    dependencies: npm.dependencies,
+    ...(npm.devDependencies.length ? { devDependencies: npm.devDependencies } : {}),
     registryDependencies: all.filter((f) => !isHook(f)).map((f) => address(idOf(f))),
     files,
     ...styles(pack, code),

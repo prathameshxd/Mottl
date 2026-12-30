@@ -3,6 +3,7 @@
   "name": "cards",
   "title": "Cards and carousels",
   "description": "Every component in the set.",
+  "files": [],
   "registryDependencies": [
     "@mottl/coaster",
     "@mottl/slinky",
@@ -27,9 +28,13 @@
     "@mottl/expand-card",
     "@mottl/spread",
     "@mottl/bank-card",
+    "@mottl/reel-frame",
+    "@mottl/cube-wall",
+    "@mottl/pillows",
+    "@mottl/ribbon",
+    "@mottl/shatter",
     "@mottl/tilt-card",
     "@mottl/wallet"
   ],
-  "files": [],
   "type": "registry:block"
 }

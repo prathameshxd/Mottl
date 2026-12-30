@@ -21,6 +21,7 @@ import firefliesSrc from "@/registry/loaders/ui/fireflies.tsx?raw"
 import soapBubbleSrc from "@/registry/loaders/ui/soap-bubble.tsx?raw"
 import snowflakeSrc from "@/registry/loaders/ui/snowflake.tsx?raw"
 import sundialSrc from "@/registry/loaders/ui/sundial.tsx?raw"
+import mercurySrc from "@/registry/loaders/ui/mercury.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -55,7 +56,8 @@ export const items: CatalogItem[] = [
   { id: "marbling", name: "Marbling", text: "Ink dropped on water. Each drop pushes the others aside, and a comb turns them into marbled paper. Pull a finger through it.", src: installed(marblingSrc), span: "lg:col-span-5", Demo: Demo.MarblingDemo },
   { id: "singing-sand", name: "Singing sand", text: "Sand on a plate that hums. Every note throws it into another pattern, the way Chladni found in 1787. Tap for a new note.", src: installed(singingSandSrc), span: "lg:col-span-5", Demo: Demo.SingingSandDemo },
   { id: "fireflies", name: "Fireflies", text: "Each blinks in its own time. Near the end they fall into step, the way real ones do, until one flash fills the view.", src: installed(firefliesSrc), span: "lg:col-span-7", Demo: Demo.FirefliesDemo },
-  { id: "soap-bubble", name: "Soap bubble", text: "The real colours of a thin film. It goes clear just before it bursts. Poke it.", src: installed(soapBubbleSrc), span: "lg:col-span-6", Demo: Demo.SoapBubbleDemo },
-  { id: "snowflake", name: "Snowflake", text: "It grows by the rules of real ice, so no two waits get the same one.", src: installed(snowflakeSrc), span: "lg:col-span-6", Demo: Demo.SnowflakeDemo },
+  { id: "mercury", name: "Mercury", text: "Drops of liquid metal. They run together, and at the end they pour into a tick.", src: installed(mercurySrc), span: "lg:col-span-4", Demo: Demo.MercuryDemo },
+  { id: "soap-bubble", name: "Soap bubble", text: "The real colours of a thin film. It goes clear just before it bursts. Poke it.", src: installed(soapBubbleSrc), span: "lg:col-span-4", Demo: Demo.SoapBubbleDemo },
+  { id: "snowflake", name: "Snowflake", text: "It grows by the rules of real ice, so no two waits get the same one.", src: installed(snowflakeSrc), span: "lg:col-span-4", Demo: Demo.SnowflakeDemo },
   { id: "sundial", name: "Sundial", text: "The word stands in the sun, and its shadow tells how far the day is. It fits in a line of text or fills a screen.", src: installed(sundialSrc), span: "lg:col-span-12", Demo: Demo.SundialDemo },
 ]

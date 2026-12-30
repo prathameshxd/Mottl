@@ -73,6 +73,7 @@ const items = [
   ui("marbling", "Marbling", "Ink dropped on water. Each drop pushes the others aside, and a comb turns them into marbled paper. Pull a finger through it.", { hooks: ["use-loader"] }),
   ui("singing-sand", "Singing sand", "Sand on a plate that hums. Every note throws it into another pattern, the way Chladni found in 1787. Tap for a new note.", { hooks: ["use-loader"] }),
   ui("fireflies", "Fireflies", "Each blinks in its own time. Near the end they fall into step, the way real ones do, until one flash fills the view.", { hooks: ["use-loader"] }),
+  ui("mercury", "Mercury", "Drops of liquid metal. They run together, and at the end they pour into a tick.", { hooks: ["use-loader", "shader"] }),
   ui("soap-bubble", "Soap bubble", "The real colours of a thin film. It goes clear just before it bursts. Poke it.", { hooks: ["use-loader"] }),
   ui("snowflake", "Snowflake", "It grows by the rules of real ice, so no two waits get the same one.", { hooks: ["use-loader"] }),
   ui("sundial", "Sundial", "The word stands in the sun, and its shadow tells how far the day is. It fits in a line of text or fills a screen.", { hooks: ["use-loader"] }),

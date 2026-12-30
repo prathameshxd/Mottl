@@ -1,16 +1,20 @@
 # Mottl cards and carousels
 
-Twenty-four React components.
+Twenty-eight React components.
 
 - Carousels: Coaster, Slinky, Juggle, Projector, Magazine, Darkroom, Helix, Halftone, Billboard and Spread
+- Carousels that are real 3D scenes: Cube wall, Pillows, Ribbon and Shatter
 - Cards for real pages: Profile, Pricing, Event, Stat, Folder, Before and after
 - Cards that copy an object: Pop-up, Letter, Fogged glass, Badge, Wallet, Tilt card, Card and Expand card
 
-React 19, Tailwind 4, no animation library.
+React 19, Tailwind 4, no animation library. The four 3D carousels need `three`, and nothing else here may import it.
 
 - `registry/cards/ui`: the components
 - `registry/cards/ui/bank-card.tsx`: the card face that Wallet, Tilt card and Card details draw with. It is not listed on its own
 - `registry/cards/hooks`: the drag and the spring that some of them share, the same files as in the mobile package
+- `registry/cards/ui/reel-frame.tsx`: the words, keys and buttons around a 3D carousel, and the picture it shows until the scene is ready or where WebGL is missing. Not listed on its own
+- `registry/cards/hooks/use-stage.ts`: one renderer that all 3D scenes share. It loads `three` when a scene comes near the screen, stops drawing when nothing moves, and gives the canvas back when all scenes are far away
+- `registry/cards/hooks/use-reel.ts`: which picture a 3D carousel is at, the pull of a finger, and the pictures in one texture
 - `src/catalog.tsx`: every component with its name, text, source and demo, for the website
 - `src/demos.tsx`: the demos. Card and Expand card show a few buttons, so keep the `buttons` folder beside this one. The components themselves don't need it
 - `scripts/tokens.mjs`: colours, springs and surfaces, the same file in both packages. `npm run tokens` writes `src/tokens.css`

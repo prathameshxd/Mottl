@@ -3,6 +3,7 @@
   "name": "inputs",
   "title": "Inputs",
   "description": "Every component in the set.",
+  "files": [],
   "registryDependencies": [
     "@mottl/card-details",
     "@mottl/date-range",
@@ -20,9 +21,10 @@
     "@mottl/slider",
     "@mottl/switch",
     "@mottl/text-area",
+    "@mottl/glass-slider",
+    "@mottl/glass-switch",
     "@mottl/signature",
     "@mottl/checkbox"
   ],
-  "files": [],
   "type": "registry:block"
 }

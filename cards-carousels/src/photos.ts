@@ -83,4 +83,8 @@ export const photos = {
   darkroom: ["shadow-play", "red-fortress", "white-circle", "wide-stripes", "one-pomegranate", "yellow-knit", "noon-stairs"],
   halftone: ["red-wall", "flamingo", "yellow-knit", "dark-oranges", "green-satin"],
   helix: ["red-fortress", "long-coat", "flamingo", "blue-stairs", "tomatoes-uncut", "red-wall", "dune-line", "wide-stripes", "small-in-the-frame"],
+  cubes: ["shadow-play", "white-circle", "flamingo", "red-wall", "small-in-the-frame", "long-coat"],
+  pillows: ["wide-stripes", "red-wall", "red-fortress", "yellow-knit", "blue-stairs", "shadow-play", "dark-oranges"],
+  ribbon: ["flamingo", "warm-spiral", "blurred-step", "one-swimmer", "late-grapes", "still-lake"],
+  shatter: ["green-satin", "tomatoes-uncut", "brown-wall", "warm-spiral", "black-tulip"],
 } satisfies Record<string, PhotoId[]>

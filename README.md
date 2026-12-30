@@ -1,6 +1,6 @@
 # Mottl
 
-React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with no animation library.
+React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with no animation library. Four carousels are real 3D scenes and use [Three.js](https://threejs.org/), which loads only when one of them comes near the screen.
 
 **[See them live](https://mottl.js.org/)**
 
@@ -39,11 +39,11 @@ Every component's page has its own command. It adds the component, the files it 
 | --- | --- |
 | [Mobile](mobile-components) | 17 components: six tab bars, six kinds of pull to refresh, three payment success screens, Press menu and Amount pad |
 | [Buttons](buttons) | 30 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
-| [Inputs](inputs) | 18 components, among them Card details, Date range, Signature, File drop, Code field, Select and Switch |
-| [Cards and carousels](cards-carousels) | 24 cards and carousels, among them Coaster, Slinky, Juggle, Magazine, Spread, Pricing and Profile |
+| [Inputs](inputs) | 20 components, among them Card details, Date range, Signature, File drop, Code field, Select, Switch and Glass slider |
+| [Cards and carousels](cards-carousels) | 28 cards and carousels, among them Coaster, Slinky, Juggle, Cube wall, Shatter, Magazine, Pricing and Profile |
 | [Charts and data](charts-data) | Line chart, Live line, Bar chart, Forecast, Donut, Day clock, Activity calendar, Ranking, Bubbles, Money flow, Number tile, Goal rings, Gauge, Funnel, Treemap, Table, Board, Schedule |
-| [Loaders](loaders) | 21 loading animations: ten for buttons, switches, fields, cards, photos and text, among them Word ghosts, Flat button and Uncurl, and eleven to look at |
-| [Menus and pop-ups](menus-popups) | 10 components, among them Command search, Dropdown, Site menu, Dock, Dialog, Toast and Cookie notice |
+| [Loaders](loaders) | 22 loading animations: ten for buttons, switches, fields, cards, photos and text, among them Word ghosts, Flat button and Uncurl, and twelve to look at |
+| [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Glass tabs, Dock, Dialog, Toast and Cookie notice |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 
 They use the same colour names as shadcn, so they take on a theme you already have. Each works from the keyboard and respects the reduced motion setting.

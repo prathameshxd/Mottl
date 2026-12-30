@@ -543,6 +543,56 @@
       ]
     },
     {
+      "name": "glass-slider",
+      "type": "registry:ui",
+      "title": "Glass slider",
+      "description": "A glass loupe on a printed scale.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/inputs/ui/glass-slider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/inputs/hooks/use-glass.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/inputs/hooks/shader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "glass-switch",
+      "type": "registry:ui",
+      "title": "Glass switch",
+      "description": "A glass pebble that lights up from inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/inputs/ui/glass-switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/inputs/hooks/use-glass.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/inputs/hooks/shader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "signature",
       "type": "registry:ui",
       "title": "Signature",
@@ -601,6 +651,8 @@
         "@mottl/slider",
         "@mottl/switch",
         "@mottl/text-area",
+        "@mottl/glass-slider",
+        "@mottl/glass-switch",
         "@mottl/signature",
         "@mottl/checkbox"
       ]

@@ -25,6 +25,9 @@ import { Uncurl } from "@/registry/loaders/ui/uncurl"
 import { Viewpoint } from "@/registry/loaders/ui/viewpoint"
 import { WordGhosts } from "@/registry/loaders/ui/word-ghosts"
 
+// Drawn by a long shader, so the website loads it only on a page that shows it.
+const Mercury = React.lazy(() => import("@/registry/loaders/ui/mercury").then((m) => ({ default: m.Mercury })))
+
 type Run = Pick<LoaderProps, "progress" | "done" | "onFinished" | "label">
 const pill = "min-h-11 rounded-full px-4 text-[15px] font-medium outline-none transition-[scale,background-color] duration-300 ease-bounce active:scale-95 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
 
@@ -294,6 +297,7 @@ export const SingingSandDemo = () => <Loading seconds={13} label="Tuning in">{(r
 export const MarblingDemo = () => (
   <Loading seconds={9} label="Mixing your colours" style={{ backgroundColor: "#b9dcf7" }}>{(run) => <Marbling {...run} className="size-[min(20rem,100%)] h-auto aspect-square" />}</Loading>
 )
+export const MercuryDemo = () => <Loading seconds={8} label="Loading" style={{ backgroundColor: "#ff5a2c" }}>{(run) => <React.Suspense fallback={null}><Mercury {...run} color="#ff5a2c" className="size-[min(19rem,100%)] h-auto aspect-square" /></React.Suspense>}</Loading>
 export const SoapBubbleDemo = () => (
   <Loading seconds={8} label="Loading">
     {(run) => (

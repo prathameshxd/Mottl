@@ -63,14 +63,17 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   base: "./",
   plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile(), ...(process.env.PREVIEW ? [contentPolicy(previewPolicy)] : [])] : [contentPolicy(policy)])],
   build: { assetsInlineLimit: mode === "one" ? 20_000_000 : 0, chunkSizeWarningLimit: 20_000,
-    // React and the like change rarely, so returning visitors keep them.
-    ...(mode === "one" || isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
+    // React and the like change rarely, so returning visitors keep them. Three.js is big and only four carousels use it,
+    // so it stays in files of its own, which load when one of those comes near the screen.
+    ...(mode === "one" ? { rolldownOptions: { output: { codeSplitting: false } } } : isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (/node_modules\/three\//.test(id) ? undefined : id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
   server: { fs: { allow: [".."] } },
   resolve: {
     // Packages live beside the site and use the site's copy of these.
-    dedupe: ["react", "react-dom", "lucide-react", "clsx", "tailwind-merge"],
+    dedupe: ["react", "react-dom", "lucide-react", "clsx", "tailwind-merge", "three"],
     // Add a line here for each new package.
     alias: [
+      // Packages carry the same file twice when both need it. The page needs only one of them.
+      { find: /^@\/registry\/(?:menus|loaders)\/hooks\/(shader|use-glass)$/, replacement: at("../inputs/registry/inputs/hooks/$1.ts") },
       { find: "@/registry/agentic", replacement: at("../agentic-components/registry/agentic") },
       { find: "@/registry/buttons", replacement: at("../buttons/registry/buttons") },
       { find: "@/registry/cards", replacement: at("../cards-carousels/registry/cards") },

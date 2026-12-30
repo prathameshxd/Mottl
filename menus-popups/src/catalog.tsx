@@ -10,6 +10,7 @@ import dockSrc from "@/registry/menus/ui/dock.tsx?raw"
 import dialogSrc from "@/registry/menus/ui/dialog.tsx?raw"
 import toastSrc from "@/registry/menus/ui/toast.tsx?raw"
 import cookienoticeSrc from "@/registry/menus/ui/cookie-notice.tsx?raw"
+import glasstabsSrc from "@/registry/menus/ui/glass-tabs.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -31,6 +32,7 @@ export const items: CatalogItem[] = [
   { id: "site-menu", name: "Site menu", text: "One panel travels between the links and changes its shape to fit each one.", src: installed(sitemenuSrc), span: "lg:col-span-12", Demo: Demo.SiteMenuDemo },
   { id: "ring-menu", name: "Ring menu", text: "A right click menu in a circle. Press, flick towards a choice, let go.", src: installed(ringmenuSrc), span: "lg:col-span-5", Demo: Demo.RingMenuDemo },
   { id: "folder-tabs", name: "Folder tabs", text: "Real folders. The one you pick is pulled out of the pile and dropped on top.", src: installed(foldertabsSrc), span: "lg:col-span-7", Demo: Demo.FolderTabsDemo },
+  { id: "glass-tabs", name: "Glass tabs", text: "One piece of glass slides over the words. Pull it slowly and watch them bend.", src: installed(glasstabsSrc), span: "lg:col-span-12", Demo: Demo.GlassTabsDemo },
   { id: "hang-tag", name: "Hang tag", text: "A tooltip on a string. It drops, swings, and gets knocked about by your pointer.", src: installed(hangtagSrc), span: "lg:col-span-5", Demo: Demo.HangTagDemo },
   { id: "dock", name: "Dock", text: "The shelf is soft. It swells under your pointer and carries the icons up with it.", src: installed(dockSrc), span: "lg:col-span-7", Demo: Demo.DockDemo },
   { id: "dialog", name: "Dialog", text: "The button becomes the dialog, then folds back into the button when you’re done.", src: installed(dialogSrc), span: "lg:col-span-4", Demo: Demo.DialogDemo },
