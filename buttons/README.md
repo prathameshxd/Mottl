@@ -9,4 +9,4 @@ Thirty React components, from an everyday button to a paper plane, a pane of gla
 
 `npm install`, then `npm run dev` opens a plain page for working on the package. `npm run registry` writes the installable files to `public/r`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.
 
-The registry files are not hosted yet, so install with the prompt or the code on the site.
+The site makes the files that `npx shadcn add` installs by itself, from this folder (see `site/src/registry.ts`).

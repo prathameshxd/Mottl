@@ -38,6 +38,8 @@ jobs:
       - run: grep -q "Content-Security-Policy" dist/index.html
       # Search engines and AI agents read these, so they must hold real text.
       - run: grep -q "Hold button" dist/buttons/hold-button/index.html && grep -q "hold-button.md" dist/llms.txt && grep -q "buttons/hold-button/" dist/sitemap.xml
+      # What `npx shadcn add` installs: every file is there, and nobody's own colours get replaced.
+      - run: node registry-check.mjs
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: site/dist

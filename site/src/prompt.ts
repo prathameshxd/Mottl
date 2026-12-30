@@ -1,4 +1,5 @@
 import utilsSrc from "@/lib/utils.ts?raw"
+import { SITE } from "./about"
 import { packages, portable, type Item, type Package } from "./packages"
 
 export interface NeededFile {
@@ -8,9 +9,9 @@ export interface NeededFile {
 }
 
 // Parts that others are drawn with but have no page of their own, such as Bank card.
-const parts = Object.fromEntries(
+export const parts = Object.fromEntries(
   Object.entries(import.meta.glob("../../*/registry/*/ui/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>)
-    .map(([path, code]) => [path.split("/").pop()!.replace(".tsx", ""), portable(code)]),
+    .map(([path, code]) => [path.split("/").pop()!.replace(".tsx", ""), { folder: path.split("/").at(-3)!, code: portable(code) }]),
 )
 
 /** The other files a component imports, so nobody has to read the code to find out. */
@@ -24,7 +25,7 @@ export function needs(pack: Package, src: string) {
       if (seen.has(id)) continue
       seen.add(id)
       const part = all.flatMap((p) => p.items).find((i) => i.id === id)
-      const found = kind === "hooks" ? all.find((p) => p.hooks[id])?.hooks[id] : (part?.src ?? parts[id])
+      const found = kind === "hooks" ? all.find((p) => p.hooks[id])?.hooks[id] : (part?.src ?? parts[id]?.code)
       if (!found) continue
       list.push({ name: part?.name ?? id, path: `${kind}/${id}.${kind === "hooks" ? "ts" : "tsx"}`, code: found })
       read(found)
@@ -33,6 +34,10 @@ export function needs(pack: Package, src: string) {
   read(src)
   return list
 }
+
+/** Where `npx shadcn add` finds a component. The whole address works in every project, also where nobody has set up "@mottl". */
+export const address = (name: string) => `${SITE}r/${name}.json`
+export const install = (name: string) => `npx shadcn@latest add ${address(name)}`
 
 const block = (path: string, code: string) => `### ${path}\n\n\`\`\`${path.split(".").pop()}\n${code.trim()}\n\`\`\``
 
