@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>frames</title><body style="margin:0;background:#888"><div aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:12px"><script>
+const q=new URLSearchParams(location.search),s=+(q.get("s")||1),w=+(q.get("w")||345),h=+(q.get("h")||900)
+for(const u of q.getAll("u")){const b=document.createElement("div");b.style.cssText=`width:${w*s}px;height:${h*s}px;overflow:hidden;flex:none`;const f=document.createElement("iframe");f.src=u;f.style.cssText=`border:0;width:${w}px;height:${h}px;transform:scale(${s});transform-origin:0 0`;b.append(f);document.currentScript.parentNode.append(b)}
+</script></div>

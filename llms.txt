@@ -1,0 +1,222 @@
+# Mottl
+
+> 160+ free, animated React components for React 19 and Tailwind CSS 4. Each link below is a text file with everything needed to add that component to a project: the steps, the full code and the colours. No account, no package to install from us, MIT licence.
+
+To add a component, open its link and follow the steps in it. To show it to a person first, open the same address without `.md` and with a slash at the end.
+
+In a project that has shadcn/ui set up, `npx shadcn@latest add https://mottl.js.org/r/hold-button.json` does the same in one command. Swap in the name of any component from the links below. It keeps the project's colours. All of them are listed in https://mottl.js.org/r/registry.json
+
+## Mobile
+
+The parts every phone app needs, made to feel good under a thumb. Tap them, pull them, flick them.
+
+- [Paid dots (Payment success animation)](https://mottl.js.org/mobile/paid-dots.md): A payment goes through in dots. They burst out of one, settle, and swell into a tick.
+- [Paid receipt (Payment receipt screen)](https://mottl.js.org/mobile/paid-receipt.md): The receipt prints line by line and gets stamped. Pull it down and it tears off.
+- [Paid coin (Payment success coin animation)](https://mottl.js.org/mobile/paid-coin.md): A gold coin is tossed, spins and lands on its tick. Flick it to spin it again.
+- [Tab bar (Bottom navigation bar)](https://mottl.js.org/mobile/tab-bar.md): The current tab opens to show its name, and the bar folds away while people read.
+- [Notch bar (Curved bottom navigation bar)](https://mottl.js.org/mobile/notch-bar.md): The current tab floats in a notch, ducks under the bar, and comes up somewhere else.
+- [Split bar (Segmented bottom navigation bar)](https://mottl.js.org/mobile/split-bar.md): One solid bar. The current tab breaks off, and the pieces around it round over.
+- [Spotlight bar (Bottom navigation bar with a light)](https://mottl.js.org/mobile/spotlight-bar.md): One lamp slides along the top, flickers on, and lights the icon under it.
+- [Turn bar (3D bottom navigation bar)](https://mottl.js.org/mobile/turn-bar.md): A row of blocks. Tap one and it rolls over to show its name in its own colour.
+- [Create bar (Bottom navigation bar with a plus button)](https://mottl.js.org/mobile/create-bar.md): Tabs around one big button. Press it and the bar swells to hold what you can make.
+- [Pull refresh (Pull to refresh)](https://mottl.js.org/mobile/pull-refresh.md): A string of dots sags as you pull, snaps tight, then ripples until the news is in.
+- [Pull drop (Liquid pull to refresh)](https://mottl.js.org/mobile/pull-drop.md): A drop stretches off the top edge, lets go, and hops on the page while it waits.
+- [Pull eyes (Pull to refresh with a character)](https://mottl.js.org/mobile/pull-eyes.md): Somebody peeks over the page, watches your thumb, and looks around for news.
+- [Pull wave (Wave pull to refresh)](https://mottl.js.org/mobile/pull-wave.md): Soft layers bend under your thumb, wobble when you let go, and roll until it’s done.
+- [Pull blind (Window blind pull to refresh)](https://mottl.js.org/mobile/pull-blind.md): A window blind opens as you pull. The slats ripple and the sun comes up.
+- [Pull clock (Clock pull to refresh)](https://mottl.js.org/mobile/pull-clock.md): Pulling winds the clock back. Let go and it races forward to this minute.
+- [Press menu (Long press context menu)](https://mottl.js.org/mobile/press-menu.md): Hold anything to lift it off the page, with reactions above and actions below.
+- [Amount pad (Payment number keypad)](https://mottl.js.org/mobile/amount-pad.md): A keypad for money. Digits drop in, shrink to fit, and shake when it’s too much.
+
+## Buttons
+
+Every press gets an answer straight away. Poke them, break them, unzip them.
+
+- [Jelly button (Squishy button)](https://mottl.js.org/buttons/jelly-button.md): A soft skin that bulges towards your pointer and wobbles when you poke it.
+- [Shred button (Delete button animation)](https://mottl.js.org/buttons/shred-button.md): Delete that feels like deleting. The button goes through a shredder.
+- [Flap button (Split flap button)](https://mottl.js.org/buttons/flap-button.md): An old departure board you can press. Letters rattle past until the right one lands.
+- [Dust button (Particle button)](https://mottl.js.org/buttons/dust-button.md): Blows apart into grains, then gathers into its next state.
+- [Ripple button (Ripple effect button)](https://mottl.js.org/buttons/ripple-button.md): The surface is a sheet of dots. Each press sends a wave out from your finger.
+- [Plane button (Send button animation)](https://mottl.js.org/buttons/plane-button.md): Folds itself into a paper plane and flies off with your message.
+- [Fingerprint button (Fingerprint hold to confirm button)](https://mottl.js.org/buttons/fingerprint-button.md): Hold your finger on it. The ridges light up one by one until it knows you.
+- [Receipt button (Pay button with a receipt)](https://mottl.js.org/buttons/receipt-button.md): Pays, then prints the receipt from its own bottom edge. Press again to tear it off.
+- [Glass button (Breaking glass button)](https://mottl.js.org/buttons/glass-button.md): Real glass. It cracks where you hit it, and the third hit brings it down.
+- [Pour button (Download progress button)](https://mottl.js.org/buttons/pour-button.md): Fills with water as the download runs. Run a finger over it and the surface sloshes.
+- [Zip button (Zipper toggle button)](https://mottl.js.org/buttons/zip-button.md): Cloth with a working zip. Press it, or drag the puller across.
+- [Heat button (Hover trail button)](https://mottl.js.org/buttons/heat-button.md): Remembers your touch. Every finger leaves a warm trail that slowly cools.
+- [Vinyl button (Play button animation)](https://mottl.js.org/buttons/vinyl-button.md): Play slides the record out of its sleeve and brings it up to speed.
+- [Fuse button (Undo delete button with a timer)](https://mottl.js.org/buttons/fuse-button.md): Delete with time to think. Call it off before the fuse burns all the way round.
+- [Guard button (Covered danger button)](https://mottl.js.org/buttons/guard-button.md): A red button under a clear cover. Lift the cover first, then press.
+- [Needle button (Compass needle hover button)](https://mottl.js.org/buttons/needle-button.md): Hundreds of compass needles that all turn to you. A press sends them spinning.
+- [Peel button (Peeling sticker button)](https://mottl.js.org/buttons/peel-button.md): A sticker. The corner lifts as you come near, and a press peels it off.
+- [Shutter button (Camera shutter toggle button)](https://mottl.js.org/buttons/shutter-button.md): Steel blades close like a camera shutter and open on the other state.
+- [Coin button (Tip button)](https://mottl.js.org/buttons/coin-button.md): Every press flips a coin into the slot. Tap fast and they pile up in the air.
+- [Scratch button (Scratch card button)](https://mottl.js.org/buttons/scratch-button.md): Silver foil over a secret. Scratch it off with a finger, or press once.
+- [Magnetic button](https://mottl.js.org/buttons/magnetic-button.md): Leaves its place to meet your pointer, then snaps home.
+- [Flip button (3D flip button)](https://mottl.js.org/buttons/flip-button.md): A solid block with an answer on each side. Press to roll it over.
+- [Roll button (Text roll hover button)](https://mottl.js.org/buttons/roll-button.md): Letters roll over one after another, like a barrel lock.
+- [Split button (Share button that splits open)](https://mottl.js.org/buttons/split-button.md): One pill that breaks into round actions, then joins up again.
+- [Like button (Animated like button)](https://mottl.js.org/buttons/like-button.md): The heart bounces, dots fly out and the count rolls over.
+- [Action button (Loading button)](https://mottl.js.org/buttons/action-button.md): Shrinks to a ring of dots while it works, then opens again with the result.
+- [Quantity button (Add to cart quantity button)](https://mottl.js.org/buttons/quantity-button.md): Opens into a counter on the first tap, and folds up again at zero.
+- [Hold button (Hold to confirm button)](https://mottl.js.org/buttons/hold-button.md): For things that are hard to take back. A quick tap only reminds you to hold.
+- [Rolling number (Animated number counter)](https://mottl.js.org/buttons/rolling-number.md): The digits behind the like and quantity buttons, for any number you have.
+- [Button](https://mottl.js.org/buttons/button.md): The everyday one. Five looks, four sizes, a springy press and dots on hover.
+
+## Inputs
+
+Everything people type, pick, slide, drop or sign. Fill them in and see what they do.
+
+- [Card details (Credit card form)](https://mottl.js.org/inputs/card-details.md): A bank card that fills in as you type, and turns over when you reach the security code.
+- [Date range (Date range picker)](https://mottl.js.org/inputs/date-range.md): The band between two dates stretches as you drag it. Two taps work too.
+- [Price range (Price range slider)](https://mottl.js.org/inputs/price-range.md): Two handles under a hill of dots. Whatever falls outside the range shrinks away.
+- [File drop (Drag and drop file upload)](https://mottl.js.org/inputs/file-drop.md): Files land in a tray as a loose stack of paper, and their colour rises as they upload.
+- [Step form (Multi step form)](https://mottl.js.org/inputs/step-form.md): One question at a time. Each answer folds into a line you can open again.
+- [Code field (OTP input)](https://mottl.js.org/inputs/code-field.md): Paste a code and it’s dealt out like cards. When it’s right, the boxes join into a tick.
+- [Password field (Password strength input)](https://mottl.js.org/inputs/password-field.md): A lock, cut open. Every rule you meet lifts one pin into line, until it turns.
+- [Text field (Floating label input)](https://mottl.js.org/inputs/text-field.md): The label moves up into the border, and an error writes itself over the hint.
+- [Select (Animated select)](https://mottl.js.org/inputs/select.md): The field itself opens into the list, and your choice travels up into its place.
+- [Tag picker (Tag input)](https://mottl.js.org/inputs/tag-picker.md): Tags lie loose under the field. Pick one and it flies in while the rest close the gap.
+- [Star rating](https://mottl.js.org/inputs/star-rating.md): Stars rise under your finger in a wave, halves included. The last one takes a bow.
+- [Time slots (Time slot picker)](https://mottl.js.org/inputs/time-slots.md): A row for every hour. Times that are taken fold flat, so only what’s free takes up room.
+- [Choice cards (Radio cards)](https://mottl.js.org/inputs/choice-cards.md): One solid block slides between options, and words change colour exactly where it passes.
+- [Slider](https://mottl.js.org/inputs/slider.md): A scale of thin lines that rise in a wave around your finger and swing to a stop.
+- [Switch (Toggle switch)](https://mottl.js.org/inputs/switch.md): Three with real weight: stretchy rubber, day into night, and a rocker with a lamp.
+- [Text area (Auto growing textarea)](https://mottl.js.org/inputs/text-area.md): Grows as you write. A ring of dots fills up, and anything past the limit is marked.
+- [Glass slider (Liquid glass slider)](https://mottl.js.org/inputs/glass-slider.md): A loupe on a printed scale. It shows the exact number, and stretches when you throw it.
+- [Glass switch (Liquid glass toggle switch)](https://mottl.js.org/inputs/glass-switch.md): A glass pebble in a groove. Turn it on and it lights up from inside.
+- [Signature (Signature pad)](https://mottl.js.org/inputs/signature.md): Sign with a finger or a mouse. The ink thins as you speed up. You can also type it.
+- [Checkbox (Animated checkbox)](https://mottl.js.org/inputs/checkbox.md): The tick is drawn in ink, a little past the edge, and the pen carries on through the text.
+
+## Cards and carousels
+
+Cards that ride a roller coaster, paper that bends, prints that swing. Every one behaves like the real thing.
+
+- [Coaster (3D roller coaster carousel)](https://mottl.js.org/cards/coaster.md): Big cards on a roller coaster. Change the picture and the whole train rides the loop.
+- [Slinky (3D spring carousel)](https://mottl.js.org/cards/slinky.md): A spring with a picture on each end. It walks end over end and lands on the next one.
+- [Juggle (Card carousel you can throw)](https://mottl.js.org/cards/juggle.md): One card in hand and the rest in the air. Throw it, or point at a flying one and time slows down.
+- [Profile card (Expanding profile card)](https://mottl.js.org/cards/profile-card.md): Tap the round picture and it grows until the whole card is the portrait.
+- [Pricing card (Pricing card with a seat slider)](https://mottl.js.org/cards/pricing-card.md): A price tag on a string. Slide the seats and the digits roll.
+- [Event card (Event ticket card)](https://mottl.js.org/cards/event-card.md): A ticket. Say you are going and it gets stamped, hard.
+- [Cube wall (3D cube carousel)](https://mottl.js.org/cards/cube-wall.md): 150 cubes with a different picture on every side. They turn in a wave that starts at your finger.
+- [Before and after (Before and after image slider)](https://mottl.js.org/cards/before-after.md): Two versions of one picture. The edge leans and swings as you pull it.
+- [Stat card (Stat card with a sparkline)](https://mottl.js.org/cards/stat-card.md): One number and how it got there. Run a finger along the line to go back in time.
+- [Folder card](https://mottl.js.org/cards/folder-card.md): A folder with something in it. Point and it peeks. Tap, and the papers fan out.
+- [Projector (Slide projector carousel)](https://mottl.js.org/cards/projector.md): A slide projector. Turn the tray and the next slide drops into the light, then the lens finds its focus.
+- [Pillows (3D pillow carousel)](https://mottl.js.org/cards/pillows.md): Pictures on fat cushions. Push the row and they squash into each other. Poke the one in front.
+- [Pop-up (3D pop-up greeting card)](https://mottl.js.org/cards/pop-up.md): A greeting card with a paper scene folded inside. Tap it and every layer stands up.
+- [Letter (Envelope opening animation)](https://mottl.js.org/cards/letter.md): A sealed envelope. Break the wax, the flap folds back and the letter comes up to be read.
+- [Magazine (Page flip carousel)](https://mottl.js.org/cards/magazine.md): Pages that bend like paper. Pull one over by hand, or tap a side to turn it.
+- [Ribbon (3D ribbon carousel)](https://mottl.js.org/cards/ribbon.md): All the pictures are printed on one ribbon that winds through the room. Pull it and it runs.
+- [Darkroom (Hanging photo carousel)](https://mottl.js.org/cards/darkroom.md): Wet prints on a line under a red light. Pull the line, and the one in the middle is seen in daylight.
+- [Fogged glass (Foggy glass wipe effect)](https://mottl.js.org/cards/fogged-glass.md): A cold window. Wipe it clear, watch the drops run, and it mists over again.
+- [Badge (Swinging lanyard badge)](https://mottl.js.org/cards/badge.md): A pass on a strap that really swings. Drag it, throw it, or tap to turn it over.
+- [Helix (3D spiral carousel)](https://mottl.js.org/cards/helix.md): Curved prints on a spiral that never ends. Spin it and it climbs.
+- [Shatter (3D shattering glass carousel)](https://mottl.js.org/cards/shatter.md): The picture bursts from where you touch it, and the next one puts itself together. Pull slowly to hold the pieces in the air.
+- [Halftone (Halftone image carousel)](https://mottl.js.org/cards/halftone.md): A picture made of dots. Tap anywhere and a wave closes them on one photo and opens them on the next.
+- [Billboard (Rotating slat carousel)](https://mottl.js.org/cards/billboard.md): A roadside sign that turns. Each slat has three sides, and they flip in a wave from your finger.
+- [Spread (Accordion image carousel)](https://mottl.js.org/cards/spread.md): One long print, folded like a paper concertina. Tap a picture and it unfolds, or pull the paper along.
+- [Wallet (Stacked wallet cards)](https://mottl.js.org/cards/wallet.md): A pile of bank cards. Tap one and it jumps out while the others duck down.
+- [Tilt card (3D tilt card)](https://mottl.js.org/cards/tilt-card.md): Leans towards your pointer or finger while a foil of dots catches the light.
+- [Card (Pressable card)](https://mottl.js.org/cards/card.md): The base for everything else. The whole surface presses, and buttons inside still work on their own.
+- [Expand card (Expanding card)](https://mottl.js.org/cards/expand-card.md): Tap one and it grows out of its own place into a full view. Closing sends it back.
+
+## Charts and data
+
+Numbers you can touch. Slide along them, open them up, throw them around.
+
+- [Line chart](https://mottl.js.org/charts/line-chart.md): Slide along the line and the big number follows. Press and drag to measure between two days.
+- [Live line (Real-time line chart)](https://mottl.js.org/charts/live-line.md): Readings flow in and never jump. The number rides on the end of the line.
+- [Bar chart (Stacked bar chart)](https://mottl.js.org/charts/bar-chart.md): Days pile up into weeks, and weeks into months. Every day keeps its own block.
+- [Forecast (Forecast chart)](https://mottl.js.org/charts/forecast.md): The line opens into a cloud of what could happen. Drag the goal to see your chances.
+- [Donut (Drill-down donut chart)](https://mottl.js.org/charts/donut.md): Tap a slice and it opens into a whole ring of what is inside it.
+- [Day clock (24 hour radial chart)](https://mottl.js.org/charts/day-clock.md): The busy hours, laid out like the day itself. Turn the hand to read one.
+- [Activity calendar (Activity heatmap calendar)](https://mottl.js.org/charts/activity-calendar.md): A year in dots. Busier days are bigger, and the field swells around your pointer.
+- [Ranking (Bar chart race)](https://mottl.js.org/charts/ranking.md): Drag through time and the rows overtake each other. The one moving up lifts over the rest.
+- [Bubbles (Bubble chart)](https://mottl.js.org/charts/bubbles.md): Amounts you can throw around. Sort them and they walk to their own corner.
+- [Money flow (Sankey chart)](https://mottl.js.org/charts/money-flow.md): Follow an amount from where it came from to where it went. The dots are the money.
+- [Number tile (KPI card)](https://mottl.js.org/charts/number-tile.md): One number, how it changed, and a small dot graph you can run a finger over.
+- [Goal rings (Activity rings chart)](https://mottl.js.org/charts/goal-rings.md): Tap a goal and its ring takes the room. Past the goal, the ring laps itself.
+- [Gauge (Gauge chart)](https://mottl.js.org/charts/gauge.md): A dial made of ticks. They stand up as the needle goes past, like grass in the wind.
+- [Funnel (Funnel chart)](https://mottl.js.org/charts/funnel.md): People pour in on the left. The ones who leave drip out between two steps.
+- [Treemap (Treemap chart)](https://mottl.js.org/charts/treemap.md): Everything at once, by size. Tap a colour and it grows until it is the whole map.
+- [Table (Sortable data table)](https://mottl.js.org/charts/data-table.md): Sort it and every row travels to its new place. Drag down the boxes to select many.
+- [Board (Drag and drop Kanban board)](https://mottl.js.org/charts/board.md): Cards with weight. They swing as you carry them, and the others step aside.
+- [Schedule (Gantt chart)](https://mottl.js.org/charts/schedule.md): A plan you can pull around. Move a bar or stretch either end, and it clicks into a day.
+
+## Loaders
+
+Ten that work inside your buttons, cards, fields and photos, and twelve to look at. Each has a proper ending.
+
+- [Word ghosts (Text skeleton loader)](https://mottl.js.org/loaders/word-ghosts.md): A placeholder with the exact shape of your content, word for word. When it comes, every bar slides to its own word and opens.
+- [Flat button (Submit button with progress)](https://mottl.js.org/loaders/flat-button.md): Press it and the word is squashed flat. As the work goes on, the letters of the next word get up one by one.
+- [Letter swap (Animated status text)](https://mottl.js.org/loaders/letter-swap.md): Says what is happening now. Letters the next word can use move over, and the rest drop into the dots and come out again.
+- [Uncurl (Spinner to progress bar)](https://mottl.js.org/loaders/uncurl.md): A spinner until it knows how far it is. Then the ring snaps open into a progress bar, and curls up again around a tick.
+- [Patient switch (Async toggle switch)](https://mottl.js.org/loaders/patient-switch.md): A switch that waits for the server. The handle reaches for the other side and pulls, but lands only once it’s saved.
+- [Mosaic (Progressive image loader)](https://mottl.js.org/loaders/mosaic.md): For pictures. One tile falls apart into four, and those into four, busiest parts first, until it’s a photo.
+- [Rug card (Card with a loading border)](https://mottl.js.org/loaders/rug-card.md): Something runs round under the edge of the card while it works, and leaves a line where it has been.
+- [Caret field (Username availability field)](https://mottl.js.org/loaders/caret-field.md): Stop typing and the caret steps out, reads what you wrote letter by letter, and comes back as a tick or with what’s wrong.
+- [Leapfrog (Three dots loader)](https://mottl.js.org/loaders/leapfrog.md): Three dots that jump over each other. When it’s done they become the three corners of a tick.
+- [Step wheel (Step by step progress)](https://mottl.js.org/loaders/step-wheel.md): Steps on a heavy wheel. Each finished one rolls away with a tick, and the wheel strains against the next.
+- [Slit film (Scanimation loader)](https://mottl.js.org/loaders/slit-film.md): Five drawings cut into strips and mixed up. Only when a striped film slides over them does the greyhound start to run.
+- [Pin art (3D pin art percentage loader)](https://mottl.js.org/loaders/pin-art.md): A field of steel pins that the number pushes out from behind. Press your finger into it.
+- [Kolam (Line drawing loader)](https://mottl.js.org/loaders/kolam.md): One line of rice powder finds its way round every dot and closes. At the size of a word it is a plain line.
+- [Birds on wires (Birds on a wire loading screen)](https://mottl.js.org/loaders/birds.md): Birds come to sit on five wires, like notes on a page. When it’s ready they all take off at once.
+- [Viewpoint (3D text loader)](https://mottl.js.org/loaders/viewpoint.md): Loose sticks hanging in space. From one single spot they turn out to be a word, and loading walks you there.
+- [Marbling (Ink marbling loader)](https://mottl.js.org/loaders/marbling.md): Ink dropped on water. Each drop pushes the others aside, and a comb turns them into marbled paper. Pull a finger through it.
+- [Singing sand (Chladni pattern particle loader)](https://mottl.js.org/loaders/singing-sand.md): Sand on a plate that hums. Every note throws it into another pattern, the way Chladni found in 1787. Tap for a new note.
+- [Fireflies (Firefly full screen loader)](https://mottl.js.org/loaders/fireflies.md): Each blinks in its own time. Near the end they fall into step, the way real ones do, until one flash fills the view.
+- [Mercury (Liquid metal loader)](https://mottl.js.org/loaders/mercury.md): Drops of liquid metal that run together and tear apart. When it’s done they are one, and it pours itself into a tick.
+- [Soap bubble (Iridescent bubble loader)](https://mottl.js.org/loaders/soap-bubble.md): The real colours of a thin film. It goes clear just before it bursts. Poke it.
+- [Snowflake (Growing snowflake loader)](https://mottl.js.org/loaders/snowflake.md): It grows by the rules of real ice, so no two waits get the same one.
+- [Sundial (Loading text with a moving shadow)](https://mottl.js.org/loaders/sundial.md): The word stands in the sun, and its shadow tells how far the day is. It fits in a line of text or fills a screen.
+
+## Menus and pop-ups
+
+Ways to get around, and to ask, tell and show. Each one sits in a small app, so you can use it for real.
+
+- [Command search (Command palette)](https://mottl.js.org/menus/command-search.md): Finds anything your app can do. It finishes your word, and rows slide into place as you type.
+- [Dropdown (Nested dropdown menu)](https://mottl.js.org/menus/dropdown.md): Deeper levels open inside the same menu. The one surface resizes to fit each of them.
+- [Site menu (Mega menu)](https://mottl.js.org/menus/site-menu.md): One panel travels between the links and changes its shape to fit each one.
+- [Ring menu (Radial context menu)](https://mottl.js.org/menus/ring-menu.md): A right click menu in a circle. Press, flick towards a choice, let go.
+- [Folder tabs](https://mottl.js.org/menus/folder-tabs.md): Real folders. The one you pick is pulled out of the pile and dropped on top.
+- [Glass tabs (Liquid glass tabs)](https://mottl.js.org/menus/glass-tabs.md): One piece of glass slides over the words. Pull it slowly and watch them bend.
+- [Hang tag (Swinging tooltip)](https://mottl.js.org/menus/hang-tag.md): A tooltip on a string. It drops, swings, and gets knocked about by your pointer.
+- [Dock (MacOS style dock)](https://mottl.js.org/menus/dock.md): The shelf is soft. It swells under your pointer and carries the icons up with it.
+- [Dialog (Morphing dialog)](https://mottl.js.org/menus/dialog.md): The button becomes the dialog, then folds back into the button when you’re done.
+- [Toast (Toast notifications)](https://mottl.js.org/menus/toast.md): Messages drip from the top edge, stick together, and pull apart when you reach for them.
+- [Cookie notice (Cookie consent banner)](https://mottl.js.org/menus/cookie-notice.md): Accept, and the cookie gets eaten. Turn a kind off, and its chips fall out.
+
+## Agentic components
+
+Show what an AI agent is doing, and let people step in. When it’s their turn, things turn blue.
+
+- [Voice pill (Voice input for AI apps)](https://mottl.js.org/agentic/voice-pill.md): Tap to open it. The shape springs wide, your words appear as you speak, and the sound travels out from the middle.
+- [Agent island (AI agent status island)](https://mottl.js.org/agentic/agent-island.md): Keeps work in sight anywhere in your app. Tap to see every step, tap away to fold it back.
+- [Plus menu (Floating action menu)](https://mottl.js.org/agentic/plus-menu.md): A round button that grows into its own menu. Each action pops in just after the last.
+- [Effort switch (AI reasoning effort switch)](https://mottl.js.org/agentic/effort-switch.md): Tap or drag to choose how hard the agent thinks. The thumb stretches as it travels.
+- [Update stack (Stacked notifications)](https://mottl.js.org/agentic/update-stack.md): Updates pile up neatly. Tap to fan them out, swipe one to clear it.
+- [Morph (Shape morph animation)](https://mottl.js.org/agentic/morph.md): The spring behind the pill, the island and the menu, ready for shapes of your own.
+- [Dot field (AI agent orb made of dots)](https://mottl.js.org/agentic/dot-field.md): The agent’s presence, at any size. It swirls while thinking, follows a voice, ripples when it needs you, and leans towards your pointer.
+- [Approval (AI agent approval card)](https://mottl.js.org/agentic/approval.md): The whole card lights up until you decide, then folds into a one-line record. Anything permanent needs a hold or a second press.
+- [Crew (Multi-agent status list)](https://mottl.js.org/agentic/crew.md): Several agents at once, each with a dot face drawn from its name. The one that needs you is the only one in colour.
+- [Slide to approve (Slide to confirm)](https://mottl.js.org/agentic/slide-to-approve.md): For payments and other big steps. Tapping does nothing: the handle has to travel, and dots fill in behind it.
+- [Question (AI agent question card)](https://mottl.js.org/agentic/question.md): The agent asks, you tap, or press a number key. There’s room for an answer of your own.
+- [Image reveal (AI image loading animation)](https://mottl.js.org/agentic/image-reveal.md): Pictures arrive as coarse dots, sharpen, then become themselves. Waiting becomes the best part.
+- [Voice button (Voice button with a live level)](https://mottl.js.org/agentic/voice-button.md): The dots rise with the speaker’s voice, so people can see that they are being heard.
+- [Prompt box (AI chat input)](https://mottl.js.org/agentic/prompt-box.md): Grows with the message, takes files by button, paste or drop, and turns send into stop while the agent works.
+- [Tool call (AI tool call display)](https://mottl.js.org/agentic/tool-call.md): A row for each action. Dots run from what it’s doing to where the result will land.
+- [Status mark (Dot matrix status icon)](https://mottl.js.org/agentic/status-mark.md): A display of 25 dots with five pictures. The dots never move, they light up.
+- [Rewind (AI agent timeline scrubber)](https://mottl.js.org/agentic/rewind.md): Drag back through a run, see what happened at each moment, and return to any of them.
+- [Context meter (Context window meter)](https://mottl.js.org/agentic/context-meter.md): How full the agent’s memory is, and with what. It turns blue when it’s time to make room.
+- [Plan (AI agent plan with steps)](https://mottl.js.org/agentic/plan.md): The steps ahead and the one happening now. The dot track fills one stretch per step.
+- [Streaming reply (Streaming AI chat message)](https://mottl.js.org/agentic/streaming-reply.md): Words settle in as they arrive. Copy and retry appear once the reply is complete.
+- [Dot text (Dot matrix text)](https://mottl.js.org/agentic/dot-text.md): A display for words, times and numbers. Long messages scroll by.
+- [Thinking (AI thinking indicator)](https://mottl.js.org/agentic/thinking.md): One quiet line while the agent reasons. Open it to read how it got there.
+- [Agent sheet (Bottom sheet and side panel)](https://mottl.js.org/agentic/agent-sheet.md): Room for detail without leaving the conversation. It suits a thumb on phones and a pointer on PC.
+
+## More
+
+- [All packages, live](https://mottl.js.org/components/)
+- [Send in a component of your own](https://github.com/prathameshxd/Mottl/blob/main/CONTRIBUTING.md): the rules, and how to open the pull request
+- [Code on GitHub](https://github.com/prathameshxd/Mottl)
