@@ -10,6 +10,8 @@ import { items as charts } from "../../charts-data/src/catalog"
 import chartsCss from "../../charts-data/src/tokens.css?raw"
 import { items as inputs } from "../../inputs/src/catalog"
 import inputsCss from "../../inputs/src/tokens.css?raw"
+import { items as loaders } from "../../loaders/src/catalog"
+import loadersCss from "../../loaders/src/tokens.css?raw"
 import { items as menus } from "../../menus-popups/src/catalog"
 import menusCss from "../../menus-popups/src/tokens.css?raw"
 import { items as mobile } from "../../mobile-components/src/catalog"
@@ -98,6 +100,16 @@ export const packages: Package[] = [
     items: own(charts),
     css: chartsCss,
     hooks: raw(import.meta.glob("../../charts-data/registry/charts/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "loaders",
+    name: "Loaders",
+    short: "Loaders",
+    text: "Fifteen reasons not to look away. Each knows how far it is, or keeps going until you say it’s done, and each has a proper ending.",
+    cover: "kintsugi",
+    items: own(loaders),
+    css: loadersCss,
+    hooks: raw(import.meta.glob("../../loaders/registry/loaders/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "menus",

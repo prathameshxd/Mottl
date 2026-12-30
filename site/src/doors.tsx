@@ -17,6 +17,7 @@ import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
 import { Phone } from "../../mobile-components/src/phone"
 import { JuggleDemo } from "../../cards-carousels/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
+import { BirdsDemo, KintsugiDemo } from "../../loaders/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { community, contributors } from "./community"
 import { Face, useLooks } from "./face"
@@ -33,6 +34,7 @@ const covers: { id: string; className: string; Cover: React.ComponentType }[] = 
   { id: "inputs", className: "lg:col-span-5", Cover: Desk },
   { id: "cards", className: "lg:col-span-7", Cover: Prints },
   { id: "charts", className: "lg:col-span-12", Cover: Dials },
+  { id: "loaders", className: "lg:col-span-12", Cover: Waits },
   { id: "menus", className: "lg:col-span-12", Cover: Around },
   { id: "agentic", className: "lg:col-span-12", Cover: Team },
 ]
@@ -95,6 +97,15 @@ function Desk() {
       <StarRating label="Rate the view" value={stars} onValueChange={setStars} words={["Clouds", "More clouds", "Some sky", "Lovely", "Cancel everything"]} />
       <Slider label="Blinds" value={heat} onValueChange={setHeat} ticks={45} format={(v) => `${v}%`} className="max-w-md" />
       <Signature label="Sign the guest book" ink="#1b2a9b" className="w-full max-w-md" />
+    </div>
+  )
+}
+/** A bowl that mends itself, and birds on their wires. */
+function Waits() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-12">
+      <div className="flex min-w-0 lg:col-span-5"><KintsugiDemo /></div>
+      <div className="hidden min-w-0 lg:col-span-7 lg:flex"><BirdsDemo /></div>
     </div>
   )
 }

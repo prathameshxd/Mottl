@@ -9,6 +9,7 @@
       "@/registry/cards/*": ["../cards-carousels/registry/cards/*"],
       "@/registry/charts/*": ["../charts-data/registry/charts/*"],
       "@/registry/inputs/*": ["../inputs/registry/inputs/*"],
+      "@/registry/loaders/*": ["../loaders/registry/loaders/*"],
       "@/registry/menus/*": ["../menus-popups/registry/menus/*"],
       "@/registry/mobile/*": ["../mobile-components/registry/mobile/*"],
       "@/*": ["./*"],
