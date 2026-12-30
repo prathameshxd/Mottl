@@ -186,7 +186,7 @@ export function RingMenu({ items, onPick, onOpen, label, children, defaultOpen, 
                     d={slice(items.length, IN, OUT)}
                     strokeWidth="6"
                     strokeLinejoin="round"
-                    className={cn("transition-[transform,fill,stroke] duration-[380ms] ease-bounce motion-reduce:transition-none", hot === i ? (item.danger ? "-translate-y-[9px] scale-[1.03] fill-destructive-solid stroke-destructive-solid" : "-translate-y-[9px] scale-[1.03] fill-primary stroke-primary") : "fill-popover stroke-popover")}
+                    className={cn("transition-[translate,scale,fill,stroke] duration-[380ms] ease-bounce motion-reduce:transition-none", hot === i ? (item.danger ? "-translate-y-[9px] scale-[1.03] fill-destructive-solid stroke-destructive-solid" : "-translate-y-[9px] scale-[1.03] fill-primary stroke-primary") : "fill-popover stroke-popover")}
                   />
                 </g>
               </g>

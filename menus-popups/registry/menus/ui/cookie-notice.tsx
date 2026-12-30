@@ -61,7 +61,7 @@ export function CookieNotice({ open, options, onSave, title = "Cookies?", text =
       data-slot="cookie-notice"
       aria-label="Cookies"
       inert={!open}
-      className={cn("absolute inset-x-4 bottom-4 z-50 mx-auto max-w-[25rem] rounded-[1.9rem] bg-popover p-5 text-popover-foreground shadow-[0_30px_60px_-24px_rgb(60_20_0/0.55)] transition-[transform,opacity] motion-reduce:transition-none", open ? "duration-[700ms] ease-spring" : "translate-y-[115%] opacity-0 duration-[380ms] ease-in", className)}
+      className={cn("absolute inset-x-4 bottom-4 z-50 mx-auto max-w-[25rem] rounded-[1.9rem] bg-popover p-5 text-popover-foreground shadow-[0_30px_60px_-24px_rgb(60_20_0/0.55)] transition-[translate,opacity] motion-reduce:transition-none", open ? "duration-[700ms] ease-spring" : "translate-y-[115%] opacity-0 duration-[380ms] ease-in", className)}
     >
       <div className="flex items-end gap-4">
         <svg
@@ -86,7 +86,7 @@ export function CookieNotice({ open, options, onSave, title = "Cookies?", text =
             {chips.map(([x, y, r], i) => {
               const kept = on[owner(i).id]
               return (
-                <g key={i} className={cn("transition-[transform,opacity] motion-reduce:transition-none", kept ? "duration-500 ease-bounce" : "translate-y-[86px] rotate-90 opacity-0 duration-[520ms] ease-in")} style={{ transitionDelay: `${i * 22}ms`, transformBox: "fill-box", transformOrigin: "center" }}>
+                <g key={i} className={cn("transition-[translate,rotate,opacity] motion-reduce:transition-none", kept ? "duration-500 ease-bounce" : "translate-y-[86px] rotate-90 opacity-0 duration-[520ms] ease-in")} style={{ transitionDelay: `${i * 22}ms`, transformBox: "fill-box", transformOrigin: "center" }}>
                   <path d={`M${x - r} ${y + r * 0.3}Q${x - r * 0.7} ${y - r} ${x + r * 0.2} ${y - r * 0.9}Q${x + r * 1.1} ${y - r * 0.5} ${x + r * 0.9} ${y + r * 0.5}Q${x + r * 0.2} ${y + r * 1.1} ${x - r} ${y + r * 0.3}Z`} fill="#40200c" />
                   <path d={`M${x - r * 0.5} ${y - r * 0.2}Q${x - r * 0.2} ${y - r * 0.65} ${x + r * 0.3} ${y - r * 0.55}`} fill="none" stroke="#8b5a35" strokeWidth="1.5" strokeLinecap="round" />
                 </g>

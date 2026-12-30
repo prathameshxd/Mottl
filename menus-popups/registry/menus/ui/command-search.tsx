@@ -168,7 +168,7 @@ export function CommandSearch({ open, onOpenChange, groups, placeholder = "What 
         onKeyUp={() => setDown("")}
         className={cn(
           "absolute inset-x-4 top-[7%] mx-auto flex max-w-[34rem] origin-top flex-col overflow-hidden rounded-[1.6rem] bg-popover text-popover-foreground shadow-[0_2px_6px_rgb(0_0_0/0.08),0_40px_80px_-24px_rgb(0_0_0/0.5)] motion-reduce:transition-none",
-          open ? "transition-[transform,opacity] duration-500 ease-spring" : "-translate-y-3 scale-[0.94] opacity-0 transition-[transform,opacity] duration-200 ease-in",
+          open ? "transition-[translate,scale,opacity] duration-500 ease-spring" : "-translate-y-3 scale-[0.94] opacity-0 transition-[translate,scale,opacity] duration-200 ease-in",
         )}
       >
         <div className="flex h-[4.5rem] shrink-0 items-center gap-3.5 px-6 text-[1.4rem] font-medium tracking-[-0.025em]">
