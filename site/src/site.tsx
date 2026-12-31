@@ -6,6 +6,7 @@ export function SmallButton({ solid, className, ...props }: React.ComponentProps
   return (
     <button
       type="button"
+      data-slot="site-button"
       className={cn(
         "inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&_svg]:size-4",
         solid ? "bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90" : "border border-input bg-card hover:bg-accent",

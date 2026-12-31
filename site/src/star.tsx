@@ -5,6 +5,13 @@ import { cn } from "@/lib/utils"
 import { count } from "./site"
 
 export const REPO = "https://github.com/prathameshxd/Mottl"
+/** Opens it in a new tab. */
+export function openRepo() {
+  const tab = window.open(REPO, "_blank")
+  if (tab) tab.opener = null
+  // Popups can be off. A page shown inside another one, such as a preview, stays where it is.
+  else if (self === top) location.assign(REPO)
+}
 const INK = "#1d1503"
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 const clamp = (n: number, low = 0, high = 1) => Math.min(high, Math.max(low, n))
@@ -12,8 +19,8 @@ const clamp = (n: number, low = 0, high = 1) => Math.min(high, Math.max(low, n))
 interface Point { x: number; y: number; z: number; nx: number; ny: number; nz: number }
 
 /** How far a spot is from the edge of a five pointed star with round tips. Inside is below zero. */
-function edge(px: number, py: number) {
-  const [r, deep, round] = [0.88, 0.5, 0.12]
+export function edge(px: number, py: number, deep = 0.5, round = 0.12) {
+  const r = 0.88
   const [ax, ay] = [0.809017, -0.587785]
   let x = Math.abs(px)
   let y = py
@@ -365,12 +372,7 @@ export function GiveStar({ headClass }: { headClass: string }) {
     // It takes off first, so you get to see it, and then GitHub opens.
     e.preventDefault()
     launch.current?.()
-    setTimeout(() => {
-      const tab = window.open(REPO, "_blank")
-      if (tab) tab.opener = null
-      // Popups can be off. A page shown inside another one, such as a preview, stays where it is.
-      else if (self === top) location.assign(REPO)
-    }, 850)
+    setTimeout(openRepo, 850)
   }
 
   return (

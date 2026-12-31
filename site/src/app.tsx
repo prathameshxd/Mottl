@@ -2,6 +2,7 @@ import * as React from "react"
 import { Moon, Search, Star, Sun } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Ask } from "./ask"
 import { Browse } from "./browse"
 import { Footer } from "./footer"
 import { Mark } from "./mark"
@@ -138,6 +139,7 @@ export function App({ at }: { at?: Route }) {
       </header>
       <main>{route.pack && route.item ? <ComponentPage key={route.item.id} pack={route.pack} item={route.item} /> : route.pack === community ? <CommunityPage /> : route.pack ? <PackagePage key={route.pack.id} pack={route.pack} /> : route.page === "components" ? <Browse onSearch={search} /> : <Home />}</main>
       <Footer />
+      <Ask />
       <SearchBox open={searching} onOpenChange={setSearching} />
     </>
   )
