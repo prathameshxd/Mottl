@@ -75,6 +75,11 @@ const drawings: Record<string, Draw> = {
     const body = disc(x, (y - 7.4 - down * 0.5) * 1.1, 5.6)
     return Math.max(clamp(ink(head) - ink(eyes)), ink(body))
   },
+  // A ball goes round an empty dish.
+  empty: (x, y, t) => {
+    const a = t * Math.PI * 2
+    return Math.max(ink(line(disc(x, y, 6.6), 0.45)), ink(disc(x - Math.cos(a) * 3.9, y - Math.sin(a) * 3.9, 1.35)))
+  },
   // Whoever is doing the work looks left, looks right, and blinks.
   agentic: (x, y, t) => {
     const look = Math.sin(t * Math.PI * 2) * 1.6

@@ -10,6 +10,8 @@ import { items as cards } from "../../cards-carousels/src/catalog"
 import cardsCss from "../../cards-carousels/src/tokens.css?raw"
 import { items as charts } from "../../charts-data/src/catalog"
 import chartsCss from "../../charts-data/src/tokens.css?raw"
+import { items as empty } from "../../empty-states/src/catalog"
+import emptyCss from "../../empty-states/src/tokens.css?raw"
 import { items as inputs } from "../../inputs/src/catalog"
 import inputsCss from "../../inputs/src/tokens.css?raw"
 import { items as loaders } from "../../loaders/src/catalog"
@@ -134,6 +136,16 @@ export const packages: Package[] = [
     items: own(avatars),
     css: avatarsCss,
     hooks: raw(import.meta.glob("../../avatars/registry/avatars/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "empty",
+    name: "Empty states",
+    short: "Empty states",
+    text: "Six pictures for when there is nothing to show: no results, no connection, an empty cart, no messages, no such page. In steel, in fine ink and in plain interface, and all of them answer to a finger.",
+    cover: "cradle",
+    items: own(empty),
+    css: emptyCss,
+    hooks: raw(import.meta.glob(["../../empty-states/registry/empty/hooks/*", "!**/shader.ts"], { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",

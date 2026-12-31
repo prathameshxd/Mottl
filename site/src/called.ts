@@ -31,6 +31,8 @@ export const called: Record<string, string> = {
 
   "doodle-avatar": "animated hand-drawn avatar", "slot-avatar": "animated geometric avatar", "engraved-avatar": "line art portrait avatar", "noodle-avatar": "animated creature avatar",
 
+  "falling-word": "no results empty state", "cradle": "offline empty state", "steel-dish": "empty cart animation", "pigeonholes": "no messages empty state", "loose-page": "animated 404 page", "card-drawer": "nothing found empty state",
+
   "voice-pill": "voice input for AI apps", "agent-island": "AI agent status island", "plus-menu": "floating action menu", "effort-switch": "AI reasoning effort switch", "update-stack": "stacked notifications", "morph": "shape morph animation", "dot-field": "AI agent orb made of dots", "approval": "AI agent approval card", "crew": "multi-agent status list", "slide-to-approve": "slide to confirm",
   "question": "AI agent question card", "image-reveal": "AI image loading animation", "voice-button": "voice button with a live level", "prompt-box": "AI chat input", "tool-call": "AI tool call display", "status-mark": "dot matrix status icon", "rewind": "AI agent timeline scrubber", "context-meter": "context window meter", "plan": "AI agent plan with steps", "streaming-reply": "streaming AI chat message",
   "dot-text": "dot matrix text", "thinking": "AI thinking indicator", "agent-sheet": "bottom sheet and side panel",
@@ -46,6 +48,7 @@ export const packageCalled: Record<string, string> = {
   loaders: "Animated React loaders",
   menus: "React menus, dialogs and toasts",
   avatars: "Animated React avatars and profile pictures",
+  empty: "Animated React empty states",
   agentic: "React components for AI agents and chat",
   community: "React components from the community",
 }
