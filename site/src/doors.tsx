@@ -23,6 +23,7 @@ import { PaidDots } from "@/registry/mobile/ui/paid-dots"
 import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
 import { Phone } from "../../mobile-components/src/phone"
 import { JuggleDemo } from "../../cards-carousels/src/demos"
+import { HonestTypingDemo, QueuePollDemo, SqueezeNoteDemo } from "../../chat/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
 import { MosaicDemo, UncurlDemo } from "../../loaders/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
@@ -45,6 +46,7 @@ const covers: { id: string; className: string; Cover: React.ComponentType }[] = 
   { id: "menus", className: "lg:col-span-12", Cover: Around },
   { id: "avatars", className: "lg:col-span-12", Cover: Crowd },
   { id: "empty", className: "lg:col-span-12", Cover: Nothing },
+  { id: "chat", className: "lg:col-span-12", Cover: Talk },
   { id: "agentic", className: "lg:col-span-12", Cover: Team },
 ]
 
@@ -167,6 +169,17 @@ function Nothing() {
       <LightCart currency="₹" />
       <DominoBars />
       <LoosePage path="/not-here" className="max-lg:hidden" />
+    </div>
+  )
+}
+
+/** Three you can use where they stand. Phones get the first. */
+function Talk() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex min-w-0"><HonestTypingDemo /></div>
+      <div className="flex min-w-0 max-sm:hidden"><QueuePollDemo /></div>
+      <div className="flex min-w-0 max-lg:hidden"><SqueezeNoteDemo /></div>
     </div>
   )
 }

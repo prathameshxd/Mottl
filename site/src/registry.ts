@@ -3,6 +3,7 @@ import { css as avatarsCss, roles as avatarsRoles, theme as avatarsTheme } from 
 import { css as buttonsCss, palette, roles as buttonsRoles, theme as buttonsTheme } from "../../buttons/scripts/tokens.mjs"
 import { css as cardsCss, roles as cardsRoles, theme as cardsTheme } from "../../cards-carousels/scripts/tokens.mjs"
 import { css as chartsCss, roles as chartsRoles, theme as chartsTheme } from "../../charts-data/scripts/tokens.mjs"
+import { css as chatCss, roles as chatRoles, theme as chatTheme } from "../../chat/scripts/tokens.mjs"
 import { css as emptyCss, roles as emptyRoles, theme as emptyTheme } from "../../empty-states/scripts/tokens.mjs"
 import { css as inputsCss, roles as inputsRoles, theme as inputsTheme } from "../../inputs/scripts/tokens.mjs"
 import { css as loadersCss, roles as loadersRoles, theme as loadersTheme } from "../../loaders/scripts/tokens.mjs"
@@ -32,6 +33,7 @@ const tokens: Record<string, Tokens> = {
   menus: { css: menusCss, theme: menusTheme, roles: menusRoles },
   avatars: { css: avatarsCss, theme: avatarsTheme, roles: avatarsRoles },
   empty: { css: emptyCss, theme: emptyTheme, roles: emptyRoles },
+  chat: { css: chatCss, theme: chatTheme, roles: chatRoles },
   agentic: { css: agenticCss, theme: agenticTheme, roles: agenticRoles },
   community: buttons,
 }

@@ -83,6 +83,13 @@ const drawings: Record<string, Draw> = {
     })
     return Math.max(ink(line(box(x, y + 2, 7.2, 4, 3), 0.45)), ...dots)
   },
+  // Two bubbles. The upper one gets longer and shorter, like somebody who can't decide what to say.
+  chat: (x, y, t) => {
+    const wide = 5.4 - sway(t) * 3.2
+    const theirs = Math.min(box(x + 8 - wide, y + 2.6, wide, 2.1, 1.8), box(x + 7, y + 1.2, 0.7, 0.8, 0.1))
+    const mine = Math.min(box(x - 3.4, y - 2.8, 4.4, 1.9, 1.7), box(x - 7, y - 4, 0.7, 0.7, 0.1))
+    return Math.max(ink(theirs), ink(line(mine, 0.45)))
+  },
   // Whoever is doing the work looks left, looks right, and blinks.
   agentic: (x, y, t) => {
     const look = Math.sin(t * Math.PI * 2) * 1.6

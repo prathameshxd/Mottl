@@ -77,6 +77,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
       { find: "@/registry/agentic", replacement: at("../agentic-components/registry/agentic") },
       { find: "@/registry/avatars", replacement: at("../avatars/registry/avatars") },
       { find: "@/registry/empty", replacement: at("../empty-states/registry/empty") },
+      { find: "@/registry/chat", replacement: at("../chat/registry/chat") },
       { find: "@/registry/buttons", replacement: at("../buttons/registry/buttons") },
       { find: "@/registry/cards", replacement: at("../cards-carousels/registry/cards") },
       { find: "@/registry/charts", replacement: at("../charts-data/registry/charts") },
