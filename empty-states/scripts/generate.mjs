@@ -40,7 +40,6 @@ const ui = (name, title, description, { needs = [], hooks = [], icons = false } 
 
 const living = { needs: ["empty-state"], hooks: ["use-picture"] }
 const inked = { needs: ["empty-state"], hooks: ["use-picture", "engrave"] }
-const steel = { needs: ["empty-state"], hooks: ["use-picture", "shader", "studio"] }
 const items = [
   {
     name: "base",
@@ -60,6 +59,7 @@ const items = [
   },
   ui("empty-state", "Empty state", "The frame the pictures share: a picture that fits any space, a title, a text and an action."),
   ui("falling-word", "Falling word", "No results: the word you searched for falls through the rows of the list and lands in the sentence.", living),
+  ui("loose-signal", "Loose signal", "Offline: the arcs of the signal lose their hold and swing upside down. Online puts them back.", living),
   ui("light-cart", "Light cart", "Empty cart: a cart hangs by its handle and jumps as each thing leaves it, until the total is nothing.", living),
   ui("almost-typing", "Almost typing", "No messages: three typing dots fall out of their bubble and roll along the field.", living),
   ui("domino-bars", "Domino bars", "No data yet: the bars of a chart fall over like dominoes.", living),
@@ -69,7 +69,6 @@ const items = [
   ui("loose-page", "Loose page", "Page not found: a page comes off its pins and falls out of its browser window.", living),
   ui("card-drawer", "Card drawer", "No results: an engraved card catalogue is leafed through to the gap where your card should stand.", inked),
   ui("pigeonholes", "Pigeonholes", "No messages: an engraved post rack where letters go into every hole but yours.", inked),
-  ui("cradle", "Cradle", "Offline: a steel Newton's cradle with its middle ball missing. Online puts it back.", steel),
 ]
 items.push({
   name: "empty-states",

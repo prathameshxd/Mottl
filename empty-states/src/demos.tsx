@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils"
 import { AlmostTyping } from "@/registry/empty/ui/almost-typing"
 import { CardDrawer } from "@/registry/empty/ui/card-drawer"
 import { CompassEdge } from "@/registry/empty/ui/compass-edge"
-import { Cradle } from "@/registry/empty/ui/cradle"
 import { DominoBars } from "@/registry/empty/ui/domino-bars"
 import { FallingWord } from "@/registry/empty/ui/falling-word"
 import { LightCart } from "@/registry/empty/ui/light-cart"
 import { LoosePage } from "@/registry/empty/ui/loose-page"
+import { LooseSignal } from "@/registry/empty/ui/loose-signal"
 import { OpenHours } from "@/registry/empty/ui/open-hours"
 import { PhotoCorners } from "@/registry/empty/ui/photo-corners"
 import { Pigeonholes } from "@/registry/empty/ui/pigeonholes"
@@ -66,19 +66,19 @@ export function CardDrawerDemo() {
   )
 }
 
-/** Put the ball back. */
-export function CradleDemo() {
+/** Switch it on again. */
+export function LooseSignalDemo() {
   const [online, setOnline] = React.useState(false)
   return (
     <div className={panel}>
-      <Cradle
+      <LooseSignal
         online={online}
         className="flex-1"
         title={online ? "You’re back online" : "You’re offline"}
         action={<button type="button" onClick={() => setOnline(!online)} className={pill}>{online ? <WifiOff aria-hidden="true" className="size-5" /> : <Wifi aria-hidden="true" className="size-5" />}{online ? "Go offline" : "Reconnect"}</button>}
       >
         {online ? "Everything gets through again." : "Nothing gets through right now."}
-      </Cradle>
+      </LooseSignal>
     </div>
   )
 }

@@ -141,11 +141,11 @@ export const packages: Package[] = [
     id: "empty",
     name: "Empty states",
     short: "Empty states",
-    text: "Eleven pictures for when there is nothing to show: no results, no data, no files, an empty cart, a free day, no such page. Most are plain interface that comes apart, and all of them answer to a finger.",
+    text: "Eleven pictures for when there is nothing to show: no results, no connection, no data, an empty cart, a free day, no such page. Most are plain interface that comes apart, and all of them answer to a finger.",
     cover: "falling-word",
     items: own(empty),
     css: emptyCss,
-    hooks: raw(import.meta.glob(["../../empty-states/registry/empty/hooks/*", "!**/shader.ts"], { query: "?raw", import: "default", eager: true })),
+    hooks: raw(import.meta.glob("../../empty-states/registry/empty/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",

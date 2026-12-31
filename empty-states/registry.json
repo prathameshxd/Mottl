@@ -280,6 +280,28 @@
       ]
     },
     {
+      "name": "loose-signal",
+      "type": "registry:ui",
+      "title": "Loose signal",
+      "description": "Offline: the arcs of the signal lose their hold and swing upside down. Online puts them back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/loose-signal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "light-cart",
       "type": "registry:ui",
       "title": "Light cart",
@@ -486,36 +508,6 @@
       ]
     },
     {
-      "name": "cradle",
-      "type": "registry:ui",
-      "title": "Cradle",
-      "description": "Offline: a steel Newton's cradle with its middle ball missing. Online puts it back.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base",
-        "@mottl/empty-state"
-      ],
-      "files": [
-        {
-          "path": "registry/empty/ui/cradle.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/empty/hooks/use-picture.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/empty/hooks/shader.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/empty/hooks/studio.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
@@ -524,6 +516,7 @@
       "registryDependencies": [
         "@mottl/empty-state",
         "@mottl/falling-word",
+        "@mottl/loose-signal",
         "@mottl/light-cart",
         "@mottl/almost-typing",
         "@mottl/domino-bars",
@@ -532,8 +525,7 @@
         "@mottl/compass-edge",
         "@mottl/loose-page",
         "@mottl/card-drawer",
-        "@mottl/pigeonholes",
-        "@mottl/cradle"
+        "@mottl/pigeonholes"
       ]
     }
   ]
