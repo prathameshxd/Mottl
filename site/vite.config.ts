@@ -75,6 +75,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
       // Packages carry the same file twice when both need it. The page needs only one of them.
       { find: /^@\/registry\/(?:menus|loaders)\/hooks\/(shader|use-glass)$/, replacement: at("../inputs/registry/inputs/hooks/$1.ts") },
       { find: "@/registry/agentic", replacement: at("../agentic-components/registry/agentic") },
+      { find: "@/registry/avatars", replacement: at("../avatars/registry/avatars") },
       { find: "@/registry/buttons", replacement: at("../buttons/registry/buttons") },
       { find: "@/registry/cards", replacement: at("../cards-carousels/registry/cards") },
       { find: "@/registry/charts", replacement: at("../charts-data/registry/charts") },

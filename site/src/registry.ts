@@ -1,4 +1,5 @@
 import { css as agenticCss, roles as agenticRoles, theme as agenticTheme } from "../../agentic-components/scripts/tokens.mjs"
+import { css as avatarsCss, roles as avatarsRoles, theme as avatarsTheme } from "../../avatars/scripts/tokens.mjs"
 import { css as buttonsCss, palette, roles as buttonsRoles, theme as buttonsTheme } from "../../buttons/scripts/tokens.mjs"
 import { css as cardsCss, roles as cardsRoles, theme as cardsTheme } from "../../cards-carousels/scripts/tokens.mjs"
 import { css as chartsCss, roles as chartsRoles, theme as chartsTheme } from "../../charts-data/scripts/tokens.mjs"
@@ -28,6 +29,7 @@ const tokens: Record<string, Tokens> = {
   charts: { css: chartsCss, theme: chartsTheme, roles: chartsRoles },
   loaders: { css: loadersCss, theme: loadersTheme, roles: loadersRoles },
   menus: { css: menusCss, theme: menusTheme, roles: menusRoles },
+  avatars: { css: avatarsCss, theme: avatarsTheme, roles: avatarsRoles },
   agentic: { css: agenticCss, theme: agenticTheme, roles: agenticRoles },
   community: buttons,
 }

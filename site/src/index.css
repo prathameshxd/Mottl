@@ -5,6 +5,7 @@
 @import "../../charts-data/src/tokens.css";
 @import "../../inputs/src/tokens.css";
 @import "../../loaders/src/tokens.css";
+@import "../../avatars/src/tokens.css";
 @import "../../menus-popups/src/tokens.css";
 @import "../../mobile-components/src/tokens.css";
 @source "../../agentic-components/registry";
@@ -19,6 +20,8 @@
 @source "../../inputs/src";
 @source "../../loaders/registry";
 @source "../../loaders/src";
+@source "../../avatars/registry";
+@source "../../avatars/src";
 @source "../../menus-popups/registry";
 @source "../../menus-popups/src";
 @source "../../mobile-components/registry";

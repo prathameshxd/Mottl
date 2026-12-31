@@ -2,6 +2,8 @@ import type * as React from "react"
 
 import { items as agentic } from "../../agentic-components/src/catalog"
 import agenticCss from "../../agentic-components/src/tokens.css?raw"
+import { items as avatars } from "../../avatars/src/catalog"
+import avatarsCss from "../../avatars/src/tokens.css?raw"
 import { items as buttons } from "../../buttons/src/catalog"
 import buttonsCss from "../../buttons/src/tokens.css?raw"
 import { items as cards } from "../../cards-carousels/src/catalog"
@@ -122,6 +124,16 @@ export const packages: Package[] = [
     items: own(menus),
     css: menusCss,
     hooks: raw(import.meta.glob(["../../menus-popups/registry/menus/hooks/*", "!**/{shader,use-glass}.ts"], { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "avatars",
+    name: "Avatars",
+    short: "Avatars",
+    text: "Profile pictures that are alive. Give them a name and it always gets the same face. Four sets, from pen doodles to portraits made of lines.",
+    cover: "doodle-avatar",
+    items: own(avatars),
+    css: avatarsCss,
+    hooks: raw(import.meta.glob("../../avatars/registry/avatars/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",
