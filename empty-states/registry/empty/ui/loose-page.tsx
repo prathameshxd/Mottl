@@ -3,15 +3,14 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { clamp, smooth, Spring, usePicture } from "@/registry/empty/hooks/use-picture"
-import { EmptyState, type EmptyStateProps } from "@/registry/empty/ui/empty-state"
+import { clamp, place, smooth, Spring, usePicture } from "@/registry/empty/hooks/use-picture"
+import { bone, EmptyState, ground, raised, type EmptyStateProps } from "@/registry/empty/ui/empty-state"
 
 // The window is drawn at one size and scaled to its box.
 const [WIDE, HIGH] = [360, 308]
 const [SHEET, TALL] = [284, 166]
 /** When the first pin gives, and the second one. */
 const [FIRST, SECOND] = [1.1, 3.1]
-const shade = "bg-muted-foreground/20"
 
 function Picture({ code, path }: { code: React.ReactNode; path: string }) {
   const box = React.useRef<HTMLDivElement>(null)
@@ -25,7 +24,7 @@ function Picture({ code, path }: { code: React.ReactNode; path: string }) {
   usePicture(box, (dt, finger, calm) => {
     const [el, st, sh] = [box.current, stage.current, sheet.current]
     if (!el || !st || !sh) return
-    st.style.transform = `translate(-50%, -50%) scale(${Math.min(el.clientWidth / WIDE, el.clientHeight / HIGH)})`
+    place(st, el, WIDE, HIGH, finger)
     if (s.taps !== finger.tapped || s.code !== code) Object.assign(s, { taps: finger.tapped, code, t: -0.55, a: 0, spin: 0, x: 0, y: 0, vx: 0, vy: 0 })
     s.t = calm ? 99 : s.t + dt
 
@@ -61,14 +60,15 @@ function Picture({ code, path }: { code: React.ReactNode; path: string }) {
     const [lx, ly] = [s.lookX.to(finger.over && !calm ? finger.x * 2 - 1 : 0, dt), s.lookY.to(finger.over && !calm ? finger.y * 2 - 1 : 0, dt)]
     well.current?.style.setProperty("--x", `${-lx * 3}px`)
     well.current?.style.setProperty("--y", `${3 - ly * 2}px`)
+    return gone && s.t > SECOND + 1 && !finger.over && Math.abs(s.lookX.speed) + Math.abs(s.lookY.speed) + Math.abs(s.turn.speed) < 0.01
   }, code)
 
   return (
-    <div ref={box} className="relative size-full touch-pan-y overflow-hidden bg-[linear-gradient(oklch(0.965_0.002_100),oklch(0.91_0.003_100))] dark:bg-[linear-gradient(oklch(0.2_0.004_260),oklch(0.14_0.004_260))]">
+    <div ref={box} className={ground}>
       <div ref={stage} aria-hidden="true" className="absolute left-1/2 top-1/2" style={{ width: WIDE, height: HIGH, transform: "translate(-50%, -50%)" }}>
-        <div className="absolute inset-x-6 bottom-9 top-8 flex flex-col rounded-[18px] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.1),0_24px_40px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/5 dark:bg-[oklch(0.27_0.004_100)] dark:ring-white/8">
+        <div className={cn("absolute inset-x-6 bottom-9 top-8 flex flex-col rounded-[18px]", raised)}>
           <div className="flex h-11 shrink-0 items-center gap-3 px-4">
-            <span className="flex gap-1.5">{[0, 1, 2].map((i) => <span key={i} className={cn("size-2.5 rounded-full", shade)} />)}</span>
+            <span className="flex gap-1.5">{[0, 1, 2].map((i) => <span key={i} className={cn("size-2.5 rounded-full", bone)} />)}</span>
             <span className="flex h-7 min-w-0 flex-1 items-center gap-2 rounded-full bg-muted px-3 dark:bg-black/25">
               <span className="min-w-0 flex-1 truncate text-left font-mono text-[11px] text-muted-foreground">{path}</span>
               <svg ref={reload} viewBox="0 0 16 16" className="size-3 shrink-0 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3h-3" /></svg>
@@ -82,8 +82,8 @@ function Picture({ code, path }: { code: React.ReactNode; path: string }) {
         <div ref={sheet} className="invisible absolute left-[38px] top-[84px] flex origin-[10px_10px] flex-col gap-3 rounded-[4px] bg-[oklch(0.995_0.001_100)] p-5 pt-6 shadow-[0_1px_1px_rgb(0_0_0/0.12),0_10px_22px_-8px_rgb(0_0_0/0.35)] will-change-transform dark:bg-[oklch(0.33_0.004_100)]" style={{ width: SHEET, height: TALL }}>
           <span className={"h-4 w-2/5 rounded-full bg-muted-foreground/35"} />
           <span className="flex min-h-0 flex-1 gap-4">
-            <span className={cn("w-[46%] rounded-lg", shade)} />
-            <span className="flex flex-1 flex-col gap-2 pt-1">{[100, 92, 97, 60].map((n) => <span key={n} className={cn("h-2 rounded-full", shade)} style={{ width: `${n}%` }} />)}<span className="mt-auto h-6 w-16 rounded-full bg-muted-foreground/35" /></span>
+            <span className={cn("w-[46%] rounded-lg", bone)} />
+            <span className="flex flex-1 flex-col gap-2 pt-1">{[100, 92, 97, 60].map((n) => <span key={n} className={cn("h-2 rounded-full", bone)} style={{ width: `${n}%` }} />)}<span className="mt-auto h-6 w-16 rounded-full bg-muted-foreground/35" /></span>
           </span>
         </div>
         {[0, 1].map((i) => (

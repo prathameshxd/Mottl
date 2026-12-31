@@ -141,7 +141,7 @@ void main() {
 }
 `
 const [R, TOP, LONG] = [0.34, 2.05, 1.31]
-const [HIGH, LOW] = [0.48, 0.24]
+const HIGH = 0.48
 const RATE = tau / 1.9
 
 function Picture({ online }: { online: boolean }) {
@@ -162,7 +162,9 @@ function Picture({ online }: { online: boolean }) {
       swing = online ? 0 : -HIGH
       Object.assign(s, { drop: online ? 1 : 0, whole: online, tx: 0, ty: 0 })
     } else {
-      if (s.taps !== finger.tapped) Object.assign(s, { taps: finger.tapped, held: 0.001, from: Math.min(0, -s.size * Math.sin(s.phase)) })
+      // When it has come to rest, a change of `online` sets it going too.
+      const asleep = !s.held && s.size < 0.05 && online !== s.whole
+      if (s.taps !== finger.tapped || asleep) Object.assign(s, { taps: finger.tapped, held: 0.001, from: Math.min(0, -s.size * Math.sin(s.phase)) })
       if (s.held) {
         // A press lifts the first ball and lets it go.
         s.held += dt
@@ -170,7 +172,7 @@ function Picture({ online }: { online: boolean }) {
         if (s.held > 0.55) Object.assign(s, { held: 0, phase: tau / 4, size: HIGH })
       } else {
         s.phase = (s.phase + RATE * dt) % tau
-        s.size += (LOW - s.size) * (1 - Math.exp(-dt / 9))
+        s.size *= Math.exp(-dt / 11)
         swing = -s.size * Math.sin(s.phase)
       }
       // The missing ball comes and goes while the first one is up on the left, so nothing is in its way.
@@ -194,6 +196,8 @@ function Picture({ online }: { online: boolean }) {
     if (!shot) return setMissing(true)
     c.clearRect(0, 0, el.width, el.height)
     c.drawImage(...shot, 0, 0, el.width, el.height)
+    // The swing dies away in the end, and then nothing is drawn.
+    return !s.held && s.size < 0.006 && online === s.whole && !finger.over && Math.abs(s.tx) + Math.abs(s.ty) < 0.004
   }, online)
   return (
     <div ref={box} className={cn("size-full touch-pan-y", table)}>

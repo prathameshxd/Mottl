@@ -103,6 +103,8 @@ function Picture({ query, label, compact }: { query: string; label: string; comp
       g.style.opacity = String(calm ? 1 : start)
       g.style.transform = `translate(${x.now}px, ${y.now}px) translateY(-50%) rotate(${lean}deg)`
     })
+    // Down, and nobody touches it: nothing left to do.
+    return s.t > out + 3 && !finger.over && s.doors.every((d) => Math.abs(d.speed) < 0.002)
   }, word)
 
   const row = (k: number) => (

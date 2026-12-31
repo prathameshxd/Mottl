@@ -60,11 +60,16 @@ const items = [
   },
   ui("empty-state", "Empty state", "The frame the pictures share: a picture that fits any space, a title, a text and an action."),
   ui("falling-word", "Falling word", "No results: the word you searched for falls through the rows of the list and lands in the sentence.", living),
+  ui("light-cart", "Light cart", "Empty cart: a cart hangs by its handle and jumps as each thing leaves it, until the total is nothing.", living),
+  ui("almost-typing", "Almost typing", "No messages: three typing dots fall out of their bubble and roll along the field.", living),
+  ui("domino-bars", "Domino bars", "No data yet: the bars of a chart fall over like dominoes.", living),
+  ui("open-hours", "Open hours", "Nothing planned: the hours of an empty day are strings to pluck.", living),
+  ui("photo-corners", "Photo corners", "No photos: every picture turns over and leaves only the corners that held it.", living),
+  ui("compass-edge", "Compass edge", "No files: the dashes of a drop area point to your finger.", living),
   ui("loose-page", "Loose page", "Page not found: a page comes off its pins and falls out of its browser window.", living),
   ui("card-drawer", "Card drawer", "No results: an engraved card catalogue is leafed through to the gap where your card should stand.", inked),
   ui("pigeonholes", "Pigeonholes", "No messages: an engraved post rack where letters go into every hole but yours.", inked),
   ui("cradle", "Cradle", "Offline: a steel Newton's cradle with its middle ball missing. Online puts it back.", steel),
-  ui("steel-dish", "Steel dish", "Empty cart: a steel ball comes to rest in an empty dish, with your words cut into its rim.", steel),
 ]
 items.push({
   name: "empty-states",

@@ -280,6 +280,138 @@
       ]
     },
     {
+      "name": "light-cart",
+      "type": "registry:ui",
+      "title": "Light cart",
+      "description": "Empty cart: a cart hangs by its handle and jumps as each thing leaves it, until the total is nothing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/light-cart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "almost-typing",
+      "type": "registry:ui",
+      "title": "Almost typing",
+      "description": "No messages: three typing dots fall out of their bubble and roll along the field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/almost-typing.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "domino-bars",
+      "type": "registry:ui",
+      "title": "Domino bars",
+      "description": "No data yet: the bars of a chart fall over like dominoes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/domino-bars.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "open-hours",
+      "type": "registry:ui",
+      "title": "Open hours",
+      "description": "Nothing planned: the hours of an empty day are strings to pluck.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/open-hours.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "photo-corners",
+      "type": "registry:ui",
+      "title": "Photo corners",
+      "description": "No photos: every picture turns over and leaves only the corners that held it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/photo-corners.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "compass-edge",
+      "type": "registry:ui",
+      "title": "Compass edge",
+      "description": "No files: the dashes of a drop area point to your finger.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base",
+        "@mottl/empty-state"
+      ],
+      "files": [
+        {
+          "path": "registry/empty/ui/compass-edge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/empty/hooks/use-picture.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "loose-page",
       "type": "registry:ui",
       "title": "Loose page",
@@ -384,36 +516,6 @@
       ]
     },
     {
-      "name": "steel-dish",
-      "type": "registry:ui",
-      "title": "Steel dish",
-      "description": "Empty cart: a steel ball comes to rest in an empty dish, with your words cut into its rim.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base",
-        "@mottl/empty-state"
-      ],
-      "files": [
-        {
-          "path": "registry/empty/ui/steel-dish.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/empty/hooks/use-picture.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/empty/hooks/shader.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/empty/hooks/studio.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
@@ -422,11 +524,16 @@
       "registryDependencies": [
         "@mottl/empty-state",
         "@mottl/falling-word",
+        "@mottl/light-cart",
+        "@mottl/almost-typing",
+        "@mottl/domino-bars",
+        "@mottl/open-hours",
+        "@mottl/photo-corners",
+        "@mottl/compass-edge",
         "@mottl/loose-page",
         "@mottl/card-drawer",
         "@mottl/pigeonholes",
-        "@mottl/cradle",
-        "@mottl/steel-dish"
+        "@mottl/cradle"
       ]
     }
   ]

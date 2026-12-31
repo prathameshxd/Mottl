@@ -7,9 +7,9 @@ import { DoodleAvatar } from "@/registry/avatars/ui/doodle-avatar"
 import { EngravedAvatar } from "@/registry/avatars/ui/engraved-avatar"
 import { NoodleAvatar } from "@/registry/avatars/ui/noodle-avatar"
 import { SlotAvatar } from "@/registry/avatars/ui/slot-avatar"
-import { Cradle } from "@/registry/empty/ui/cradle"
+import { DominoBars } from "@/registry/empty/ui/domino-bars"
+import { LightCart } from "@/registry/empty/ui/light-cart"
 import { LoosePage } from "@/registry/empty/ui/loose-page"
-import { Pigeonholes } from "@/registry/empty/ui/pigeonholes"
 import { DustButton } from "@/registry/buttons/ui/dust-button"
 import { FlipButton } from "@/registry/buttons/ui/flip-button"
 import { LikeButton } from "@/registry/buttons/ui/like-button"
@@ -160,13 +160,13 @@ function Crowd() {
   )
 }
 
-/** One of each kind. Phones get the first two. */
+/** Three of the plain ones. Phones get the first two. */
 function Nothing() {
   return (
     <div aria-hidden="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <Cradle />
-      <LoosePage path="/not-here" />
-      <Pigeonholes className="max-lg:hidden" />
+      <LightCart currency="₹" />
+      <DominoBars />
+      <LoosePage path="/not-here" className="max-lg:hidden" />
     </div>
   )
 }

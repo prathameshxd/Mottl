@@ -34,9 +34,10 @@ export interface Finger {
 
 /**
  * Calls `step` for every frame while the box is on screen. With reduced motion it calls it once, with `calm`,
- * and again when `again`, the size or the theme changes.
+ * and again when `again`, the size or the theme changes. When `step` returns true, all is at rest and nothing runs
+ * until a finger or a new `again` comes.
  */
-export function usePicture(box: React.RefObject<HTMLElement | null>, step: (dt: number, finger: Finger, calm: boolean) => void, again: unknown) {
+export function usePicture(box: React.RefObject<HTMLElement | null>, step: (dt: number, finger: Finger, calm: boolean) => boolean | void, again: unknown) {
   const latest = React.useRef(step)
   latest.current = step
   const still = React.useRef(() => {})
@@ -49,24 +50,28 @@ export function usePicture(box: React.RefObject<HTMLElement | null>, step: (dt: 
     const run = (now: number) => {
       const dt = clamp((now - last) / 1000, 0.001, 0.05)
       last = now
-      latest.current(dt, finger, false)
-      frame = requestAnimationFrame(run)
+      frame = latest.current(dt, finger, false) ? 0 : requestAnimationFrame(run)
     }
     const wake = () => {
       cancelAnimationFrame(frame)
+      frame = 0
       if (!seen) return
-      if (quiet.matches) return latest.current(0.001, finger, true)
+      if (quiet.matches) return void latest.current(0.001, finger, true)
       last = performance.now() - 16
       frame = requestAnimationFrame(run)
     }
     still.current = () => {
-      if (seen && quiet.matches) latest.current(0.001, finger, true)
+      if (seen && (quiet.matches || !frame)) wake()
     }
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect()
       Object.assign(finger, { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, over: true })
+      still.current()
     }
-    const leave = () => (finger.over = false)
+    const leave = () => {
+      finger.over = false
+      still.current()
+    }
     const press = (e: PointerEvent) => {
       move(e)
       finger.tapped++
@@ -105,4 +110,12 @@ export const fit = (c: HTMLCanvasElement, most = 2) => {
   const [W, H] = [Math.round(w * k), Math.round(h * k)]
   if (c.width !== W || c.height !== H) Object.assign(c, { width: W, height: H })
   return [w, h, k] as const
+}
+
+/** Scales a stage that is drawn at one size to its box. Gives back where the finger is on it. */
+export const place = (stage: HTMLElement, box: HTMLElement, wide: number, high: number, finger: Finger) => {
+  const [w, h] = [box.clientWidth, box.clientHeight]
+  const k = Math.min(w / wide, h / high)
+  stage.style.transform = `translate(-50%, -50%) scale(${k})`
+  return [((finger.x - 0.5) * w) / k + wide / 2, ((finger.y - 0.5) * h) / k + high / 2] as const
 }

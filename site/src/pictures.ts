@@ -75,10 +75,13 @@ const drawings: Record<string, Draw> = {
     const body = disc(x, (y - 7.4 - down * 0.5) * 1.1, 5.6)
     return Math.max(clamp(ink(head) - ink(eyes)), ink(body))
   },
-  // A ball goes round an empty dish.
+  // Three typing dots fall out of their bubble.
   empty: (x, y, t) => {
-    const a = t * Math.PI * 2
-    return Math.max(ink(line(disc(x, y, 6.6), 0.45)), ink(disc(x - Math.cos(a) * 3.9, y - Math.sin(a) * 3.9, 1.35)))
+    const dots = [-1, 0, 1].map((i) => {
+      const n = Math.min(1, Math.max(0, (t - 0.35 - i * 0.1) / 0.32))
+      return ink(disc(x - i * 3.7, y + 2 - n * n * 14, 1.15))
+    })
+    return Math.max(ink(line(box(x, y + 2, 7.2, 4, 3), 0.45)), ...dots)
   },
   // Whoever is doing the work looks left, looks right, and blinks.
   agentic: (x, y, t) => {
