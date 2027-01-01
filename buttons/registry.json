@@ -756,6 +756,196 @@
       ]
     },
     {
+      "name": "flame-button",
+      "type": "registry:ui",
+      "title": "Flame button",
+      "description": "One match lights another, and the button becomes two.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/flame-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "snap-button",
+      "type": "registry:ui",
+      "title": "Snap button",
+      "description": "A bar that snaps into one share for each person.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/snap-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stud-button",
+      "type": "registry:ui",
+      "title": "Stud button",
+      "description": "Two straps that click shut with a press stud.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/stud-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bow-button",
+      "type": "registry:ui",
+      "title": "Bow button",
+      "description": "A present with a bow that comes undone.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/bow-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ring-pull-button",
+      "type": "registry:ui",
+      "title": "Ring pull button",
+      "description": "A tin lid that rolls back from a code.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/ring-pull-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "freeze-button",
+      "type": "registry:ui",
+      "title": "Freeze button",
+      "description": "Frost that grows over a card, for you to rub off.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/freeze-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bell-button",
+      "type": "registry:ui",
+      "title": "Bell button",
+      "description": "A brass desk bell whose sound runs through the button.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/bell-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tea-button",
+      "type": "registry:ui",
+      "title": "Tea button",
+      "description": "A tea bag that colours a glass of water.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/tea-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wishbone-button",
+      "type": "registry:ui",
+      "title": "Wishbone button",
+      "description": "A wishbone that cracks when you pull it.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/wishbone-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sand-button",
+      "type": "registry:ui",
+      "title": "Sand button",
+      "description": "An hourglass with real grains that keeps the time.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/sand-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "buttons",
       "type": "registry:block",
       "title": "Buttons",
@@ -790,7 +980,17 @@
         "@mottl/shutter-button",
         "@mottl/coin-button",
         "@mottl/scratch-button",
-        "@mottl/flip-button"
+        "@mottl/flip-button",
+        "@mottl/flame-button",
+        "@mottl/snap-button",
+        "@mottl/stud-button",
+        "@mottl/bow-button",
+        "@mottl/ring-pull-button",
+        "@mottl/freeze-button",
+        "@mottl/bell-button",
+        "@mottl/tea-button",
+        "@mottl/wishbone-button",
+        "@mottl/sand-button"
       ]
     }
   ]

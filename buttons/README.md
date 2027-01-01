@@ -1,10 +1,11 @@
 # Mottl buttons
 
-Twenty-nine React components, from an everyday button to a paper plane, a pane of glass and a receipt printer. React 19, Tailwind 4, no animation library.
+Thirty-nine React components, from an everyday button to a paper plane, a pane of glass and a receipt printer. React 19 and Tailwind 4. Ten of them use [GSAP](https://gsap.com/): Flame, Snap, Stud, Bow, Ring pull, Freeze, Bell, Tea, Wishbone and Sand. The other twenty-nine use no animation library.
 
 - `registry/buttons/ui`: the components
 - `src/catalog.tsx`: every component with its name, text, source and demo, for the website
 - `src/demos.tsx`: the demos
+- `src/story-demos.tsx`: the demos of the ten that use GSAP, apart from the rest, so the site only loads GSAP where one of them is shown
 - `scripts/tokens.mjs`: colours, springs and surfaces, the same file in both packages. `npm run tokens` writes `src/tokens.css`
 
 `npm install`, then `npm run dev` opens a plain page for working on the package. `npm run registry` writes the installable files to `public/r`. `node tests/check.mjs` runs the browser checks while `npx vite preview --port 4173` is running.

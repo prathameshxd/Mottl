@@ -7,7 +7,7 @@ import { ComponentCode } from "./component-code"
 import { By } from "./contributors"
 import { root, to, toItem } from "./go"
 import { packages, type Item, type Package } from "./packages"
-import { agentPrompt, install, needs } from "./prompt"
+import { agentPrompt, install, needs, packagesFor } from "./prompt"
 import { CopyButton, count, SmallButton } from "./site"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -38,7 +38,7 @@ export function ComponentPage({ pack, item }: { pack: Package; item: Item }) {
       <section className="mx-auto grid max-w-[84rem] gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 lg:py-28">
         <div>
           <h2 className="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">Add it to your app</h2>
-          <p className="mt-4 max-w-[42ch] text-pretty text-muted-foreground">Copy the prompt and paste it into Claude Code, Cursor or any other coding agent. It works in any React 19 project with Tailwind CSS 4, and the code is free under the MIT licence.</p>
+          <p className="mt-4 max-w-[42ch] text-pretty text-muted-foreground">Copy the prompt and paste it into Claude Code, Cursor or any other coding agent. It works in any React 19 project with Tailwind CSS 4, and the code is free under the MIT licence.{packagesFor(item.src).dependencies.includes("gsap") ? " It installs GSAP, which is free too, under a licence of its own." : ""}</p>
           <p className="mt-8 font-medium">Or use the shadcn command</p>
           <div className="mt-3 flex max-w-[42ch] items-center gap-3 rounded-2xl bg-muted py-3 pl-4 pr-3">
             <code className="min-w-0 flex-1 font-mono text-[13px] leading-relaxed [overflow-wrap:anywhere]">{install(item.id)}</code>

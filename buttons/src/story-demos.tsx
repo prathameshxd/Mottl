@@ -1,0 +1,63 @@
+// These use GSAP. They sit in a file of their own, so the site only loads it where one of them is shown.
+import * as React from "react"
+import { Gift, UserRound } from "lucide-react"
+
+import { BellButton } from "@/registry/buttons/ui/bell-button"
+import { BowButton } from "@/registry/buttons/ui/bow-button"
+import { Button } from "@/registry/buttons/ui/button"
+import { FlameButton } from "@/registry/buttons/ui/flame-button"
+import { FreezeButton } from "@/registry/buttons/ui/freeze-button"
+import { RingPullButton } from "@/registry/buttons/ui/ring-pull-button"
+import { SandButton } from "@/registry/buttons/ui/sand-button"
+import { SnapButton } from "@/registry/buttons/ui/snap-button"
+import { StudButton } from "@/registry/buttons/ui/stud-button"
+import { TeaButton } from "@/registry/buttons/ui/tea-button"
+import { WishboneButton } from "@/registry/buttons/ui/wishbone-button"
+
+export const Flame = () => <FlameButton label="Refer a friend" mine="You get ₹200" theirs="They get ₹200" resetAfter={3600} />
+
+const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
+export function Snap() {
+  const [people, setPeople] = React.useState(3)
+  return <SnapButton total={2480} people={people} onPeopleChange={setPeople} format={rupees} locale="en-IN" />
+}
+
+export function Stud() {
+  const [on, setOn] = React.useState(false)
+  return <StudButton on={on} onChange={setOn} offLabel="Follow" onLabel="Following" icon={<UserRound aria-hidden="true" />} />
+}
+
+export function Bow() {
+  const [open, setOpen] = React.useState(false)
+  return <BowButton open={open} onOpenChange={setOpen} label="A gift for Asha"><Gift aria-hidden="true" />₹500 for coffee</BowButton>
+}
+
+export function RingPull() {
+  const [round, setRound] = React.useState(0)
+  const [open, setOpen] = React.useState(false)
+  return (
+    <>
+      <RingPullButton key={round} label="Your reward" code="CHAI20" onOpen={() => setOpen(true)} />
+      <Button variant="ghost" className={open ? undefined : "invisible"} onClick={() => { setOpen(false); setRound(round + 1) }}>New tin</Button>
+    </>
+  )
+}
+
+export function Bell() {
+  const [on, setOn] = React.useState(false)
+  return <BellButton on={on} onChange={setOn} offLabel="Notify me" onLabel="We’ll ring you" />
+}
+
+export function Tea() {
+  const [steeped, setSteeped] = React.useState(false)
+  return <TeaButton steeped={steeped} onSteepedChange={setSteeped} offLabel="Take a break" onLabel="Back in 5 minutes" />
+}
+
+export const Sand = () => <SandButton label="Remind me later" runningLabel={(s) => `In ${s} second${s === 1 ? "" : "s"}`} doneLabel="Time’s up" seconds={8} />
+
+export const Wishbone = () => <WishboneButton label="Make a wish" prize="25% off" resetAfter={4200} />
+
+export function Freeze() {
+  const [frozen, setFrozen] = React.useState(false)
+  return <FreezeButton frozen={frozen} onFrozenChange={setFrozen} offLabel="Freeze card" onLabel="Card frozen" />
+}

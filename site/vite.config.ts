@@ -46,7 +46,8 @@ const singleFile = (): Plugin => ({
     for (const [name, file] of Object.entries(bundle)) {
       if (name.endsWith(".js") && file.type === "chunk") {
         page = page.replace(new RegExp(`<script[^>]*${name}[^>]*></script>`), "")
-        const code = file.code.replaceAll("</script", "<\\/script")
+        // Everything is here already, so there is nothing to fetch ahead of an import().
+        const code = file.code.replaceAll("</script", "<\\/script").replace(/__VITE_PRELOAD__\w*/g, "void 0")
         page = page.replace("</body>", () => `<script type="module">${code}</script></body>`)
         delete bundle[name]
       } else if (name.endsWith(".css") && file.type === "asset") {
@@ -64,12 +65,12 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile(), ...(process.env.PREVIEW ? [contentPolicy(previewPolicy)] : [])] : [contentPolicy(policy)])],
   build: { assetsInlineLimit: mode === "one" ? 20_000_000 : 0, chunkSizeWarningLimit: 20_000,
     // React and the like change rarely, so returning visitors keep them. Three.js is big and only three carousels use it,
-    // so it stays in files of its own, which load when one of those comes near the screen.
-    ...(mode === "one" ? { rolldownOptions: { output: { codeSplitting: false } } } : isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (/node_modules\/three\//.test(id) ? undefined : id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
+    // so it stays in files of its own, which load when one of those comes near the screen. GSAP is for six buttons, in the same way.
+    ...(mode === "one" ? { rolldownOptions: { output: { codeSplitting: false } } } : isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (/node_modules\/(three|gsap)\//.test(id) ? undefined : id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
   server: { fs: { allow: [".."] } },
   resolve: {
     // Packages live beside the site and use the site's copy of these.
-    dedupe: ["react", "react-dom", "lucide-react", "clsx", "tailwind-merge", "three"],
+    dedupe: ["react", "react-dom", "lucide-react", "clsx", "tailwind-merge", "three", "gsap"],
     // Add a line here for each new package.
     alias: [
       // Packages carry the same file twice when both need it. The page needs only one of them.

@@ -25,6 +25,7 @@ import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 
 // The glass is drawn by long shaders, so the website loads them only on a page that shows them.
 const GlassSlider = React.lazy(() => import("@/registry/inputs/ui/glass-slider").then((m) => ({ default: m.GlassSlider })))
+const InkSwitch = React.lazy(() => import("@/registry/inputs/ui/ink-switch").then((m) => ({ default: m.InkSwitch })))
 const GlassSwitch = React.lazy(() => import("@/registry/inputs/ui/glass-switch").then((m) => ({ default: m.GlassSwitch })))
 
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
@@ -295,6 +296,23 @@ export function GlassSliderDemo() {
         <React.Suspense fallback={<div className="mt-3 h-24" />}><GlassSlider label="Brightness" value={value} onValueChange={setValue} format={(v) => `${v} per cent`} className="mt-3" /></React.Suspense>
       </div>
     </Stage>
+  )
+}
+
+export function InkSwitchDemo() {
+  const [dark, setDark] = React.useState(false)
+  const page = React.useRef<HTMLDivElement>(null)
+  return (
+    <div ref={page} style={dark ? scene("#0e0e0d", "#f1efe9") : scene("#fbfaf7", "#1b1a18")} className={cn("relative isolate min-h-[34rem] min-w-0 flex-1 overflow-hidden rounded-[2rem] p-6 shadow-[inset_0_0_0_1px_var(--border)] sm:p-10", dark && "dark")}>
+      <div className="flex items-start justify-between">
+        <p className="pt-3.5 text-xl font-semibold tracking-[-0.02em]">The Evening Post</p>
+        <React.Suspense fallback={<span className="size-14" />}><InkSwitch dark={dark} onDarkChange={setDark} within={page} ink={[14, 14, 13]} /></React.Suspense>
+      </div>
+      <div className="mt-10 grid gap-8 sm:grid-cols-[1.25fr_1fr] sm:items-end">
+        <h3 className="text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl">The last boat leaves at nine</h3>
+        <p className="max-w-[40ch] text-pretty text-lg leading-relaxed opacity-75">Nobody on the island owns a watch. They go by the lamp in the harbour office, and by the smell of onions from the house next to it.</p>
+      </div>
+    </div>
   )
 }
 
