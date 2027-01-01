@@ -19,7 +19,7 @@ export const called: Record<string, string> = {
   "tag-picker": "tag input", "star-rating": "star rating", "time-slots": "time slot picker", "choice-cards": "radio cards", "glass-slider": "liquid glass slider", "glass-switch": "liquid glass toggle switch", "slider": "slider", "switch": "toggle switch", "text-area": "auto growing textarea", "signature": "signature pad", "checkbox": "animated checkbox",
 
   "coaster": "3D roller coaster carousel", "slinky": "3D spring carousel", "juggle": "card carousel you can throw", "profile-card": "expanding profile card", "pricing-card": "pricing card with a seat slider", "event-card": "event ticket card", "before-after": "before and after image slider", "folder-card": "folder card",
-  "foil-pack": "invites left card pack", "storm-card": "animated weather card", "burning-offer": "limited time offer countdown card", "disc-player": "CD music player",
+  "foil-pack": "invites left card pack", "storm-card": "animated weather card", "burning-offer": "limited time offer countdown card", "loose-thread": "reveal card that unravels", "folding-parcel": "slide to order with a 3D box", "geode": "tap to reveal reward", "scissor-strip": "subscription list", "disc-player": "CD music player",
   "pop-up": "3D pop-up greeting card", "letter": "envelope opening animation", "magazine": "page flip carousel", "darkroom": "hanging photo carousel", "badge": "swinging lanyard badge", "helix": "3D spiral carousel", "halftone": "halftone image carousel", "billboard": "rotating slat carousel", "spread": "accordion image carousel", "wallet": "stacked wallet cards",
   "cube-wall": "3D cube carousel", "pillows": "3D pillow carousel", "ribbon": "3D ribbon carousel",
   "card": "pressable card", "expand-card": "expanding card",

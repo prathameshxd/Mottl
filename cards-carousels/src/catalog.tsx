@@ -26,6 +26,10 @@ import ribbonSrc from "@/registry/cards/ui/ribbon.tsx?raw"
 import foilpackSrc from "@/registry/cards/ui/foil-pack.tsx?raw"
 import stormcardSrc from "@/registry/cards/ui/storm-card.tsx?raw"
 import burningofferSrc from "@/registry/cards/ui/burning-offer.tsx?raw"
+import loosethreadSrc from "@/registry/cards/ui/loose-thread.tsx?raw"
+import foldingparcelSrc from "@/registry/cards/ui/folding-parcel.tsx?raw"
+import geodeSrc from "@/registry/cards/ui/geode.tsx?raw"
+import scissorstripSrc from "@/registry/cards/ui/scissor-strip.tsx?raw"
 import discplayerSrc from "@/registry/cards/ui/disc-player.tsx?raw"
 import * as Demo from "./demos"
 
@@ -49,6 +53,10 @@ export const items: CatalogItem[] = [
   { id: "foil-pack", name: "Foil pack", text: "For the few you have left. Rip the pack open and pull the cards out one by one, each in rainbow foil.", src: installed(foilpackSrc), span: "lg:col-span-6", Demo: Demo.FoilPackDemo },
   { id: "storm-card", name: "Storm card", text: "The weather behind a pane of glass. Drag through the day, wipe the drops off, or touch the sky and lightning strikes.", src: installed(stormcardSrc), span: "lg:col-span-6", Demo: Demo.StormCardDemo },
   { id: "burning-offer", name: "Burning offer", text: "An offer on paper that burns away as its time runs out, with the full price under it. Wipe the fire out and it is kept.", src: installed(burningofferSrc), span: "lg:col-span-6", Demo: Demo.BurningOfferDemo },
+  { id: "loose-thread", name: "Loose thread", text: "A knitted cover with one thread hanging out. Pull it and the cover comes undone row by row, until the offer under it is free.", src: installed(loosethreadSrc), span: "lg:col-span-6", Demo: Demo.LooseThreadDemo },
+  { id: "folding-parcel", name: "Folding parcel", text: "Pull the tape across to order. A flat sheet of cardboard folds itself as you go, and the parcel is taped and labelled.", src: installed(foldingparcelSrc), span: "lg:col-span-6", Demo: Demo.FoldingParcelDemo },
+  { id: "geode", name: "Geode", text: "A plain rock with something in it. Tap until pieces break off, and crystals light up around the reward.", src: installed(geodeSrc), span: "lg:col-span-6", Demo: Demo.GeodeDemo },
+  { id: "scissor-strip", name: "Scissor strip", text: "What you pay for every month, on a strip of paper. Run the scissors across a row, it falls off, and the total drops.", src: installed(scissorstripSrc), span: "lg:col-span-6", Demo: Demo.ScissorStripDemo },
   { id: "disc-player", name: "Disc player", text: "A player with a real disc in it. Turn it by hand to move through the song, and light runs over it in rainbows.", src: installed(discplayerSrc), span: "lg:col-span-6", Demo: Demo.DiscPlayerDemo },
   { id: "profile-card", name: "Profile card", text: "Tap the round picture and it grows until the whole card is the portrait.", src: installed(profilecardSrc), span: "lg:col-span-4", Demo: Demo.ProfileCardDemo },
   { id: "pricing-card", name: "Pricing card", text: "A price tag on a string. Slide the seats and the digits roll.", src: installed(pricingcardSrc), span: "lg:col-span-4", Demo: Demo.PricingCardDemo },
