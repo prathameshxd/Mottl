@@ -39,7 +39,6 @@ const ui = (name, title, description, { needs = [], hooks = [], icons = false } 
 })
 
 const living = { needs: ["empty-state"], hooks: ["use-picture"] }
-const inked = { needs: ["empty-state"], hooks: ["use-picture", "engrave"] }
 const items = [
   {
     name: "base",
@@ -67,8 +66,6 @@ const items = [
   ui("photo-corners", "Photo corners", "No photos: every picture turns over and leaves only the corners that held it.", living),
   ui("compass-edge", "Compass edge", "No files: the dashes of a drop area point to your finger.", living),
   ui("loose-page", "Loose page", "Page not found: a page comes off its pins and falls out of its browser window.", living),
-  ui("card-drawer", "Card drawer", "No results: an engraved card catalogue is leafed through to the gap where your card should stand.", inked),
-  ui("pigeonholes", "Pigeonholes", "No messages: an engraved post rack where letters go into every hole but yours.", inked),
 ]
 items.push({
   name: "empty-states",

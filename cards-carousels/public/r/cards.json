@@ -12,9 +12,7 @@
     "@mottl/pricing-card",
     "@mottl/event-card",
     "@mottl/before-after",
-    "@mottl/stat-card",
     "@mottl/folder-card",
-    "@mottl/projector",
     "@mottl/magazine",
     "@mottl/darkroom",
     "@mottl/halftone",
@@ -22,7 +20,6 @@
     "@mottl/billboard",
     "@mottl/pop-up",
     "@mottl/letter",
-    "@mottl/fogged-glass",
     "@mottl/badge",
     "@mottl/card",
     "@mottl/expand-card",
@@ -32,8 +29,6 @@
     "@mottl/cube-wall",
     "@mottl/pillows",
     "@mottl/ribbon",
-    "@mottl/shatter",
-    "@mottl/tilt-card",
     "@mottl/wallet"
   ],
   "type": "registry:block"

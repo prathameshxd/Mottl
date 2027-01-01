@@ -188,8 +188,8 @@ await test("create bar: keyboard opens it, picks, and Escape gives focus back", 
   assert.equal(await s.getByRole("status").textContent(), "Camera, action")
 })
 for (const [kind, options] of [["mouse", pc], ["touch", phone], ["still", { ...pc, reducedMotion: "reduce" }]])
-  await test(`paid ${kind}: all three finish, play again, and the receipt tears`, options, async (page, at) => {
-    for (const [id, sum] of [["paid-dots", "₹1,250"], ["paid-receipt", "₹840"], ["paid-coin", "₹5,000"]]) {
+  await test(`paid ${kind}: both finish, play again, and the receipt tears`, options, async (page, at) => {
+    for (const [id, sum] of [["paid-dots", "₹1,250"], ["paid-receipt", "₹840"]]) {
       const s = at(id)
       await s.scrollIntoViewIfNeeded()
       await s.getByText(sum).first().waitFor()

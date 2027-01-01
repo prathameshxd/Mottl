@@ -63,9 +63,7 @@ const items = [
   ui("pricing-card", "Pricing card", "A price tag on a string. Slide the seats and the digits roll.", { icons: true }),
   ui("event-card", "Event card", "A ticket. Say you are going and it gets stamped, hard."),
   ui("before-after", "Before and after", "Two versions of one picture. The edge leans and swings as you pull it.", { hooks: ["use-drag", "use-spring"], icons: true }),
-  ui("stat-card", "Stat card", "One number and how it got there. Run a finger along the line to go back in time.", { hooks: ["use-drag", "use-spring"] }),
   ui("folder-card", "Folder card", "A folder with something in it. Point and it peeks. Tap, and the papers fan out."),
-  ui("projector", "Projector", "A slide projector with a tray that turns.", { hooks: ["use-drag", "use-spring"] }),
   ui("magazine", "Magazine", "Pages that bend like paper.", { hooks: ["use-drag"] }),
   ui("darkroom", "Darkroom", "Prints that swing on a line under a red light.", { hooks: ["use-drag"] }),
   ui("halftone", "Halftone", "Pictures made of dots, which change in a wave.", { hooks: ["use-drag"] }),
@@ -73,7 +71,6 @@ const items = [
   ui("billboard", "Billboard", "A roadside sign with slats that turn.", { hooks: ["use-drag"] }),
   ui("pop-up", "Pop-up", "A greeting card with a paper scene folded inside.", { hooks: ["use-drag", "use-spring"] }),
   ui("letter", "Letter", "An envelope with a wax seal and a letter inside."),
-  ui("fogged-glass", "Fogged glass", "A misted window you can wipe clear.", { hooks: ["use-drag"] }),
   ui("badge", "Badge", "A pass that swings on a strap.", { hooks: ["use-drag"] }),
   ui("card", "Card", "The base card, with media, text, footer and a press that covers it all."),
   ui("expand-card", "Expand card", "A card that grows out of its place into a full view.", { icons: true }),
@@ -83,8 +80,6 @@ const items = [
   ui("cube-wall", "Cube wall", "150 cubes with a different picture on every side.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
   ui("pillows", "Pillows", "Pictures on fat cushions that squash into each other.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
   ui("ribbon", "Ribbon", "Pictures printed on one long ribbon that winds through the room.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
-  ui("shatter", "Shatter", "Pictures of glass that burst where you touch them.", { needs: ["reel-frame"], hooks: ["use-reel", "use-stage"], three: true }),
-  ui("tilt-card", "Tilt card", "Leans towards the pointer while a foil of dots catches the light."),
   ui("wallet", "Wallet", "A pile of cards. Tap one and it jumps out."),
 ]
 items.push({

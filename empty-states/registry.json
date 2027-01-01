@@ -456,58 +456,6 @@
       ]
     },
     {
-      "name": "card-drawer",
-      "type": "registry:ui",
-      "title": "Card drawer",
-      "description": "No results: an engraved card catalogue is leafed through to the gap where your card should stand.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base",
-        "@mottl/empty-state"
-      ],
-      "files": [
-        {
-          "path": "registry/empty/ui/card-drawer.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/empty/hooks/use-picture.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/empty/hooks/engrave.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "pigeonholes",
-      "type": "registry:ui",
-      "title": "Pigeonholes",
-      "description": "No messages: an engraved post rack where letters go into every hole but yours.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base",
-        "@mottl/empty-state"
-      ],
-      "files": [
-        {
-          "path": "registry/empty/ui/pigeonholes.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/empty/hooks/use-picture.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/empty/hooks/engrave.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "empty-states",
       "type": "registry:block",
       "title": "Empty states",
@@ -523,9 +471,7 @@
         "@mottl/open-hours",
         "@mottl/photo-corners",
         "@mottl/compass-edge",
-        "@mottl/loose-page",
-        "@mottl/card-drawer",
-        "@mottl/pigeonholes"
+        "@mottl/loose-page"
       ]
     }
   ]

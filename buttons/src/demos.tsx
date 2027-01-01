@@ -27,7 +27,6 @@ import { HeatButton } from "@/registry/buttons/ui/heat-button"
 import { VinylButton } from "@/registry/buttons/ui/vinyl-button"
 import { FuseButton } from "@/registry/buttons/ui/fuse-button"
 import { GuardButton } from "@/registry/buttons/ui/guard-button"
-import { NeedleButton } from "@/registry/buttons/ui/needle-button"
 import { PeelButton } from "@/registry/buttons/ui/peel-button"
 import { ShutterButton } from "@/registry/buttons/ui/shutter-button"
 import { CoinButton } from "@/registry/buttons/ui/coin-button"
@@ -251,10 +250,6 @@ export function ScratchButtonDemo() {
 
 export function HeatButtonDemo() {
   return <Stage><HeatButton>Warm it up</HeatButton></Stage>
-}
-
-export function NeedleButtonDemo() {
-  return <Stage><NeedleButton className="h-40 w-full max-w-2xl px-6">Find my way</NeedleButton></Stage>
 }
 
 export function VinylButtonDemo() {

@@ -1,6 +1,6 @@
 # Mottl mobile
 
-Seventeen components that phone apps are built from, for React 19 and Tailwind 4. Six tab bars: Tab bar, Notch bar, Split bar, Spotlight bar, Turn bar and Create bar. Six kinds of pull to refresh: Pull refresh, Pull drop, Pull eyes, Pull wave, Pull blind and Pull clock. Three payment success screens: Paid dots, Paid receipt and Paid coin. And Press menu and Amount pad. No animation library. Each one also works with a mouse and from the keyboard.
+Sixteen components that phone apps are built from, for React 19 and Tailwind 4. Six tab bars: Tab bar, Notch bar, Split bar, Spotlight bar, Turn bar and Create bar. Six kinds of pull to refresh: Pull refresh, Pull drop, Pull eyes, Pull wave, Pull blind and Pull clock. Two payment success screens: Paid dots and Paid receipt. And Press menu and Amount pad. No animation library. Each one also works with a mouse and from the keyboard.
 
 - `registry/mobile/ui`: the components
 - `registry/mobile/hooks/use-drag.ts`: a drag that shares the finger with scrolling. It takes over only once the direction is clear

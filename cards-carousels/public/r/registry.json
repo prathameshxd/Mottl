@@ -443,31 +443,6 @@
       ]
     },
     {
-      "name": "stat-card",
-      "type": "registry:ui",
-      "title": "Stat card",
-      "description": "One number and how it got there. Run a finger along the line to go back in time.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/stat-card.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/cards/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "folder-card",
       "type": "registry:ui",
       "title": "Folder card",
@@ -481,31 +456,6 @@
         {
           "path": "registry/cards/ui/folder-card.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "projector",
-      "type": "registry:ui",
-      "title": "Projector",
-      "description": "A slide projector with a tray that turns.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/projector.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/cards/hooks/use-spring.ts",
-          "type": "registry:hook"
         }
       ]
     },
@@ -657,27 +607,6 @@
         {
           "path": "registry/cards/ui/letter.tsx",
           "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "fogged-glass",
-      "type": "registry:ui",
-      "title": "Fogged glass",
-      "description": "A misted window you can wipe clear.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/fogged-glass.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-drag.ts",
-          "type": "registry:hook"
         }
       ]
     },
@@ -896,54 +825,6 @@
       ]
     },
     {
-      "name": "shatter",
-      "type": "registry:ui",
-      "title": "Shatter",
-      "description": "Pictures of glass that burst where you touch them.",
-      "dependencies": [
-        "three"
-      ],
-      "devDependencies": [
-        "@types/three"
-      ],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base",
-        "@mottl/reel-frame"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/shatter.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/cards/hooks/use-reel.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/cards/hooks/use-stage.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "tilt-card",
-      "type": "registry:ui",
-      "title": "Tilt card",
-      "description": "Leans towards the pointer while a foil of dots catches the light.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/tilt-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "wallet",
       "type": "registry:ui",
       "title": "Wallet",
@@ -974,9 +855,7 @@
         "@mottl/pricing-card",
         "@mottl/event-card",
         "@mottl/before-after",
-        "@mottl/stat-card",
         "@mottl/folder-card",
-        "@mottl/projector",
         "@mottl/magazine",
         "@mottl/darkroom",
         "@mottl/halftone",
@@ -984,7 +863,6 @@
         "@mottl/billboard",
         "@mottl/pop-up",
         "@mottl/letter",
-        "@mottl/fogged-glass",
         "@mottl/badge",
         "@mottl/card",
         "@mottl/expand-card",
@@ -994,8 +872,6 @@
         "@mottl/cube-wall",
         "@mottl/pillows",
         "@mottl/ribbon",
-        "@mottl/shatter",
-        "@mottl/tilt-card",
         "@mottl/wallet"
       ]
     }

@@ -71,7 +71,6 @@ const items = [
   ui("create-bar", "Create bar", "A tab bar with a button that swells into a tray of actions.", { hooks: ["haptics"], icons: true }),
   ui("paid-dots", "Paid dots", "A payment success screen where dots form a tick.", { hooks: ["haptics"] }),
   ui("paid-receipt", "Paid receipt", "A payment success screen that prints a receipt to tear off.", { hooks: ["haptics", "use-drag", "use-spring"] }),
-  ui("paid-coin", "Paid coin", "A payment success screen with a gold coin that spins.", { hooks: ["haptics", "use-drag", "use-spring"] }),
 ]
 items.push({
   name: "mobile",

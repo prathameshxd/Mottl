@@ -79,7 +79,6 @@ const items = [
   ui("vinyl-button", "Vinyl button", "Play and pause with a record in its sleeve."),
   ui("fuse-button", "Fuse button", "Undo with a burning fuse."),
   ui("guard-button", "Guard button", "A red button under a clear cover."),
-  ui("needle-button", "Needle button", "Compass needles that turn to the pointer."),
   ui("peel-button", "Peel button", "A sticker that peels off."),
   ui("shutter-button", "Shutter button", "Camera blades between two states."),
   ui("coin-button", "Coin button", "Flips a coin into its slot."),

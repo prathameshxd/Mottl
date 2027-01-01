@@ -1,10 +1,10 @@
 # Mottl loaders
 
-Twenty-two loading animations for React 19 and Tailwind 4. No animation library.
+Sixteen loading animations for React 19 and Tailwind 4. No animation library.
 
 ![Loaders at different moments](preview.webp)
 
-## Ten for your interface
+## Nine for your interface
 
 | | |
 | --- | --- |
@@ -13,26 +13,24 @@ Twenty-two loading animations for React 19 and Tailwind 4. No animation library.
 | `LetterSwap` | A line that says what is happening. Change `text` and the letters move over |
 | `Uncurl` | A spinner without `progress`, a bar with it, and a tick at the end |
 | `PatientSwitch` | `onChange` returns a promise. The switch lands when it is kept and springs back when it is broken |
-| `Mosaic` | A picture that comes in tiles. `src` when you have it, `preview` for a tiny version before that |
 | `RugCard` | A card with something running round under its edge |
 | `CaretField` | A text field whose `check` returns nothing, or what is wrong |
 | `Leapfrog` | Three dots for a line of text or a chat. They end as a tick |
 | `StepWheel` | `steps`, and which `step` it is at |
 
-## Twelve to look at
+## Seven to look at
 
-Slit film, Pin art, Kolam, Birds on wires, Viewpoint, Marbling, Singing sand, Fireflies, Mercury, Soap bubble, Snowflake and Sundial.
+Pin art, Kolam, Singing sand, Mercury, Soap bubble, Snowflake and Sundial.
 
 - **Size and ground:** set them with `className`, such as `size-40` or `h-dvh w-full rounded-none`. Each picture fits itself to the space. The coloured ground is a class too, so `bg-transparent` takes it away.
 - **In a line of text:** Kolam and Soap bubble from about 24 pixels, and Sundial at any text size.
-- **Over a whole screen:** Birds, Fireflies and Viewpoint fill any shape.
-- **To touch:** Pin art, Marbling, Singing sand, Soap bubble, Fireflies and Birds answer a finger. Nothing depends on it.
+- **To touch:** Pin art, Singing sand and Soap bubble answer a finger. Nothing depends on it.
 - **Colour:** Mercury mirrors a `color`. Give it the colour it lies on
-- **Words:** Viewpoint takes a `word`, Sundial takes `text` and `doneText`.
+- **Words:** Sundial takes `text` and `doneText`.
 
 ## How they work
 
-These twelve, and Uncurl, Leapfrog and Rug card, all take the same props:
+These seven, and Uncurl, Leapfrog and Rug card, all take the same props:
 
 ```tsx
 <Uncurl progress={0.4} label="Downloading" />                     // 0 to 1: the progress moves the picture

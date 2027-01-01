@@ -1,16 +1,16 @@
 # Mottl cards and carousels
 
-Twenty-eight React components.
+Twenty-three React components.
 
-- Carousels: Coaster, Slinky, Juggle, Projector, Magazine, Darkroom, Helix, Halftone, Billboard and Spread
-- Carousels that are real 3D scenes: Cube wall, Pillows, Ribbon and Shatter
-- Cards for real pages: Profile, Pricing, Event, Stat, Folder, Before and after
-- Cards that copy an object: Pop-up, Letter, Fogged glass, Badge, Wallet, Tilt card, Card and Expand card
+- Carousels: Coaster, Slinky, Juggle, Magazine, Darkroom, Helix, Halftone, Billboard and Spread
+- Carousels that are real 3D scenes: Cube wall, Pillows and Ribbon
+- Cards for real pages: Profile, Pricing, Event, Folder, Before and after
+- Cards that copy an object: Pop-up, Letter, Badge, Wallet, Card and Expand card
 
-React 19, Tailwind 4, no animation library. The four 3D carousels need `three`, and nothing else here may import it.
+React 19, Tailwind 4, no animation library. The three 3D carousels need `three`, and nothing else here may import it.
 
 - `registry/cards/ui`: the components
-- `registry/cards/ui/bank-card.tsx`: the card face that Wallet, Tilt card and Card details draw with. It is not listed on its own
+- `registry/cards/ui/bank-card.tsx`: the card face that Wallet and Card details draw with. It is not listed on its own
 - `registry/cards/hooks`: the drag and the spring that some of them share, the same files as in the mobile package
 - `registry/cards/ui/reel-frame.tsx`: the words, keys and buttons around a 3D carousel, and the picture it shows until the scene is ready or where WebGL is missing. Not listed on its own
 - `registry/cards/hooks/use-stage.ts`: one renderer that all 3D scenes share. It loads `three` when a scene comes near the screen, stops drawing when nothing moves, and gives the canvas back when all scenes are far away

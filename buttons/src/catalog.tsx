@@ -25,7 +25,6 @@ import heatbuttonSrc from "@/registry/buttons/ui/heat-button.tsx?raw"
 import vinylbuttonSrc from "@/registry/buttons/ui/vinyl-button.tsx?raw"
 import fusebuttonSrc from "@/registry/buttons/ui/fuse-button.tsx?raw"
 import guardbuttonSrc from "@/registry/buttons/ui/guard-button.tsx?raw"
-import needlebuttonSrc from "@/registry/buttons/ui/needle-button.tsx?raw"
 import peelbuttonSrc from "@/registry/buttons/ui/peel-button.tsx?raw"
 import shutterbuttonSrc from "@/registry/buttons/ui/shutter-button.tsx?raw"
 import coinbuttonSrc from "@/registry/buttons/ui/coin-button.tsx?raw"
@@ -61,7 +60,6 @@ export const items: CatalogItem[] = [
   { id: "vinyl-button", name: "Vinyl button", text: "Play slides the record out of its sleeve and brings it up to speed.", src: installed(vinylbuttonSrc), span: "lg:col-span-7", Demo: Demo.VinylButtonDemo },
   { id: "fuse-button", name: "Fuse button", text: "Delete with time to think. Call it off before the fuse burns all the way round.", src: installed(fusebuttonSrc), span: "lg:col-span-6", Demo: Demo.FuseButtonDemo },
   { id: "guard-button", name: "Guard button", text: "A red button under a clear cover. Lift the cover first, then press.", src: installed(guardbuttonSrc), span: "lg:col-span-6", Demo: Demo.GuardButtonDemo },
-  { id: "needle-button", name: "Needle button", text: "Hundreds of compass needles that all turn to you. A press sends them spinning.", src: installed(needlebuttonSrc), span: "lg:col-span-12", Demo: Demo.NeedleButtonDemo },
   { id: "peel-button", name: "Peel button", text: "A sticker. The corner lifts as you come near, and a press peels it off.", src: installed(peelbuttonSrc), span: "lg:col-span-5", Demo: Demo.PeelButtonDemo },
   { id: "shutter-button", name: "Shutter button", text: "Steel blades close like a camera shutter and open on the other state.", src: installed(shutterbuttonSrc), span: "lg:col-span-7", Demo: Demo.ShutterButtonDemo },
   { id: "coin-button", name: "Coin button", text: "Every press flips a coin into the slot. Tap fast and they pile up in the air.", src: installed(coinbuttonSrc), span: "lg:col-span-7", Demo: Demo.CoinButtonDemo },

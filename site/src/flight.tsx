@@ -11,7 +11,7 @@ const LENS = 900
 const STEP = 520
 const FOG = 2700
 const all = packages.flatMap((pack) => pack.items.map((item) => ({ pack, item })))
-const tiles = ["juggle", "pull-wave", "day-clock", "pull-eyes", "event-card", "jelly-button", "bubbles", "paid-coin", "folder-tabs", "line-chart", "turn-bar", "slinky"]
+const tiles = ["juggle", "pull-wave", "day-clock", "pull-eyes", "event-card", "jelly-button", "bubbles", "paid-dots", "folder-tabs", "line-chart", "turn-bar", "slinky"]
   .flatMap((id) => all.filter((e) => e.item.id === id))
 /** What you fly through: one of these, then four components, and so on. */
 const words = [

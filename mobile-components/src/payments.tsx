@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { PaidCoin } from "@/registry/mobile/ui/paid-coin"
 import { PaidDots } from "@/registry/mobile/ui/paid-dots"
 import { PaidReceipt } from "@/registry/mobile/ui/paid-receipt"
 import { Phone, type PhoneProps } from "./phone"
@@ -57,9 +56,3 @@ export function PaidReceiptDemo() {
     </Till>
   )
 }
-
-export const PaidCoinDemo = () => (
-  <Till label="Money sent to a friend" note="Flick the coin" metal="gold" bar="dark" className="bg-[#f7b8d0]">
-    {(again) => <PaidCoin amount="₹5,000" to="Mira Shah" detail="Happy birthday, a day late" className="bg-[#f7b8d0] text-[#47091f]"><Again onClick={again} className="bg-[#47091f] text-white" /></PaidCoin>}
-  </Till>
-)

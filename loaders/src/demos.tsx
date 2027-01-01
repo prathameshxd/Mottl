@@ -1,28 +1,22 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { photo, type PhotoId } from "../../cards-carousels/src/photos"
+import { photo } from "../../cards-carousels/src/photos"
 import type { LoaderProps } from "@/registry/loaders/hooks/use-loader"
-import { Birds } from "@/registry/loaders/ui/birds"
 import { CaretField } from "@/registry/loaders/ui/caret-field"
-import { Fireflies } from "@/registry/loaders/ui/fireflies"
 import { FlatButton } from "@/registry/loaders/ui/flat-button"
 import { Kolam } from "@/registry/loaders/ui/kolam"
 import { Leapfrog } from "@/registry/loaders/ui/leapfrog"
 import { LetterSwap } from "@/registry/loaders/ui/letter-swap"
-import { Marbling } from "@/registry/loaders/ui/marbling"
-import { Mosaic } from "@/registry/loaders/ui/mosaic"
 import { PatientSwitch } from "@/registry/loaders/ui/patient-switch"
 import { PinArt } from "@/registry/loaders/ui/pin-art"
 import { RugCard } from "@/registry/loaders/ui/rug-card"
 import { SingingSand } from "@/registry/loaders/ui/singing-sand"
-import { SlitFilm } from "@/registry/loaders/ui/slit-film"
 import { Snowflake } from "@/registry/loaders/ui/snowflake"
 import { SoapBubble } from "@/registry/loaders/ui/soap-bubble"
 import { StepWheel } from "@/registry/loaders/ui/step-wheel"
 import { Sundial } from "@/registry/loaders/ui/sundial"
 import { Uncurl } from "@/registry/loaders/ui/uncurl"
-import { Viewpoint } from "@/registry/loaders/ui/viewpoint"
 import { WordGhosts } from "@/registry/loaders/ui/word-ghosts"
 
 // Drawn by a long shader, so the website loads it only on a page that shows it.
@@ -233,27 +227,6 @@ export const WordGhostsDemo = () => (
   </Loading>
 )
 
-export function MosaicDemo() {
-  const shots: PhotoId[] = ["flamingo", "red-wall", "still-lake", "yellow-knit"]
-  const [at, setAt] = React.useState(0)
-  const { src, title } = photo(shots[at % shots.length])
-  return (
-    <Loading seconds={7} label="Painting a picture">
-      {/* The whole photo stands in for the tiny preview that an image service gives you. */}
-      {(run) => <Turn done={run.done} onTurn={() => setAt((n) => n + 1)}><Mosaic progress={run.progress} preview={src} src={run.done ? src : undefined} alt={title} onFinished={run.onFinished} className={cn(whole, "aspect-auto")} /></Turn>}
-    </Loading>
-  )
-}
-/** Tells when a new round starts. */
-function Turn({ done, onTurn, children }: { done?: boolean; onTurn: () => void; children: React.ReactNode }) {
-  const was = React.useRef(done)
-  React.useEffect(() => {
-    if (was.current && !done) onTurn()
-    was.current = done
-  })
-  return children
-}
-
 export const RugCardDemo = () => (
   <Loading seconds={8} label="Backing up">
     {(run) => (
@@ -289,14 +262,7 @@ export const CaretFieldDemo = () => (
 const whole = "absolute inset-0 size-full max-w-none rounded-none"
 
 export const PinArtDemo = () => <Loading seconds={10} label="Importing photos">{(run) => <PinArt {...run} className={cn(whole, "aspect-auto")} />}</Loading>
-export const SlitFilmDemo = () => <Loading seconds={9} label="Fetching your film">{(run) => <SlitFilm {...run} className={cn(whole, "aspect-auto")} />}</Loading>
-export const ViewpointDemo = () => <Loading seconds={9} label="Getting things in place">{(run) => <Viewpoint {...run} className={cn(whole, "h-full")} />}</Loading>
-export const BirdsDemo = () => <Loading seconds={11} label="Bringing everyone together">{(run) => <Birds {...run} className={cn(whole, "h-full")} />}</Loading>
-export const FirefliesDemo = () => <Loading seconds={12} label="Syncing your devices">{(run) => <Fireflies {...run} className={cn(whole, "h-full")} />}</Loading>
 export const SingingSandDemo = () => <Loading seconds={13} label="Tuning in">{(run) => <SingingSand {...run} className={whole} />}</Loading>
-export const MarblingDemo = () => (
-  <Loading seconds={9} label="Mixing your colours" style={{ backgroundColor: "#b9dcf7" }}>{(run) => <Marbling {...run} className="size-[min(20rem,100%)] h-auto aspect-square" />}</Loading>
-)
 export const MercuryDemo = () => <Loading seconds={8} label="Loading" style={{ backgroundColor: "#ff5a2c" }}>{(run) => <React.Suspense fallback={null}><Mercury {...run} color="#ff5a2c" className="size-[min(19rem,100%)] h-auto aspect-square" /></React.Suspense>}</Loading>
 export const SoapBubbleDemo = () => (
   <Loading seconds={8} label="Loading">

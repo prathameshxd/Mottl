@@ -667,23 +667,6 @@
       ]
     },
     {
-      "name": "needle-button",
-      "type": "registry:ui",
-      "title": "Needle button",
-      "description": "Compass needles that turn to the pointer.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/buttons/ui/needle-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "peel-button",
       "type": "registry:ui",
       "title": "Peel button",
@@ -803,7 +786,6 @@
         "@mottl/vinyl-button",
         "@mottl/fuse-button",
         "@mottl/guard-button",
-        "@mottl/needle-button",
         "@mottl/peel-button",
         "@mottl/shutter-button",
         "@mottl/coin-button",
