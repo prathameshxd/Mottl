@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; https://cloud.umami.is/script.js; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://gateway.umami.is; base-uri &#39;none&#39;; form-action &#39;none&#39;; upgrade-insecure-requests">
+
+    <meta charset="utf-8" />
+    <title>React animated geometric avatar: Slot avatar by Mottl</title>
+    <link rel="canonical" href="https://mottl.js.org/avatars/slot-avatar/" />
+    <meta name="root" content="../../" />
+    <script src="../../theme.js"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="e3daa8d3-8b74-4035-b01f-2a5fceed163c" data-domains="mottl.js.org" data-exclude-hash="true"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"Slot avatar","alternateName":"Animated geometric avatar","description":"Hair, eyes and mouth on three drums. They roll like a slot machine and always stop at the same person.","url":"https://mottl.js.org/avatars/slot-avatar/","programmingLanguage":"TypeScript","runtimePlatform":"React 19","codeRepository":"https://github.com/prathameshxd/Mottl","license":"https://opensource.org/license/mit","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Packages","item":"https://mottl.js.org/components/"},{"@type":"ListItem","position":2,"name":"Avatars","item":"https://mottl.js.org/avatars/"},{"@type":"ListItem","position":3,"name":"Slot avatar","item":"https://mottl.js.org/avatars/slot-avatar/"}]}]}</script>
+    <meta name="description" content="Hair, eyes and mouth on three drums. They roll like a slot machine and always stop at the same person. A free React and Tailwind CSS component with its full code, ready for your coding agent." />
+    <meta name="claude:search" content="Mottl, a React and Tailwind UI library made for people who work with AI coding agents. Say how something should feel, copy the prompt, and your agent adds the component. Mobile gestures, buttons, inputs, cards and carousels, menus and pop-ups, and agent interfaces to try live. Also called a component library, UI kit or design system site." />
+    <meta property="og:title" content="React animated geometric avatar: Slot avatar by Mottl" />
+    <meta property="og:description" content="Hair, eyes and mouth on three drums. They roll like a slot machine and always stop at the same person. A free React and Tailwind CSS component with its full code, ready for your coding agent." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mottl.js.org/avatars/slot-avatar/" />
+    <meta property="og:image" content="https://mottl.js.org/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 9 9'%3E%3Crect x='-1' y='-1' width='9' height='9' rx='2' fill='%23111110'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='0.5' cy='0.5' r='.13'/%3E%3Ccircle cx='1.5' cy='0.5' r='.13'/%3E%3Ccircle cx='2.5' cy='0.5' r='.13'/%3E%3Ccircle cx='3.5' cy='0.5' r='.13'/%3E%3Ccircle cx='4.5' cy='0.5' r='.13'/%3E%3Ccircle cx='5.5' cy='0.5' r='.13'/%3E%3Ccircle cx='6.5' cy='0.5' r='.13'/%3E%3Ccircle cx='0.5' cy='1.5' r='.13'/%3E%3Ccircle cx='1.5' cy='1.5' r='.46'/%3E%3Ccircle cx='2.5' cy='1.5' r='.13'/%3E%3Ccircle cx='3.5' cy='1.5' r='.13'/%3E%3Ccircle cx='4.5' cy='1.5' r='.13'/%3E%3Ccircle cx='5.5' cy='1.5' r='.46'/%3E%3Ccircle cx='6.5' cy='1.5' r='.13'/%3E%3Ccircle cx='0.5' cy='2.5' r='.13'/%3E%3Ccircle cx='1.5' cy='2.5' r='.46'/%3E%3Ccircle cx='2.5' cy='2.5' r='.13'/%3E%3Ccircle cx='3.5' cy='2.5' r='.13'/%3E%3Ccircle cx='4.5' cy='2.5' r='.13'/%3E%3Ccircle cx='5.5' cy='2.5' r='.46'/%3E%3Ccircle cx='6.5' cy='2.5' r='.13'/%3E%3Ccircle cx='0.5' cy='3.5' r='.13'/%3E%3Ccircle cx='1.5' cy='3.5' r='.13'/%3E%3Ccircle cx='2.5' cy='3.5' r='.13'/%3E%3Ccircle cx='3.5' cy='3.5' r='.13'/%3E%3Ccircle cx='4.5' cy='3.5' r='.13'/%3E%3Ccircle cx='5.5' cy='3.5' r='.13'/%3E%3Ccircle cx='6.5' cy='3.5' r='.13'/%3E%3Ccircle cx='0.5' cy='4.5' r='.13'/%3E%3Ccircle cx='1.5' cy='4.5' r='.46'/%3E%3Ccircle cx='2.5' cy='4.5' r='.13'/%3E%3Ccircle cx='3.5' cy='4.5' r='.13'/%3E%3Ccircle cx='4.5' cy='4.5' r='.13'/%3E%3Ccircle cx='5.5' cy='4.5' r='.46'/%3E%3Ccircle cx='6.5' cy='4.5' r='.13'/%3E%3Ccircle cx='0.5' cy='5.5' r='.13'/%3E%3Ccircle cx='1.5' cy='5.5' r='.13'/%3E%3Ccircle cx='2.5' cy='5.5' r='.46'/%3E%3Ccircle cx='3.5' cy='5.5' r='.46'/%3E%3Ccircle cx='4.5' cy='5.5' r='.46'/%3E%3Ccircle cx='5.5' cy='5.5' r='.13'/%3E%3Ccircle cx='6.5' cy='5.5' r='.13'/%3E%3Ccircle cx='0.5' cy='6.5' r='.13'/%3E%3Ccircle cx='1.5' cy='6.5' r='.13'/%3E%3Ccircle cx='2.5' cy='6.5' r='.13'/%3E%3Ccircle cx='3.5' cy='6.5' r='.13'/%3E%3Ccircle cx='4.5' cy='6.5' r='.13'/%3E%3Ccircle cx='5.5' cy='6.5' r='.13'/%3E%3Ccircle cx='6.5' cy='6.5' r='.13'/%3E%3C/g%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="../../assets/index-DdA4P72r.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="../../assets/vendor-C3XU7fkM.js">
+    <link rel="modulepreload" crossorigin href="../../assets/sources-CQaBrAu1.js">
+    <link rel="stylesheet" crossorigin href="../../assets/vendor-rh0Cem8e.css">
+    <link rel="stylesheet" crossorigin href="../../assets/index-2F4n9pmA.css">
+  </head>
+  <body>
+    <div id="root"><header class="sticky top-0 z-[60] bg-background"><div class="mx-auto flex h-14 max-w-[84rem] items-center px-4 sm:px-6"><a href="../../" aria-label="Mottl home" class="-ml-1.5 flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg px-1.5 text-xl font-bold tracking-[-0.035em] outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg viewBox="0 0 7 7" aria-hidden="true" class="size-8"><circle cx="0.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="3.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="4.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="5.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="6.5" r="0.13" fill="currentColor"></circle></svg>Mottl</a><div class="ml-auto flex sm:ml-4"><div><button type="button" aria-expanded="false" aria-controls="_R_2h_" class="flex min-h-11 items-center gap-2 rounded-full px-2 text-[15px] font-medium transition-colors min-[375px]:px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring text-foreground"><svg viewBox="0 0 3 3" aria-hidden="true" class="size-[15px] overflow-visible max-[339px]:hidden"><circle cx="0.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:0ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:14ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:28ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="0.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:42ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:56ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:70ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="0.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:84ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:98ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:112ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle></svg>Components</button><div aria-hidden="true" class="fixed inset-x-0 bottom-0 top-14 touch-none bg-black/45 transition-[opacity,visibility] duration-300 motion-reduce:transition-none dark:bg-black/65 invisible opacity-0"></div><div id="_R_2h_" class="absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain rounded-b-[1.75rem] bg-background shadow-[0_40px_60px_-30px_rgb(0_0_0/0.45)] transition-[clip-path,visibility] motion-reduce:transition-none sm:rounded-b-[2.25rem] invisible duration-200 ease-in [clip-path:inset(0_-5rem_100%)]"><nav aria-label="Packages" class="mx-auto max-w-[84rem] px-4 pb-3 pt-2 sm:px-6 sm:pb-4"><ul class="flex flex-wrap gap-2"><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../mobile/" aria-label="Mobile, 16 components" style="background:#ffc22e;color:#1d1503" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Mobile</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">16</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../buttons/" aria-label="Buttons, 39 components" style="background:#ff5a26;color:#1d0a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Buttons</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">39</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../inputs/" aria-label="Inputs, 21 components" style="background:#cfe8f8;color:#0b2540" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Inputs</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">21</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../cards/" aria-label="Cards and carousels, 26 components" style="background:#f7b8d0;color:#47091f" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Cards</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">26</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../charts/" aria-label="Charts and data, 18 components" style="background:#0d5c46;color:#ffffff" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Charts</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">18</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../loaders/" aria-label="Loaders, 16 components" style="background:#c8f03c;color:#10150a" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Loaders</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">16</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../menus/" aria-label="Menus and pop-ups, 11 components" style="background:#ffe9d6;color:#4a1a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Menus</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">11</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../avatars/" aria-current="true" aria-label="Avatars, 4 components" style="background:#ffffff;color:#1b3df5" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span aria-hidden="true" class="shrink-0 self-center rounded-full bg-current mr-2 size-2 sm:size-2.5"></span><span class="truncate">Avatars</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">4</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../empty/" aria-label="Empty states, 9 components" style="background:#47091f;color:#f7b8d0" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Empty states</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">9</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../illustrations/" aria-label="Illustrations, 2 components" style="background:#d9ccff;color:#21124f" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Illustrations</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">2</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../chat/" aria-label="Chat, 10 components" style="background:#ffc22e;color:#1d1503" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Chat</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">10</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../agentic/" aria-label="Agentic components, 23 components" style="background:#ff5a26;color:#1d0a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Agentic</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">23</span></span></a></li></ul><div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 sm:mt-3"><a href="../../components/" class="group -mx-1 flex min-h-11 items-center gap-2 rounded-full px-3 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">See them all live<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-[translate] duration-300 ease-agent group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="../../community/" class="-mx-1 flex min-h-11 items-center rounded-full px-3 font-medium sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring">Community</a></div></nav></div></div><a href="../../community/" class="flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring text-muted-foreground hover:text-foreground">Community</a></div><a href="https://github.com/prathameshxd/Mottl" target="_blank" rel="noopener" aria-label="Star Mottl on GitHub" class="group flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground max-[374px]:hidden max-sm:px-2.5 sm:ml-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star size-[18px] transition-[rotate,fill,color] duration-700 ease-spring group-hover:rotate-[144deg] group-hover:fill-[#ffc22e] group-hover:text-[#c98a00] motion-reduce:transition-none" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg><span class="max-md:hidden">Star</span></a><button type="button" aria-label="Search the components" class="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground lg:mx-1 lg:flex lg:h-10 lg:w-56 lg:gap-2.5 lg:bg-muted lg:px-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-[18px] lg:size-4" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="text-[15px] max-lg:hidden">Search</span><kbd class="ml-auto font-sans text-[15px] max-lg:hidden">/</kbd></button><button type="button" aria-label="Use dark colours" class="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-[18px]" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button></div></header><main><div class="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12"><a href="../../avatars/" class="inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left size-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Avatars</a><div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-8 pt-3 lg:pb-10"><div><h1 class="max-w-[14ch] text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">Slot avatar</h1><p class="mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl"><span class="text-foreground">Animated geometric avatar<!-- --> for React and Tailwind. </span>Hair, eyes and mouth on three drums. They roll like a slot machine and always stop at the same person.</p></div><div class="flex flex-wrap gap-2"><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90 h-12 min-w-[8.5rem] rounded-full px-6 text-base"><span aria-live="polite">Copy prompt</span></button><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent h-12 rounded-full px-6 text-base">Get code</button></div></div><div class="flex min-h-[28rem] flex-col"><div class="flex min-w-0 flex-1 flex-col items-center overflow-hidden rounded-[2rem] bg-muted px-4 pb-4 pt-20 sm:px-6 sm:pb-6 dark:bg-card"><span data-slot="slot-avatar" role="img" aria-label="Lucia" style="background:linear-gradient(#c9f03d 36%, #ff5a36 36% 66%, #8d63ff 66%)" class="relative inline-block shrink-0 rounded-full align-middle size-52 sm:size-60"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span><div class="mt-8 flex w-full max-w-xs items-center gap-1.5 rounded-full bg-background p-1.5 dark:bg-muted"><label for="_R_6a_" class="sr-only">Name</label><input id="_R_6a_" placeholder="Type a name" autoComplete="off" spellCheck="false" maxLength="40" class="h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-[17px] font-medium placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card" value="Lucia"/><button type="button" aria-label="Another name" class="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[scale] duration-500 ease-bounce active:scale-90 motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dices size-5" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path><path d="M18 9h.01"></path></svg></button></div><div class="mt-auto w-full pt-8"><ul class="w-full rounded-3xl bg-background p-1.5 dark:bg-muted"><li><button type="button" aria-pressed="true" class="flex w-full items-center gap-3.5 rounded-[1.25rem] p-2.5 text-left aria-pressed:bg-muted dark:aria-pressed:bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="slot-avatar" aria-hidden="true" style="background:linear-gradient(#12a26a 36%, #8d63ff 36% 66%, #ff8fc6 66%)" class="relative inline-block shrink-0 rounded-full align-middle size-12"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span><span class="min-w-0 flex-1"><span class="block truncate text-[17px] font-medium">Omar Haddad</span><span class="block truncate text-[15px] text-muted-foreground">Plans the week</span></span><span class="mr-2 size-2.5 rounded-full bg-[#12a26a]"><span class="sr-only">Here</span></span></button></li><li><button type="button" aria-pressed="false" class="flex w-full items-center gap-3.5 rounded-[1.25rem] p-2.5 text-left aria-pressed:bg-muted dark:aria-pressed:bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="slot-avatar" aria-hidden="true" style="background:linear-gradient(#ff8fc6 36%, #a7dcff 36% 66%, #fff0d9 66%)" class="relative inline-block shrink-0 rounded-full align-middle size-12"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span><span class="min-w-0 flex-1"><span class="block truncate text-[17px] font-medium">Hana Novak</span><span class="block truncate text-[15px] text-muted-foreground">Draws the icons</span></span><span class="mr-2 size-2.5 rounded-full bg-[#12a26a]"><span class="sr-only">Here</span></span></button></li><li><button type="button" aria-pressed="false" class="flex w-full items-center gap-3.5 rounded-[1.25rem] p-2.5 text-left aria-pressed:bg-muted dark:aria-pressed:bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="slot-avatar" aria-hidden="true" style="background:linear-gradient(#12a26a 36%, #a7dcff 36% 66%, #c9f03d 66%)" class="relative inline-block shrink-0 rounded-full align-middle size-12"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span><span class="min-w-0 flex-1"><span class="block truncate text-[17px] font-medium">Kofi Mensah</span><span class="block truncate text-[15px] text-muted-foreground">Back on Monday</span></span><span class="mr-2 size-2.5 rounded-full ring-2 ring-inset ring-muted-foreground"><span class="sr-only">Away</span></span></button></li></ul></div></div></div></div><section class="mx-auto grid max-w-[84rem] gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 lg:py-28"><div><h2 class="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">Add it to your app</h2><p class="mt-4 max-w-[42ch] text-pretty text-muted-foreground">Copy the prompt and paste it into Claude Code, Cursor or any other coding agent. It works in any React 19 project with Tailwind CSS 4, and the code is free under the MIT licence.</p><p class="mt-8 font-medium">Or use the shadcn command</p><div class="mt-3 flex max-w-[42ch] items-center gap-3 rounded-2xl bg-muted py-3 pl-4 pr-3"><code class="min-w-0 flex-1 font-mono text-[13px] leading-relaxed [overflow-wrap:anywhere]">npx shadcn@latest add https://mottl.js.org/r/slot-avatar.json</code><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent shrink-0" aria-label="Copy the command for Slot avatar"><span aria-live="polite">Copy</span></button></div></div><div><h3 class="text-lg font-medium">What your agent gets</h3><ul class="mt-3 divide-y divide-border border-y border-border"><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">components/ui/slot-avatar.tsx</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">hooks/use-avatar.ts</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">lib/utils.ts</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">mottl.css</li></ul><a href="../../avatars/slot-avatar.md" class="mt-3 inline-flex min-h-11 items-center rounded-lg font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Open it as plain text</a></div></section><nav aria-labelledby="more" aria-label="Other components" class="mx-auto max-w-[84rem] px-4 pb-20 sm:px-6 lg:pb-28"><h2 id="more" class="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">More in <!-- -->Avatars</h2><ul class="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3"><li class="border-t border-border"><a href="../../avatars/doodle-avatar/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Doodle avatar</span><span class="block text-muted-foreground">Animated hand-drawn avatar</span></a></li><li class="border-t border-border"><a href="../../avatars/engraved-avatar/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Engraved avatar</span><span class="block text-muted-foreground">Line art portrait avatar</span></a></li><li class="border-t border-border"><a href="../../avatars/noodle-avatar/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Noodle avatar</span><span class="block text-muted-foreground">Animated creature avatar</span></a></li></ul><p class="mt-10 text-muted-foreground">Other packages: <a href="../../mobile/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Mobile</a>, <a href="../../buttons/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Buttons</a>, <a href="../../inputs/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Inputs</a>, <a href="../../cards/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Cards and carousels</a>, <a href="../../charts/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Charts and data</a>, <a href="../../loaders/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Loaders</a>, <a href="../../menus/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Menus and pop-ups</a>, <a href="../../empty/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Empty states</a>, <a href="../../illustrations/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Illustrations</a>, <a href="../../chat/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Chat</a>, <a href="../../agentic/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Agentic components</a></p></nav><dialog data-slot="agent-sheet" data-shown="false" aria-labelledby="_R_12_-title" aria-describedby="_R_12_-description" class="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85dvh] w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border border-border bg-popover text-popover-foreground outline-none open:flex translate-y-full transition-transform duration-[260ms] ease-agent data-[shown=true]:translate-y-0 data-[shown=true]:duration-[420ms] motion-reduce:transition-none backdrop:bg-black/40 backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-[260ms] data-[shown=true]:backdrop:opacity-100 sm:inset-y-3 sm:left-auto sm:right-3 sm:h-auto sm:max-h-none sm:max-w-[calc(100vw-1.5rem)] sm:rounded-2xl sm:translate-x-[calc(100%+0.75rem)] sm:translate-y-0 sm:data-[shown=true]:translate-x-0 sm:w-[44rem]"><div class="relative shrink-0 touch-none px-5 pb-3 pt-6 sm:touch-auto sm:pt-4"><span aria-hidden="true" class="absolute left-1/2 top-2.5 h-1 w-9 -translate-x-1/2 rounded-full bg-input sm:hidden"></span><div class="flex items-start gap-3"><div class="min-w-0 flex-1 pt-1.5"><h2 id="_R_12_-title" class="text-base font-semibold">Slot avatar</h2><p id="_R_12_-description" class="mt-0.5 text-sm text-muted-foreground">components/ui/slot-avatar.tsx</p></div><button type="button" aria-label="Close" class="-mr-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-[18px]" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 text-sm"><div class="mb-4"><p class="text-muted-foreground">It also needs <!-- -->this file<!-- -->:</p><ul class="mt-1 divide-y divide-border"><li class="flex items-center justify-between gap-4 py-2"><span class="min-w-0"><span class="block font-medium">use-avatar</span><span class="block text-muted-foreground [overflow-wrap:anywhere]">hooks/use-avatar.ts</span></span><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent shrink-0"><span aria-live="polite">Copy</span></button></li></ul></div><pre tabindex="0" class="overflow-x-auto rounded-xl bg-muted p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"><code>&quot;use client&quot;
+
+import * as React from &quot;react&quot;
+
+import { cn } from &quot;@/lib/utils&quot;
+import { chooser, clamp, tau, useAvatar, type AvatarProps, type Scene } from &quot;@/hooks/use-avatar&quot;
+
+const grounds = [&quot;#ffc21f&quot;, &quot;#ff5a36&quot;, &quot;#ff8fc6&quot;, &quot;#2f5bff&quot;, &quot;#12a26a&quot;, &quot;#a7dcff&quot;, &quot;#c9f03d&quot;, &quot;#8d63ff&quot;, &quot;#fff0d9&quot;]
+/** A face is light on one half and in the shade on the other. */
+const skins = [[&quot;#ffd9b5&quot;, &quot;#f6bd90&quot;], [&quot;#eab083&quot;, &quot;#d6935f&quot;], [&quot;#c07d4c&quot;, &quot;#a56536&quot;], [&quot;#8a5232&quot;, &quot;#713f24&quot;], [&quot;#5f3824&quot;, &quot;#4a2918&quot;], [&quot;#ffe3e8&quot;, &quot;#f8bfcb&quot;]]
+const hairs = [&quot;#1d1a26&quot;, &quot;#1d1a26&quot;, &quot;#6b2f1a&quot;, &quot;#ff5a36&quot;, &quot;#ffc21f&quot;, &quot;#f4f0e6&quot;, &quot;#2f5bff&quot;, &quot;#d92c7f&quot;]
+const accents = [&quot;#ff3b30&quot;, &quot;#2f5bff&quot;, &quot;#ffc21f&quot;, &quot;#12a26a&quot;, &quot;#ff66b3&quot;, &quot;#8d63ff&quot;]
+const DARK = &quot;#1d1a26&quot;
+const PALE = &quot;#fffaf0&quot;
+
+interface Paint {
+  c: CanvasRenderingContext2D
+  t: number
+  look: { x: number; y: number }
+  near: number
+  skin: string
+  shade: string
+  hair: string
+  accent: string
+}
+type Panel = (p: Paint) =&gt; void
+
+const oval = (c: CanvasRenderingContext2D, color: string, x: number, y: number, rx: number, ry = rx, from = 0, to = tau) =&gt; {
+  c.fillStyle = color
+  c.beginPath()
+  c.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), 0, from, to)
+  c.fill()
+}
+const poly = (c: CanvasRenderingContext2D, color: string, ...p: number[]) =&gt; {
+  c.fillStyle = color
+  c.beginPath()
+  for (let i = 0; i &lt; p.length; i += 2) c.lineTo(p[i], p[i + 1])
+  c.fill()
+}
+const block = (c: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number, r: number | number[] = 0) =&gt; {
+  c.fillStyle = color
+  c.beginPath()
+  c.roundRect(x, y, w, h, r)
+  c.fill()
+}
+const trace = (c: CanvasRenderingContext2D, color: string, w: number, draw: () =&gt; void) =&gt; {
+  c.strokeStyle = color
+  c.lineWidth = w
+  c.lineCap = c.lineJoin = &quot;round&quot;
+  c.beginPath()
+  draw()
+  c.stroke()
+}
+/** Two tones, cut down the middle. */
+const halves = (p: Paint, draw: (color: string) =&gt; void) =&gt; {
+  const { c } = p
+  draw(p.skin)
+  c.save()
+  c.beginPath()
+  c.rect(50, -40, 80, 140)
+  c.clip()
+  draw(p.shade)
+  c.restore()
+}
+
+/* Three drums: 36, 30 and 34 high. The face is always 48 wide where they meet, so everything fits on everything. */
+const HIGH = [36, 30, 34]
+
+const skull = (p: Paint) =&gt; halves(p, (color) =&gt; oval(p.c, color, 50, 36.5, 24, 27, Math.PI, tau))
+const tops: Panel[] = [
+  // Afro
+  (p) =&gt; {
+    const { c, hair, t } = p
+    oval(c, hair, 50, 36, 37, 33)
+    for (let i = 0; i &lt; 9; i++) {
+      const a = Math.PI + (i / 8) * Math.PI
+      oval(c, hair, 50 + Math.cos(a) * 34, 36 + Math.sin(a) * 28, 7.6 + Math.sin(t * 2 + i * 2) * 0.7)
+    }
+    halves(p, (color) =&gt; oval(c, color, 50, 37, 24, 13, Math.PI, tau))
+    trace(c, p.accent, 2.6, () =&gt; { for (const x of [62, 66, 70]) c.moveTo(x, 8), c.lineTo(x - 4, 20) })
+    block(c, p.accent, 59.4, 3, 14, 6, 3)
+  },
+  // Bowl cut
+  (p) =&gt; {
+    const { c, hair } = p
+    skull(p)
+    oval(c, hair, 50, 36.5, 30, 32, Math.PI, tau)
+    halves(p, (color) =&gt; block(c, color, 26, 28, 48, 9))
+    c.globalAlpha = 0.28
+    trace(c, &quot;#ffffff&quot;, 3, () =&gt; c.arc(50, 37, 21, Math.PI * 1.15, Math.PI * 1.42))
+    c.globalAlpha = 1
+  },
+  // Mohawk
+  (p) =&gt; {
+    const { c, hair, t } = p
+    skull(p)
+    for (let i = 0; i &lt; 7; i++) {
+      const lean = Math.sin(t * 2.2 + i * 0.5) * 0.05
+      const [from, to] = [-2.36 + i * 0.226 + lean, -2.36 + (i + 1) * 0.226 + lean]
+      const middle = (from + to) / 2
+      const far = 34 - Math.abs(i - 3) * 1.6
+      poly(c, i % 2 ? p.accent : hair, 50 + (i - 3.5) * 2.4, 27, 50 + Math.cos(from) * far * 0.72, 33 + Math.sin(from) * far * 0.72, 50 + Math.cos(middle) * far, 33 + Math.sin(middle) * far, 50 + Math.cos(to) * far * 0.72, 33 + Math.sin(to) * far * 0.72, 50 + (i - 2.5) * 2.4, 27)
+    }
+  },
+  // Two tufts and a brave curl
+  (p) =&gt; {
+    const { c, hair, t } = p
+    for (const k of [-1, 1]) for (let i = 0; i &lt; 3; i++) oval(c, hair, 50 + k * (25 + i * 2.4), 34 - i * 6, 6 - i * 0.8)
+    skull(p)
+    trace(c, hair, 3, () =&gt; {
+      const s = Math.sin(t * 2.4) * 2
+      c.moveTo(50, 11)
+      c.bezierCurveTo(48, 0, 62 + s, -2, 60 + s, 6)
+      c.bezierCurveTo(59 + s, 10, 53 + s, 8, 55 + s, 4)
+    })
+  },
+  // Turban
+  (p) =&gt; {
+    const { c, accent } = p
+    skull(p)
+    oval(c, accent, 50, 26, 32, 23)
+    halves(p, (color) =&gt; poly(c, color, 26, 37, 26, 34, 50, 21, 74, 34, 74, 37))
+    c.globalAlpha = 0.24
+    trace(c, DARK, 2.2, () =&gt; {
+      for (let i = 0; i &lt; 4; i++) {
+        c.moveTo(50, 20 - i * 1.4)
+        c.quadraticCurveTo(72, 18 - i * 6, 80 - i * 3, 31 - i * 7)
+        c.moveTo(50, 20 - i * 1.4)
+        c.quadraticCurveTo(28, 18 - i * 6, 20 + i * 3, 31 - i * 7)
+      }
+    })
+    c.globalAlpha = 1
+    poly(c, accent === &quot;#ffc21f&quot; ? &quot;#ff3b30&quot; : &quot;#ffc21f&quot;, 50, 9, 55, 16, 50, 23, 45, 16)
+  },
+  // Long, with a parting
+  (p) =&gt; {
+    const { c, hair } = p
+    block(c, hair, 17, 6, 66, 40, 30)
+    halves(p, (color) =&gt; {
+      c.fillStyle = color
+      c.beginPath()
+      c.moveTo(50, 11)
+      c.quadraticCurveTo(46, 27, 26, 30)
+      c.lineTo(26, 37)
+      c.lineTo(74, 37)
+      c.lineTo(74, 30)
+      c.quadraticCurveTo(54, 27, 50, 11)
+      c.fill()
+    })
+  },
+  // Cap
+  (p) =&gt; {
+    const { c, accent, look } = p
+    skull(p)
+    oval(c, accent, 50, 27, 27, 21, Math.PI, tau)
+    c.globalAlpha = 0.22
+    oval(c, DARK, 50, 27, 27, 21, -Math.PI / 2, 0)
+    poly(c, DARK, 50, 6, 77, 27, 50, 27)
+    c.globalAlpha = 1
+    block(c, DARK, 46 + look.x * 4, 24, 46, 7, [2, 6, 6, 2])
+    oval(c, PALE, 50, 6.6, 3)
+    oval(c, PALE, 38, 18, 5)
+  },
+  // Bun
+  (p) =&gt; {
+    const { c, hair, t } = p
+    const s = Math.sin(t * 1.9) * 1.2
+    trace(c, p.accent, 2.6, () =&gt; { c.moveTo(34 + s, 14); c.lineTo(68 + s, -2) })
+    oval(c, hair, 50 + s, 8, 11.5)
+    skull(p)
+    oval(c, hair, 50, 36.5, 27, 26, Math.PI, tau)
+    halves(p, (color) =&gt; oval(c, color, 50, 38, 24, 12, Math.PI, tau))
+  },
+  // Curls
+  (p) =&gt; {
+    const { c, hair, t } = p
+    skull(p)
+    for (let y = 0; y &lt; 3; y++) for (let x = 0; x &lt; 6 - (y % 2 ? 1 : 0) - (y === 2 ? 2 : 0); x++) {
+      const at = 50 + (x - (5 - (y % 2 ? 1 : 0) - (y === 2 ? 2 : 0)) / 2) * 11.4
+      const up = 26.5 - y * 9 + Math.sin(t * 2.6 + x + y * 2) * 0.9
+      oval(c, hair, at, up, 7.2)
+      trace(c, p.accent, 1.8, () =&gt; c.arc(at, up, 3.2, t + x, t + x + 4.2))
+    }
+  },
+  // Flat top
+  (p) =&gt; {
+    const { c, hair, t } = p
+    skull(p)
+    poly(c, hair, 24, 30, 20, 0, 80, 0, 76, 30, 68, 25, 32, 25)
+    for (let i = 0; i &lt; 3; i++) poly(c, p.accent, 21.4 + i, 5 + i * 7, 78.6 - i, 5 + i * 7 + Math.sin(t + i) * 0.8, 78.2 - i, 8 + i * 7, 21.8 + i, 8 + i * 7)
+  },
+  // Beanie
+  (p) =&gt; {
+    const { c, accent, t } = p
+    const s = Math.sin(t * 2.3) * 2
+    oval(c, PALE, 50 + s * 0.6, 6.4, 5.6)
+    oval(c, accent, 50, 29, 27, 19, Math.PI, tau)
+    c.save()
+    c.beginPath()
+    c.ellipse(50, 29, 27, 19, 0, Math.PI, tau)
+    c.clip()
+    for (let i = 0; i &lt; 4; i++) block(c, PALE, 20, 12 + i * 7, 60, 2.4)
+    c.restore()
+    halves(p, (color) =&gt; block(c, color, 26, 28, 48, 9))
+    block(c, DARK, 21, 24, 58, 8.6, 4.3)
+  },
+  // Party hat
+  (p) =&gt; {
+    const { c, accent, t } = p
+    skull(p)
+    oval(c, p.hair, 50, 36.5, 27, 22, Math.PI, tau)
+    halves(p, (color) =&gt; oval(c, color, 50, 38, 24, 11, Math.PI, tau))
+    c.save()
+    c.translate(56, 23)
+    c.rotate(0.22 + Math.sin(t * 1.7) * 0.05)
+    c.beginPath()
+    c.moveTo(-11, 0)
+    c.lineTo(0, -22)
+    c.lineTo(11, 0)
+    c.closePath()
+    c.fillStyle = accent
+    c.fill()
+    c.clip()
+    for (let i = 0; i &lt; 4; i++) poly(c, PALE, -16, -1 - i * 7, 16, -6 - i * 7, 16, -2.8 - i * 7, -16, 2.2 - i * 7)
+    c.restore()
+  },
+]
+
+const ears = (p: Paint) =&gt; {
+  oval(p.c, p.skin, 26, 15, 6.4)
+  oval(p.c, p.shade, 74, 15, 6.4)
+  halves(p, (color) =&gt; block(p.c, color, 26, -1, 48, 32))
+}
+const pupil = ({ c, look }: Paint, x: number, y: number, r: number, reach: number) =&gt; oval(c, DARK, x + look.x * reach, y + look.y * reach, r)
+/** Shuts now and then: 1 is open. */
+const lids = (t: number, at = 0) =&gt; 1 - Math.max(0, 1 - Math.abs(((t + at) % 4.1) - 3.9) / 0.1)
+const nose = ({ c, shade, skin }: Paint) =&gt; {
+  poly(c, shade, 50, 10, 41, 28, 50, 28)
+  poly(c, skin, 50, 10, 50, 28, 57, 28)
+}
+const eyes: Panel[] = [
+  // Big and round
+  (p) =&gt; {
+    ears(p)
+    nose(p)
+    for (const x of [37.5, 62.5]) {
+      oval(p.c, PALE, x, 13, 9, 9 * lids(p.t))
+      if (lids(p.t) &gt; 0.4) pupil(p, x, 13, 4.4, 4)
+    }
+  },
+  // Round glasses
+  (p) =&gt; {
+    const { c, accent } = p
+    ears(p)
+    nose(p)
+    trace(c, accent, 3.4, () =&gt; { c.moveTo(20, 11); c.lineTo(80, 11) })
+    for (const x of [37, 63]) {
+      oval(c, accent, x, 13, 12)
+      oval(c, PALE, x, 13, 8.8)
+      pupil(p, x, 13, 3.8, 4)
+    }
+  },
+  // Sunglasses
+  (p) =&gt; {
+    const { c, t } = p
+    ears(p)
+    nose(p)
+    const shape = () =&gt; {
+      c.beginPath()
+      c.roundRect(24.5, 5, 23, 15, [3, 3, 9, 9])
+      c.roundRect(52.5, 5, 23, 15, [3, 3, 9, 9])
+      c.rect(19, 5, 62, 4)
+    }
+    shape()
+    c.fillStyle = DARK
+    c.fill()
+    c.save()
+    c.clip()
+    const at = ((t * 0.32) % 1) * 150 - 20
+    poly(c, p.accent, at, 24, at + 12, 0, at + 19, 0, at + 7, 24)
+    poly(c, PALE, at + 10, 24, at + 22, 0, at + 25, 0, at + 13, 24)
+    c.restore()
+  },
+  // Not impressed
+  (p) =&gt; {
+    const { c } = p
+    ears(p)
+    nose(p)
+    for (const x of [37.5, 62.5]) {
+      oval(c, PALE, x, 11, 9.6, 9.6, 0, Math.PI)
+      c.save()
+      c.beginPath()
+      c.rect(x - 10, 11, 20, 12)
+      c.clip()
+      pupil(p, x, 12, 4.6, 3.4)
+      c.restore()
+      block(c, DARK, x - 11, 8.4, 22, 3.6, 1.8)
+    }
+  },
+  // One big, one small
+  (p) =&gt; {
+    ears(p)
+    nose(p)
+    oval(p.c, PALE, 38, 13, 11.6, 11.6 * lids(p.t))
+    if (lids(p.t) &gt; 0.4) pupil(p, 38, 13, 5.4, 5)
+    oval(p.c, PALE, 63, 14, 5.4)
+    pupil(p, 63, 14, 2.8, 2)
+  },
+  // Painted lids and lashes
+  (p) =&gt; {
+    const { c, t, accent } = p
+    ears(p)
+    nose(p)
+    const open = lids(t, 1)
+    for (const k of [-1, 1]) {
+      const x = 50 + k * 12.5
+      oval(c, accent, x, 14, 10, 11, Math.PI, tau)
+      oval(c, PALE, x, 14, 8.4, 6 * open)
+      if (open &gt; 0.4) pupil(p, x, 14, 3.7, 2.4)
+      trace(c, DARK, 2.2, () =&gt; { for (let i = 0; i &lt; 3; i++) c.moveTo(x + k * (5 + i * 2.4), 6.6 + i * 2.4), c.lineTo(x + k * (7.4 + i * 3.6), 2 + i * 2.6) })
+    }
+  },
+  // Monocle
+  (p) =&gt; {
+    const { c, t } = p
+    ears(p)
+    nose(p)
+    const rise = Math.max(0, Math.sin(t * 1.4)) * 3 + p.near * 2
+    block(c, p.hair, 27, 1.6 + rise * 0.3, 18, 4.4, 2.2)
+    block(c, p.hair, 55, 1.4 - rise, 18, 4.4, 2.2)
+    oval(c, DARK, 37, 14, 3.4, 3.4 * lids(t))
+    trace(c, &quot;#ffc21f&quot;, 1.4, () =&gt; { c.moveTo(73, 15); c.quadraticCurveTo(80 + Math.sin(t * 2) * 1.6, 22, 77, 31) })
+    oval(c, &quot;#ffc21f&quot;, 63, 14, 10.6)
+    oval(c, PALE, 63, 14, 7.9)
+    pupil(p, 63, 14, 3.8, 3.4)
+  },
+  // From two sides at once
+  (p) =&gt; {
+    const { c, skin, shade } = p
+    ears(p)
+    c.fillStyle = skin
+    c.beginPath()
+    c.moveTo(50, -1)
+    c.lineTo(50, 6)
+    c.quadraticCurveTo(66, 24, 63, 27)
+    c.lineTo(50, 28.4)
+    c.lineTo(50, 31)
+    c.lineTo(40, 31)
+    c.lineTo(40, -1)
+    c.fill()
+    oval(c, shade, 57, 25.4, 1.6)
+    for (const [x, y, r] of [[36, 9.5, 7.4], [43, 21, 5.4]]) {
+      oval(c, PALE, x, y, r * 1.25, r * lids(p.t, x))
+      if (lids(p.t, x) &gt; 0.4) pupil(p, x, y, r * 0.52, 3.2)
+    }
+    oval(c, DARK, 68, 11, 3, 3 * lids(p.t))
+  },
+  // Pleased
+  (p) =&gt; {
+    const { c, t } = p
+    ears(p)
+    nose(p)
+    const up = Math.abs(Math.sin(t * 2.6)) * 1.4
+    trace(c, DARK, 4, () =&gt; { for (const x of [37.5, 62.5]) c.moveTo(x - 7, 15 - up), c.quadraticCurveTo(x, 4 - up, x + 7, 15 - up) })
+    for (const x of [32, 68]) oval(c, &quot;#ff5f7a&quot;, x, 23, 4.4)
+  },
+  // Starry
+  (p) =&gt; {
+    const { c, t, near } = p
+    ears(p)
+    nose(p)
+    for (const [i, x] of [37, 63].entries()) {
+      const s = 11 + Math.sin(t * 3 + i) * 0.9 + near * 1.6
+      const star: number[] = []
+      for (let k = 0; k &lt; 10; k++) {
+        const a = (k / 10) * tau - Math.PI / 2 + t * 0.7 * (i ? 1 : -1)
+        const r = k % 2 ? s * 0.5 : s
+        star.push(x + Math.cos(a) * r, 13.4 + Math.sin(a) * r)
+      }
+      poly(c, &quot;#ffc21f&quot;, ...star)
+      pupil(p, x, 13.4, 3, 1.6)
+    }
+  },
+  // Visor
+  (p) =&gt; {
+    const { c, t, look } = p
+    ears(p)
+    nose(p)
+    block(c, DARK, 20, 3, 60, 19, 9.5)
+    c.save()
+    c.beginPath()
+    c.roundRect(23.4, 6, 53.2, 13, 6.5)
+    c.clip()
+    c.fillStyle = &quot;#2f5bff&quot;
+    c.fillRect(20, 0, 60, 24)
+    for (let i = 0; i &lt; 9; i++) block(c, &quot;#8d63ff&quot;, ((i * 9 + t * 14) % 81) + 14, 0, 4, 24)
+    for (const x of [38, 62]) block(c, &quot;#c9f03d&quot;, x - 3 + look.x * 6, 12.5 - 4.4 * lids(t) + look.y * 2, 6, 8.8 * lids(t), 1)
+    c.restore()
+  },
+]
+
+const jaw = (p: Paint, cloth = p.accent) =&gt; {
+  const { c } = p
+  c.fillStyle = cloth
+  c.beginPath()
+  c.moveTo(8, 40)
+  c.quadraticCurveTo(12, 27, 40, 25.5)
+  c.lineTo(60, 25.5)
+  c.quadraticCurveTo(88, 27, 92, 40)
+  c.fill()
+  block(c, p.shade, 42, 14, 16, 14.5, [0, 0, 8, 8])
+  halves(p, (color) =&gt; {
+    c.fillStyle = color
+    c.beginPath()
+    c.moveTo(26, -1)
+    c.lineTo(74, -1)
+    c.lineTo(74, 3)
+    c.bezierCurveTo(74, 16, 62, 23, 50, 23)
+    c.bezierCurveTo(38, 23, 26, 16, 26, 3)
+    c.fill()
+  })
+}
+const RED = &quot;#e0263c&quot;
+const mouths: Panel[] = [
+  // Grin
+  (p) =&gt; {
+    const { c, near } = p
+    jaw(p)
+    c.save()
+    c.beginPath()
+    c.ellipse(50, 5, 15, 11.6 + near * 1.6, 0, 0, Math.PI)
+    c.clip()
+    c.fillStyle = DARK
+    c.fillRect(30, 0, 40, 30)
+    block(c, PALE, 30, 4, 40, 4.6)
+    oval(c, RED, 51 + p.look.x * 2, 17.6, 9, 5)
+    c.restore()
+  },
+  // Lips
+  (p) =&gt; {
+    const { c, t } = p
+    jaw(p)
+    const s = 1 + Math.max(0, Math.sin(t * 1.6)) ** 8 * 0.16 + p.near * 0.1
+    c.save()
+    c.translate(50, 10.4)
+    c.scale(2 - s, s)
+    c.fillStyle = RED
+    c.beginPath()
+    c.moveTo(-12.6, 0)
+    c.quadraticCurveTo(-5, -7.4, 0, -3)
+    c.quadraticCurveTo(5, -7.4, 12.6, 0)
+    c.quadraticCurveTo(0, 13, -12.6, 0)
+    c.fill()
+    trace(c, &quot;#8c1026&quot;, 1.8, () =&gt; { c.moveTo(-11.4, 0); c.quadraticCurveTo(-4, 1.6, 0, 0.4); c.quadraticCurveTo(4, 1.6, 11.4, 0) })
+    c.restore()
+  },
+  // Beard
+  (p) =&gt; {
+    const { c, hair, t } = p
+    jaw(p)
+    c.fillStyle = hair
+    c.beginPath()
+    c.moveTo(24.6, -1)
+    c.lineTo(31, -1)
+    c.quadraticCurveTo(33, 5, 42, 3)
+    c.quadraticCurveTo(50, 0.4, 58, 3)
+    c.quadraticCurveTo(67, 5, 69, -1)
+    c.lineTo(75.4, -1)
+    c.lineTo(75.4, 8)
+    const sway = (i: number) =&gt; Math.sin(t * 2 + i) * 0.7
+    c.quadraticCurveTo(77, 19 + sway(0), 66, 19)
+    c.quadraticCurveTo(66, 28 + sway(1), 56, 25)
+    c.quadraticCurveTo(50, 33 + sway(2), 44, 25)
+    c.quadraticCurveTo(34, 28 + sway(3), 34, 19)
+    c.quadraticCurveTo(23, 19 + sway(4), 24.6, 8)
+    c.fill()
+    block(c, PALE, 43, 7.4, 14, 5.4, [1.6, 1.6, 5, 5])
+  },
+  // Moustache
+  (p) =&gt; {
+    const { c, hair, t } = p
+    jaw(p)
+    oval(c, RED, 50, 13, 5, 3.4)
+    const tilt = Math.sin(t * 2.2) * 0.05 + Math.max(0, Math.sin(t * 0.9)) ** 12 * Math.sin(t * 30) * 0.12
+    for (const k of [-1, 1]) {
+      c.save()
+      c.translate(50, 5.4)
+      c.scale(k, 1)
+      c.rotate(tilt - p.near * 0.16)
+      c.fillStyle = hair
+      c.beginPath()
+      c.moveTo(-1, -4)
+      c.bezierCurveTo(9, -6, 14, 5, 25, -4)
+      c.bezierCurveTo(23, 11, 7, 11, -1, 5)
+      c.fill()
+      c.restore()
+    }
+  },
+  // Tongue out
+  (p) =&gt; {
+    const { c, t } = p
+    jaw(p)
+    const s = Math.sin(t * 5) * (0.8 + p.near * 2.4)
+    c.fillStyle = &quot;#ff5f7a&quot;
+    c.beginPath()
+    c.moveTo(48, 7)
+    c.lineTo(62, 7)
+    c.bezierCurveTo(63 + s * 0.6, 14, 63 + s, 21, 55.4 + s, 21)
+    c.bezierCurveTo(48 + s, 21, 48 + s * 0.6, 14, 48, 7)
+    c.fill()
+    trace(c, &quot;#c22a4b&quot;, 1.6, () =&gt; { c.moveTo(55, 9); c.quadraticCurveTo(55 + s * 0.4, 13, 55.4 + s * 0.8, 16) })
+    trace(c, DARK, 3.6, () =&gt; { c.moveTo(35, 6); c.quadraticCurveTo(50, 10, 66, 5) })
+  },
+  // Whistling
+  (p) =&gt; {
+    const { c, t, accent } = p
+    jaw(p)
+    const s = 1 + Math.sin(t * 6) * 0.08
+    oval(c, RED, 50, 9.6, 6.6 * s, 7 * s)
+    oval(c, DARK, 50, 9.6, 3.4 * s, 3.8 * s)
+    const at = (t * 0.7) % 1
+    c.globalAlpha = Math.min(1, (1 - at) * 3)
+    oval(c, accent === &quot;#2f5bff&quot; ? &quot;#ffc21f&quot; : DARK, 78 + at * 10, 14 - at * 13, 3)
+    trace(c, accent === &quot;#2f5bff&quot; ? &quot;#ffc21f&quot; : DARK, 1.8, () =&gt; { c.moveTo(80.4 + at * 10, 14 - at * 13); c.lineTo(80.4 + at * 10, 4 - at * 13); c.lineTo(86 + at * 10, 6 - at * 13) })
+    c.globalAlpha = 1
+  },
+  // Gritted
+  (p) =&gt; {
+    const { c, near, t } = p
+    jaw(p)
+    const shake = near * Math.sin(t * 40) * 0.6
+    block(c, DARK, 33 + shake, 3, 34, 13, 5)
+    for (let i = 0; i &lt; 5; i++) for (const y of [4.8, 10]) block(c, i === 3 &amp;&amp; y &gt; 5 ? &quot;#ffc21f&quot; : PALE, 35 + i * 6.2 + shake, y, 5.2, 4.4, 1.2)
+  },
+  // Smirk and stubble
+  (p) =&gt; {
+    const { c, near } = p
+    jaw(p)
+    c.globalAlpha = 0.45
+    for (let y = 0; y &lt; 5; y++) for (let x = 0; x &lt; 9; x++) {
+      const [px, py] = [50 + (x - 4) * 5 + (y % 2) * 2.5, 2 + y * 4.4]
+      if (Math.hypot((px - 50) / 23, py / 22) &lt; 0.95) oval(c, DARK, px, py, 0.85)
+    }
+    c.globalAlpha = 1
+    trace(c, DARK, 3.6, () =&gt; { c.moveTo(38, 9.4); c.quadraticCurveTo(53, 14, 64, 4 - near * 3) })
+  },
+  // Scarf
+  (p) =&gt; {
+    const { c, accent, t } = p
+    jaw(p, accent)
+    c.save()
+    c.beginPath()
+    c.moveTo(22, 3)
+    c.quadraticCurveTo(50, 11, 78, 3)
+    c.lineTo(80, 25)
+    c.quadraticCurveTo(50, 35, 20, 25)
+    c.fillStyle = accent
+    c.fill()
+    c.clip()
+    for (let i = 0; i &lt; 9; i++) poly(c, PALE, 14 + i * 10 + ((t * 3) % 10), 0, 18.4 + i * 10 + ((t * 3) % 10), 0, 12.4 + i * 10 + ((t * 3) % 10), 36, 8 + i * 10 + ((t * 3) % 10), 36)
+    c.restore()
+  },
+  // Bow tie
+  (p) =&gt; {
+    const { c, near, t } = p
+    jaw(p, DARK)
+    trace(c, DARK, 3.4, () =&gt; { c.moveTo(40, 8); c.quadraticCurveTo(50, 15, 60, 8) })
+    c.save()
+    c.translate(50, 28)
+    c.rotate(near * t * 9 + Math.sin(t * 1.8) * 0.07)
+    poly(c, p.accent, 0, 0, -13, -6.4, -13, 6.4)
+    poly(c, p.accent, 0, 0, 13, -6.4, 13, 6.4)
+    oval(c, PALE, 0, 0, 3)
+    c.restore()
+  },
+  // Bubble gum
+  (p) =&gt; {
+    const { c, t } = p
+    jaw(p)
+    const at = (t * 0.28) % 1
+    const size = at &lt; 0.82 ? 3 + 11.5 * (1 - (1 - at / 0.82) ** 2) : 0
+    oval(c, RED, 50, 8, 5.4, 4.2)
+    if (size) {
+      oval(c, &quot;#ff66b3&quot;, 50, 8.4, size + Math.sin(t * 9) * 0.25)
+      oval(c, &quot;#ffd3ea&quot;, 50 - size * 0.38, 8.4 - size * 0.4, size * 0.2)
+    } else for (let i = 0; i &lt; 8; i++) {
+      const a = (i / 8) * tau
+      const far = 9 + ((at - 0.82) / 0.18) * 9
+      oval(c, &quot;#ff66b3&quot;, 50 + Math.cos(a) * far, 8 + Math.sin(a) * far, 1.9 * (1 - (at - 0.82) / 0.18))
+    }
+  },
+]
+const drums = [tops, eyes, mouths]
+/** Every drum has four sides. The first is who it is, the others only pass by. */
+const SIDES = 4
+
+function meet(name: string) {
+  const { next, from } = chooser(name, &quot;slot&quot;)
+  const [skin, shade] = from(skins)
+  const hair = from(hairs)
+  const accent = from(accents.filter((a) =&gt; a !== hair))
+  const free = grounds.filter((g) =&gt; g !== skin &amp;&amp; g !== accent &amp;&amp; g !== hair &amp;&amp; !(hair === &quot;#f4f0e6&quot; &amp;&amp; g === &quot;#fff0d9&quot;) &amp;&amp; !(skin === &quot;#ffe3e8&quot; &amp;&amp; g === &quot;#fff0d9&quot;))
+  const start = Math.floor(next() * free.length)
+  const hop = 1 + Math.floor(next() * (free.length - 1))
+  // Three grounds next to each other are never the same.
+  const ground = [0, 1, 2].map((i) =&gt; free[(start + (i === 2 ? 2 * hop : i * hop)) % free.length])
+  if (ground[2] === ground[1]) ground[2] = free[(start + hop + 1) % free.length]
+  const sides = drums.map((drum, b) =&gt; {
+    const own = Math.floor(next() * drum.length)
+    return Array.from({ length: SIDES }, (_, i) =&gt; ({ draw: drum[(own + i * 3) % drum.length], ground: i ? free[(start + b * 2 + i) % free.length] : ground[b] }))
+  })
+  return { skin, shade, hair, accent, ground, sides }
+}
+
+function scene(name: string): Scene {
+  const { skin, shade, hair, accent, sides } = meet(name)
+  // Where each drum is, in sides, how fast it goes, and where it will stop.
+  const at = [0, 0, 0]
+  const speed = [0, 0, 0]
+  const goal = [0, 0, 0]
+  const wait: number[] = []
+  let [fresh, idle, turn, was, pressed] = [true, 2.5, 0, 0, 99]
+  const spin = (turns: number, order = [0, 1, 2]) =&gt; order.forEach((b, i) =&gt; { wait[b] = i * 0.13; goal[b] += SIDES * turns })
+  return (m) =&gt; {
+    const { c, t, dt, near, tap, calm } = m
+    if (fresh &amp;&amp; !calm) {
+      if (m.age &lt; 0.5) at.fill(-SIDES)
+      if (m.age &lt; 0.5) [0, 1, 2].forEach((b) =&gt; (wait[b] = b * 0.16))
+      idle = 2.5 + (t % 3)
+    }
+    fresh = false
+    if (near &gt; 0.3 &amp;&amp; was &lt;= 0.3) spin(1)
+    if (tap &lt; pressed) spin(2, [2, 1, 0])
+    was = near
+    pressed = tap
+    if ((idle -= dt) &lt; 0) {
+      // Now and then one of them can&#x27;t resist.
+      idle = 3 + ((t * 7) % 3)
+      spin(1, [turn++ % 3])
+    }
+    for (const b of [0, 1, 2]) {
+      if ((wait[b] = (wait[b] ?? 0) - dt) &gt; 0) continue
+      // Two small steps, so that it stays smooth when frames are long.
+      for (let i = 0; i &lt; 2; i++) {
+        speed[b] += ((goal[b] - at[b]) * 70 - speed[b] * 11.5) * (dt / 2)
+        speed[b] = clamp(speed[b], -15, 15)
+        at[b] += speed[b] * (dt / 2)
+      }
+    }
+    let y = 0
+    const paint: Paint = { c, t, look: m.look, near, skin, shade, hair, accent }
+    for (const b of [0, 1, 2]) {
+      const high = HIGH[b]
+      const place = calm ? 0 : at[b]
+      const side = Math.floor(place)
+      const angle = (place - side) * (Math.PI / 2)
+      c.save()
+      c.beginPath()
+      c.rect(-1, y, 102, high + 0.8)
+      c.clip()
+      // A square drum seen from the front: one side leaves over the top while the next one comes up.
+      const edge = (high / Math.SQRT2)
+      for (const [k, size, from] of [[0, Math.cos(angle), high / 2 - edge * Math.sin(Math.PI / 4 + angle)], [1, Math.sin(angle), high / 2 + edge * Math.sin(Math.PI / 4 - angle)]]) {
+        if (size &lt; 0.004) continue
+        const panel = sides[b][(((side + k) % SIDES) + SIDES) % SIDES]
+        c.save()
+        c.translate(0, y + from)
+        c.scale(1, size)
+        c.beginPath()
+        c.rect(-1, -0.2, 102, high + 1.4)
+        c.clip()
+        c.fillStyle = panel.ground
+        c.fillRect(-1, -0.2, 102, high + 1.4)
+        panel.draw(paint)
+        if (size &lt; 0.995) {
+          c.fillStyle = k ? `rgb(20 10 40 / ${0.5 * (1 - size)})` : `rgb(255 255 255 / ${0.35 * (1 - size)})`
+          c.fillRect(-1, -0.2, 102, high + 1.4)
+        }
+        c.restore()
+      }
+      c.restore()
+      y += high
+    }
+  }
+}
+
+export type SlotAvatarProps = Omit&lt;AvatarProps, &quot;contained&quot;&gt;
+
+/** Hair, eyes and mouth on three drums. They roll like a slot machine and always stop at the same person. */
+export function SlotAvatar({ name, label = name, motion = &quot;always&quot;, className, style, ...props }: SlotAvatarProps) {
+  const { box, canvas } = useAvatar({ id: name, make: () =&gt; scene(name), label, motion, contained: true })
+  const ground = React.useMemo(() =&gt; meet(name).ground, [name])
+  return (
+    &lt;span data-slot=&quot;slot-avatar&quot; {...box} style={{ background: `linear-gradient(${ground[0]} 36%, ${ground[1]} 36% 66%, ${ground[2]} 66%)`, ...style }} className={cn(&quot;relative inline-block size-12 shrink-0 rounded-full align-middle&quot;, className)} {...props}&gt;
+      &lt;canvas {...canvas} /&gt;
+    &lt;/span&gt;
+  )
+}
+</code></pre></div><div class="flex shrink-0 gap-2 border-t border-border px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90 flex-1"><span aria-live="polite">Copy code</span></button></div></dialog></main><footer class="mt-8 overflow-hidden rounded-t-[2.5rem] bg-signal-solid text-white lg:rounded-t-[4rem]"><div class="mx-auto grid max-w-[84rem] gap-x-10 gap-y-14 px-4 pb-12 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:pb-20 lg:pt-28"><div class="lg:col-span-7"><h2 class="max-w-[11ch] font-display text-[3.5rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[5.5rem] lg:text-[6rem]">Make the web fun again</h2><p class="mt-5 max-w-[30ch] text-balance text-lg leading-snug sm:text-xl sm:leading-snug">Every component is free, and the code is yours to keep.</p><a href="../../components/" class="group mt-8 inline-flex min-h-14 items-center gap-2.5 whitespace-nowrap max-[340px]:px-5 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-500 ease-bounce active:scale-95 active:duration-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">Browse all <!-- -->190+<!-- --> components<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-5 lg:pt-4"><ul aria-label="Packages"><li><a href="../../mobile/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Mobile</a></li><li><a href="../../buttons/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Buttons</a></li><li><a href="../../inputs/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Inputs</a></li><li><a href="../../cards/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Cards and carousels</a></li><li><a href="../../charts/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Charts and data</a></li><li><a href="../../loaders/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Loaders</a></li><li><a href="../../menus/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Menus and pop-ups</a></li><li><a href="../../avatars/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Avatars</a></li><li><a href="../../empty/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Empty states</a></li><li><a href="../../illustrations/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Illustrations</a></li><li><a href="../../chat/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Chat</a></li><li><a href="../../agentic/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Agentic components</a></li><li><a href="../../community/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Community</a></li></ul><ul aria-label="More"><li><a href="../../" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9"><svg viewBox="0 0 7 7" aria-hidden="true" class="mr-2.5 size-6"><circle cx="0.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="3.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="4.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="5.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="6.5" r="0.13" fill="currentColor"></circle></svg>Home</a></li><li><a href="../../community/#community-submit" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Submit a component</a></li><li><a href="../../mobile/#mobile-request" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Ask for a component</a></li><li><a href="https://github.com/prathameshxd/Mottl" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Code on GitHub</a></li><li><a href="https://github.com/prathameshxd/Mottl/blob/main/LICENSE" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Free, MIT licence</a></li><li><a href="https://github.com/prathameshxd/Mottl/blob/main/cards-carousels/src/photos/CREDITS.md" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Photo credits</a></li></ul></nav></div><div class="mx-auto max-w-[96rem] px-4 sm:px-6"><div class="w-full"><canvas aria-hidden="true" class="block w-full touch-pan-y"></canvas></div></div></footer><div role="status" class="sr-only"></div><dialog aria-label="Search Mottl" class="fixed inset-x-0 top-0 m-0 mx-auto h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-popover text-popover-foreground outline-none backdrop:bg-black/60 open:flex sm:top-[12vh] sm:bottom-auto sm:h-fit sm:max-h-[min(38rem,76vh)] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border sm:border-border sm:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:open:[animation:ui-rise_240ms_var(--ease-agent)] motion-reduce:open:[animation:none]"><div class="flex shrink-0 items-center gap-3 border-b border-border px-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-5 shrink-0 text-muted-foreground" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input role="combobox" aria-expanded="true" aria-controls="_R_5_-list" aria-activedescendant="_R_5_-0" aria-label="Search the components" autoComplete="off" spellCheck="false" placeholder="Try “delete”, “refresh” or “photo”" class="h-16 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground" value=""/><button type="button" aria-label="Close search" class="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><ul id="_R_5_-list" role="listbox" aria-label="Results" class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2"><li id="_R_5_-0" role="option" aria-selected="true" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Mobile</span><span class="block truncate text-[15px] text-muted-foreground">16 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-1" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Buttons</span><span class="block truncate text-[15px] text-muted-foreground">39 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-2" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Inputs</span><span class="block truncate text-[15px] text-muted-foreground">21 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-3" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Cards and carousels</span><span class="block truncate text-[15px] text-muted-foreground">26 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-4" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Charts and data</span><span class="block truncate text-[15px] text-muted-foreground">18 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-5" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Loaders</span><span class="block truncate text-[15px] text-muted-foreground">16 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-6" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Menus and pop-ups</span><span class="block truncate text-[15px] text-muted-foreground">11 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-7" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Avatars</span><span class="block truncate text-[15px] text-muted-foreground">4 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-8" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Empty states</span><span class="block truncate text-[15px] text-muted-foreground">9 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-9" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Illustrations</span><span class="block truncate text-[15px] text-muted-foreground">2 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-10" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Chat</span><span class="block truncate text-[15px] text-muted-foreground">10 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-11" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Agentic components</span><span class="block truncate text-[15px] text-muted-foreground">23 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li></ul><span role="status" class="sr-only">12<!-- --> results</span></dialog></div>
+  </body>
+</html>
