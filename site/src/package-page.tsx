@@ -1,5 +1,4 @@
 import * as React from "react"
-import { ArrowLeft } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import utilsSrc from "@/lib/utils.ts?raw"
@@ -49,8 +48,7 @@ export function PackagePage({ pack }: { pack: Package }) {
   return (
     <>
       <section>
-        <div className="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12"><a href={to("components")} className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground", ring)}><ArrowLeft aria-hidden="true" className="size-4" />All packages</a></div>
-        <div className="mx-auto flex max-w-[84rem] flex-wrap items-end justify-between gap-x-12 gap-y-4 px-4 pb-6 pt-3 sm:px-6 lg:pb-6">
+        <div className="mx-auto flex max-w-[84rem] flex-wrap items-end justify-between gap-x-12 gap-y-4 px-4 pb-6 pt-5 sm:px-6 lg:pt-10">
           <h1 className="max-w-[11ch] text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">{pack.name}</h1>
           <p className="max-w-[38ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl">{pack.text}</p>
         </div>
