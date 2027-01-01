@@ -12,6 +12,8 @@ import { items as charts } from "../../charts-data/src/catalog"
 import chartsCss from "../../charts-data/src/tokens.css?raw"
 import { items as empty } from "../../empty-states/src/catalog"
 import emptyCss from "../../empty-states/src/tokens.css?raw"
+import { items as chat } from "../../chat/src/catalog"
+import chatCss from "../../chat/src/tokens.css?raw"
 import { items as inputs } from "../../inputs/src/catalog"
 import inputsCss from "../../inputs/src/tokens.css?raw"
 import { items as loaders } from "../../loaders/src/catalog"
@@ -146,6 +148,16 @@ export const packages: Package[] = [
     items: own(empty),
     css: emptyCss,
     hooks: raw(import.meta.glob("../../empty-states/registry/empty/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "chat",
+    name: "Chat",
+    short: "Chat",
+    text: "Ten parts for people who talk to people: typing, undo send, replies, edits, voice notes, reactions, unread, failed, scheduled and polls. Hold them, pull them, squeeze them.",
+    cover: "honest-typing",
+    items: own(chat),
+    css: chatCss,
+    hooks: raw(import.meta.glob("../../chat/registry/chat/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "agentic",
