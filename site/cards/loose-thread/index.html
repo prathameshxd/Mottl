@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; https://cloud.umami.is/script.js; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://gateway.umami.is; base-uri &#39;none&#39;; form-action &#39;none&#39;; upgrade-insecure-requests">
+
+    <meta charset="utf-8" />
+    <title>React reveal card that unravels: Loose thread by Mottl</title>
+    <link rel="canonical" href="https://mottl.js.org/cards/loose-thread/" />
+    <meta name="root" content="../../" />
+    <script src="../../theme.js"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="e3daa8d3-8b74-4035-b01f-2a5fceed163c" data-domains="mottl.js.org" data-exclude-hash="true"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"Loose thread","alternateName":"Reveal card that unravels","description":"A knitted cover with one thread hanging out. Pull it and the cover comes undone row by row, until the offer under it is free.","url":"https://mottl.js.org/cards/loose-thread/","programmingLanguage":"TypeScript","runtimePlatform":"React 19","codeRepository":"https://github.com/prathameshxd/Mottl","license":"https://opensource.org/license/mit","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Packages","item":"https://mottl.js.org/components/"},{"@type":"ListItem","position":2,"name":"Cards and carousels","item":"https://mottl.js.org/cards/"},{"@type":"ListItem","position":3,"name":"Loose thread","item":"https://mottl.js.org/cards/loose-thread/"}]}]}</script>
+    <meta name="description" content="A knitted cover with one thread hanging out. Pull it and the cover comes undone row by row, until the offer under it is free. A free React and Tailwind CSS component with its full code, ready for your coding agent." />
+    <meta name="claude:search" content="Mottl, a React and Tailwind UI library made for people who work with AI coding agents. Say how something should feel, copy the prompt, and your agent adds the component. Mobile gestures, buttons, inputs, cards and carousels, menus and pop-ups, and agent interfaces to try live. Also called a component library, UI kit or design system site." />
+    <meta property="og:title" content="React reveal card that unravels: Loose thread by Mottl" />
+    <meta property="og:description" content="A knitted cover with one thread hanging out. Pull it and the cover comes undone row by row, until the offer under it is free. A free React and Tailwind CSS component with its full code, ready for your coding agent." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mottl.js.org/cards/loose-thread/" />
+    <meta property="og:image" content="https://mottl.js.org/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 9 9'%3E%3Crect x='-1' y='-1' width='9' height='9' rx='2' fill='%23111110'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='0.5' cy='0.5' r='.13'/%3E%3Ccircle cx='1.5' cy='0.5' r='.13'/%3E%3Ccircle cx='2.5' cy='0.5' r='.13'/%3E%3Ccircle cx='3.5' cy='0.5' r='.13'/%3E%3Ccircle cx='4.5' cy='0.5' r='.13'/%3E%3Ccircle cx='5.5' cy='0.5' r='.13'/%3E%3Ccircle cx='6.5' cy='0.5' r='.13'/%3E%3Ccircle cx='0.5' cy='1.5' r='.13'/%3E%3Ccircle cx='1.5' cy='1.5' r='.46'/%3E%3Ccircle cx='2.5' cy='1.5' r='.13'/%3E%3Ccircle cx='3.5' cy='1.5' r='.13'/%3E%3Ccircle cx='4.5' cy='1.5' r='.13'/%3E%3Ccircle cx='5.5' cy='1.5' r='.46'/%3E%3Ccircle cx='6.5' cy='1.5' r='.13'/%3E%3Ccircle cx='0.5' cy='2.5' r='.13'/%3E%3Ccircle cx='1.5' cy='2.5' r='.46'/%3E%3Ccircle cx='2.5' cy='2.5' r='.13'/%3E%3Ccircle cx='3.5' cy='2.5' r='.13'/%3E%3Ccircle cx='4.5' cy='2.5' r='.13'/%3E%3Ccircle cx='5.5' cy='2.5' r='.46'/%3E%3Ccircle cx='6.5' cy='2.5' r='.13'/%3E%3Ccircle cx='0.5' cy='3.5' r='.13'/%3E%3Ccircle cx='1.5' cy='3.5' r='.13'/%3E%3Ccircle cx='2.5' cy='3.5' r='.13'/%3E%3Ccircle cx='3.5' cy='3.5' r='.13'/%3E%3Ccircle cx='4.5' cy='3.5' r='.13'/%3E%3Ccircle cx='5.5' cy='3.5' r='.13'/%3E%3Ccircle cx='6.5' cy='3.5' r='.13'/%3E%3Ccircle cx='0.5' cy='4.5' r='.13'/%3E%3Ccircle cx='1.5' cy='4.5' r='.46'/%3E%3Ccircle cx='2.5' cy='4.5' r='.13'/%3E%3Ccircle cx='3.5' cy='4.5' r='.13'/%3E%3Ccircle cx='4.5' cy='4.5' r='.13'/%3E%3Ccircle cx='5.5' cy='4.5' r='.46'/%3E%3Ccircle cx='6.5' cy='4.5' r='.13'/%3E%3Ccircle cx='0.5' cy='5.5' r='.13'/%3E%3Ccircle cx='1.5' cy='5.5' r='.13'/%3E%3Ccircle cx='2.5' cy='5.5' r='.46'/%3E%3Ccircle cx='3.5' cy='5.5' r='.46'/%3E%3Ccircle cx='4.5' cy='5.5' r='.46'/%3E%3Ccircle cx='5.5' cy='5.5' r='.13'/%3E%3Ccircle cx='6.5' cy='5.5' r='.13'/%3E%3Ccircle cx='0.5' cy='6.5' r='.13'/%3E%3Ccircle cx='1.5' cy='6.5' r='.13'/%3E%3Ccircle cx='2.5' cy='6.5' r='.13'/%3E%3Ccircle cx='3.5' cy='6.5' r='.13'/%3E%3Ccircle cx='4.5' cy='6.5' r='.13'/%3E%3Ccircle cx='5.5' cy='6.5' r='.13'/%3E%3Ccircle cx='6.5' cy='6.5' r='.13'/%3E%3C/g%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="../../assets/index-zx1YrpuL.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="../../assets/vendor-C3XU7fkM.js">
+    <link rel="modulepreload" crossorigin href="../../assets/sources-CDDJKtAm.js">
+    <link rel="stylesheet" crossorigin href="../../assets/vendor-rh0Cem8e.css">
+    <link rel="stylesheet" crossorigin href="../../assets/index-BdXxA2Ax.css">
+  </head>
+  <body>
+    <div id="root"><header class="sticky top-0 z-[60] bg-background"><div class="mx-auto flex h-14 max-w-[84rem] items-center px-4 sm:px-6"><a href="../../" aria-label="Mottl home" class="-ml-1.5 flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg px-1.5 text-xl font-bold tracking-[-0.035em] outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg viewBox="0 0 7 7" aria-hidden="true" class="size-8"><circle cx="0.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="3.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="4.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="5.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="6.5" r="0.13" fill="currentColor"></circle></svg>Mottl</a><div class="ml-auto flex sm:ml-4"><div><button type="button" aria-expanded="false" aria-controls="_R_2h_" class="flex min-h-11 items-center gap-2 rounded-full px-2 text-[15px] font-medium transition-colors min-[375px]:px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring text-foreground"><svg viewBox="0 0 3 3" aria-hidden="true" class="size-[15px] overflow-visible max-[339px]:hidden"><circle cx="0.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:0ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:14ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:28ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="0.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:42ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:56ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:70ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="0.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:84ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:98ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:112ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle></svg>Components</button><div aria-hidden="true" class="fixed inset-x-0 bottom-0 top-14 touch-none bg-black/45 transition-[opacity,visibility] duration-300 motion-reduce:transition-none dark:bg-black/65 invisible opacity-0"></div><div id="_R_2h_" class="absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain rounded-b-[1.75rem] bg-background shadow-[0_40px_60px_-30px_rgb(0_0_0/0.45)] transition-[clip-path,visibility] motion-reduce:transition-none sm:rounded-b-[2.25rem] invisible duration-200 ease-in [clip-path:inset(0_-5rem_100%)]"><nav aria-label="Packages" class="mx-auto max-w-[84rem] px-4 pb-3 pt-2 sm:px-6 sm:pb-4"><ul class="flex flex-wrap gap-2"><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../mobile/" aria-label="Mobile, 16 components" style="background:#ffc22e;color:#1d1503" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Mobile</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">16</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../buttons/" aria-label="Buttons, 39 components" style="background:#ff5a26;color:#1d0a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Buttons</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">39</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../inputs/" aria-label="Inputs, 21 components" style="background:#cfe8f8;color:#0b2540" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Inputs</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">21</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../cards/" aria-current="true" aria-label="Cards and carousels, 31 components" style="background:#47091f;color:#f7b8d0" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span aria-hidden="true" class="shrink-0 self-center rounded-full bg-current mr-2 size-2 sm:size-2.5"></span><span class="truncate">Cards</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">31</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../charts/" aria-label="Charts and data, 18 components" style="background:#0d5c46;color:#ffffff" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Charts</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">18</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../loaders/" aria-label="Loaders, 16 components" style="background:#c8f03c;color:#10150a" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Loaders</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">16</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../menus/" aria-label="Menus and pop-ups, 11 components" style="background:#ffe9d6;color:#4a1a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Menus</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">11</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../avatars/" aria-label="Avatars, 4 components" style="background:#1b3df5;color:#ffffff" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Avatars</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">4</span></span></a></li><li style="--phone:2;--tablet:3;--pc:3" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../empty/" aria-label="Empty states, 9 components" style="background:#47091f;color:#f7b8d0" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Empty states</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">9</span></span></a></li><li style="--phone:2;--tablet:2;--pc:3" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../chat/" aria-label="Chat, 10 components" style="background:#d9ccff;color:#21124f" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Chat</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">10</span></span></a></li><li style="--phone:1;--tablet:2;--pc:3" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../agentic/" aria-label="Agentic components, 23 components" style="background:#ffc22e;color:#1d1503" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Agentic</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">23</span></span></a></li></ul><div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 sm:mt-3"><a href="../../components/" class="group -mx-1 flex min-h-11 items-center gap-2 rounded-full px-3 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">See them all live<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-[translate] duration-300 ease-agent group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="../../community/" class="-mx-1 flex min-h-11 items-center rounded-full px-3 font-medium sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring">Community</a></div></nav></div></div><a href="../../community/" class="flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring text-muted-foreground hover:text-foreground">Community</a></div><a href="https://github.com/prathameshxd/Mottl" target="_blank" rel="noopener" aria-label="Star Mottl on GitHub" class="group flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground max-[374px]:hidden max-sm:px-2.5 sm:ml-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star size-[18px] transition-[rotate,fill,color] duration-700 ease-spring group-hover:rotate-[144deg] group-hover:fill-[#ffc22e] group-hover:text-[#c98a00] motion-reduce:transition-none" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg><span class="max-md:hidden">Star</span></a><button type="button" aria-label="Search the components" class="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground lg:mx-1 lg:flex lg:h-10 lg:w-56 lg:gap-2.5 lg:bg-muted lg:px-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-[18px] lg:size-4" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="text-[15px] max-lg:hidden">Search</span><kbd class="ml-auto font-sans text-[15px] max-lg:hidden">/</kbd></button><button type="button" aria-label="Use dark colours" class="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-[18px]" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button></div></header><main><div class="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12"><a href="../../cards/" class="inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left size-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Cards and carousels</a><div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-8 pt-3 lg:pb-10"><div><h1 class="max-w-[14ch] text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">Loose thread</h1><p class="mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl"><span class="text-foreground">Reveal card that unravels<!-- --> for React and Tailwind. </span>A knitted cover with one thread hanging out. Pull it and the cover comes undone row by row, until the offer under it is free.</p></div><div class="flex flex-wrap gap-2"><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90 h-12 min-w-[8.5rem] rounded-full px-6 text-base"><span aria-live="polite">Copy prompt</span></button><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent h-12 rounded-full px-6 text-base">Get code</button></div></div><div class="flex min-h-[28rem] flex-col"><div class="relative isolate flex min-w-0 flex-1 flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-muted p-4 sm:p-8 dark:bg-card min-h-[40rem]"><div class="w-full max-w-[22rem]" style="aspect-ratio:380 / 470"><!--$!--><template></template><!--/$--></div><button type="button" class="group/button isolate inline-flex shrink-0 select-none items-center justify-center overflow-hidden whitespace-nowrap rounded-full font-medium outline-none [&amp;_svg]:size-[1.15em] [&amp;_svg]:shrink-0 duration-500 ease-bounce active:scale-[0.94] active:duration-100 active:ease-out motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 before:ui-dots before:absolute before:inset-0 before:-z-10 before:translate-x-1/2 before:opacity-0 before:transition-[translate,opacity] before:duration-500 before:ease-agent before:[mask-image:linear-gradient(to_left,#000,transparent_65%)] hover:before:translate-x-0 hover:before:opacity-45 motion-reduce:before:transition-none bg-foreground/9 text-foreground h-11 gap-2 px-5 text-[15px] relative z-10 mt-5 transition-opacity invisible opacity-0">Knit it again</button></div></div></div><section class="mx-auto grid max-w-[84rem] gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 lg:py-28"><div><h2 class="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">Add it to your app</h2><p class="mt-4 max-w-[42ch] text-pretty text-muted-foreground">Copy the prompt and paste it into Claude Code, Cursor or any other coding agent. It works in any React 19 project with Tailwind CSS 4, and the code is free under the MIT licence.</p><p class="mt-8 font-medium">Or use the shadcn command</p><div class="mt-3 flex max-w-[42ch] items-center gap-3 rounded-2xl bg-muted py-3 pl-4 pr-3"><code class="min-w-0 flex-1 font-mono text-[13px] leading-relaxed [overflow-wrap:anywhere]">npx shadcn@latest add https://mottl.js.org/r/loose-thread.json</code><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent shrink-0" aria-label="Copy the command for Loose thread"><span aria-live="polite">Copy</span></button></div></div><div><h3 class="text-lg font-medium">What your agent gets</h3><ul class="mt-3 divide-y divide-border border-y border-border"><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">components/ui/loose-thread.tsx</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">lib/utils.ts</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">mottl.css</li></ul><a href="../../cards/loose-thread.md" class="mt-3 inline-flex min-h-11 items-center rounded-lg font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Open it as plain text</a></div></section><nav aria-labelledby="more" aria-label="Other components" class="mx-auto max-w-[84rem] px-4 pb-20 sm:px-6 lg:pb-28"><h2 id="more" class="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">More in <!-- -->Cards and carousels</h2><ul class="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3"><li class="border-t border-border"><a href="../../cards/coaster/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Coaster</span><span class="block text-muted-foreground">3D roller coaster carousel</span></a></li><li class="border-t border-border"><a href="../../cards/slinky/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Slinky</span><span class="block text-muted-foreground">3D spring carousel</span></a></li><li class="border-t border-border"><a href="../../cards/juggle/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Juggle</span><span class="block text-muted-foreground">Card carousel you can throw</span></a></li><li class="border-t border-border"><a href="../../cards/foil-pack/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Foil pack</span><span class="block text-muted-foreground">Invites left card pack</span></a></li><li class="border-t border-border"><a href="../../cards/storm-card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Storm card</span><span class="block text-muted-foreground">Animated weather card</span></a></li><li class="border-t border-border"><a href="../../cards/burning-offer/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Burning offer</span><span class="block text-muted-foreground">Limited time offer countdown card</span></a></li><li class="border-t border-border"><a href="../../cards/folding-parcel/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Folding parcel</span><span class="block text-muted-foreground">Slide to order with a 3D box</span></a></li><li class="border-t border-border"><a href="../../cards/geode/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Geode</span><span class="block text-muted-foreground">Tap to reveal reward</span></a></li><li class="border-t border-border"><a href="../../cards/scissor-strip/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Scissor strip</span><span class="block text-muted-foreground">Subscription list</span></a></li><li class="border-t border-border"><a href="../../cards/disc-player/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Disc player</span><span class="block text-muted-foreground">CD music player</span></a></li><li class="border-t border-border"><a href="../../cards/profile-card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Profile card</span><span class="block text-muted-foreground">Expanding profile card</span></a></li><li class="border-t border-border"><a href="../../cards/pricing-card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Pricing card</span><span class="block text-muted-foreground">Pricing card with a seat slider</span></a></li><li class="border-t border-border"><a href="../../cards/event-card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Event card</span><span class="block text-muted-foreground">Event ticket card</span></a></li><li class="border-t border-border"><a href="../../cards/cube-wall/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Cube wall</span><span class="block text-muted-foreground">3D cube carousel</span></a></li><li class="border-t border-border"><a href="../../cards/before-after/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Before and after</span><span class="block text-muted-foreground">Before and after image slider</span></a></li><li class="border-t border-border"><a href="../../cards/folder-card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Folder card</span><span class="block text-muted-foreground">Cards and carousels</span></a></li><li class="border-t border-border"><a href="../../cards/badge/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Badge</span><span class="block text-muted-foreground">Swinging lanyard badge</span></a></li><li class="border-t border-border"><a href="../../cards/wallet/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Wallet</span><span class="block text-muted-foreground">Stacked wallet cards</span></a></li><li class="border-t border-border"><a href="../../cards/pillows/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Pillows</span><span class="block text-muted-foreground">3D pillow carousel</span></a></li><li class="border-t border-border"><a href="../../cards/pop-up/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Pop-up</span><span class="block text-muted-foreground">3D pop-up greeting card</span></a></li><li class="border-t border-border"><a href="../../cards/letter/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Letter</span><span class="block text-muted-foreground">Envelope opening animation</span></a></li><li class="border-t border-border"><a href="../../cards/magazine/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Magazine</span><span class="block text-muted-foreground">Page flip carousel</span></a></li><li class="border-t border-border"><a href="../../cards/ribbon/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Ribbon</span><span class="block text-muted-foreground">3D ribbon carousel</span></a></li><li class="border-t border-border"><a href="../../cards/darkroom/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Darkroom</span><span class="block text-muted-foreground">Hanging photo carousel</span></a></li><li class="border-t border-border"><a href="../../cards/helix/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Helix</span><span class="block text-muted-foreground">3D spiral carousel</span></a></li><li class="border-t border-border"><a href="../../cards/halftone/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Halftone</span><span class="block text-muted-foreground">Halftone image carousel</span></a></li><li class="border-t border-border"><a href="../../cards/billboard/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Billboard</span><span class="block text-muted-foreground">Rotating slat carousel</span></a></li><li class="border-t border-border"><a href="../../cards/spread/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Spread</span><span class="block text-muted-foreground">Accordion image carousel</span></a></li><li class="border-t border-border"><a href="../../cards/card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Card</span><span class="block text-muted-foreground">Pressable card</span></a></li><li class="border-t border-border"><a href="../../cards/expand-card/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Expand card</span><span class="block text-muted-foreground">Expanding card</span></a></li></ul><p class="mt-10 text-muted-foreground">Other packages: <a href="../../mobile/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Mobile</a>, <a href="../../buttons/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Buttons</a>, <a href="../../inputs/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Inputs</a>, <a href="../../charts/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Charts and data</a>, <a href="../../loaders/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Loaders</a>, <a href="../../menus/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Menus and pop-ups</a>, <a href="../../avatars/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Avatars</a>, <a href="../../empty/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Empty states</a>, <a href="../../chat/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Chat</a>, <a href="../../agentic/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Agentic components</a></p></nav><dialog data-slot="agent-sheet" data-shown="false" aria-labelledby="_R_12_-title" aria-describedby="_R_12_-description" class="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85dvh] w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border border-border bg-popover text-popover-foreground outline-none open:flex translate-y-full transition-transform duration-[260ms] ease-agent data-[shown=true]:translate-y-0 data-[shown=true]:duration-[420ms] motion-reduce:transition-none backdrop:bg-black/40 backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-[260ms] data-[shown=true]:backdrop:opacity-100 sm:inset-y-3 sm:left-auto sm:right-3 sm:h-auto sm:max-h-none sm:max-w-[calc(100vw-1.5rem)] sm:rounded-2xl sm:translate-x-[calc(100%+0.75rem)] sm:translate-y-0 sm:data-[shown=true]:translate-x-0 sm:w-[44rem]"><div class="relative shrink-0 touch-none px-5 pb-3 pt-6 sm:touch-auto sm:pt-4"><span aria-hidden="true" class="absolute left-1/2 top-2.5 h-1 w-9 -translate-x-1/2 rounded-full bg-input sm:hidden"></span><div class="flex items-start gap-3"><div class="min-w-0 flex-1 pt-1.5"><h2 id="_R_12_-title" class="text-base font-semibold">Loose thread</h2><p id="_R_12_-description" class="mt-0.5 text-sm text-muted-foreground">components/ui/loose-thread.tsx</p></div><button type="button" aria-label="Close" class="-mr-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-[18px]" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 text-sm"><pre tabindex="0" class="overflow-x-auto rounded-xl bg-muted p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"><code>&quot;use client&quot;
+
+import * as React from &quot;react&quot;
+
+import { cn } from &quot;@/lib/utils&quot;
+
+export interface LooseThreadProps extends Omit&lt;React.ComponentProps&lt;&quot;div&quot;&gt;, &quot;onPointerDown&quot;&gt; {
+  /** What is under the knitting. It can&#x27;t be pressed until the last stitch is gone. */
+  children: React.ReactNode
+  /** Knitted into it, up to four letters or numbers. */
+  word?: string
+  /** The colour of the wool, and of the word, as hex. */
+  wool?: string
+  accent?: string
+  onOpen?: () =&gt; void
+  /** What a keyboard or a screen reader presses instead of pulling. */
+  hint?: string
+}
+
+/** The card, and the room around it for the thread. */
+const CW = 380
+const CH = 470
+const MX = 18
+const MT = 18
+const MB = 34
+const W = CW + MX * 2
+const H = CH + MT + MB
+const COLS = 26
+const ROWS = 42
+const SW = CW / COLS
+const SH = CH / ROWS
+const ALL = COLS * ROWS
+/** Stitches already undone, so there is a thread to pull. */
+const BEGUN = 11
+const TAIL = 150
+/** How much thread comes out of one stitch. */
+const YARN = 8
+const THICK = 6.8
+const FLOOR = CH + MT + 12
+const NODES = 44
+const GRIP = 24
+
+type Ink = CanvasRenderingContext2D
+type Colour = [number, number, number]
+const clamp = (v: number, a = 0, b = 1) =&gt; Math.min(b, Math.max(a, v))
+const mix = (a: number, b: number, t: number) =&gt; a + (b - a) * t
+const calm = () =&gt; window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches
+const hash = (x: number, y = 0) =&gt; {
+  const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
+  return s - Math.floor(s)
+}
+const noise = (x: number, y: number) =&gt; {
+  const [ix, iy] = [Math.floor(x), Math.floor(y)]
+  const [fx, fy] = [x - ix, y - iy]
+  const [u, v] = [fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)]
+  return mix(mix(hash(ix, iy), hash(ix + 1, iy), u), mix(hash(ix, iy + 1), hash(ix + 1, iy + 1), u), v)
+}
+const rgb = (hex: string): Colour =&gt; {
+  const n = parseInt(hex.replace(&quot;#&quot;, &quot;&quot;).replace(/^(.)(.)(.)$/, &quot;$1$1$2$2$3$3&quot;), 16)
+  return [n &gt;&gt; 16, (n &gt;&gt; 8) &amp; 255, n &amp; 255]
+}
+/** Lighter above 1, darker below it. Dark wool keeps its colour. */
+const shade = ([r, g, b]: Colour, k: number, a = 1) =&gt; {
+  const up = (v: number) =&gt; Math.round(k &gt; 1 ? mix(v, 255, k - 1) : v * k)
+  return `rgba(${up(r)},${up(g)},${up(b)},${a})`
+}
+const surface = (w: number, h: number) =&gt; {
+  const canvas = document.createElement(&quot;canvas&quot;)
+  canvas.width = Math.ceil(w)
+  canvas.height = Math.ceil(h)
+  return canvas.getContext(&quot;2d&quot;)!
+}
+
+/** Letters five stitches wide and seven high. Each character here is one row of one letter, in base 32. */
+const letters: Record&lt;string, string&gt; = {
+  A: &quot;ehhvhhh&quot;, B: &quot;uhhuhhu&quot;, C: &quot;ehgggHe&quot;, D: &quot;uhhhhhu&quot;, E: &quot;vgguggv&quot;, F: &quot;vgguggg&quot;, G: &quot;ehgnhhe&quot;, H: &quot;hhhvhhh&quot;, I: &quot;e44444e&quot;, J: &quot;72222ic&quot;, K: &quot;hikokih&quot;, L: &quot;ggggggv&quot;, M: &quot;hrllhhh&quot;,
+  N: &quot;hhpljhh&quot;, O: &quot;ehhhhhe&quot;, P: &quot;uhhuggg&quot;, Q: &quot;ehhhlid&quot;, R: &quot;uhhukih&quot;, S: &quot;fgge11u&quot;, T: &quot;v444444&quot;, U: &quot;hhhhhhe&quot;, V: &quot;hhhhha4&quot;, W: &quot;hhhllla&quot;, X: &quot;hha4ahh&quot;, Y: &quot;hhha444&quot;, Z: &quot;v1248gv&quot;,
+  0: &quot;ehjlphe&quot;, 1: &quot;4c4444e&quot;, 2: &quot;eh1248v&quot;, 3: &quot;v2421he&quot;, 4: &quot;26aiv22&quot;, 5: &quot;vgu11he&quot;, 6: &quot;68guhhe&quot;, 7: &quot;v124888&quot;, 8: &quot;ehhehhe&quot;, 9: &quot;ehhf12c&quot;, &quot;%&quot;: &quot;opi49j3&quot;, &quot;!&quot;: &quot;4444404&quot;,
+}
+
+/** Which stitches are in the other colour: the word, with a band of peaks over and under it. */
+function chart(word: string) {
+  const on = new Uint8Array(ALL)
+  const set = (x: number, y: number) =&gt; {
+    if (x &gt;= 0 &amp;&amp; x &lt; COLS &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; ROWS) on[y * COLS + x] = 1
+  }
+  const text = [...word.toUpperCase()].filter((c) =&gt; letters[c]).slice(0, 4)
+  const wide = text.length * 6 - 1
+  const top = 17
+  text.forEach((c, n) =&gt; {
+    for (let y = 0; y &lt; 7; y++) for (let x = 0; x &lt; 5; x++) if ((parseInt(letters[c][y], 32) &gt;&gt; (4 - x)) &amp; 1) set(Math.floor((COLS - wide) / 2) + n * 6 + x, top + y)
+  })
+  for (let x = 0; x &lt; COLS; x++) {
+    const peak = Math.abs(((x + 3) % 6) - 3)
+    for (const [y, way] of [[top - 5, -1], [top + 11, 1]]) {
+      set(x, y)
+      for (let k = 0; k &lt;= 3; k++) if (k &lt;= peak) set(x, y + way * (k + 2))
+      if ((x + 3) % 6 === 0) set(x, y + way * 5)
+    }
+  }
+  return on
+}
+
+/** One stitch, as a pair of twisted strands with light on them. A live one shows the top of its loop. */
+function makeStitch(colour: Colour, live: boolean, seed: number, sharp: number) {
+  const [w, h] = [SW * 2, SH * 3.6]
+  const c = surface(w * sharp, h * sharp)
+  const image = c.createImageData(c.canvas.width, c.canvas.height)
+  const r = SW * 0.238
+  // The strand, as points with the way it runs.
+  const path: [number, number, number][] = []
+  const bend = (a: number[], b: number[], d: number[], z: (t: number) =&gt; number) =&gt; {
+    for (let i = 0; i &lt;= 16; i++) {
+      const t = i / 16
+      const q = 1 - t
+      path.push([q * q * a[0] + 2 * q * t * b[0] + t * t * d[0], q * q * a[1] + 2 * q * t * b[1] + t * t * d[1], z(t)])
+    }
+  }
+  const [lx, ly] = [SW * 0.315, -SH * 0.8]
+  bend([-SW * 0.055, SH * 0.94], [-SW * 0.24, SH * 0.3], [-lx, ly], (t) =&gt; 1.6 - t * 2.2)
+  if (live) bend([-lx, ly], [0, -SH * 1.95], [lx, ly], () =&gt; -0.6)
+  bend([lx, ly], [SW * 0.24, SH * 0.3], [SW * 0.055, SH * 0.94], (t) =&gt; 1.6 - (1 - t) * 2.2)
+  for (let py = 0; py &lt; c.canvas.height; py++)
+    for (let px = 0; px &lt; c.canvas.width; px++) {
+      const x = (px + 0.5) / sharp - w / 2
+      const y = (py + 0.5) / sharp - h * 0.56
+      let [high, near] = [-1e9, 1e9]
+      let [nx, ny, side, along] = [0, 0, 0, 0]
+      let long = 0
+      for (let i = 1; i &lt; path.length; i++) {
+        const [ax, ay, az] = path[i - 1]
+        const [bx, by, bz] = path[i]
+        const [dx, dy] = [bx - ax, by - ay]
+        const size = Math.hypot(dx, dy)
+        const t = size ? clamp(((x - ax) * dx + (y - ay) * dy) / (size * size)) : 0
+        const [ox, oy] = [x - ax - dx * t, y - ay - dy * t]
+        const far = Math.hypot(ox, oy)
+        near = Math.min(near, far)
+        if (far &lt; r &amp;&amp; size) {
+          const z = Math.sqrt(r * r - far * far) + mix(az, bz, t)
+          if (z &gt; high) {
+            high = z
+            ;[nx, ny] = [ox / r, oy / r]
+            side = (ox * dy - oy * dx) / size / r
+            along = long + size * t
+          }
+        }
+        long += size
+      }
+      const o = (py * c.canvas.width + px) * 4
+      if (high &lt; -1e8) {
+        // The gap beside it is dark.
+        image.data[o + 3] = 150 * Math.exp(-Math.max(0, near - r) / 1.5)
+        for (let k = 0; k &lt; 3; k++) image.data[o + k] = colour[k] * 0.16
+        continue
+      }
+      // Two plies wound round each other, each made of fine hairs.
+      const round = Math.asin(clamp(side, -1, 1))
+      const ply = (along / 4.6 + round * 0.42 + seed) * Math.PI
+      const groove = Math.abs(Math.sin(ply)) ** 0.55
+      const lean = Math.cos(ply) * 0.34
+      const hair = noise(along * 0.55 + round * 2.2 + seed * 9, round * 5.2 - along * 1.05) - 0.5
+      nx += lean * 0.55 + hair * 0.5
+      ny += lean * -0.5 + hair * 0.25
+      const nz = Math.sqrt(Math.max(0.03, 1 - Math.min(0.97, nx * nx + ny * ny)))
+      const lit = clamp(nx * -0.42 + ny * -0.6 + nz * 0.68)
+      const edge = clamp((r - near) * sharp * 0.9)
+      const k = (0.3 + lit * 0.92) * (0.62 + groove * 0.38) * (0.94 + hair * 0.5) * mix(0.66, 1, clamp(nz * 1.5)) * (y &gt; 0 ? 1 : 1 + y / (SH * 7))
+      const soft = lit ** 5 * 20
+      // Light goes through wool, so its shadows are warm and never grey.
+      for (let q = 0; q &lt; 3; q++) image.data[o + q] = mix(colour[q] * 0.24, colour[q] * clamp(k, 0, 1.15) ** [0.62, 0.84, 1.02][q] + soft, edge)
+      image.data[o + 3] = 255
+    }
+  c.putImageData(image, 0, 0)
+  // Loose hairs stand off it.
+  c.scale(sharp, sharp)
+  c.translate(w / 2, h * 0.56)
+  c.lineWidth = 0.35
+  for (let i = 0; i &lt; 16; i++) {
+    const [x, y] = path[Math.floor(hash(i, seed) * path.length)]
+    const a = hash(i, seed + 3) * 6.3
+    c.strokeStyle = shade(colour, 1.35, 0.5)
+    c.beginPath()
+    c.moveTo(x + Math.cos(a) * r * 0.7, y + Math.sin(a) * r * 0.7)
+    c.quadraticCurveTo(x + Math.cos(a) * r * 1.3, y + Math.sin(a) * r * 1.3, x + Math.cos(a + 0.7) * r * 1.75, y + Math.sin(a + 0.7) * r * 1.75)
+    c.stroke()
+  }
+  return c.canvas
+}
+
+/** A point on a loose thread, and how far along the wool it is. */
+type Dot = [x: number, y: number, at: number]
+/** Draws loose wool: round, twisted and a little hairy. `colourAt` says what colour each bit was in the knitting. */
+function strand(c: Ink, dots: Dot[], colourAt: (at: number) =&gt; Colour, thick = THICK) {
+  if (dots.length &lt; 2) return
+  c.lineCap = c.lineJoin = &quot;round&quot;
+  for (let from = 0; from &lt; dots.length - 1; ) {
+    const colour = colourAt(dots[from][2])
+    let to = from + 1
+    while (to &lt; dots.length - 1 &amp;&amp; colourAt(dots[to][2]) === colour) to++
+    const line = (x: number, y: number) =&gt; {
+      c.beginPath()
+      for (let i = from; i &lt;= to; i++) c.lineTo(dots[i][0] + x, dots[i][1] + y)
+      c.stroke()
+    }
+    c.strokeStyle = shade(colour, 0.4)
+    c.lineWidth = thick + 0.5
+    line(0, 0)
+    c.strokeStyle = shade(colour, 0.78)
+    c.lineWidth = thick - 0.9
+    line(-0.2, -0.3)
+    c.strokeStyle = shade(colour, 1)
+    c.lineWidth = thick * 0.52
+    line(-0.7, -0.9)
+    c.strokeStyle = shade(colour, 1.22, 0.4)
+    c.lineWidth = thick * 0.18
+    line(-0.95, -1.25)
+    const ply = (dark: boolean) =&gt; {
+      c.beginPath()
+      const way = Math.sign(dots[to][2] - dots[from][2]) || 1
+      let next = Math.round(dots[from][2] / 3.1) * 3.1
+      for (let i = from + 1; i &lt;= to; i++) {
+        const [ax, ay, a] = dots[i - 1]
+        const [bx, by, b] = dots[i]
+        const size = Math.hypot(bx - ax, by - ay) || 1
+        const [tx, ty] = [(bx - ax) / size, (by - ay) / size]
+        for (let guard = 0; (next - a) * way &lt; (b - a) * way &amp;&amp; guard &lt; 9; guard++, next += 3.1 * way) {
+          const t = clamp((next - a) / (b - a || 1))
+          const [x, y] = [mix(ax, bx, t), mix(ay, by, t)]
+          const q = thick * 0.42
+          if (dark) {
+            c.moveTo(x - ty * q - tx * 1.5, y + tx * q - ty * 1.5)
+            c.lineTo(x + ty * q + tx * 1.5, y - tx * q + ty * 1.5)
+          } else {
+            const n = Math.round(next / 3.1)
+            const s = hash(n, 2) &gt; 0.5 ? 1 : -1
+            const reach = thick * (0.6 + hash(n, 5) * 0.5)
+            c.moveTo(x - ty * q * s, y + tx * q * s)
+            c.lineTo(x - ty * reach * s + tx * 2.4, y + tx * reach * s + ty * 2.4)
+          }
+        }
+      }
+      c.stroke()
+    }
+    c.strokeStyle = shade(colour, 0.42, 0.36)
+    c.lineWidth = 1.25
+    ply(true)
+    c.strokeStyle = shade(colour, 1.25, 0.6)
+    c.lineWidth = 0.4
+    ply(false)
+    from = to
+  }
+}
+
+/** A knitted cover with one thread hanging out of it. Pull, and it comes undone row by row until what is under it is free. */
+export function LooseThread({ children, word = &quot;PULL&quot;, wool = &quot;#b8452c&quot;, accent = &quot;#f0e6d3&quot;, onOpen, hint = &quot;Pull the thread&quot;, className, style, ...props }: LooseThreadProps) {
+  const root = React.useRef&lt;HTMLDivElement&gt;(null)
+  const [open, setOpen] = React.useState(false)
+  const act = React.useRef({ near: (_x: number, _y: number): boolean =&gt; false, grab: (_x: number, _y: number) =&gt; {}, pull: (_x: number, _y: number) =&gt; {}, drop: () =&gt; {}, all: () =&gt; {} })
+  const tell = React.useRef(onOpen)
+  React.useEffect(() =&gt; {
+    tell.current = onOpen
+  })
+
+  React.useEffect(() =&gt; {
+    const el = root.current!
+    const canvas = el.querySelector&lt;HTMLCanvasElement&gt;(&quot;canvas&quot;)!
+    const sharp = Math.min(2, Math.max(1.5, window.devicePixelRatio || 1))
+    canvas.width = W * sharp
+    canvas.height = H * sharp
+    const view = canvas.getContext(&quot;2d&quot;)!
+    const quiet = calm()
+    const colours = [rgb(wool), rgb(accent)]
+    const marked = chart(word)
+    const kinds = colours.map((colour) =&gt; [false, true].map((live) =&gt; [0, 1, 2, 3].map((n) =&gt; makeStitch(colour, live, n * 0.37 + 0.1, sharp))))
+    const cloth = surface(W * sharp, H * sharp)
+    const pile = surface(W * sharp, H * sharp)
+    cloth.scale(sharp, sharp)
+    pile.scale(sharp, sharp)
+
+    // Big soft waves in the cloth, drawn over the stitches.
+    const waves = surface(CW / 4, CH / 4)
+    const soft = waves.createImageData(waves.canvas.width, waves.canvas.height)
+    const lift = (x: number, y: number) =&gt; noise(x * 0.011 + y * 0.004, y * 0.009) * 46 + noise(x * 0.03, y * 0.024 + 9) * 9
+    for (let y = 0; y &lt; waves.canvas.height; y++)
+      for (let x = 0; x &lt; waves.canvas.width; x++) {
+        const [u, v] = [x * 4, y * 4]
+        const side = Math.min(u, CW - u, CH - v)
+        const light = (lift(u + 4, v) - lift(u, v)) * 0.09 + (lift(u, v + 4) - lift(u, v)) * 0.12 - clamp(1 - side / 16) ** 2 * 0.42
+        const o = (y * waves.canvas.width + x) * 4
+        const white = light &gt; 0
+        soft.data[o] = white ? 255 : 44
+        soft.data[o + 1] = white ? 244 : 14
+        soft.data[o + 2] = white ? 228 : 6
+        soft.data[o + 3] = Math.min(150, Math.abs(light) * (white ? 80 : 230))
+      }
+    waves.putImageData(soft, 0, 0)
+    const blot = surface(64, 64)
+    const dim = blot.createRadialGradient(32, 32, 0, 32, 32, 32)
+    dim.addColorStop(0, &quot;rgba(20,8,4,0.34)&quot;)
+    dim.addColorStop(0.5, &quot;rgba(20,8,4,0.13)&quot;)
+    dim.addColorStop(1, &quot;rgba(20,8,4,0)&quot;)
+    blot.fillStyle = dim
+    blot.fillRect(0, 0, 64, 64)
+
+    /** Undone so far, and where the hand has brought it to. */
+    let [gone, want] = [BEGUN, BEGUN]
+    let hand: { x: number; y: number; speed: number } | null = null
+    let [run, time, last, frame] = [0, 0, 0, 0]
+    let [dirty, whole] = [true, true]
+    let [tug, leaving, fallen] = [0, 0, 0]
+    let [seen, auto, told] = [false, false, false]
+    const place = (s: number): [number, number] =&gt; {
+      const row = Math.floor(s / COLS)
+      const step = s - row * COLS
+      const col = row % 2 ? step : COLS - 1 - step
+      return [MX + (col + 0.5) * SW, MT + (row + 0.5) * SH]
+    }
+    const colourAt = (at: number) =&gt; {
+      const s = clamp(Math.floor((at - TAIL) / YARN) + BEGUN, 0, ALL - 1)
+      const row = Math.floor(s / COLS)
+      const step = s - row * COLS
+      return colours[at &lt; TAIL ? 0 : marked[row * COLS + (row % 2 ? step : COLS - 1 - step)]]
+    }
+    const made = () =&gt; TAIL + (gone - BEGUN) * YARN
+
+    const dots = Array.from({ length: NODES }, (_, i) =&gt; {
+      const [x, y] = place(BEGUN)
+      const t = i / (NODES - 1)
+      return { x: x + t * 26, y: y + t * TAIL * 0.94, px: x + t * 26, py: y + t * TAIL * 0.94 }
+    })
+    let [first, second] = [(TAIL * GRIP) / (NODES - 1), (TAIL * (NODES - 1 - GRIP)) / (NODES - 1)]
+    /** How high the heap is under each point, and how much wool is in it. */
+    const heap = new Float32Array(W)
+    let laid = 0
+    let spot = W * 0.6
+    const top = (x: number) =&gt; FLOOR - heap[clamp(Math.round(x), 0, W - 1)]
+
+    const lay = (size: number) =&gt; {
+      // One more curl falls on the heap, beside the last and wherever it is lowest.
+      const n = laid
+      let x = spot
+      for (let i = 0; i &lt; 4; i++) {
+        const other = clamp(spot + (hash(n, i) - 0.5) * 250, 26, W - 26)
+        if (heap[Math.round(other)] &lt; heap[Math.round(x)] + (hash(n, i + 9) - 0.6) * 10) x = other
+      }
+      const r = size / (3.9 + hash(n, 1) * 3)
+      const spin = hash(n, 2) * 6.3
+      const turn = (size / r) * (hash(n, 3) &gt; 0.5 ? 1 : -1)
+      const y = top(x) - r * 0.28
+      const curl: Dot[] = []
+      for (let i = 0; i &lt;= 22; i++) {
+        const a = spin + (turn * i) / 22
+        const q = r * (1 + 0.34 * Math.sin(a * 2 + n))
+        curl.push([clamp(x + Math.cos(a) * q * 1.35 + (i - 11) * 0.9, 6, W - 6), Math.min(FLOOR + 9, y + Math.sin(a) * q * 0.62 + Math.sin(i * 1.5) * 1.1), laid + TAIL * 0.2 + (i / 22) * size])
+      }
+      pile.lineCap = pile.lineJoin = &quot;round&quot;
+      for (const [wide, a, d] of [[13, 0.07, 4], [9, 0.13, 2.5]]) {
+        pile.strokeStyle = `rgba(20,6,2,${a})`
+        pile.lineWidth = wide
+        pile.beginPath()
+        for (const [u, v] of curl) pile.lineTo(u + 1, v + d)
+        pile.stroke()
+      }
+      strand(pile, curl, colourAt)
+      for (let i = Math.max(0, Math.round(x - r * 1.5)); i &lt; Math.min(W, x + r * 1.5); i++) heap[i] = Math.min(104, heap[i] + (1 - Math.abs(i - x) / (r * 1.5)) * 5)
+      laid += size
+    }
+
+    const knit = () =&gt; {
+      const [ux, uy] = place(gone)
+      const row = Math.floor(gone / COLS)
+      // Only the rows by the edge move, so the rest stays as it was drawn.
+      const until = whole ? ROWS : row + 12
+      whole = false
+      cloth.save()
+      cloth.beginPath()
+      cloth.rect(0, 0, W, until &lt; ROWS ? Math.round(MT + (until - 1) * SH) : H)
+      cloth.clip()
+      cloth.clearRect(0, 0, W, H)
+      if (row &lt; ROWS - 1) strand(cloth, Array.from({ length: 64 }, (_, i) =&gt; [MX + 3 + (i * (CW - 6)) / 63, MT + CH - 1.5 + Math.sin(i * 2.1) * 0.7, i * 6] as Dot), () =&gt; colours[0], 8.5)
+      const pull = hand ? Math.hypot(hand.x - ux, hand.y - uy) || 1 : 1
+      const [dx, dy] = hand ? [(hand.x - ux) / pull, (hand.y - uy) / pull] : [0, 0.6]
+      const [w, h] = [SW * 2, SH * 3.6]
+      const has = (r: number, c: number) =&gt; r * COLS + (r % 2 ? c : COLS - 1 - c) &gt;= gone
+      for (let r = Math.min(ROWS - 1, until + 2); r &gt;= row; r--)
+        for (let c = 0; c &lt; COLS; c++) {
+          if (!has(r, c)) continue
+          let [x, y] = [MX + (c + 0.5) * SW, MT + (r + 0.5) * SH]
+          const live = r === 0 || !has(r - 1, c)
+          const near = Math.hypot(x - ux, (y - uy) * 1.4)
+          if (near &lt; 130) {
+            // The cloth gives towards the hand.
+            const k = tug * Math.exp(-((near / 46) ** 2))
+            x += dx * k * 7
+            y += dy * k * 6
+          }
+          // The top of a cut edge is never quite straight.
+          if (live) y += (hash(c, r) - 0.5) * 1.8
+          cloth.drawImage(kinds[marked[r * COLS + c]][live ? 1 : 0][(hash(c, r + 50) * 4) | 0], x - w / 2, y - h * 0.56, w, h)
+        }
+      cloth.globalCompositeOperation = &quot;source-atop&quot;
+      cloth.drawImage(waves.canvas, MX, MT, CW, CH)
+      cloth.restore()
+    }
+
+    /** The loose thread, smoothed. Fresh out of the knitting it still has the wave of its stitches. */
+    const thread = (): Dot[] =&gt; {
+      const out: Dot[] = []
+      let at = made()
+      const gap = [first / GRIP, second / (NODES - 1 - GRIP)]
+      for (let i = 0; i &lt; NODES - 1; i++) {
+        const [a, b, c, d] = [dots[Math.max(0, i - 1)], dots[i], dots[i + 1], dots[Math.min(NODES - 1, i + 2)]]
+        const long = gap[i &lt; GRIP ? 0 : 1]
+        const parts = Math.max(2, Math.ceil(Math.hypot(c.x - b.x, c.y - b.y) / 3))
+        for (let k = 0; k &lt; parts; k++) {
+          const t = k / parts
+          const at3 = (p: number, q: number, r: number, s: number) =&gt; 0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t * t * t)
+          const m = at - long * t
+          const stretch = clamp(Math.hypot(c.x - b.x, c.y - b.y) / (long || 1), 0, 1.3)
+          const wave = Math.sin(m * 0.48) * (m &lt; TAIL * 0.6 ? 1.2 : 2.3) * clamp(1.45 - stretch * (hand &amp;&amp; i &lt; GRIP ? 0.85 : 0.45)) * clamp(i / 2)
+          const size = Math.hypot(c.x - b.x, c.y - b.y) || 1
+          out.push([at3(a.x, b.x, c.x, d.x) - ((c.y - b.y) / size) * wave, at3(a.y, b.y, c.y, d.y) + ((c.x - b.x) / size) * wave, m])
+        }
+        at -= long
+      }
+      out.push([dots[NODES - 1].x, dots[NODES - 1].y, at])
+      return out
+    }
+
+    const paint = () =&gt; {
+      view.setTransform(sharp, 0, 0, sharp, 0, 0)
+      view.clearRect(0, 0, W, H)
+      if (gone &lt; ALL) {
+        if (dirty) knit()
+        dirty = false
+        // What the edge keeps the light from.
+        view.save()
+        view.beginPath()
+        view.roundRect(MX, MT, CW, CH, 28)
+        view.clip()
+        const row = Math.floor(gone / COLS)
+        for (let c = 0; c &lt; COLS; c++) {
+          const r = row * COLS + (row % 2 ? c : COLS - 1 - c) &gt;= gone ? row : row + 1
+          if (r &gt; 0 &amp;&amp; r &lt; ROWS) view.drawImage(blot.canvas, MX + (c + 0.5) * SW - 27, MT + r * SH - 30, 58, 50)
+        }
+        view.restore()
+        view.drawImage(cloth.canvas, 0, 0, W, H)
+      }
+      const drop = fallen * fallen * 240
+      if (laid) view.drawImage(pile.canvas, 0, drop, W, H)
+      if (fallen &lt; 1) {
+        const line = thread()
+        view.save()
+        view.translate(0, drop)
+        view.lineCap = view.lineJoin = &quot;round&quot;
+        for (const [wide, a, x, y] of [[11, 0.07, 5, 8], [7, 0.13, 4, 6]]) {
+          view.strokeStyle = `rgba(20,6,2,${a})`
+          view.lineWidth = wide
+          view.beginPath()
+          for (const [u, v] of line) view.lineTo(u + x, v + y)
+          view.stroke()
+        }
+        strand(view, line, colourAt)
+        if (!laid) {
+          // The end of the thread has frayed.
+          const [[ax, ay], [bx, by]] = [line.at(-4)!, line.at(-1)!]
+          const way = Math.atan2(by - ay, bx - ax)
+          view.lineWidth = 0.8
+          for (let i = 0; i &lt; 16; i++) {
+            const a = way + (hash(i, 1) - 0.5) * 1.5
+            const size = 6 + hash(i, 2) * 9
+            view.strokeStyle = shade(colours[0], 0.7 + hash(i, 3) * 0.6, 0.85)
+            view.beginPath()
+            view.moveTo(bx, by)
+            view.quadraticCurveTo(bx + Math.cos(way) * size * 0.5, by + Math.sin(way) * size * 0.5, bx + Math.cos(a) * size, by + Math.sin(a) * size)
+            view.stroke()
+          }
+        }
+        view.restore()
+      }
+    }
+
+    const move = (dt: number) =&gt; {
+      time += dt
+      const before = gone
+      if (auto) want = Math.min(ALL, want + dt * (170 + (want / ALL) * 420))
+      else if (run &gt; 1 &amp;&amp; !hand) {
+        // Let go with a swing, and it runs on for a moment.
+        want += run * dt
+        run *= Math.exp(-dt * 4.2)
+      }
+      if (want &gt; ALL * 0.95) auto = true
+      want = Math.min(ALL, want)
+      gone = Math.min(want, gone + Math.max(0, want - gone) * (1 - Math.exp(-dt * 16)) + dt * 9)
+      if (gone &gt; ALL - 0.5) gone = ALL
+      const speed = (gone - before) / dt
+      const pulled = clamp(speed / 190) * 0.9 + (hand ? 0.3 : 0)
+      const held = tug
+      tug += (pulled - tug) * (1 - Math.exp(-dt * 10))
+      if (Math.floor(before) !== Math.floor(gone) || Math.abs(tug - held) &gt; 0.002) dirty = true
+      if (Math.floor(before / COLS) !== Math.floor(gone / COLS) &amp;&amp; hand) navigator.vibrate?.(6)
+
+      const [ux, uy] = place(Math.min(gone, ALL - 1))
+      const total = made()
+      const end = dots[NODES - 1]
+      if (hand) {
+        const reach = Math.hypot(hand.x - ux, hand.y - uy)
+        first += (Math.min(total * 0.85, reach * 1.03 + 4) - first) * (1 - Math.exp(-dt * 30))
+        second += (Math.min(total - first, Math.max(30, FLOOR - hand.y) * 1.15 + 16) - second) * (1 - Math.exp(-dt * 14))
+      } else {
+        const long = Math.min(total, Math.max(TAIL, (FLOOR - uy) * 1.12 + 50))
+        first += ((long * GRIP) / (NODES - 1) - first) * (1 - Math.exp(-dt * 7))
+        second += ((long * (NODES - 1 - GRIP)) / (NODES - 1) - second) * (1 - Math.exp(-dt * 7))
+      }
+      const onFloor = total - first - second &gt; 14 || laid &gt; 0
+      spot += ((hand ? hand.x : dots[GRIP].x) * 0.7 + W * 0.15 - spot) * (1 - Math.exp(-dt * 3))
+      for (let guard = 0; guard &lt; 12 &amp;&amp; total - first - second - laid &gt; 40; guard++) lay(Math.min(78, total - first - second - laid))
+
+      const free = gone &gt;= ALL
+      for (let part = 0; part &lt; 2; part++) {
+        const step = dt / 2
+        for (const d of dots) {
+          const [vx, vy] = [(d.x - d.px) * Math.exp(-step * 2.6), (d.y - d.py) * Math.exp(-step * 2.6)]
+          d.px = d.x
+          d.py = d.y
+          d.x += vx + (quiet ? 0 : (noise(time * 0.9, d.y * 0.006) - 0.5) * 210 * step * step)
+          d.y += vy + 1500 * step * step
+        }
+        for (let turn = 0; turn &lt; 14; turn++) {
+          if (!free) [dots[0].x, dots[0].y] = [ux, uy - SH * 0.5]
+          if (hand) [dots[GRIP].x, dots[GRIP].y] = [hand.x, hand.y]
+          if (onFloor) {
+            end.x += (spot - end.x) * 0.2
+            end.y = top(end.x) - 2
+          }
+          for (let i = 1; i &lt; NODES; i++) {
+            const [a, b] = [dots[i - 1], dots[i]]
+            const long = i &lt;= GRIP ? first / GRIP : second / (NODES - 1 - GRIP)
+            const [x, y] = [b.x - a.x, b.y - a.y]
+            const size = Math.hypot(x, y) || 1
+            const k = ((size - long) / size) * 0.5
+            a.x += x * k
+            a.y += y * k
+            b.x -= x * k
+            b.y -= y * k
+          }
+        }
+        for (const d of dots) {
+          const low = top(d.x) - 2
+          if (d.y &gt; low) {
+            d.y = low
+            d.px = mix(d.px, d.x, 0.5)
+          }
+          d.x = clamp(d.x, 5, W - 5)
+        }
+      }
+      if (free) {
+        if (!told) {
+          told = true
+          setOpen(true)
+          tell.current?.()
+        }
+        leaving += dt
+        fallen = clamp((leaving - 0.35) / 0.75)
+      }
+    }
+
+    const loop = (now: number) =&gt; {
+      const dt = clamp((now - last) / 1000, 0.004, 0.032)
+      last = now
+      move(dt)
+      paint()
+      frame = seen &amp;&amp; leaving &lt; 1.2 ? requestAnimationFrame(loop) : 0
+    }
+    const wake = () =&gt; {
+      if (frame || !seen || quiet) return
+      last = performance.now()
+      frame = requestAnimationFrame(loop)
+    }
+    const finish = () =&gt; {
+      if (told) return
+      told = true
+      canvas.style.transition = &quot;opacity 300ms&quot;
+      canvas.style.opacity = &quot;0&quot;
+      setOpen(true)
+      tell.current?.()
+    }
+    act.current = {
+      near: (x, y) =&gt; !told &amp;&amp; (quiet || dots.some((d) =&gt; Math.hypot(d.x - x, d.y - y) &lt; 46)),
+      grab: (x, y) =&gt; {
+        if (told) return
+        if (quiet) return finish()
+        // The thread comes to the finger from wherever it was.
+        hand = { x, y, speed: 0 }
+        run = 0
+        wake()
+      },
+      pull: (x, y) =&gt; {
+        if (!hand) return
+        ;[x, y] = [clamp(x, 8, W - 8), clamp(y, 8, H - 8)]
+        const [ux, uy] = place(Math.min(gone, ALL - 1))
+        const [dx, dy] = [x - hand.x, y - hand.y]
+        // Away from the knitting counts most. Any other way still pulls a little.
+        const away = Math.hypot(x - ux, y - uy) - Math.hypot(hand.x - ux, hand.y - uy)
+        const by = (Math.max(0, away) * 0.55 + Math.hypot(dx, dy) * 0.28) * 0.78
+        want += by
+        hand = { x, y, speed: mix(hand.speed, by * 60, 0.3) }
+      },
+      drop: () =&gt; {
+        if (!hand) return
+        run = Math.min(330, hand.speed)
+        hand = null
+      },
+      all: () =&gt; {
+        if (quiet) return finish()
+        auto = true
+        wake()
+      },
+    }
+
+    for (let i = 0; i &lt; 40; i++) move(0.016)
+    paint()
+    const watch = new IntersectionObserver(([e]) =&gt; {
+      seen = e.isIntersecting
+      if (leaving &lt; 1.2) wake()
+    })
+    watch.observe(el)
+    return () =&gt; {
+      watch.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [word, wool, accent])
+
+  const point = (e: { clientX: number; clientY: number }): [number, number] =&gt; {
+    const box = root.current!.getBoundingClientRect()
+    return [((e.clientX - box.left) / box.width) * CW + MX, ((e.clientY - box.top) / box.height) * CH + MT]
+  }
+  // A finger on the thread pulls. Anywhere else it still scrolls the page.
+  React.useEffect(() =&gt; {
+    const el = root.current!
+    let mine = false
+    const start = (e: TouchEvent) =&gt; {
+      const box = el.getBoundingClientRect()
+      mine = act.current.near(((e.touches[0].clientX - box.left) / box.width) * CW + MX, ((e.touches[0].clientY - box.top) / box.height) * CH + MT)
+    }
+    const move = (e: TouchEvent) =&gt; {
+      if (mine &amp;&amp; e.cancelable) e.preventDefault()
+    }
+    el.addEventListener(&quot;touchstart&quot;, start, { passive: true })
+    el.addEventListener(&quot;touchmove&quot;, move, { passive: false })
+    return () =&gt; {
+      el.removeEventListener(&quot;touchstart&quot;, start)
+      el.removeEventListener(&quot;touchmove&quot;, move)
+    }
+  }, [])
+
+  return (
+    &lt;div ref={root} data-slot=&quot;loose-thread&quot; className={cn(&quot;relative isolate w-full max-w-[23.75rem]&quot;, className)} style={{ aspectRatio: `${CW} / ${CH}`, ...style }} {...props}&gt;
+      &lt;div inert={!open} className=&quot;size-full overflow-hidden rounded-[1.75rem]&quot;&gt;{children}&lt;/div&gt;
+      {!open &amp;&amp; (
+        &lt;button type=&quot;button&quot; onClick={() =&gt; act.current.all()} className=&quot;pointer-events-none absolute bottom-16 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-5 py-3 font-semibold text-black opacity-0 shadow-xl outline-none ring-2 ring-black focus-visible:opacity-100&quot;&gt;
+          {hint}
+        &lt;/button&gt;
+      )}
+      &lt;canvas
+        aria-hidden=&quot;true&quot;
+        onPointerDown={(e) =&gt; {
+          const at = point(e)
+          if (!act.current.near(...at)) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          act.current.grab(...at)
+        }}
+        onPointerMove={(e) =&gt; {
+          const at = point(e)
+          act.current.pull(...at)
+          e.currentTarget.style.cursor = act.current.near(...at) ? &quot;grab&quot; : &quot;&quot;
+        }}
+        onPointerUp={() =&gt; act.current.drop()}
+        onPointerCancel={() =&gt; act.current.drop()}
+        className={cn(&quot;absolute z-10 max-w-none select-none&quot;, open &amp;&amp; &quot;pointer-events-none&quot;)}
+        style={{ left: `${(-MX / CW) * 100}%`, top: `${(-MT / CH) * 100}%`, width: `${(W / CW) * 100}%`, height: `${(H / CH) * 100}%` }}
+      /&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></div><div class="flex shrink-0 gap-2 border-t border-border px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90 flex-1"><span aria-live="polite">Copy code</span></button></div></dialog></main><footer class="mt-8 overflow-hidden rounded-t-[2.5rem] bg-signal-solid text-white lg:rounded-t-[4rem]"><div class="mx-auto grid max-w-[84rem] gap-x-10 gap-y-14 px-4 pb-12 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:pb-20 lg:pt-28"><div class="lg:col-span-7"><h2 class="max-w-[11ch] font-display text-[3.5rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[5.5rem] lg:text-[6rem]">Make the web fun again</h2><p class="mt-5 max-w-[30ch] text-balance text-lg leading-snug sm:text-xl sm:leading-snug">Every component is free, and the code is yours to keep.</p><a href="../../components/" class="group mt-8 inline-flex min-h-14 items-center gap-2.5 whitespace-nowrap max-[340px]:px-5 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-500 ease-bounce active:scale-95 active:duration-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">Browse all <!-- -->190+<!-- --> components<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-5 lg:pt-4"><ul aria-label="Packages"><li><a href="../../mobile/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Mobile</a></li><li><a href="../../buttons/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Buttons</a></li><li><a href="../../inputs/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Inputs</a></li><li><a href="../../cards/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Cards and carousels</a></li><li><a href="../../charts/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Charts and data</a></li><li><a href="../../loaders/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Loaders</a></li><li><a href="../../menus/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Menus and pop-ups</a></li><li><a href="../../avatars/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Avatars</a></li><li><a href="../../empty/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Empty states</a></li><li><a href="../../chat/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Chat</a></li><li><a href="../../agentic/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Agentic components</a></li><li><a href="../../community/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Community</a></li></ul><ul aria-label="More"><li><a href="../../" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9"><svg viewBox="0 0 7 7" aria-hidden="true" class="mr-2.5 size-6"><circle cx="0.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="3.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="4.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="5.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="6.5" r="0.13" fill="currentColor"></circle></svg>Home</a></li><li><a href="../../community/#community-submit" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Submit a component</a></li><li><a href="../../mobile/#mobile-request" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Ask for a component</a></li><li><a href="https://github.com/prathameshxd/Mottl" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Code on GitHub</a></li><li><a href="https://github.com/prathameshxd/Mottl/blob/main/LICENSE" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Free, MIT licence</a></li><li><a href="https://github.com/prathameshxd/Mottl/blob/main/cards-carousels/src/photos/CREDITS.md" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Photo credits</a></li></ul></nav></div><div class="mx-auto max-w-[96rem] px-4 sm:px-6"><div class="w-full"><canvas aria-hidden="true" class="block w-full touch-pan-y"></canvas></div></div></footer><div role="status" class="sr-only"></div><dialog aria-label="Search Mottl" class="fixed inset-x-0 top-0 m-0 mx-auto h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-popover text-popover-foreground outline-none backdrop:bg-black/60 open:flex sm:top-[12vh] sm:bottom-auto sm:h-fit sm:max-h-[min(38rem,76vh)] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border sm:border-border sm:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:open:[animation:ui-rise_240ms_var(--ease-agent)] motion-reduce:open:[animation:none]"><div class="flex shrink-0 items-center gap-3 border-b border-border px-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-5 shrink-0 text-muted-foreground" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input role="combobox" aria-expanded="true" aria-controls="_R_5_-list" aria-activedescendant="_R_5_-0" aria-label="Search the components" autoComplete="off" spellCheck="false" placeholder="Try “delete”, “refresh” or “photo”" class="h-16 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground" value=""/><button type="button" aria-label="Close search" class="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><ul id="_R_5_-list" role="listbox" aria-label="Results" class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2"><li id="_R_5_-0" role="option" aria-selected="true" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Mobile</span><span class="block truncate text-[15px] text-muted-foreground">16 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-1" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Buttons</span><span class="block truncate text-[15px] text-muted-foreground">39 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-2" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Inputs</span><span class="block truncate text-[15px] text-muted-foreground">21 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-3" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Cards and carousels</span><span class="block truncate text-[15px] text-muted-foreground">31 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-4" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Charts and data</span><span class="block truncate text-[15px] text-muted-foreground">18 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-5" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Loaders</span><span class="block truncate text-[15px] text-muted-foreground">16 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-6" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Menus and pop-ups</span><span class="block truncate text-[15px] text-muted-foreground">11 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-7" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Avatars</span><span class="block truncate text-[15px] text-muted-foreground">4 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-8" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Empty states</span><span class="block truncate text-[15px] text-muted-foreground">9 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-9" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Chat</span><span class="block truncate text-[15px] text-muted-foreground">10 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-10" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Agentic components</span><span class="block truncate text-[15px] text-muted-foreground">23 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li></ul><span role="status" class="sr-only">11<!-- --> results</span></dialog></div>
+  </body>
+</html>
