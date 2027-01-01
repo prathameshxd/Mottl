@@ -10,27 +10,23 @@ import { ProfileCard } from "@/registry/cards/ui/profile-card"
 import { PricingCard } from "@/registry/cards/ui/pricing-card"
 import { EventCard } from "@/registry/cards/ui/event-card"
 import { BeforeAfter } from "@/registry/cards/ui/before-after"
-import { StatCard } from "@/registry/cards/ui/stat-card"
 import { FolderCard } from "@/registry/cards/ui/folder-card"
 import { Badge } from "@/registry/cards/ui/badge"
-import { BankCard, BankChip, BankContactless, BankMark } from "@/registry/cards/ui/bank-card"
+import { BankCard } from "@/registry/cards/ui/bank-card"
 import { Billboard } from "@/registry/cards/ui/billboard"
 import { Card, CardBody, CardButton, CardFooter, CardMedia, CardText, CardTitle } from "@/registry/cards/ui/card"
 import { Coaster } from "@/registry/cards/ui/coaster"
 import { Darkroom } from "@/registry/cards/ui/darkroom"
 import { ExpandCard } from "@/registry/cards/ui/expand-card"
-import { FoggedGlass } from "@/registry/cards/ui/fogged-glass"
 import { Halftone } from "@/registry/cards/ui/halftone"
 import { Helix } from "@/registry/cards/ui/helix"
 import { Juggle } from "@/registry/cards/ui/juggle"
 import { Letter } from "@/registry/cards/ui/letter"
 import { Magazine } from "@/registry/cards/ui/magazine"
 import { PopUp } from "@/registry/cards/ui/pop-up"
-import { Projector } from "@/registry/cards/ui/projector"
 import type { ReelProps } from "@/registry/cards/ui/reel-frame"
 import { Slinky } from "@/registry/cards/ui/slinky"
 import { Spread } from "@/registry/cards/ui/spread"
-import { TiltCard, TiltLayer } from "@/registry/cards/ui/tilt-card"
 import { Wallet } from "@/registry/cards/ui/wallet"
 import { photo, photos, type PhotoId } from "./photos"
 import { Choice } from "./site"
@@ -67,27 +63,6 @@ export function WalletDemo() {
         onValueChange={setValue}
         items={(["foil", "gloss", "titanium", "matte"] as const).map((m) => ({ id: m, label: `${cards[m].bank} ${cards[m].kind} card`, content: <BankCard material={m} {...cards[m]} /> }))}
       />
-    </Stage>
-  )
-}
-
-export function TiltCardDemo() {
-  const c = cards.matte
-  return (
-    <Stage className="py-10">
-      {/* Sizes below follow the card's width. */}
-      <div className="w-full max-w-[25rem] [container-type:inline-size]">
-        <TiltCard className="h-[63.08cqw] rounded-[3.7cqw]" backdrop={<div className="size-full bg-[linear-gradient(140deg,#2c2c2e,#151516_55%,#1f1f21)]" />}>
-          <div className="relative h-full text-[#fffaf0] [text-shadow:0_0_6px_#000,0_1px_2px_#000] [transform-style:preserve-3d]">
-            <TiltLayer height={44} className="absolute left-[6.2cqw] top-[5.6cqw] text-[5.6cqw] font-semibold leading-none tracking-[-0.03em]">{c.bank}</TiltLayer>
-            <TiltLayer height={28} className="absolute right-[6.2cqw] top-[6cqw] text-[3.6cqw] leading-none">{c.kind}</TiltLayer>
-            <TiltLayer height={34} className="absolute left-[7.6cqw] top-[20.6cqw] flex items-center gap-[2.4cqw]"><BankChip className="w-[13.4cqw]" /><BankContactless className="h-[7.4cqw]" /></TiltLayer>
-            <TiltLayer height={52} className="absolute left-[7.4cqw] top-[36.6cqw] whitespace-nowrap font-mono text-[6.15cqw] leading-none tracking-[0.02em]">{c.number}</TiltLayer>
-            <TiltLayer height={28} className="absolute bottom-[6cqw] left-[7.4cqw] flex gap-[7cqw] font-mono text-[3.7cqw] leading-none"><span className="uppercase">{c.holder}</span><span>{c.expires}</span></TiltLayer>
-            <TiltLayer height={40} className="absolute bottom-[5.4cqw] right-[6.2cqw]"><BankMark className="h-[8.4cqw]" /></TiltLayer>
-          </div>
-        </TiltCard>
-      </div>
     </Stage>
   )
 }
@@ -188,11 +163,6 @@ export function JuggleDemo() {
   return <Juggle label="Prints" value={value} onValueChange={setValue} items={withMedia(photos.juggle)} />
 }
 
-export function ProjectorDemo() {
-  const [value, setValue] = React.useState<string>(photos.projector[0])
-  return <Projector label="Slides" value={value} onValueChange={setValue} items={withMedia(photos.projector)} />
-}
-
 export function BillboardDemo() {
   const [value, setValue] = React.useState<string>(photos.billboard[0])
   return (
@@ -224,11 +194,10 @@ export function HelixDemo() {
   return <Helix className="bg-muted dark:bg-card" label="Prints" value={value} onValueChange={setValue} items={withMedia(photos.helix)} />
 }
 
-// The four with real 3D scenes. The website loads them only on a page that shows them.
+// The three with real 3D scenes. The website loads them only on a page that shows them.
 const CubeWall = React.lazy(() => import("@/registry/cards/ui/cube-wall").then((m) => ({ default: m.CubeWall })))
 const Pillows = React.lazy(() => import("@/registry/cards/ui/pillows").then((m) => ({ default: m.Pillows })))
 const Ribbon = React.lazy(() => import("@/registry/cards/ui/ribbon").then((m) => ({ default: m.Ribbon })))
-const Shatter = React.lazy(() => import("@/registry/cards/ui/shatter").then((m) => ({ default: m.Shatter })))
 function ReelDemo({ of: Carousel, ids }: { of: React.ComponentType<ReelProps>; ids: readonly PhotoId[] }) {
   const [value, setValue] = React.useState<string>(ids[0])
   return (
@@ -240,7 +209,6 @@ function ReelDemo({ of: Carousel, ids }: { of: React.ComponentType<ReelProps>; i
 export const CubeWallDemo = () => <ReelDemo of={CubeWall} ids={photos.cubes} />
 export const PillowsDemo = () => <ReelDemo of={Pillows} ids={photos.pillows} />
 export const RibbonDemo = () => <ReelDemo of={Ribbon} ids={photos.ribbon} />
-export const ShatterDemo = () => <ReelDemo of={Shatter} ids={photos.shatter} />
 
 const Full = ({ id }: { id: PhotoId }) => <span className="absolute inset-0 [&>img]:size-full [&>img]:object-cover"><Photo id={id} /></span>
 /** The pages of a made up magazine. Sizes follow the page's width. */
@@ -363,19 +331,6 @@ export function PopUpDemo() {
   )
 }
 
-export function FoggedGlassDemo() {
-  return (
-    <Stage className="py-10" note="Wipe it with your finger.">
-      <FoggedGlass
-        className="max-w-[23rem]"
-        src={photo("still-lake").src}
-        alt="A mountain lake at sunrise, with mist on the water"
-        drawing={[[[0.36, 0.42], [0.361, 0.47]], [[0.62, 0.42], [0.621, 0.47]], [[0.28, 0.56], [0.33, 0.63], [0.41, 0.675], [0.5, 0.69], [0.59, 0.675], [0.67, 0.63], [0.72, 0.56]]]}
-      />
-    </Stage>
-  )
-}
-
 export function LetterDemo() {
   const [open, setOpen] = React.useState(false)
   return (
@@ -449,11 +404,6 @@ export function BeforeAfterDemo() {
       after={<img src={photo("warm-spiral").src} alt="" draggable={false} className="contrast-[1.08] saturate-[1.25]" />}
     />
   )
-}
-
-const visits = [3100, 3420, 3180, 3900, 4480, 4210, 4120, 4950, 5660, 5380, 6240, 7020, 6710, 8240].map((value, i) => ({ label: `${i + 1} March`, value }))
-export function StatCardDemo() {
-  return <Stage><StatCard className="max-w-[22rem]" title="Visitors" points={visits} /></Stage>
 }
 
 export function FolderCardDemo() {

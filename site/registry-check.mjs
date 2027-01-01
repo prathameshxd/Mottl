@@ -13,10 +13,13 @@ const names = items.map((i) => i.name)
 const known = new Set(names)
 if (known.size !== names.length) wrong("registry.json", "has a name twice")
 if (items.some((i) => i.files?.some((f) => "content" in f))) wrong("registry.json", "holds code. It should only list the files, or the shadcn directory turns it down")
-for (const file of fs.readdirSync("dist/r")) if (file !== "registry.json" && !known.has(file.replace(".json", ""))) wrong(file, "isn't in registry.json")
+// Components that left the site keep their file in public/r, so a command somebody saved still works.
+const retired = fs.readdirSync("public/r").map((file) => file.replace(".json", ""))
+for (const name of retired) if (known.has(name)) wrong(name, "is in public/r and on the site. Delete the old file")
+for (const file of fs.readdirSync("dist/r")) if (file !== "registry.json" && ![...names, ...retired].includes(file.replace(".json", ""))) wrong(file, "isn't in registry.json or public/r")
 
 const colours = Object.keys(read("theme").cssVars.light)
-for (const { name } of items) {
+for (const name of [...names, ...retired]) {
   if (!fs.existsSync(`dist/r/${name}.json`)) { wrong(name, "is listed but has no file"); continue }
   const item = read(name)
   if (item.name !== name) wrong(name, `calls itself "${item.name}"`)
@@ -39,4 +42,4 @@ if (problems.length) {
   console.error(`${problems.length} to fix:\n\n${problems.map((p) => `- ${p}`).join("\n")}`)
   process.exit(1)
 }
-console.log(`Fine: ${items.length} things to install`)
+console.log(`Fine: ${items.length} things to install, and ${retired.length} that left the site`)

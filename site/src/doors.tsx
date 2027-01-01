@@ -25,7 +25,7 @@ import { Phone } from "../../mobile-components/src/phone"
 import { JuggleDemo } from "../../cards-carousels/src/demos"
 import { HonestTypingDemo, QueuePollDemo, SqueezeNoteDemo } from "../../chat/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
-import { MosaicDemo, UncurlDemo } from "../../loaders/src/demos"
+import { UncurlDemo, WordGhostsDemo } from "../../loaders/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { community, contributors } from "./community"
 import { Face, useLooks } from "./face"
@@ -111,12 +111,12 @@ function Desk() {
     </div>
   )
 }
-/** A ring that opens into a bar, and a photo in pieces. */
+/** A ring that opens into a bar, and a note whose words slide into place. */
 function Waits() {
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       <div className="flex min-w-0 lg:col-span-5"><UncurlDemo /></div>
-      <div className="hidden min-w-0 lg:col-span-7 lg:flex"><MosaicDemo /></div>
+      <div className="hidden min-w-0 lg:col-span-7 lg:flex"><WordGhostsDemo /></div>
     </div>
   )
 }

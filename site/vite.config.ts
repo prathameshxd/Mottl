@@ -63,7 +63,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   base: "./",
   plugins: [react(), tailwindcss(), ...(mode === "one" ? [singleFile(), ...(process.env.PREVIEW ? [contentPolicy(previewPolicy)] : [])] : [contentPolicy(policy)])],
   build: { assetsInlineLimit: mode === "one" ? 20_000_000 : 0, chunkSizeWarningLimit: 20_000,
-    // React and the like change rarely, so returning visitors keep them. Three.js is big and only four carousels use it,
+    // React and the like change rarely, so returning visitors keep them. Three.js is big and only three carousels use it,
     // so it stays in files of its own, which load when one of those comes near the screen.
     ...(mode === "one" ? { rolldownOptions: { output: { codeSplitting: false } } } : isSsrBuild ? {} : { rolldownOptions: { output: { manualChunks: (id: string) => (/node_modules\/three\//.test(id) ? undefined : id.includes("node_modules") ? "vendor" : id.includes("?raw") ? "sources" : undefined) } } }) },
   server: { fs: { allow: [".."] } },

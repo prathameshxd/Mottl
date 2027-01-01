@@ -3,7 +3,6 @@ import { Archive, Minus, Search, Wifi, WifiOff } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { AlmostTyping } from "@/registry/empty/ui/almost-typing"
-import { CardDrawer } from "@/registry/empty/ui/card-drawer"
 import { CompassEdge } from "@/registry/empty/ui/compass-edge"
 import { DominoBars } from "@/registry/empty/ui/domino-bars"
 import { FallingWord } from "@/registry/empty/ui/falling-word"
@@ -12,7 +11,6 @@ import { LoosePage } from "@/registry/empty/ui/loose-page"
 import { LooseSignal } from "@/registry/empty/ui/loose-signal"
 import { OpenHours } from "@/registry/empty/ui/open-hours"
 import { PhotoCorners } from "@/registry/empty/ui/photo-corners"
-import { Pigeonholes } from "@/registry/empty/ui/pigeonholes"
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"
 const panel = "flex min-w-0 flex-1 flex-col gap-4 rounded-[2.5rem] bg-muted p-3 sm:p-4 dark:bg-card"
@@ -52,16 +50,6 @@ export function FallingWordDemo() {
   return (
     <Finder label="Search the shop" start="desk lamp" rows={shop}>
       {(query) => <FallingWord query={query} className="flex-1" pictureClassName="aspect-auto min-h-[25rem]" />}
-    </Finder>
-  )
-}
-
-const books = [["Persuasion", "1817"], ["Middlemarch", "1871"], ["Dracula", "1897"], ["Kim", "1901"], ["Gitanjali", "1910"]]
-/** Another search, with words under the picture. */
-export function CardDrawerDemo() {
-  return (
-    <Finder label="Search the library" start="Moby-Dick" rows={books}>
-      {(query) => <CardDrawer query={query} className="flex-1" title="No such book">Nothing is filed under that name.</CardDrawer>}
     </Finder>
   )
 }
@@ -109,23 +97,6 @@ export function LightCartDemo() {
         <LightCart currency="₹" className="flex-1" title="Your cart is empty" action={<button type="button" className={pill} onClick={() => setThings(goods)}>Put something in</button>}>
           What you add will be waiting here.
         </LightCart>
-      )}
-    </div>
-  )
-}
-
-const mail = [["Meera", "The tickets are booked"], ["Ravi", "Did you see the new logo?"], ["Ana", "Lunch on Thursday"]]
-/** Archive them all, one by one. */
-export function PigeonholesDemo() {
-  const [left, setLeft] = React.useState<string[][]>([])
-  return (
-    <div className={cn(panel, "min-h-[33rem]")}>
-      {left.length ? (
-        <Rows rows={left} icon={Archive} verb="Archive the message from" onTake={(name) => setLeft((l) => l.filter(([n]) => n !== name))} />
-      ) : (
-        <Pigeonholes className="flex-1" title="No messages" action={<button type="button" className={pill} onClick={() => setLeft(mail)}>Get some post</button>}>
-          Everybody else got theirs.
-        </Pigeonholes>
       )}
     </div>
   )

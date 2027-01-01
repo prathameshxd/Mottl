@@ -4,7 +4,6 @@ import pressMenuSrc from "@/registry/mobile/ui/press-menu.tsx?raw"
 import amountPadSrc from "@/registry/mobile/ui/amount-pad.tsx?raw"
 import paidDotsSrc from "@/registry/mobile/ui/paid-dots.tsx?raw"
 import paidReceiptSrc from "@/registry/mobile/ui/paid-receipt.tsx?raw"
-import paidCoinSrc from "@/registry/mobile/ui/paid-coin.tsx?raw"
 import tabBarSrc from "@/registry/mobile/ui/tab-bar.tsx?raw"
 import notchBarSrc from "@/registry/mobile/ui/notch-bar.tsx?raw"
 import splitBarSrc from "@/registry/mobile/ui/split-bar.tsx?raw"
@@ -37,9 +36,8 @@ const installed = (src: string) => src.replaceAll("@/registry/mobile/ui/", "@/co
 const half = "lg:col-span-6"
 
 export const items: CatalogItem[] = [
-  { id: "paid-dots", name: "Paid dots", text: "A payment goes through in dots. They burst out of one, settle, and swell into a tick.", src: installed(paidDotsSrc), span: "lg:col-span-4", Demo: Paid.PaidDotsDemo },
-  { id: "paid-receipt", name: "Paid receipt", text: "The receipt prints line by line and gets stamped. Pull it down and it tears off.", src: installed(paidReceiptSrc), span: "lg:col-span-4", Demo: Paid.PaidReceiptDemo },
-  { id: "paid-coin", name: "Paid coin", text: "A gold coin is tossed, spins and lands on its tick. Flick it to spin it again.", src: installed(paidCoinSrc), span: "lg:col-span-4", Demo: Paid.PaidCoinDemo },
+  { id: "paid-dots", name: "Paid dots", text: "A payment goes through in dots. They burst out of one, settle, and swell into a tick.", src: installed(paidDotsSrc), span: half, Demo: Paid.PaidDotsDemo },
+  { id: "paid-receipt", name: "Paid receipt", text: "The receipt prints line by line and gets stamped. Pull it down and it tears off.", src: installed(paidReceiptSrc), span: half, Demo: Paid.PaidReceiptDemo },
   { id: "tab-bar", name: "Tab bar", text: "The current tab opens to show its name, and the bar folds away while people read.", src: installed(tabBarSrc), span: half, Demo: Tabs.TabBarDemo },
   { id: "notch-bar", name: "Notch bar", text: "The current tab floats in a notch, ducks under the bar, and comes up somewhere else.", src: installed(notchBarSrc), span: half, Demo: Tabs.NotchBarDemo },
   { id: "split-bar", name: "Split bar", text: "One solid bar. The current tab breaks off, and the pieces around it round over.", src: installed(splitBarSrc), span: half, Demo: Tabs.SplitBarDemo },

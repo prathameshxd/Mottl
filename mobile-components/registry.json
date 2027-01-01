@@ -665,35 +665,6 @@
       ]
     },
     {
-      "name": "paid-coin",
-      "type": "registry:ui",
-      "title": "Paid coin",
-      "description": "A payment success screen with a gold coin that spins.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/mobile/ui/paid-coin.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/mobile/hooks/haptics.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-drag.ts",
-          "type": "registry:hook"
-        },
-        {
-          "path": "registry/mobile/hooks/use-spring.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "mobile",
       "type": "registry:block",
       "title": "Mobile",
@@ -715,8 +686,7 @@
         "@mottl/turn-bar",
         "@mottl/create-bar",
         "@mottl/paid-dots",
-        "@mottl/paid-receipt",
-        "@mottl/paid-coin"
+        "@mottl/paid-receipt"
       ]
     }
   ]

@@ -342,27 +342,6 @@
       ]
     },
     {
-      "name": "mosaic",
-      "type": "registry:ui",
-      "title": "Mosaic",
-      "description": "For pictures. One tile falls apart into four, and those into four, busiest parts first, until it’s a photo.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/loaders/ui/mosaic.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/loaders/hooks/use-loader.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "rug-card",
       "type": "registry:ui",
       "title": "Rug card",
@@ -447,27 +426,6 @@
       ]
     },
     {
-      "name": "slit-film",
-      "type": "registry:ui",
-      "title": "Slit film",
-      "description": "Five drawings cut into strips and mixed up. Only when a striped film slides over them does the greyhound start to run.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/loaders/ui/slit-film.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/loaders/hooks/use-loader.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "pin-art",
       "type": "registry:ui",
       "title": "Pin art",
@@ -510,69 +468,6 @@
       ]
     },
     {
-      "name": "birds",
-      "type": "registry:ui",
-      "title": "Birds on wires",
-      "description": "Birds come to sit on five wires, like notes on a page. When it’s ready they all take off at once.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/loaders/ui/birds.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/loaders/hooks/use-loader.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "viewpoint",
-      "type": "registry:ui",
-      "title": "Viewpoint",
-      "description": "Loose sticks hanging in space. From one single spot they turn out to be a word, and loading walks you there.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/loaders/ui/viewpoint.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/loaders/hooks/use-loader.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "marbling",
-      "type": "registry:ui",
-      "title": "Marbling",
-      "description": "Ink dropped on water. Each drop pushes the others aside, and a comb turns them into marbled paper. Pull a finger through it.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/loaders/ui/marbling.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/loaders/hooks/use-loader.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
       "name": "singing-sand",
       "type": "registry:ui",
       "title": "Singing sand",
@@ -585,27 +480,6 @@
       "files": [
         {
           "path": "registry/loaders/ui/singing-sand.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/loaders/hooks/use-loader.ts",
-          "type": "registry:hook"
-        }
-      ]
-    },
-    {
-      "name": "fireflies",
-      "type": "registry:ui",
-      "title": "Fireflies",
-      "description": "Each blinks in its own time. Near the end they fall into step, the way real ones do, until one flash fills the view.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/loaders/ui/fireflies.tsx",
           "type": "registry:ui"
         },
         {
@@ -714,19 +588,13 @@
         "@mottl/letter-swap",
         "@mottl/uncurl",
         "@mottl/patient-switch",
-        "@mottl/mosaic",
         "@mottl/rug-card",
         "@mottl/caret-field",
         "@mottl/leapfrog",
         "@mottl/step-wheel",
-        "@mottl/slit-film",
         "@mottl/pin-art",
         "@mottl/kolam",
-        "@mottl/birds",
-        "@mottl/viewpoint",
-        "@mottl/marbling",
         "@mottl/singing-sand",
-        "@mottl/fireflies",
         "@mottl/mercury",
         "@mottl/soap-bubble",
         "@mottl/snowflake",

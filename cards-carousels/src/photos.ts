@@ -78,7 +78,6 @@ export const photos = {
   slinky: ["green-satin", "flamingo", "blue-stairs", "dark-oranges", "white-circle", "wide-stripes"],
   juggle: ["shadow-play", "blue-stairs", "tomatoes-uncut", "yellow-knit", "noon-stairs", "flamingo", "long-coat"],
   spread: ["warm-spiral", "blurred-step", "green-satin", "late-grapes", "brown-wall"],
-  projector: ["flamingo", "warm-spiral", "still-lake", "green-satin", "one-swimmer", "late-grapes"],
   billboard: ["one-swimmer", "red-fortress", "flamingo", "warm-spiral", "still-lake"],
   darkroom: ["shadow-play", "red-fortress", "white-circle", "wide-stripes", "one-pomegranate", "yellow-knit", "noon-stairs"],
   halftone: ["red-wall", "flamingo", "yellow-knit", "dark-oranges", "green-satin"],
@@ -86,5 +85,4 @@ export const photos = {
   cubes: ["shadow-play", "white-circle", "flamingo", "red-wall", "small-in-the-frame", "long-coat"],
   pillows: ["wide-stripes", "red-wall", "red-fortress", "yellow-knit", "blue-stairs", "shadow-play", "dark-oranges"],
   ribbon: ["flamingo", "warm-spiral", "blurred-step", "one-swimmer", "late-grapes", "still-lake"],
-  shatter: ["green-satin", "tomatoes-uncut", "brown-wall", "warm-spiral", "black-tulip"],
 } satisfies Record<string, PhotoId[]>

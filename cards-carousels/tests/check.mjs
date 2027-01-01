@@ -67,16 +67,6 @@ await test("expand card on a phone", phone, async (page, at) => {
   await page.getByRole("button", { name: "Close" }).tap()
   await page.getByRole("dialog", { name: "Small in the frame" }).waitFor({ state: "detached" })
 })
-await test("tilt card: leans and rests", pc, async (page, at) => {
-  const t = at("tilt-card").locator("[data-slot=tilt-card]")
-  const [x, y] = await middle(t)
-  await page.mouse.move(x + 100, y - 60, { steps: 4 })
-  await wait(page, 300)
-  assert.match(await t.evaluate((e) => e.style.transform), /rotateY/)
-  await shot(at("tilt-card"), "tilt")
-  await page.mouse.move(5, 300)
-  assert.equal(await t.evaluate((e) => e.style.transform), "")
-})
 await test("wallet: jumps out, swaps, goes back", pc, async (page, at) => {
   const w = at("wallet")
   const card = (name) => w.getByRole("button", { name })
@@ -122,7 +112,7 @@ await test("spread: drag, arrow keys and folds that fill the width", pc, async (
   assert.ok(Math.abs(wide - b.width) < 2, `${wide} of ${b.width}`)
 })
 const says = (loc) => loc.getAttribute("aria-valuetext")
-for (const [id, first, second] of [["projector", "Flamingo", "Warm spiral"], ["darkroom", "Shadow play", "Red fortress"], ["helix", "Red fortress", "Long coat"], ["halftone", "Red wall", "Flamingo"], ["billboard", "One swimmer", "Red fortress"], ["magazine", "Front cover", "Wide stripes"], ["coaster", "Wide stripes", "Flamingo"], ["slinky", "Green satin", "Flamingo"], ["juggle", "Shadow play", "Blue stairs"]])
+for (const [id, first, second] of [["darkroom", "Shadow play", "Red fortress"], ["helix", "Red fortress", "Long coat"], ["halftone", "Red wall", "Flamingo"], ["billboard", "One swimmer", "Red fortress"], ["magazine", "Front cover", "Wide stripes"], ["coaster", "Wide stripes", "Flamingo"], ["slinky", "Green satin", "Flamingo"], ["juggle", "Shadow play", "Blue stairs"]])
   for (const [mode, opts] of [["pc", pc], ["reduced", { ...pc, reducedMotion: "reduce" }]])
     await test(`${id} ${mode}: arrow keys and a drag`, opts, async (page, at) => {
       const s = at(id).getByRole("slider")
@@ -195,22 +185,20 @@ await test("event, folder: press toggles", pc, async (page, at) => {
   await folder.click()
   assert.equal(await folder.getAttribute("aria-expanded"), "true")
 })
-await test("stat and before-after: keys and drag", pc, async (page, at) => {
-  for (const id of ["stat-card", "before-after"]) {
-    const s = at(id).getByRole("slider")
-    await s.focus()
-    const before = await s.getAttribute("aria-valuenow")
-    await page.keyboard.press("ArrowLeft")
-    const after = await s.getAttribute("aria-valuenow")
-    assert.ok(Number(after) < Number(before), id)
-    const [x, y] = await middle(s)
-    await page.mouse.move(x, y)
-    await page.mouse.down()
-    await page.mouse.move(x - 150, y, { steps: 6 })
-    await page.mouse.up()
-    await wait(page, 100)
-    assert.ok(Number(await s.getAttribute("aria-valuenow")) < Number(after), `${id} drag`)
-  }
+await test("before-after: keys and drag", pc, async (page, at) => {
+  const s = at("before-after").getByRole("slider")
+  await s.focus()
+  const before = await s.getAttribute("aria-valuenow")
+  await page.keyboard.press("ArrowLeft")
+  const after = await s.getAttribute("aria-valuenow")
+  assert.ok(Number(after) < Number(before))
+  const [x, y] = await middle(s)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - 150, y, { steps: 6 })
+  await page.mouse.up()
+  await wait(page, 100)
+  assert.ok(Number(await s.getAttribute("aria-valuenow")) < Number(after))
 })
 await test("juggle: tap a flying card, Space stops the rest", pc, async (page, at) => {
   const s = at("juggle").getByRole("slider")
@@ -239,7 +227,7 @@ await test("juggle: tap a flying card, Space stops the rest", pc, async (page, a
 })
 await test("phone: a finger moving down over them still scrolls", phone, async (page, at) => {
   const cdp = await page.context().newCDPSession(page)
-  for (const id of ["coaster", "slinky", "juggle", "projector", "magazine", "darkroom", "helix", "halftone", "billboard", "badge", "fogged-glass", "pop-up", "before-after", "stat-card"]) {
+  for (const id of ["coaster", "slinky", "juggle", "magazine", "darkroom", "helix", "halftone", "billboard", "badge", "pop-up", "before-after"]) {
     await at(id).locator("[data-slot]").first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }))
     await wait(page, 200)
     const before = await page.evaluate(() => scrollY)

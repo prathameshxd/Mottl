@@ -1,6 +1,6 @@
 # Mottl
 
-React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with no animation library. Four carousels are real 3D scenes and use [Three.js](https://threejs.org/), which loads only when one of them comes near the screen.
+React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with no animation library. Three carousels are real 3D scenes and use [Three.js](https://threejs.org/), which loads only when one of them comes near the screen.
 
 **[See them live](https://mottl.js.org/)**
 
@@ -37,15 +37,15 @@ Every component's page has its own command. It adds the component, the files it 
 
 | Package | Components |
 | --- | --- |
-| [Mobile](mobile-components) | 17 components: six tab bars, six kinds of pull to refresh, three payment success screens, Press menu and Amount pad |
-| [Buttons](buttons) | 30 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
+| [Mobile](mobile-components) | 16 components: six tab bars, six kinds of pull to refresh, two payment success screens, Press menu and Amount pad |
+| [Buttons](buttons) | 29 components, among them Jelly, Plane, Glass, Receipt, Zip, Fingerprint and Shred |
 | [Inputs](inputs) | 20 components, among them Card details, Date range, Signature, File drop, Code field, Select, Switch and Glass slider |
-| [Cards and carousels](cards-carousels) | 28 cards and carousels, among them Coaster, Slinky, Juggle, Cube wall, Shatter, Magazine, Pricing and Profile |
+| [Cards and carousels](cards-carousels) | 23 cards and carousels, among them Coaster, Slinky, Juggle, Cube wall, Magazine, Pricing and Profile |
 | [Charts and data](charts-data) | Line chart, Live line, Bar chart, Forecast, Donut, Day clock, Activity calendar, Ranking, Bubbles, Money flow, Number tile, Goal rings, Gauge, Funnel, Treemap, Table, Board, Schedule |
-| [Loaders](loaders) | 22 loading animations: ten for buttons, switches, fields, cards, photos and text, among them Word ghosts, Flat button and Uncurl, and twelve to look at |
+| [Loaders](loaders) | 16 loading animations: nine for buttons, switches, fields, cards and text, among them Word ghosts, Flat button and Uncurl, and seven to look at |
 | [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Glass tabs, Dock, Dialog, Toast and Cookie notice |
 | [Avatars](avatars) | Four sets of living profile pictures: Doodle, Slot, Engraved and Noodle. The same name always gets the same face |
-| [Empty states](empty-states) | Eleven moving pictures for when there is nothing to show. Nine are plain interface, among them Falling word, Loose signal and Domino bars, and two are engravings: Pigeonholes and Card drawer |
+| [Empty states](empty-states) | Nine moving pictures for when there is nothing to show, among them Falling word, Loose signal and Domino bars |
 | [Chat](chat) | Ten parts for chats between people: Honest typing, Last drop, Tied reply, Carbon copy, Squeeze note, Heavy stamp, Waiting pile, Bounced back, Send later and Queue poll |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 
