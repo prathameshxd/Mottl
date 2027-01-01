@@ -593,6 +593,23 @@
       ]
     },
     {
+      "name": "ink-switch",
+      "type": "registry:ui",
+      "title": "Ink switch",
+      "description": "Light and dark, by a drop of ink that fills the page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/inputs/ui/ink-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "signature",
       "type": "registry:ui",
       "title": "Signature",
@@ -653,6 +670,7 @@
         "@mottl/text-area",
         "@mottl/glass-slider",
         "@mottl/glass-switch",
+        "@mottl/ink-switch",
         "@mottl/signature",
         "@mottl/checkbox"
       ]

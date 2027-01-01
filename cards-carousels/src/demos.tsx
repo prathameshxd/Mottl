@@ -31,6 +31,12 @@ import { Wallet } from "@/registry/cards/ui/wallet"
 import { photo, photos, type PhotoId } from "./photos"
 import { Choice } from "./site"
 
+// These paint their own light and water, so the website loads them only on a page that shows them.
+const FoilPack = React.lazy(() => import("@/registry/cards/ui/foil-pack").then((m) => ({ default: m.FoilPack })))
+const XrayCard = React.lazy(() => import("@/registry/cards/ui/xray-card").then((m) => ({ default: m.XrayCard })))
+const StormCard = React.lazy(() => import("@/registry/cards/ui/storm-card").then((m) => ({ default: m.StormCard })))
+const DiscPlayer = React.lazy(() => import("@/registry/cards/ui/disc-player").then((m) => ({ default: m.DiscPlayer })))
+
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
 const Photo = ({ id }: { id: PhotoId }) => <img src={photo(id).src} alt="" draggable={false} style={{ objectPosition: photo(id).focus }} />
 
@@ -40,6 +46,55 @@ function Stage({ children, note, className }: { children: React.ReactNode; note?
       {children}
       {note ? <div className="mt-6 text-center text-[15px] text-muted-foreground" role="status">{note}</div> : null}
     </div>
+  )
+}
+
+const invites = ["ASHA-7Q2K", "ASHA-M4XD", "ASHA-91TR", "ASHA-K8VN", "ASHA-3WPE"]
+export function FoilPackDemo() {
+  const [left, setLeft] = React.useState(invites.length)
+  return (
+    <Stage className="min-h-[38rem]">
+      <React.Suspense>
+        <FoilPack name="Invites" codes={invites} left={left} onLeftChange={setLeft} />
+        <button type="button" onClick={() => setLeft(invites.length)} className={cn("mt-1 min-h-11 rounded-lg px-3 text-[15px] text-muted-foreground outline-none transition-opacity hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", left === invites.length && "invisible")}>New pack</button>
+      </React.Suspense>
+    </Stage>
+  )
+}
+
+const inTheBox = [{ kind: "headphones", label: "Headphones" }, { kind: "cable", label: "Cable" }, { kind: "camera", label: "Camera" }, { kind: "flask", label: "Flask" }] as const
+export function XrayCardDemo() {
+  return (
+    <Stage className="min-h-[38rem]">
+      <React.Suspense><XrayCard title="Arriving today" note="by 6 pm" items={[...inTheBox]} /></React.Suspense>
+    </Stage>
+  )
+}
+
+/** A made up day in the rains. */
+const julyDay = ([
+  [5, 25, "Clear", 0.12, 0], [6, 25, "Sunrise", 0.3, 0], [8, 27, "Sunny", 0.3, 0], [10, 29, "Sunny", 0.34, 0], [12, 31, "Some cloud", 0.55, 0], [13, 31, "Cloudy", 0.85, 0.06],
+  [14, 29, "Light rain", 0.95, 0.35], [15, 27, "Heavy rain", 1, 0.8], [16, 25, "Thunderstorm", 1, 1, 1], [17, 25, "Thunderstorm", 1, 0.9, 0.8], [18, 26, "Showers", 0.72, 0.3], [19, 26, "Sunset", 0.5, 0.05], [21, 25, "Clear night", 0.24, 0], [23, 24, "Clear night", 0.1, 0],
+] as const).map(([at, degrees, sky, cloud, rain, thunder = 0]) => ({ label: `${at % 12 || 12} ${at < 12 ? "am" : "pm"}`, degrees, sky, cloud, rain, thunder, clock: at === 19 ? 18.5 : at === 18 ? 17.6 : at }))
+export function StormCardDemo() {
+  const [hour, setHour] = React.useState(7)
+  return (
+    <Stage className="min-h-[38rem]">
+      <React.Suspense><StormCard place="Kalyan" hours={julyDay} value={hour} onValueChange={setHour} /></React.Suspense>
+    </Stage>
+  )
+}
+
+const songs = [
+  { title: "Long Way Down", artist: "Marigold Hours", seconds: 214, print: { ink: "#1f2fe0", text: "Long Way Down", pattern: "sun" } },
+  { title: "Paper Umbrella", artist: "Nila Dey", seconds: 187, print: { ink: "#ff4b2b", text: "Paper Umbrella", pattern: "petals" } },
+  { title: "Second Platform", artist: "The Late Locals", seconds: 246, print: { ink: "#111318", text: "Second Platform", pattern: "stripes" } },
+] as const
+export function DiscPlayerDemo() {
+  return (
+    <Stage className="min-h-[38rem]">
+      <React.Suspense><DiscPlayer tracks={songs.map((s) => ({ ...s }))} /></React.Suspense>
+    </Stage>
   )
 }
 

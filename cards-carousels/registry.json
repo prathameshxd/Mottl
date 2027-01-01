@@ -361,6 +361,74 @@
       ]
     },
     {
+      "name": "foil-pack",
+      "type": "registry:ui",
+      "title": "Foil pack",
+      "description": "A foil pack you rip open, with one shiny card for everything you have left.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/foil-pack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "xray-card",
+      "type": "registry:ui",
+      "title": "X-ray card",
+      "description": "A parcel with a scanner over it that shows what is inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/xray-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "storm-card",
+      "type": "registry:ui",
+      "title": "Storm card",
+      "description": "The weather behind a pane of glass, with real drops and lightning.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/storm-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "disc-player",
+      "type": "registry:ui",
+      "title": "Disc player",
+      "description": "A music player with a disc you turn by hand and light that splits into rainbows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/disc-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "profile-card",
       "type": "registry:ui",
       "title": "Profile card",
@@ -851,6 +919,10 @@
         "@mottl/coaster",
         "@mottl/slinky",
         "@mottl/juggle",
+        "@mottl/foil-pack",
+        "@mottl/xray-card",
+        "@mottl/storm-card",
+        "@mottl/disc-player",
         "@mottl/profile-card",
         "@mottl/pricing-card",
         "@mottl/event-card",

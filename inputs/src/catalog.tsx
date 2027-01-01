@@ -20,6 +20,7 @@ import signatureSrc from "@/registry/inputs/ui/signature.tsx?raw"
 import checkboxSrc from "@/registry/inputs/ui/checkbox.tsx?raw"
 import glassSliderSrc from "@/registry/inputs/ui/glass-slider.tsx?raw"
 import glassSwitchSrc from "@/registry/inputs/ui/glass-switch.tsx?raw"
+import inkSwitchSrc from "@/registry/inputs/ui/ink-switch.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -38,6 +39,7 @@ const installed = (src: string) => src.replace(/@\/registry\/[\w-]+\/ui\//g, "@/
 export const items: CatalogItem[] = [
   { id: "card-details", name: "Card details", text: "A bank card that fills in as you type, and turns over when you reach the security code.", src: installed(cardDetailsSrc), span: "lg:col-span-5", Demo: Demo.CardDetailsDemo },
   { id: "date-range", name: "Date range", text: "The band between two dates stretches as you drag it. Two taps work too.", src: installed(dateRangeSrc), span: "lg:col-span-7", Demo: Demo.DateRangeDemo },
+  { id: "ink-switch", name: "Ink switch", text: "Light and dark, by a drop of ink. It falls into the page and billows until all of it is dark. Press again and it is drawn back up.", src: installed(inkSwitchSrc), span: "lg:col-span-12", Demo: Demo.InkSwitchDemo },
   { id: "price-range", name: "Price range", text: "Two handles under a hill of dots. Whatever falls outside the range shrinks away.", src: installed(priceRangeSrc), span: "lg:col-span-12", Demo: Demo.PriceRangeDemo },
   { id: "file-drop", name: "File drop", text: "Files land in a tray as a loose stack of paper, and their colour rises as they upload.", src: installed(fileDropSrc), span: "lg:col-span-6", Demo: Demo.FileDropDemo },
   { id: "step-form", name: "Step form", text: "One question at a time. Each answer folds into a line you can open again.", src: installed(stepFormSrc), span: "lg:col-span-6", Demo: Demo.StepFormDemo },
