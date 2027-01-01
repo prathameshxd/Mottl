@@ -1,6 +1,6 @@
 # Mottl
 
-React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with almost no animation libraries: only six buttons use one, [GSAP](https://gsap.com/). Three carousels are real 3D scenes and use [Three.js](https://threejs.org/), which loads only when one of them comes near the screen.
+React components your coding agent can add from one pasted prompt. Built for React 19 and Tailwind CSS 4, with almost no animation libraries: only eleven buttons use one, [GSAP](https://gsap.com/). Three carousels are real 3D scenes and use [Three.js](https://threejs.org/), which loads only when one of them comes near the screen.
 
 **[See them live](https://mottl.js.org/)**
 
@@ -38,7 +38,7 @@ Every component's page has its own command. It adds the component, the files it 
 | Package | Components |
 | --- | --- |
 | [Mobile](mobile-components) | 16 components: six tab bars, six kinds of pull to refresh, two payment success screens, Press menu and Amount pad |
-| [Buttons](buttons) | 35 components, among them Snap, Flame, Plug, Jelly, Plane, Glass, Receipt, Zip and Shred |
+| [Buttons](buttons) | 40 components, among them Snap, Flame, Freeze, Tea, Plug, Jelly, Plane, Glass, Receipt, Zip and Shred |
 | [Inputs](inputs) | 20 components, among them Card details, Date range, Signature, File drop, Code field, Select, Switch and Glass slider |
 | [Cards and carousels](cards-carousels) | 23 cards and carousels, among them Coaster, Slinky, Juggle, Cube wall, Magazine, Pricing and Profile |
 | [Charts and data](charts-data) | Line chart, Live line, Bar chart, Forecast, Donut, Day clock, Activity calendar, Ranking, Bubbles, Money flow, Number tile, Goal rings, Gauge, Funnel, Treemap, Table, Board, Schedule |
@@ -73,4 +73,4 @@ Please report holes in private. [SECURITY.md](SECURITY.md) says how, and how the
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The sample photos are from Unsplash and keep the [Unsplash licence](https://unsplash.com/license), with every photographer named in the [photo credits](cards-carousels/src/photos/CREDITS.md). GSAP is not part of this repository. Six buttons install it from npm, under [its own licence](https://gsap.com/community/standard-license/): free, also in paid work, but not for building a visual animation tool that competes with Webflow. The fonts are Funnel Display, Hanken Grotesk and Geist Mono. They come with the site and keep the SIL Open Font License.
+The code is under the [MIT licence](LICENSE). The sample photos are from Unsplash and keep the [Unsplash licence](https://unsplash.com/license), with every photographer named in the [photo credits](cards-carousels/src/photos/CREDITS.md). GSAP is not part of this repository. Eleven buttons install it from npm, under [its own licence](https://gsap.com/community/standard-license/): free, also in paid work, but not for building a visual animation tool that competes with Webflow. The fonts are Funnel Display, Hanken Grotesk and Geist Mono. They come with the site and keep the SIL Open Font License.

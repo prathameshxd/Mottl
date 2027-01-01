@@ -870,6 +870,101 @@
       ]
     },
     {
+      "name": "freeze-button",
+      "type": "registry:ui",
+      "title": "Freeze button",
+      "description": "Frost that grows over a card, for you to rub off.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/freeze-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bell-button",
+      "type": "registry:ui",
+      "title": "Bell button",
+      "description": "A brass desk bell whose sound runs through the button.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/bell-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tea-button",
+      "type": "registry:ui",
+      "title": "Tea button",
+      "description": "A tea bag that colours a glass of water.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/tea-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wishbone-button",
+      "type": "registry:ui",
+      "title": "Wishbone button",
+      "description": "A wishbone that cracks when you pull it.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/wishbone-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sand-button",
+      "type": "registry:ui",
+      "title": "Sand button",
+      "description": "An hourglass with real grains that keeps the time.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/sand-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "buttons",
       "type": "registry:block",
       "title": "Buttons",
@@ -910,7 +1005,12 @@
         "@mottl/stud-button",
         "@mottl/plug-button",
         "@mottl/bow-button",
-        "@mottl/ring-pull-button"
+        "@mottl/ring-pull-button",
+        "@mottl/freeze-button",
+        "@mottl/bell-button",
+        "@mottl/tea-button",
+        "@mottl/wishbone-button",
+        "@mottl/sand-button"
       ]
     }
   ]

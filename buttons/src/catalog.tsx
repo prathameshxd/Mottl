@@ -35,6 +35,11 @@ import studbuttonSrc from "@/registry/buttons/ui/stud-button.tsx?raw"
 import plugbuttonSrc from "@/registry/buttons/ui/plug-button.tsx?raw"
 import bowbuttonSrc from "@/registry/buttons/ui/bow-button.tsx?raw"
 import ringpullbuttonSrc from "@/registry/buttons/ui/ring-pull-button.tsx?raw"
+import freezebuttonSrc from "@/registry/buttons/ui/freeze-button.tsx?raw"
+import bellbuttonSrc from "@/registry/buttons/ui/bell-button.tsx?raw"
+import teabuttonSrc from "@/registry/buttons/ui/tea-button.tsx?raw"
+import wishbonebuttonSrc from "@/registry/buttons/ui/wishbone-button.tsx?raw"
+import sandbuttonSrc from "@/registry/buttons/ui/sand-button.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -57,6 +62,11 @@ export const items: CatalogItem[] = [
   { id: "plug-button", name: "Plug button", text: "Connect an account. Push the plug in and the button powers up. Pull it out and the cable whips back.", src: installed(plugbuttonSrc), span: "lg:col-span-7", Demo: Demo.PlugButtonDemo },
   { id: "bow-button", name: "Bow button", text: "A present to press. Tug the ribbon, the bow comes undone and the wrapping opens. Press again to wrap it up.", src: installed(bowbuttonSrc), span: "lg:col-span-7", Demo: Demo.BowButtonDemo },
   { id: "ring-pull-button", name: "Ring pull button", text: "Claim a reward. Pull the ring and the lid rolls back like a tin. The code is inside, and a press copies it.", src: installed(ringpullbuttonSrc), span: "lg:col-span-5", Demo: Demo.RingPullButtonDemo },
+  { id: "freeze-button", name: "Freeze button", text: "Lock a card. Frost grows over it from where you press. Rub the ice off with a finger to use it again.", src: installed(freezebuttonSrc), span: "lg:col-span-7", Demo: Demo.FreezeButtonDemo },
+  { id: "bell-button", name: "Bell button", text: "Ask to be told. Ring the brass bell and the sound runs through the button. Press again and a hand mutes it.", src: installed(bellbuttonSrc), span: "lg:col-span-5", Demo: Demo.BellButtonDemo },
+  { id: "tea-button", name: "Tea button", text: "Take a break. Dunk the bag and the tea swirls through the water. Press again for a fresh glass.", src: installed(teabuttonSrc), span: "lg:col-span-5", Demo: Demo.TeaButtonDemo },
+  { id: "wishbone-button", name: "Wishbone button", text: "A lucky dip. Pull both ends until the wishbone cracks, and the longer piece is yours.", src: installed(wishbonebuttonSrc), span: "lg:col-span-7", Demo: Demo.WishboneButtonDemo },
+  { id: "sand-button", name: "Sand button", text: "Remind me later. The glass turns over and real grains run until the time is up.", src: installed(sandbuttonSrc), span: "lg:col-span-7", Demo: Demo.SandButtonDemo },
   { id: "jelly-button", name: "Jelly button", text: "A soft skin that bulges towards your pointer and wobbles when you poke it.", src: installed(jellybuttonSrc), span: "lg:col-span-7", Demo: Demo.JellyButtonDemo },
   { id: "shred-button", name: "Shred button", text: "Delete that feels like deleting. The button goes through a shredder.", src: installed(shredbuttonSrc), span: "lg:col-span-5", Demo: Demo.ShredButtonDemo },
   { id: "flap-button", name: "Flap button", text: "An old departure board you can press. Letters rattle past until the right one lands.", src: installed(flapbuttonSrc), span: "lg:col-span-7", Demo: Demo.FlapButtonDemo },

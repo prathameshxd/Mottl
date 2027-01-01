@@ -90,6 +90,11 @@ const items = [
   ui("plug-button", "Plug button", "A plug on a real cable that powers the button up.", { gsap: true }),
   ui("bow-button", "Bow button", "A present with a bow that comes undone.", { gsap: true }),
   ui("ring-pull-button", "Ring pull button", "A tin lid that rolls back from a code.", { gsap: true }),
+  ui("freeze-button", "Freeze button", "Frost that grows over a card, for you to rub off.", { gsap: true }),
+  ui("bell-button", "Bell button", "A brass desk bell whose sound runs through the button.", { gsap: true }),
+  ui("tea-button", "Tea button", "A tea bag that colours a glass of water.", { gsap: true }),
+  ui("wishbone-button", "Wishbone button", "A wishbone that cracks when you pull it.", { gsap: true }),
+  ui("sand-button", "Sand button", "An hourglass with real grains that keeps the time.", { gsap: true }),
 ]
 items.push({
   name: "buttons",
