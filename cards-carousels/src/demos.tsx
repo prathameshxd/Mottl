@@ -33,7 +33,6 @@ import { Choice } from "./site"
 
 // These paint their own light and water, so the website loads them only on a page that shows them.
 const FoilPack = React.lazy(() => import("@/registry/cards/ui/foil-pack").then((m) => ({ default: m.FoilPack })))
-const XrayCard = React.lazy(() => import("@/registry/cards/ui/xray-card").then((m) => ({ default: m.XrayCard })))
 const StormCard = React.lazy(() => import("@/registry/cards/ui/storm-card").then((m) => ({ default: m.StormCard })))
 const DiscPlayer = React.lazy(() => import("@/registry/cards/ui/disc-player").then((m) => ({ default: m.DiscPlayer })))
 
@@ -58,15 +57,6 @@ export function FoilPackDemo() {
         <FoilPack name="Invites" codes={invites} left={left} onLeftChange={setLeft} />
         <button type="button" onClick={() => setLeft(invites.length)} className={cn("mt-1 min-h-11 rounded-lg px-3 text-[15px] text-muted-foreground outline-none transition-opacity hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", left === invites.length && "invisible")}>New pack</button>
       </React.Suspense>
-    </Stage>
-  )
-}
-
-const inTheBox = [{ kind: "headphones", label: "Headphones" }, { kind: "cable", label: "Cable" }, { kind: "camera", label: "Camera" }, { kind: "flask", label: "Flask" }] as const
-export function XrayCardDemo() {
-  return (
-    <Stage className="min-h-[38rem]">
-      <React.Suspense><XrayCard title="Arriving today" note="by 6 pm" items={[...inTheBox]} /></React.Suspense>
     </Stage>
   )
 }

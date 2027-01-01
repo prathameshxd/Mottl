@@ -378,23 +378,6 @@
       ]
     },
     {
-      "name": "xray-card",
-      "type": "registry:ui",
-      "title": "X-ray card",
-      "description": "A parcel with a scanner over it that shows what is inside.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/cards/ui/xray-card.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "storm-card",
       "type": "registry:ui",
       "title": "Storm card",
@@ -920,7 +903,6 @@
         "@mottl/slinky",
         "@mottl/juggle",
         "@mottl/foil-pack",
-        "@mottl/xray-card",
         "@mottl/storm-card",
         "@mottl/disc-player",
         "@mottl/profile-card",

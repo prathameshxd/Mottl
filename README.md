@@ -40,7 +40,7 @@ Every component's page has its own command. It adds the component, the files it 
 | [Mobile](mobile-components) | 16 components: six tab bars, six kinds of pull to refresh, two payment success screens, Press menu and Amount pad |
 | [Buttons](buttons) | 39 components, among them Snap, Flame, Freeze, Tea, Jelly, Plane, Glass, Receipt, Zip and Shred |
 | [Inputs](inputs) | 21 components, among them Ink switch, Card details, Date range, Signature, File drop, Code field, Select, Switch and Glass slider |
-| [Cards and carousels](cards-carousels) | 27 cards and carousels, among them Foil pack, Storm card, X-ray card, Coaster, Slinky, Juggle, Cube wall, Magazine, Pricing and Profile |
+| [Cards and carousels](cards-carousels) | 26 cards and carousels, among them Foil pack, Storm card, Coaster, Slinky, Juggle, Cube wall, Magazine, Pricing and Profile |
 | [Charts and data](charts-data) | Line chart, Live line, Bar chart, Forecast, Donut, Day clock, Activity calendar, Ranking, Bubbles, Money flow, Number tile, Goal rings, Gauge, Funnel, Treemap, Table, Board, Schedule |
 | [Loaders](loaders) | 16 loading animations: nine for buttons, switches, fields, cards and text, among them Word ghosts, Flat button and Uncurl, and seven to look at |
 | [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Glass tabs, Dock, Dialog, Toast and Cookie notice |
