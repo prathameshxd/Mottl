@@ -17,7 +17,7 @@ export function PackagePage({ pack }: { pack: Package }) {
   const [code, setCode] = React.useState<Item | null>(null)
   const [open, setOpen] = React.useState(false)
   const [here, setHere] = React.useState(pack.items[0].id)
-  /** The ones that need one more package: Three.js for real 3D scenes, GSAP for eleven of the buttons. */
+  /** The ones that need one more package: Three.js for real 3D scenes, GSAP for fourteen of the buttons. */
   const extra = (npm: string) => pack.items.filter((i) => [i.src, ...needs(pack, i.src).map((f) => f.code)].some((code) => packagesFor(code).dependencies.includes(npm)))
   const more = [["three", "three and @types/three"], ["gsap", "gsap"]].flatMap(([npm, say]) => {
     const names = extra(npm).map((i) => i.name)

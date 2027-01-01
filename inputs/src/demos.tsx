@@ -25,6 +25,7 @@ import { photo, type PhotoId } from "../../cards-carousels/src/photos"
 
 // The glass is drawn by long shaders, so the website loads them only on a page that shows them.
 const GlassSlider = React.lazy(() => import("@/registry/inputs/ui/glass-slider").then((m) => ({ default: m.GlassSlider })))
+const FerroSlider = React.lazy(() => import("@/registry/inputs/ui/ferro-slider").then((m) => ({ default: m.FerroSlider })))
 const GlassSwitch = React.lazy(() => import("@/registry/inputs/ui/glass-switch").then((m) => ({ default: m.GlassSwitch })))
 
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
@@ -281,6 +282,18 @@ export function SwitchDemo() {
         <div className="grid gap-1 text-[17px] font-medium">
           {["Wake me gently", "Then loudly"].map((l, i) => <label key={l} className="flex min-h-12 cursor-pointer items-center gap-4"><Switch defaultChecked={!i} />{l}</label>)}
         </div>
+      </div>
+    </Stage>
+  )
+}
+
+export function FerroSliderDemo() {
+  const [value, setValue] = React.useState(58)
+  return (
+    <Stage>
+      <div className="w-full max-w-[34rem]">
+        <p className="flex items-baseline justify-between px-3 text-3xl font-semibold tracking-[-0.03em]">Bass<span className="tabular-nums">{value}</span></p>
+        <React.Suspense fallback={<div className="mt-9 h-[92px]" />}><FerroSlider label="Bass" value={value} onValueChange={setValue} format={(v) => `${v} per cent`} className="mt-9" /></React.Suspense>
       </div>
     </Stage>
   )

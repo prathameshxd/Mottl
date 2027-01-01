@@ -40,6 +40,9 @@ import bellbuttonSrc from "@/registry/buttons/ui/bell-button.tsx?raw"
 import teabuttonSrc from "@/registry/buttons/ui/tea-button.tsx?raw"
 import wishbonebuttonSrc from "@/registry/buttons/ui/wishbone-button.tsx?raw"
 import sandbuttonSrc from "@/registry/buttons/ui/sand-button.tsx?raw"
+import crushbuttonSrc from "@/registry/buttons/ui/crush-button.tsx?raw"
+import blisterpackSrc from "@/registry/buttons/ui/blister-pack.tsx?raw"
+import bubblewrapSrc from "@/registry/buttons/ui/bubble-wrap.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -67,6 +70,9 @@ export const items: CatalogItem[] = [
   { id: "tea-button", name: "Tea button", text: "Take a break. Dunk the bag and the tea swirls through the water. Press again for a fresh glass.", src: installed(teabuttonSrc), span: "lg:col-span-5", Demo: Demo.TeaButtonDemo },
   { id: "wishbone-button", name: "Wishbone button", text: "A lucky dip. Pull both ends until the wishbone cracks, and the longer piece is yours.", src: installed(wishbonebuttonSrc), span: "lg:col-span-7", Demo: Demo.WishboneButtonDemo },
   { id: "sand-button", name: "Sand button", text: "Remind me later. The glass turns over and real grains run until the time is up.", src: installed(sandbuttonSrc), span: "lg:col-span-7", Demo: Demo.SandButtonDemo },
+  { id: "crush-button", name: "Crush button", text: "Compress a file. A hydraulic press folds the block to its new size, and the meter counts down with it.", src: installed(crushbuttonSrc), span: "lg:col-span-5", Demo: Demo.CrushButtonDemo },
+  { id: "blister-pack", name: "Blister pack", text: "For the few you have left. Push one through the foil, and it drops out of the back and stays gone.", src: installed(blisterpackSrc), span: "lg:col-span-7", Demo: Demo.BlisterPackDemo },
+  { id: "bubble-wrap", name: "Bubble wrap", text: "Clear your notifications. Pop them one by one, or run a finger over the lot.", src: installed(bubblewrapSrc), span: "lg:col-span-5", Demo: Demo.BubbleWrapDemo },
   { id: "jelly-button", name: "Jelly button", text: "A soft skin that bulges towards your pointer and wobbles when you poke it.", src: installed(jellybuttonSrc), span: "lg:col-span-7", Demo: Demo.JellyButtonDemo },
   { id: "shred-button", name: "Shred button", text: "Delete that feels like deleting. The button goes through a shredder.", src: installed(shredbuttonSrc), span: "lg:col-span-5", Demo: Demo.ShredButtonDemo },
   { id: "flap-button", name: "Flap button", text: "An old departure board you can press. Letters rattle past until the right one lands.", src: installed(flapbuttonSrc), span: "lg:col-span-7", Demo: Demo.FlapButtonDemo },

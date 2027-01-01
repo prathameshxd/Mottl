@@ -95,6 +95,9 @@ const items = [
   ui("tea-button", "Tea button", "A tea bag that colours a glass of water.", { gsap: true }),
   ui("wishbone-button", "Wishbone button", "A wishbone that cracks when you pull it.", { gsap: true }),
   ui("sand-button", "Sand button", "An hourglass with real grains that keeps the time.", { gsap: true }),
+  ui("crush-button", "Crush button", "A hydraulic press that folds a block to its new size.", { gsap: true }),
+  ui("blister-pack", "Blister pack", "A few of something, to push through the foil one by one.", { gsap: true }),
+  ui("bubble-wrap", "Bubble wrap", "Small things to clear, each under a bubble to pop.", { gsap: true }),
 ]
 items.push({
   name: "buttons",

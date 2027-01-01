@@ -965,6 +965,63 @@
       ]
     },
     {
+      "name": "crush-button",
+      "type": "registry:ui",
+      "title": "Crush button",
+      "description": "A hydraulic press that folds a block to its new size.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/crush-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "blister-pack",
+      "type": "registry:ui",
+      "title": "Blister pack",
+      "description": "A few of something, to push through the foil one by one.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/blister-pack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble-wrap",
+      "type": "registry:ui",
+      "title": "Bubble wrap",
+      "description": "Small things to clear, each under a bubble to pop.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/bubble-wrap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "buttons",
       "type": "registry:block",
       "title": "Buttons",
@@ -1010,7 +1067,10 @@
         "@mottl/bell-button",
         "@mottl/tea-button",
         "@mottl/wishbone-button",
-        "@mottl/sand-button"
+        "@mottl/sand-button",
+        "@mottl/crush-button",
+        "@mottl/blister-pack",
+        "@mottl/bubble-wrap"
       ]
     }
   ]

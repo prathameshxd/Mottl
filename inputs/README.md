@@ -1,6 +1,6 @@
 # Mottl inputs
 
-Twenty ways to type, pick, slide, drop and sign, for React 19 and Tailwind 4: Card details, Date range, Price range, File drop, Step form, Code field, Password field, Text field, Select, Tag picker, Star rating, Time slots, Choice cards, Slider, Switch, Text area, Glass slider, Glass switch, Signature and Checkbox. No animation library. Every one works with a mouse, a finger and the keyboard.
+Twenty-one ways to type, pick, slide, drop and sign, for React 19 and Tailwind 4: Card details, Date range, Price range, File drop, Step form, Code field, Password field, Text field, Select, Tag picker, Star rating, Time slots, Choice cards, Slider, Switch, Text area, Ferro slider, Glass slider, Glass switch, Signature and Checkbox. No animation library. Every one works with a mouse, a finger and the keyboard.
 
 - `registry/inputs/ui`: the components
 - `registry/inputs/hooks/use-slide.ts`: follows a finger along a track, and leaves scrolling alone
