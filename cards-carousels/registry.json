@@ -395,6 +395,23 @@
       ]
     },
     {
+      "name": "burning-offer",
+      "type": "registry:ui",
+      "title": "Burning offer",
+      "description": "An offer on paper that burns away as its time runs out. Wipe the fire out to keep it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/burning-offer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "disc-player",
       "type": "registry:ui",
       "title": "Disc player",
@@ -904,6 +921,7 @@
         "@mottl/juggle",
         "@mottl/foil-pack",
         "@mottl/storm-card",
+        "@mottl/burning-offer",
         "@mottl/disc-player",
         "@mottl/profile-card",
         "@mottl/pricing-card",

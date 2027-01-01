@@ -61,6 +61,7 @@ const items = [
   ui("juggle", "Juggle", "One card in hand and the rest in the air.", { hooks: ["use-drag"] }),
   ui("foil-pack", "Foil pack", "A foil pack you rip open, with one shiny card for everything you have left."),
   ui("storm-card", "Storm card", "The weather behind a pane of glass, with real drops and lightning."),
+  ui("burning-offer", "Burning offer", "An offer on paper that burns away as its time runs out. Wipe the fire out to keep it."),
   ui("disc-player", "Disc player", "A music player with a disc you turn by hand and light that splits into rainbows."),
   ui("profile-card", "Profile card", "Tap the round picture and it grows until the whole card is the portrait.", { icons: true }),
   ui("pricing-card", "Pricing card", "A price tag on a string. Slide the seats and the digits roll.", { icons: true }),

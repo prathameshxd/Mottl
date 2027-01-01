@@ -34,6 +34,7 @@ import { Choice } from "./site"
 // These paint their own light and water, so the website loads them only on a page that shows them.
 const FoilPack = React.lazy(() => import("@/registry/cards/ui/foil-pack").then((m) => ({ default: m.FoilPack })))
 const StormCard = React.lazy(() => import("@/registry/cards/ui/storm-card").then((m) => ({ default: m.StormCard })))
+const BurningOffer = React.lazy(() => import("@/registry/cards/ui/burning-offer").then((m) => ({ default: m.BurningOffer })))
 const DiscPlayer = React.lazy(() => import("@/registry/cards/ui/disc-player").then((m) => ({ default: m.DiscPlayer })))
 
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
@@ -71,6 +72,42 @@ export function StormCardDemo() {
   return (
     <Stage className="min-h-[38rem]">
       <React.Suspense><StormCard place="Kalyan" hours={julyDay} value={hour} onValueChange={setHour} /></React.Suspense>
+    </Stage>
+  )
+}
+
+export function BurningOfferDemo() {
+  const [lit, setLit] = React.useState<number | null>(null)
+  const [state, setState] = React.useState<"burning" | "kept" | "gone">("burning")
+  // It is lit once the page runs, a few seconds into its minute, so there is something to see.
+  React.useEffect(() => setLit(Date.now() - 5000), [])
+  return (
+    <Stage className="min-h-[38rem]">
+      <div className="w-full max-w-[25rem]" style={{ aspectRatio: "4 / 5" }}>
+        {lit && (
+          <React.Suspense>
+            <BurningOffer
+              key={lit}
+              name="Three nights by the sea"
+              price="₹8,900"
+              was="₹14,500"
+              image={photo("one-swimmer").src}
+              startsAt={lit}
+              endsAt={lit + 60000}
+              kept={state === "kept"}
+              onKeep={() => setState("kept")}
+              onEnd={() => setState("gone")}
+            />
+          </React.Suspense>
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={() => { setLit(Date.now() - 3000); setState("burning") }}
+        className={cn(buttonLook({ variant: "soft" }), "mt-5 transition-opacity", state === "burning" && "invisible opacity-0")}
+      >
+        Light it again
+      </button>
     </Stage>
   )
 }

@@ -25,6 +25,7 @@ import pillowsSrc from "@/registry/cards/ui/pillows.tsx?raw"
 import ribbonSrc from "@/registry/cards/ui/ribbon.tsx?raw"
 import foilpackSrc from "@/registry/cards/ui/foil-pack.tsx?raw"
 import stormcardSrc from "@/registry/cards/ui/storm-card.tsx?raw"
+import burningofferSrc from "@/registry/cards/ui/burning-offer.tsx?raw"
 import discplayerSrc from "@/registry/cards/ui/disc-player.tsx?raw"
 import * as Demo from "./demos"
 
@@ -47,7 +48,8 @@ export const items: CatalogItem[] = [
   { id: "juggle", name: "Juggle", text: "One card in hand and the rest in the air. Throw it, or point at a flying one and time slows down.", src: installed(juggleSrc), span: "lg:col-span-12", Demo: Demo.JuggleDemo },
   { id: "foil-pack", name: "Foil pack", text: "For the few you have left. Rip the pack open and pull the cards out one by one, each in rainbow foil.", src: installed(foilpackSrc), span: "lg:col-span-6", Demo: Demo.FoilPackDemo },
   { id: "storm-card", name: "Storm card", text: "The weather behind a pane of glass. Drag through the day, wipe the drops off, or touch the sky and lightning strikes.", src: installed(stormcardSrc), span: "lg:col-span-6", Demo: Demo.StormCardDemo },
-  { id: "disc-player", name: "Disc player", text: "A player with a real disc in it. Turn it by hand to move through the song, and light runs over it in rainbows.", src: installed(discplayerSrc), span: "lg:col-span-12", Demo: Demo.DiscPlayerDemo },
+  { id: "burning-offer", name: "Burning offer", text: "An offer on paper that burns away as its time runs out, with the full price under it. Wipe the fire out and it is kept.", src: installed(burningofferSrc), span: "lg:col-span-6", Demo: Demo.BurningOfferDemo },
+  { id: "disc-player", name: "Disc player", text: "A player with a real disc in it. Turn it by hand to move through the song, and light runs over it in rainbows.", src: installed(discplayerSrc), span: "lg:col-span-6", Demo: Demo.DiscPlayerDemo },
   { id: "profile-card", name: "Profile card", text: "Tap the round picture and it grows until the whole card is the portrait.", src: installed(profilecardSrc), span: "lg:col-span-4", Demo: Demo.ProfileCardDemo },
   { id: "pricing-card", name: "Pricing card", text: "A price tag on a string. Slide the seats and the digits roll.", src: installed(pricingcardSrc), span: "lg:col-span-4", Demo: Demo.PricingCardDemo },
   { id: "event-card", name: "Event card", text: "A ticket. Say you are going and it gets stamped, hard.", src: installed(eventcardSrc), span: "lg:col-span-4", Demo: Demo.EventCardDemo },
