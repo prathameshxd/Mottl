@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; https://cloud.umami.is/script.js; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://gateway.umami.is; base-uri &#39;none&#39;; form-action &#39;none&#39;; upgrade-insecure-requests">
+
+    <meta charset="utf-8" />
+    <title>React animated hand-drawn avatar: Doodle avatar by Mottl</title>
+    <link rel="canonical" href="https://mottl.js.org/avatars/doodle-avatar/" />
+    <meta name="root" content="../../" />
+    <script src="../../theme.js"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="e3daa8d3-8b74-4035-b01f-2a5fceed163c" data-domains="mottl.js.org" data-exclude-hash="true"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","name":"Doodle avatar","alternateName":"Animated hand-drawn avatar","description":"A person drawn with a pen, with something going on above their head: a sea in their hair, a cat asleep, a volcano. Come near and it goes wild.","url":"https://mottl.js.org/avatars/doodle-avatar/","programmingLanguage":"TypeScript","runtimePlatform":"React 19","codeRepository":"https://github.com/prathameshxd/Mottl","license":"https://opensource.org/license/mit","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Packages","item":"https://mottl.js.org/components/"},{"@type":"ListItem","position":2,"name":"Avatars","item":"https://mottl.js.org/avatars/"},{"@type":"ListItem","position":3,"name":"Doodle avatar","item":"https://mottl.js.org/avatars/doodle-avatar/"}]}]}</script>
+    <meta name="description" content="A person drawn with a pen, with something going on above their head: a sea in their hair, a cat asleep, a volcano. Come near and it goes wild. A free React and Tailwind CSS component with its full code, ready for your coding agent." />
+    <meta name="claude:search" content="Mottl, a React and Tailwind UI library made for people who work with AI coding agents. Say how something should feel, copy the prompt, and your agent adds the component. Mobile gestures, buttons, inputs, cards and carousels, menus and pop-ups, and agent interfaces to try live. Also called a component library, UI kit or design system site." />
+    <meta property="og:title" content="React animated hand-drawn avatar: Doodle avatar by Mottl" />
+    <meta property="og:description" content="A person drawn with a pen, with something going on above their head: a sea in their hair, a cat asleep, a volcano. Come near and it goes wild. A free React and Tailwind CSS component with its full code, ready for your coding agent." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mottl.js.org/avatars/doodle-avatar/" />
+    <meta property="og:image" content="https://mottl.js.org/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 9 9'%3E%3Crect x='-1' y='-1' width='9' height='9' rx='2' fill='%23111110'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='0.5' cy='0.5' r='.13'/%3E%3Ccircle cx='1.5' cy='0.5' r='.13'/%3E%3Ccircle cx='2.5' cy='0.5' r='.13'/%3E%3Ccircle cx='3.5' cy='0.5' r='.13'/%3E%3Ccircle cx='4.5' cy='0.5' r='.13'/%3E%3Ccircle cx='5.5' cy='0.5' r='.13'/%3E%3Ccircle cx='6.5' cy='0.5' r='.13'/%3E%3Ccircle cx='0.5' cy='1.5' r='.13'/%3E%3Ccircle cx='1.5' cy='1.5' r='.46'/%3E%3Ccircle cx='2.5' cy='1.5' r='.13'/%3E%3Ccircle cx='3.5' cy='1.5' r='.13'/%3E%3Ccircle cx='4.5' cy='1.5' r='.13'/%3E%3Ccircle cx='5.5' cy='1.5' r='.46'/%3E%3Ccircle cx='6.5' cy='1.5' r='.13'/%3E%3Ccircle cx='0.5' cy='2.5' r='.13'/%3E%3Ccircle cx='1.5' cy='2.5' r='.46'/%3E%3Ccircle cx='2.5' cy='2.5' r='.13'/%3E%3Ccircle cx='3.5' cy='2.5' r='.13'/%3E%3Ccircle cx='4.5' cy='2.5' r='.13'/%3E%3Ccircle cx='5.5' cy='2.5' r='.46'/%3E%3Ccircle cx='6.5' cy='2.5' r='.13'/%3E%3Ccircle cx='0.5' cy='3.5' r='.13'/%3E%3Ccircle cx='1.5' cy='3.5' r='.13'/%3E%3Ccircle cx='2.5' cy='3.5' r='.13'/%3E%3Ccircle cx='3.5' cy='3.5' r='.13'/%3E%3Ccircle cx='4.5' cy='3.5' r='.13'/%3E%3Ccircle cx='5.5' cy='3.5' r='.13'/%3E%3Ccircle cx='6.5' cy='3.5' r='.13'/%3E%3Ccircle cx='0.5' cy='4.5' r='.13'/%3E%3Ccircle cx='1.5' cy='4.5' r='.46'/%3E%3Ccircle cx='2.5' cy='4.5' r='.13'/%3E%3Ccircle cx='3.5' cy='4.5' r='.13'/%3E%3Ccircle cx='4.5' cy='4.5' r='.13'/%3E%3Ccircle cx='5.5' cy='4.5' r='.46'/%3E%3Ccircle cx='6.5' cy='4.5' r='.13'/%3E%3Ccircle cx='0.5' cy='5.5' r='.13'/%3E%3Ccircle cx='1.5' cy='5.5' r='.13'/%3E%3Ccircle cx='2.5' cy='5.5' r='.46'/%3E%3Ccircle cx='3.5' cy='5.5' r='.46'/%3E%3Ccircle cx='4.5' cy='5.5' r='.46'/%3E%3Ccircle cx='5.5' cy='5.5' r='.13'/%3E%3Ccircle cx='6.5' cy='5.5' r='.13'/%3E%3Ccircle cx='0.5' cy='6.5' r='.13'/%3E%3Ccircle cx='1.5' cy='6.5' r='.13'/%3E%3Ccircle cx='2.5' cy='6.5' r='.13'/%3E%3Ccircle cx='3.5' cy='6.5' r='.13'/%3E%3Ccircle cx='4.5' cy='6.5' r='.13'/%3E%3Ccircle cx='5.5' cy='6.5' r='.13'/%3E%3Ccircle cx='6.5' cy='6.5' r='.13'/%3E%3C/g%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="module" crossorigin src="../../assets/index-CS_Ztoiu.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="../../assets/vendor-C3XU7fkM.js">
+    <link rel="modulepreload" crossorigin href="../../assets/sources-CQaBrAu1.js">
+    <link rel="stylesheet" crossorigin href="../../assets/vendor-rh0Cem8e.css">
+    <link rel="stylesheet" crossorigin href="../../assets/index-CPguumGG.css">
+  </head>
+  <body>
+    <div id="root"><header class="sticky top-0 z-[60] bg-background"><div class="mx-auto flex h-14 max-w-[84rem] items-center px-4 sm:px-6"><a href="../../" aria-label="Mottl home" class="-ml-1.5 flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg px-1.5 text-xl font-bold tracking-[-0.035em] outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg viewBox="0 0 7 7" aria-hidden="true" class="size-8"><circle cx="0.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="3.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="4.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="5.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="6.5" r="0.13" fill="currentColor"></circle></svg>Mottl</a><div class="ml-auto flex sm:ml-4"><div><button type="button" aria-expanded="false" aria-controls="_R_2h_" class="flex min-h-11 items-center gap-2 rounded-full px-2 text-[15px] font-medium transition-colors min-[375px]:px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring text-foreground"><svg viewBox="0 0 3 3" aria-hidden="true" class="size-[15px] overflow-visible max-[339px]:hidden"><circle cx="0.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:0ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:14ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="0.5" r="0.46" fill="currentColor" style="transition-delay:28ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="0.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:42ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:56ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="1.5" r="0.46" fill="currentColor" style="transition-delay:70ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="0.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:84ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:98ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle><circle cx="2.5" cy="2.5" r="0.46" fill="currentColor" style="transition-delay:112ms" class="origin-center transition-[scale] duration-400 ease-spring [transform-box:fill-box] motion-reduce:transition-none scale-[0.78]"></circle></svg>Components</button><div aria-hidden="true" class="fixed inset-x-0 bottom-0 top-14 touch-none bg-black/45 transition-[opacity,visibility] duration-300 motion-reduce:transition-none dark:bg-black/65 invisible opacity-0"></div><div id="_R_2h_" class="absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain rounded-b-[1.75rem] bg-background shadow-[0_40px_60px_-30px_rgb(0_0_0/0.45)] transition-[clip-path,visibility] motion-reduce:transition-none sm:rounded-b-[2.25rem] invisible duration-200 ease-in [clip-path:inset(0_-5rem_100%)]"><nav aria-label="Packages" class="mx-auto max-w-[84rem] px-4 pb-3 pt-2 sm:px-6 sm:pb-4"><ul class="flex flex-wrap gap-2"><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../mobile/" aria-label="Mobile, 16 components" style="background:#ffc22e;color:#1d1503" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Mobile</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">16</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../buttons/" aria-label="Buttons, 39 components" style="background:#ff5a26;color:#1d0a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Buttons</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">39</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../inputs/" aria-label="Inputs, 21 components" style="background:#cfe8f8;color:#0b2540" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Inputs</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">21</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../cards/" aria-label="Cards and carousels, 26 components" style="background:#f7b8d0;color:#47091f" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Cards</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">26</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../charts/" aria-label="Charts and data, 18 components" style="background:#0d5c46;color:#ffffff" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Charts</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">18</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../loaders/" aria-label="Loaders, 16 components" style="background:#c8f03c;color:#10150a" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Loaders</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">16</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../menus/" aria-label="Menus and pop-ups, 11 components" style="background:#ffe9d6;color:#4a1a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Menus</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">11</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../avatars/" aria-current="true" aria-label="Avatars, 4 components" style="background:#ffffff;color:#1b3df5" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span aria-hidden="true" class="shrink-0 self-center rounded-full bg-current mr-2 size-2 sm:size-2.5"></span><span class="truncate">Avatars</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">4</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../empty/" aria-label="Empty states, 9 components" style="background:#47091f;color:#f7b8d0" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Empty states</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">9</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../illustrations/" aria-label="Illustrations, 2 components" style="background:#d9ccff;color:#21124f" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Illustrations</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">2</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../chat/" aria-label="Chat, 10 components" style="background:#ffc22e;color:#1d1503" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Chat</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">10</span></span></a></li><li style="--phone:2;--tablet:3;--pc:4" class="min-w-0 grow basis-[calc(100%/var(--in)-0.75rem)] [--in:var(--phone)] sm:[--in:var(--tablet)] lg:[--in:var(--pc)]"><a href="../../agentic/" aria-label="Agentic components, 23 components" style="background:#ff5a26;color:#1d0a00" class="flex outline-none transition-[scale] duration-300 ease-spring focus-visible:shadow-[inset_0_0_0_3px_currentColor] active:scale-[0.98] motion-reduce:transition-none h-[7.25rem] flex-col justify-between rounded-[1.25rem] p-3.5 sm:h-40 sm:rounded-3xl sm:p-5 lg:h-[11.5rem]"><span class="shrink-0 h-[3.6rem] w-full sm:h-[5rem] lg:h-[6rem]"></span><span class="min-w-0 flex items-baseline justify-between gap-2"><span class="flex items-baseline font-display font-semibold tracking-[-0.03em] text-xl leading-tight sm:text-[1.75rem] sm:leading-tight"><span class="truncate">Agentic</span></span><span class="block tabular-nums text-[15px] font-medium sm:text-lg">23</span></span></a></li></ul><div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 sm:mt-3"><a href="../../components/" class="group -mx-1 flex min-h-11 items-center gap-2 rounded-full px-3 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">See them all live<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 transition-[translate] duration-300 ease-agent group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="../../community/" class="-mx-1 flex min-h-11 items-center rounded-full px-3 font-medium sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring">Community</a></div></nav></div></div><a href="../../community/" class="flex min-h-11 items-center rounded-full px-3 text-[15px] font-medium transition-colors max-sm:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring text-muted-foreground hover:text-foreground">Community</a></div><a href="https://github.com/prathameshxd/Mottl" target="_blank" rel="noopener" aria-label="Star Mottl on GitHub" class="group flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground max-[374px]:hidden max-sm:px-2.5 sm:ml-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star size-[18px] transition-[rotate,fill,color] duration-700 ease-spring group-hover:rotate-[144deg] group-hover:fill-[#ffc22e] group-hover:text-[#c98a00] motion-reduce:transition-none" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"></path></svg><span class="max-md:hidden">Star</span></a><button type="button" aria-label="Search the components" class="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground lg:mx-1 lg:flex lg:h-10 lg:w-56 lg:gap-2.5 lg:bg-muted lg:px-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-[18px] lg:size-4" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="text-[15px] max-lg:hidden">Search</span><kbd class="ml-auto font-sans text-[15px] max-lg:hidden">/</kbd></button><button type="button" aria-label="Use dark colours" class="-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon size-[18px]" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button></div></header><main><nav aria-label="Switch package" class="mx-auto max-w-[84rem]"><ul class="relative flex gap-[3px] overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:px-6 lg:pt-5"><li class="shrink-0"><a href="../../components/" aria-label="All packages" title="All packages" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none w-12 bg-muted"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left size-[18px]" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../mobile/" style="background:#ffc22e;color:#1d1503" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Mobile</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../buttons/" style="background:#ff5a26;color:#1d0a00" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Buttons</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../inputs/" style="background:#cfe8f8;color:#0b2540" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Inputs</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../cards/" style="background:#f7b8d0;color:#47091f" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Cards</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../charts/" style="background:#0d5c46;color:#ffffff" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Charts</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../loaders/" style="background:#c8f03c;color:#10150a" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Loaders</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../menus/" style="background:#ffe9d6;color:#4a1a00" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Menus</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow-[4]"><a href="../../avatars/" aria-current="true" style="background:#1b3df5;color:#ffffff" class="flex h-12 items-center justify-center text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 rounded-[14px] font-bold"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none mr-2.5 w-11"><canvas class="block h-7 w-11"></canvas></span>Avatars</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../empty/" style="background:#47091f;color:#f7b8d0" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Empty states</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../illustrations/" style="background:#d9ccff;color:#21124f" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Illustrations</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../chat/" style="background:#ffc22e;color:#1d1503" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Chat</a></li><li class="flex shrink-0 basis-auto transition-[flex-grow] duration-[620ms] ease-squeeze motion-reduce:transition-none grow hover:grow-[5]"><a href="../../agentic/" style="background:#ff5a26;color:#1d0a00" class="flex h-12 items-center justify-center rounded-full text-[15px] outline-none transition-[flex-grow,font-weight,border-radius,scale] duration-[620ms] ease-squeeze active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none grow whitespace-nowrap px-3 lg:max-xl:px-2.5 font-[560] hover:font-[720]"><span aria-hidden="true" class="overflow-hidden transition-[width,margin] duration-[560ms] ease-squeeze motion-reduce:transition-none w-0"><canvas class="block h-7 w-11"></canvas></span>Agentic</a></li></ul></nav><div class="mx-auto max-w-[84rem] px-4 pt-1 sm:px-6 lg:pt-5"><a href="../../avatars/" class="inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left size-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Avatars</a><div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-8 pt-3 lg:pb-10"><div><h1 class="max-w-[14ch] text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">Doodle avatar</h1><p class="mt-5 max-w-[48ch] text-pretty text-lg leading-snug text-muted-foreground sm:text-xl"><span class="text-foreground">Animated hand-drawn avatar<!-- --> for React and Tailwind. </span>A person drawn with a pen, with something going on above their head: a sea in their hair, a cat asleep, a volcano. Come near and it goes wild.</p></div><div class="flex flex-wrap gap-2"><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90 h-12 min-w-[8.5rem] rounded-full px-6 text-base"><span aria-live="polite">Copy prompt</span></button><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent h-12 rounded-full px-6 text-base">Get code</button></div></div><div class="flex min-h-[28rem] flex-col"><div class="flex min-w-0 flex-1 flex-col items-center overflow-hidden rounded-[2rem] bg-muted px-4 pb-4 pt-20 sm:px-6 sm:pb-6 dark:bg-card"><span data-slot="doodle-avatar" role="img" aria-label="Ines" style="background-color:#ff7043" class="relative inline-block shrink-0 rounded-full align-middle size-52 sm:size-60"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span><div class="mt-8 flex w-full max-w-xs items-center gap-1.5 rounded-full bg-background p-1.5 dark:bg-muted"><label for="_R_pi_" class="sr-only">Name</label><input id="_R_pi_" placeholder="Type a name" autoComplete="off" spellCheck="false" maxLength="40" class="h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-[17px] font-medium placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card" value="Ines"/><button type="button" aria-label="Another name" class="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-[scale] duration-500 ease-bounce active:scale-90 motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dices size-5" aria-hidden="true"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path><path d="M18 9h.01"></path></svg></button></div><div class="mt-auto w-full pt-8"><div role="group" aria-label="On their mind" class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 pt-6 [scrollbar-width:none] sm:-mx-6 sm:px-6"><button type="button" aria-pressed="true" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#74dfab" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none scale-110"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>sea</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ffd046" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>fishbowl</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ffb28a" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>volcano</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#b7a1ff" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>cloud</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ff7043" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>cat</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ffb28a" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>cake</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ff7043" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>noodles</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ff9ecb" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>lid</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ffb28a" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>garden</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#b7a1ff" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>planets</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#ffd046" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>nest</button><button type="button" aria-pressed="false" class="flex w-20 shrink-0 flex-col items-center gap-1.5 rounded-2xl pb-2 pt-1 text-[15px] font-medium capitalize text-muted-foreground aria-pressed:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted dark:focus-visible:ring-offset-card"><span data-slot="doodle-avatar" aria-hidden="true" style="background-color:#b7a1ff" class="relative inline-block shrink-0 rounded-full align-middle size-14 transition-[scale] duration-500 ease-spring motion-reduce:transition-none"><canvas aria-hidden="true" style="left:-30%;top:-30%;width:160%;height:160%" class="pointer-events-none absolute max-w-none"></canvas></span>toast</button></div></div></div></div></div><section class="mx-auto grid max-w-[84rem] gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 lg:py-28"><div><h2 class="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">Add it to your app</h2><p class="mt-4 max-w-[42ch] text-pretty text-muted-foreground">Copy the prompt and paste it into Claude Code, Cursor or any other coding agent. It works in any React 19 project with Tailwind CSS 4, and the code is free under the MIT licence.</p><p class="mt-8 font-medium">Or use the shadcn command</p><div class="mt-3 flex max-w-[42ch] items-center gap-3 rounded-2xl bg-muted py-3 pl-4 pr-3"><code class="min-w-0 flex-1 font-mono text-[13px] leading-relaxed [overflow-wrap:anywhere]">npx shadcn@latest add https://mottl.js.org/r/doodle-avatar.json</code><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent shrink-0" aria-label="Copy the command for Doodle avatar"><span aria-live="polite">Copy</span></button></div></div><div><h3 class="text-lg font-medium">What your agent gets</h3><ul class="mt-3 divide-y divide-border border-y border-border"><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">components/ui/doodle-avatar.tsx</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">hooks/ink.ts</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">hooks/use-avatar.ts</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">lib/utils.ts</li><li class="py-3 font-mono text-[15px] [overflow-wrap:anywhere]">mottl.css</li></ul><a href="../../avatars/doodle-avatar.md" class="mt-3 inline-flex min-h-11 items-center rounded-lg font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Open it as plain text</a></div></section><nav aria-labelledby="more" aria-label="Other components" class="mx-auto max-w-[84rem] px-4 pb-20 sm:px-6 lg:pb-28"><h2 id="more" class="text-4xl font-semibold leading-none tracking-[-0.045em] sm:text-5xl">More in <!-- -->Avatars</h2><ul class="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3"><li class="border-t border-border"><a href="../../avatars/slot-avatar/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Slot avatar</span><span class="block text-muted-foreground">Animated geometric avatar</span></a></li><li class="border-t border-border"><a href="../../avatars/engraved-avatar/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Engraved avatar</span><span class="block text-muted-foreground">Line art portrait avatar</span></a></li><li class="border-t border-border"><a href="../../avatars/noodle-avatar/" class="group block h-full py-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"><span class="block text-lg font-medium underline-offset-4 group-hover:underline">Noodle avatar</span><span class="block text-muted-foreground">Animated creature avatar</span></a></li></ul><p class="mt-10 text-muted-foreground">Other packages: <a href="../../mobile/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Mobile</a>, <a href="../../buttons/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Buttons</a>, <a href="../../inputs/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Inputs</a>, <a href="../../cards/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Cards and carousels</a>, <a href="../../charts/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Charts and data</a>, <a href="../../loaders/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Loaders</a>, <a href="../../menus/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Menus and pop-ups</a>, <a href="../../empty/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Empty states</a>, <a href="../../illustrations/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Illustrations</a>, <a href="../../chat/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Chat</a>, <a href="../../agentic/" class="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Agentic components</a></p></nav><dialog data-slot="agent-sheet" data-shown="false" aria-labelledby="_R_4i_-title" aria-describedby="_R_4i_-description" class="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85dvh] w-full max-w-none flex-col overflow-hidden rounded-t-[1.25rem] border border-border bg-popover text-popover-foreground outline-none open:flex translate-y-full transition-transform duration-[260ms] ease-agent data-[shown=true]:translate-y-0 data-[shown=true]:duration-[420ms] motion-reduce:transition-none backdrop:bg-black/40 backdrop:opacity-0 backdrop:transition-opacity backdrop:duration-[260ms] data-[shown=true]:backdrop:opacity-100 sm:inset-y-3 sm:left-auto sm:right-3 sm:h-auto sm:max-h-none sm:max-w-[calc(100vw-1.5rem)] sm:rounded-2xl sm:translate-x-[calc(100%+0.75rem)] sm:translate-y-0 sm:data-[shown=true]:translate-x-0 sm:w-[44rem]"><div class="relative shrink-0 touch-none px-5 pb-3 pt-6 sm:touch-auto sm:pt-4"><span aria-hidden="true" class="absolute left-1/2 top-2.5 h-1 w-9 -translate-x-1/2 rounded-full bg-input sm:hidden"></span><div class="flex items-start gap-3"><div class="min-w-0 flex-1 pt-1.5"><h2 id="_R_4i_-title" class="text-base font-semibold">Doodle avatar</h2><p id="_R_4i_-description" class="mt-0.5 text-sm text-muted-foreground">components/ui/doodle-avatar.tsx</p></div><button type="button" aria-label="Close" class="-mr-2 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-[18px]" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 text-sm"><div class="mb-4"><p class="text-muted-foreground">It also needs <!-- -->these files<!-- -->:</p><ul class="mt-1 divide-y divide-border"><li class="flex items-center justify-between gap-4 py-2"><span class="min-w-0"><span class="block font-medium">ink</span><span class="block text-muted-foreground [overflow-wrap:anywhere]">hooks/ink.ts</span></span><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent shrink-0"><span aria-live="polite">Copy</span></button></li><li class="flex items-center justify-between gap-4 py-2"><span class="min-w-0"><span class="block font-medium">use-avatar</span><span class="block text-muted-foreground [overflow-wrap:anywhere]">hooks/use-avatar.ts</span></span><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 border border-input bg-card hover:bg-accent shrink-0"><span aria-live="polite">Copy</span></button></li></ul></div><pre tabindex="0" class="overflow-x-auto rounded-xl bg-muted p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"><code>&quot;use client&quot;
+
+import * as React from &quot;react&quot;
+
+import { cn } from &quot;@/lib/utils&quot;
+import { drift, Pen, type Points } from &quot;@/hooks/ink&quot;
+import { chooser, clamp, hash, mix, smooth, spring, tau, useAvatar, type AvatarProps, type Moment, type Scene } from &quot;@/hooks/use-avatar&quot;
+
+const INK = &quot;#1a1511&quot;
+const grounds = [&quot;#ffd046&quot;, &quot;#ff7043&quot;, &quot;#ff9ecb&quot;, &quot;#74dfab&quot;, &quot;#86c8ff&quot;, &quot;#b7a1ff&quot;, &quot;#d3f24e&quot;, &quot;#ffb28a&quot;]
+const skins = [&quot;#fff4e2&quot;, &quot;#f6c9a4&quot;, &quot;#e0a273&quot;, &quot;#b97a4b&quot;, &quot;#8d5836&quot;, &quot;#ffe08a&quot;, &quot;#ffc4d6&quot;, &quot;#bfe3ff&quot;]
+const cloths = [&quot;#1f49ff&quot;, &quot;#ff4b2b&quot;, &quot;#fff4e2&quot;, &quot;#0f7a58&quot;, &quot;#ff86bf&quot;, &quot;#ffcf33&quot;, &quot;#2a2320&quot;]
+const hairs = [&quot;#2a2320&quot;, &quot;#7a3b1d&quot;, &quot;#ff5a2c&quot;, &quot;#ffcf33&quot;, &quot;#1f49ff&quot;, &quot;#e9417f&quot;, &quot;#efe6d8&quot;, &quot;#0f7a58&quot;]
+
+/** One head, as points around its middle: 1 is as far as it goes to each side. */
+const heads: Points[] = [
+  [0, -1, 0.72, -0.8, 0.98, -0.1, 0.84, 0.6, 0.3, 0.98, -0.34, 0.97, -0.86, 0.56, -1, -0.12, -0.7, -0.82],
+  [0, -1, 0.66, -0.88, 0.84, -0.3, 0.9, 0.4, 0.62, 0.92, -0.02, 1.04, -0.66, 0.9, -0.92, 0.36, -0.82, -0.36, -0.62, -0.9],
+  [0, -1, 0.8, -0.82, 1, -0.24, 0.8, 0.42, 0.34, 0.92, 0, 1.06, -0.36, 0.9, -0.82, 0.38, -1, -0.28, -0.76, -0.84],
+  [0, -0.98, 0.56, -0.84, 0.74, -0.3, 0.98, 0.26, 0.82, 0.82, 0.2, 1, -0.4, 0.98, -0.94, 0.72, -0.94, 0.16, -0.72, -0.36, -0.56, -0.84],
+  [0, -1, 0.84, -0.9, 0.94, -0.3, 0.92, 0.36, 0.9, 0.84, 0.3, 0.96, -0.32, 0.99, -0.88, 0.86, -0.96, 0.3, -0.92, -0.36, -0.84, -0.9],
+]
+
+interface Person {
+  seed: number
+  skin: string
+  cloth: string
+  hair: string
+  head: Points
+  wide: number
+  high: number
+  eyes: number
+  nose: number
+  mouth: number
+  sides: number
+  beard: number
+  shirt: number
+  extra: number
+  brows: number
+}
+/** What the thing above the head gets to draw with. The crown of the head is at y 37. */
+interface Stage extends Person {
+  pen: Pen
+  m: Moment
+  t: number
+  /** From 0 to 1: it goes wild when somebody comes near. */
+  wild: number
+}
+type Idea = { name: string; behind?: (s: Stage) =&gt; void; above: (s: Stage) =&gt; void }
+
+/** Moves everything drawn inside. */
+function moved(c: CanvasRenderingContext2D, x: number, y: number, turn: number, draw: () =&gt; void, sx = 1, sy = sx) {
+  c.save()
+  c.translate(x, y)
+  c.rotate(turn)
+  c.scale(sx, sy)
+  draw()
+  c.restore()
+}
+const loop = (n: number) =&gt; n - Math.floor(n)
+
+const steam = ({ pen, t }: Stage, x: number, y: number, high: number, n = 3) =&gt; {
+  for (let i = 0; i &lt; n; i++) {
+    const p: Points = []
+    for (let k = 0; k &lt;= 4; k++) p.push(x + (i - (n - 1) / 2) * 9 + Math.sin(t * 2.4 + k * 1.5 + i * 2) * (1 + k * 0.7), y - (k / 4) * high)
+    pen.line(p, { w: 1.7, color: &quot;#fffaf0&quot; })
+  }
+}
+
+/* What is going on up there. */
+const ideas: Idea[] = [
+  {
+    name: &quot;sea&quot;,
+    above: ({ pen, m, t, wild, wide }) =&gt; {
+      const c = m.c
+      const force = 1 + wild * 1.5
+      const sea = (x: number, k = 0) =&gt; 25 + k * 7.5 + Math.sin(x * 0.17 + t * (1.9 + k * 0.4) + k * 2) * 2.5 * force + Math.sin(x * 0.31 - t * 1.3) * 1.1 * force
+      const x = 50 + Math.sin(t * 0.7) * 11
+      const slope = Math.atan2(sea(x + 3) - sea(x - 3), 6)
+      moved(c, x, sea(x) - 0.5, slope * 0.9 + Math.sin(t * 1.7) * 0.08, () =&gt; {
+        pen.part(1)
+        pen.wash([1, -24, 1, -6, 13, -6], &quot;#fff8ea&quot;, { sharp: true })
+        pen.line([1, -24, 13.5, -6, 1, -6.4], { sharp: true, closed: true, w: 2 })
+        pen.wash([-1.5, -19, -1.5, -6, -9, -6], &quot;#ff4b2b&quot;, { sharp: true })
+        pen.line([-1.6, -19, -9.5, -6, -1.6, -6.4], { sharp: true, closed: true, w: 2 })
+        pen.line([0, -26, 0.4, -1])
+        pen.wash([-13, -3, 14, -3, 8, 5, -8, 5], &quot;#ffcf33&quot;, { sharp: true })
+        pen.line([-13, -3, 14, -3.4, 8, 5, -8, 5], { sharp: true, closed: true })
+      })
+      const half = wide + 3
+      const top: Points = []
+      for (let i = 0; i &lt;= 12; i++) top.push(50 - half + (i / 12) * half * 2, sea(50 - half + (i / 12) * half * 2))
+      pen.part(2)
+      pen.wash([...top, 50 + half + 2, 48, 50 + half - 3, 60, 50 + half - 7, 46, 50 + 9, 41, 50 - 8, 43, 50 - half + 7, 46, 50 - half + 3, 61, 50 - half - 2, 48], &quot;#2f6bff&quot;)
+      pen.line([50 - half + 2, 61, 50 - half - 2, 48, ...top, 50 + half + 2, 48, 50 + half - 2, 60])
+      for (const k of [1, 2]) {
+        const row: Points = []
+        for (let i = 0; i &lt;= 8; i++) row.push(50 - half * 0.82 + (i / 8) * half * 1.64, sea(50 - half + (i / 8) * half * 2, k))
+        pen.line(row, { w: 1.7, color: k === 1 ? &quot;#fff8ea&quot; : INK })
+      }
+      pen.line([50 + half - 7, 46, 50 + 9, 41, 50 - 8, 43, 50 - half + 7, 46], { w: 2 })
+    },
+  },
+  {
+    name: &quot;fishbowl&quot;,
+    above: ({ pen, m, t, wild }) =&gt; {
+      const c = m.c
+      const bowl: Points = [36, -3, 28, 6, 26, 20, 33, 33, 50, 38, 67, 33, 74, 20, 72, 6, 64, -3]
+      pen.part(1)
+      pen.wash(bowl, &quot;#f4fbff&quot;, { slip: 0.4, marks: false })
+      const level = (x: number) =&gt; 7 + Math.sin(x * 0.22 + t * 3) * (0.8 + wild * 2.2)
+      const top: Points = []
+      for (let i = 0; i &lt;= 8; i++) top.push(27.5 + (i / 8) * 45, level(27.5 + (i / 8) * 45))
+      pen.wash([...top, 73.5, 20, 67, 32.5, 50, 37, 33, 32.5, 26.5, 20], &quot;#7fd0ff&quot;, { slip: 0.4 })
+      pen.line(top, { w: 1.6 })
+      pen.part(2)
+      pen.line([40, 35, 39, 28, 42, 22, 40, 16], { color: &quot;#0f7a58&quot;, w: 2.4 })
+      pen.line([44, 36, 45, 30, 43, 26], { color: &quot;#0f7a58&quot;, w: 2.4 })
+      const go = t * (1 + wild * 0.15)
+      const way = Math.cos(go)
+      const leap = wild * Math.max(0, Math.sin(t * 2.2)) * 25
+      moved(c, 50 + Math.sin(go) * 12, 22 + Math.sin(t * 1.7) * 3 - leap, way * leap * -0.02, () =&gt; {
+        pen.part(3)
+        const tail = Math.sin(t * 11) * 2.4
+        pen.wash([-7, 0, -13, -5 + tail, -11, tail * 0.5, -13, 5 + tail], &quot;#ff7a1c&quot;, { sharp: true })
+        pen.line([-7, 0, -13.5, -5 + tail, -11, tail * 0.5, -13.5, 5 + tail], { sharp: true, closed: true, w: 1.9 })
+        pen.wash([-8, 0, -2, -5.6, 5, -4, 9, 0.4, 5, 4.4, -2, 5.4], &quot;#ff7a1c&quot;)
+        pen.line([-8, 0, -2, -5.6, 5, -4, 9, 0.4, 5, 4.4, -2, 5.4], { closed: true, w: 2 })
+        pen.dot(4.4, -0.8, 1.5)
+        pen.line([-1, -3, 0.6, 0, -1, 3], { w: 1.5 })
+      }, Math.sign(way || 1) * (0.35 + 0.65 * Math.min(1, Math.abs(way) * 1.6)), 1)
+      pen.part(4)
+      for (let i = 0; i &lt; 3; i++) {
+        const up = loop(t * 0.45 + i * 0.37)
+        pen.line([62 + i * 2 + Math.sin(t * 3 + i) * 1.4 - 1.6, 32 - up * 23, 62 + i * 2, 30.4 - up * 23, 63.6 + i * 2, 32 - up * 23, 62 + i * 2, 33.6 - up * 23], { closed: true, w: 1.2, color: &quot;#fffaf0&quot;, shake: 0.2 })
+      }
+      pen.line(bowl)
+      pen.line([36, -3, 50, -5.4, 64, -3, 50, -0.8], { closed: true, w: 2 })
+      pen.line([31.5, 11, 31, 19, 33.6, 25], { w: 2.4, color: &quot;#ffffff&quot; })
+    },
+  },
+  {
+    name: &quot;volcano&quot;,
+    above: ({ pen, m, t, wild }) =&gt; {
+      const c = m.c
+      const push = 1 + wild * 0.55
+      for (let i = 0; i &lt; 9; i++) {
+        const life = loop(t * 0.62 * (1 + wild * 0.05) + i / 9)
+        const round = Math.floor(t * 0.62 + i / 9)
+        const side = drift(i * 7 + round * 13, 0.5) * 1.5
+        const x = 50 + side * 25 * life * push
+        const y = 8 - (life * 62 * push - life * life * 66)
+        pen.part(1 + i)
+        const r = 3.4 * (1 - life * 0.45)
+        if (y &gt; 34 || life &gt; 0.94) continue
+        pen.dot(x, y, r + 1.1)
+        pen.dot(x, y, r, i % 3 ? &quot;#ff4b2b&quot; : &quot;#ffcf33&quot;)
+      }
+      pen.part(20)
+      const hill: Points = [24, 44, 32, 32, 38, 18, 41, 8, 59, 8, 62, 19, 68, 32, 76, 44, 50, 48]
+      pen.wash(hill, &quot;#7a4a35&quot;)
+      const drip = (n: number) =&gt; Math.sin(t * 1.3 + n) * 1.6
+      const lava: Points = [40.5, 7, 59.5, 7, 61.5, 15, 60, 21 + drip(0), 57, 16, 54, 18, 52, 31 + drip(2), 48.6, 20, 45, 17, 43, 25 + drip(4), 40, 17]
+      pen.wash(lava, &quot;#ff4b2b&quot;, { slip: 0.5 })
+      pen.line([61.5, 15, 60, 21 + drip(0), 57, 16, 54, 18, 52, 31 + drip(2), 48.6, 20, 45, 17, 43, 25 + drip(4), 40, 17], { w: 1.8 })
+      pen.line([24, 45, 32, 32, 38, 18, 41, 7])
+      pen.line([59, 7, 62, 19, 68, 32, 76, 45])
+      moved(c, 50, 7, 0, () =&gt; {
+        pen.part(30)
+        pen.wash([-9, 0, 0, -2.6, 9, 0, 0, 2.4], &quot;#ffcf33&quot;, { slip: 0.3 })
+        pen.line([-9.4, 0, 0, -2.8, 9.4, 0, 0, 2.6], { closed: true, w: 2 })
+      }, 1, 1 + wild * 0.5 * Math.sin(t * 20))
+      pen.line([31, 41, 35, 36], { w: 1.7 })
+      pen.line([65, 36, 69, 42], { w: 1.7 })
+    },
+  },
+  {
+    name: &quot;cloud&quot;,
+    above: ({ pen, m, t, wild, hair, wide }) =&gt; {
+      const c = m.c
+      pen.part(1)
+      flat({ pen, hair, wide })
+      const x = 50 + Math.sin(t * 0.8) * 5
+      for (let i = 0; i &lt; 10; i++) {
+        const fall = loop(t * (1.15 + wild * 0.1) + i * 0.37)
+        const at = 27 + ((i * 17) % 46)
+        const y = 14 + fall * (24 + Math.abs(at - 50) * 0.35)
+        pen.part(10 + i)
+        if (fall &lt; 0.88) pen.line([x - 50 + at + 1, y, x - 50 + at - 0.6, y + 6.5], { w: 2.1, color: &quot;#1f49ff&quot;, shake: 0.3 })
+        else {
+          pen.line([x - 50 + at - 3.4, y + 1, x - 50 + at - 5, y - 2], { w: 1.4, color: &quot;#1f49ff&quot;, shake: 0.2 })
+          pen.line([x - 50 + at + 2, y + 1, x - 50 + at + 4, y - 2], { w: 1.4, color: &quot;#1f49ff&quot;, shake: 0.2 })
+        }
+      }
+      pen.part(30)
+      const flash = wild * (Math.sin(t * 9) &gt; 0.1 ? 1 : 0)
+      if (flash &gt; 0.4) {
+        pen.wash([x + 3, 11, x - 5, 24, x, 24, x - 4, 36, x + 9, 20, x + 3.4, 20, x + 9, 11], &quot;#ffe14d&quot;, { sharp: true, slip: 0.3 })
+        pen.line([x + 3, 11, x - 5, 24, x, 24, x - 4, 36, x + 9, 20, x + 3.4, 20, x + 9, 11], { sharp: true, closed: true, w: 2 })
+      }
+      const s = 1 + Math.sin(t * 1.6) * 0.03
+      moved(c, x, 6, 0, () =&gt; {
+        pen.part(40)
+        const puff: Points = [-22, 8, -29, 2, -24, -6, -15, -7, -10, -16, 1, -17, 8, -11, 17, -13, 24, -6, 28, 1, 22, 8, 6, 9.6, -8, 8.6]
+        pen.wash(puff, mix(0, 1, wild) &gt; 0.5 ? &quot;#a9a6b8&quot; : &quot;#fffaf0&quot;)
+        pen.line(puff, { closed: true })
+        pen.line([-12, -4, -8, -8, -3, -7], { w: 1.7 })
+        pen.line([8, -1, 13, -4, 17, -1], { w: 1.7 })
+      }, s, 2 - s)
+    },
+  },
+  {
+    name: &quot;cat&quot;,
+    above: ({ pen, m, t, wild, hair, wide }) =&gt; {
+      const c = m.c
+      pen.part(1)
+      flat({ pen, hair, wide })
+      const breath = Math.sin(t * 1.8)
+      const fur = hair === &quot;#ff5a2c&quot; ? &quot;#efe6d8&quot; : &quot;#ff9b45&quot;
+      const swing = Math.sin(t * (1.6 + wild * 0.2)) * 7
+      const tail: Points = [71, 27, 81, 31, 84 + swing * 0.3, 43, 80 + swing, 55, 85 + swing * 1.5, 60]
+      pen.part(10)
+      pen.line(tail, { w: 8.4 })
+      pen.line(tail, { w: 4.2, color: fur })
+      const body: Points = [27, 35, 28, 21, 40, 13 - breath, 58, 11.5 - breath * 1.3, 71, 17 - breath, 76, 28, 71, 36.6, 50, 38]
+      pen.wash(body, fur)
+      pen.line(body, { closed: true })
+      for (const [k, x] of [58, 64, 70].entries()) pen.line([x - 1, 12.6 + k * 1.6 - breath, x + 0.6, 17 + k, x - 0.4, 20 + k], { w: 2.2 })
+      const ear = Math.max(0, Math.sin(t * 2.3) * 8 - 7) * 3
+      moved(c, 35, 24 - wild * 3, Math.sin(t * 0.9) * 0.04, () =&gt; {
+        pen.part(30)
+        const face: Points = [-13, 1, -13.6, -9, -11.4 + ear * 0.4, -16 + ear, -5, -9.6, 4, -9.8, 9.8, -16, 12.4, -8, 12.6, 2, 6, 9, -6, 9]
+        pen.wash(face, fur)
+        pen.line(face, { closed: true })
+        if (wild &gt; 0.45) {
+          for (const x of [-5.4, 5]) {
+            pen.dot(x, -1.4, 3.3)
+            pen.dot(x, -1.4, 2.4, &quot;#e7ff5c&quot;)
+            pen.dot(x + m.look.x * 0.9, -1.4 + m.look.y * 0.8, 1.2)
+          }
+        } else {
+          pen.line([-8, -1.6, -5.2, 0.5, -2.6, -1.4], { w: 1.8 })
+          pen.line([2.6, -1.4, 5.2, 0.5, 8, -1.8], { w: 1.8 })
+        }
+        pen.part(40)
+        pen.dot(0, 2.4, 1.2, &quot;#e9417f&quot;)
+        pen.line([-3, 4.6, -0.6, 5.2, 0, 3.4, 0.8, 5.2, 3, 4.5], { w: 1.4, shake: 0.4 })
+        pen.line([-9, 3, -17, 1.6], { w: 1.2 })
+        pen.line([-9, 4.8, -16.6, 5.8], { w: 1.2 })
+        pen.line([9, 3, 16, 1.4], { w: 1.2 })
+      }, 1, 1 + breath * 0.012)
+      const doze = loop(t * 0.4)
+      if (wild &lt; 0.3 &amp;&amp; m.px &gt; 0.5) moved(c, 20 - doze * 7, 6 - doze * 17, 0.2 - doze * 0.3, () =&gt; {
+        pen.part(60)
+        pen.line([-2.6, -2.6, 2.6, -2.8, -2.4, 2.6, 3, 2.4], { sharp: true, w: 1.8 })
+      }, 0.6 + doze * 0.9)
+    },
+  },
+  {
+    name: &quot;cake&quot;,
+    above: ({ pen, m, t, wild }) =&gt; {
+      const c = m.c
+      pen.part(1)
+      const cream: Points = [25, 42, 24, 25, 36, 18, 50, 16.5, 64, 18, 76, 25, 75, 43, 70, 50, 66.5, 41, 61, 40, 57, 47, 53, 40, 46, 41, 42, 54, 37.4, 42, 33, 41.5, 29, 48]
+      pen.wash(cream, &quot;#ff86bf&quot;)
+      pen.line(cream, { closed: true })
+      for (const [i, color] of [&quot;#fff8ea&quot;, &quot;#1f49ff&quot;, &quot;#ffcf33&quot;, &quot;#fff8ea&quot;, &quot;#ffcf33&quot;, &quot;#1f49ff&quot;].entries()) {
+        const x = 31 + i * 7.6
+        pen.line([x, 28 + ((i * 5) % 7), x + 3.4 * (i % 2 ? 1 : -1), 31 + ((i * 5) % 7)], { w: 2.6, color, shake: 0.2 })
+      }
+      for (const [i, x] of [37, 50, 63].entries()) {
+        const top = i === 1 ? -3 : 2
+        const color = [&quot;#1f49ff&quot;, &quot;#fff8ea&quot;, &quot;#ffcf33&quot;][i]
+        pen.part(20 + i * 20)
+        pen.wash([x - 2.5, top, x + 2.5, top, x + 2.6, 20, x - 2.6, 20], color, { sharp: true, slip: 0.4 })
+        pen.line([x - 2.6, 20, x - 2.5, top, x + 2.5, top, x + 2.6, 20], { sharp: true, w: 2 })
+        pen.line([x - 2, top + 7, x + 2, top + 4.6], { w: 1.4 })
+        pen.line([x - 2, top + 13, x + 2, top + 10.6], { w: 1.4 })
+        pen.line([x, top, x + 0.3, top - 3], { w: 1.5, shake: 0.2 })
+        // The flames lean over together, and go wild when somebody is near.
+        const wind = Math.sin(t * 1.9 + i * 0.5) * 0.22 + m.look.x * -0.25
+        const high = 1 + Math.sin(t * 13 + i * 2) * 0.09 + wild * 0.75
+        moved(c, x, top - 2.6, wind, () =&gt; {
+          pen.wash([0, -12.5, 3.8, -4.4, 0, 0.6, -3.8, -4.4], &quot;#ffcf33&quot;, { marks: false, slip: 0.4 })
+          pen.line([0, -13, 3.9, -4.4, 0, 0.7, -3.9, -4.4], { closed: true, w: 1.9 })
+          pen.line([0, -5.4, 0.2, -2], { w: 2.2, color: &quot;#ff4b2b&quot;, shake: 0.2 })
+        }, 1 + wild * 0.15, high)
+      }
+    },
+  },
+  {
+    name: &quot;noodles&quot;,
+    above: ({ pen, m, t, wild, wide }) =&gt; {
+      const c = m.c
+      steam({ pen, t } as Stage, 40, 14, 17, 2)
+      const pull = (0.5 - 0.5 * Math.cos(t * 1.5)) * (18 + wild * 9)
+      const x = 60
+      const y = 17 - pull
+      for (let i = 0; i &lt; 5; i++) {
+        const at = x - 7 + i * 3.4
+        const sway = Math.sin(t * 2.6 + i) * 1.4
+        pen.part(10 + i)
+        const strand: Points = [at, y - 1, at + sway, mix(y, 30, 0.35), at - sway * 1.2 - 1, mix(y, 30, 0.7), at - 2, 32]
+        pen.line(strand, { w: 4.4 })
+        pen.line(strand, { w: 2, color: &quot;#ffdf80&quot;, shake: 1 })
+      }
+      const half = wide + 2
+      const heap: Points = [50 - half, 38, 50 - half + 5, 27, 40, 21, 52, 22, 62, 20, 50 + half - 5, 27, 50 + half, 38, 50, 44]
+      pen.part(20)
+      pen.wash(heap, &quot;#ffdf80&quot;)
+      pen.line(heap.slice(0, 14))
+      for (let i = 0; i &lt; 6; i++) {
+        const a = 50 - half + 6 + i * ((half * 2 - 12) / 5)
+        pen.line([a - 5, 36, a - 3, 28 + (i % 2) * 3, a + 2, 27 + ((i * 3) % 4), a + 4, 33, a, 35.6], { w: 1.7 })
+      }
+      pen.part(40)
+      for (const side of [-1, 1]) for (let i = 0; i &lt; 3; i++) {
+        const at = 50 + side * (half - 1 - i * 3.4)
+        const down = 58 + ((i * 7 + (side &gt; 0 ? 3 : 0)) % 12) - i * 5
+        const strand: Points = [at - side * 2, 36, at + side * 1.4, 43, at - side + Math.sin(t * 1.8 + i + side) * 1.5, down - 6, at + Math.sin(t * 1.8 + i + side) * 2.6, down]
+        pen.line(strand, { w: 4.6 })
+        pen.line(strand, { w: 2.2, color: &quot;#ffdf80&quot; })
+      }
+      moved(c, x, y, -0.16 + Math.sin(t * 1.5) * 0.05, () =&gt; {
+        pen.part(60)
+        for (const k of [-1, 1]) {
+          pen.line([-11, 1 + k * 1.8, 34, -8 + k * 4.4], { w: 5, shake: 0.4 })
+          pen.line([-10, 0.8 + k * 1.8, 33, -7.8 + k * 4.4], { w: 2.2, color: &quot;#ff4b2b&quot;, shake: 0.4 })
+        }
+      })
+    },
+  },
+  {
+    name: &quot;lid&quot;,
+    above: ({ pen, m, t, wild, hair, skin, wide }) =&gt; {
+      const c = m.c
+      const cycle = loop(t / 5.2)
+      const open = Math.max(spring(clamp((cycle - 0.12) / 0.16)) * (1 - smooth(0.78, 0.84, cycle)), wild)
+      const up = Math.max(spring(clamp((cycle - 0.2) / 0.2)) * (1 - smooth(0.7, 0.78, cycle)), wild)
+      const half = wide - 2
+      pen.part(1)
+      pen.wash([50 - half, 39, 50, 34, 50 + half, 39, 50, 44], &quot;#2a2320&quot;, { slip: 0.2, marks: false })
+      // The one who lives in there.
+      if (up &gt; 0.02) {
+        c.save()
+        c.beginPath()
+        c.rect(0, -40, 100, 80)
+        c.clip()
+        moved(c, 48 + Math.sin(t * 1.4) * 1.5, 47 - up * 21, Math.sin(t * 2.1) * 0.08, () =&gt; {
+          pen.part(10)
+          const face: Points = [0, -13, 8, -11, 11, -2, 9, 8, 0, 12, -9, 8, -11, -2, -8, -11]
+          pen.wash(face, skin === &quot;#bfe3ff&quot; ? &quot;#ffe08a&quot; : &quot;#bfe3ff&quot;)
+          pen.line(face, { closed: true, w: 2.2 })
+          for (const [i, x] of [-4.4, 4.4].entries()) {
+            pen.dot(x, -1.6, 3.4)
+            pen.dot(x, -1.6, 2.4, &quot;#fffaf0&quot;)
+            pen.dot(x + m.look.x * 1.1, -1.6 + m.look.y, 1.3 + i * 0.2)
+          }
+          pen.line([-2.8, 5, 0, 6.6, 3, 4.6], { w: 1.8 })
+          pen.line([-1, -13, -2.4, -19, 2, -21.6], { w: 1.8 })
+          pen.dot(2.4, -21.8, 2)
+        })
+        c.restore()
+      }
+      pen.part(30)
+      pen.line([50 - half, 39, 50 - half * 0.4, 42.6, 50 + half * 0.4, 42.8, 50 + half, 39], { w: 2.2 })
+      moved(c, 50 + half, 38, open * 1.05, () =&gt; {
+        pen.part(40)
+        const w = half * 2
+        if (open &gt; 0.1) {
+          pen.wash([-w, 0, -w * 0.5, -3 - open * 2, 0, 0, -w * 0.5, 4 + open * 2], &quot;#ff9ecb&quot;, { slip: 0.2, marks: false })
+          pen.line([-w, 0, -w * 0.5, 4 + open * 2, 0, 0], { w: 2 })
+        }
+        pen.part(50)
+        const cap: Points = [-w - 1, 1, -w + 2, -12, -w * 0.74, -20, -w * 0.4, -21.6, -w * 0.12, -15, 1, 1, -w * 0.5, -3]
+        pen.wash(cap, hair)
+        pen.line(cap, { closed: true })
+        for (let i = 0; i &lt; 4; i++) pen.line([-w * (0.82 - i * 0.2), -17 - (i % 2) * 2, -w * (0.8 - i * 0.2) + 2, -26 - ((i * 5) % 4)], { w: 2.2 })
+      })
+    },
+  },
+  {
+    name: &quot;garden&quot;,
+    above: ({ pen, m, t, wild, wide }) =&gt; {
+      const c = m.c
+      const stems: [number, number, string, number][] = [[35, 8, &quot;#ff86bf&quot;, 0], [51, -6, &quot;#fff8ea&quot;, 1.6], [66, 10, &quot;#ff4b2b&quot;, 3]]
+      for (const [i, [x, y, color, shift]] of stems.entries()) {
+        const sway = Math.sin(t * 1.5 + shift) * (3 + wild * 3) + m.look.x * 3
+        const top = y - wild * 6
+        pen.part(1 + i * 20)
+        pen.line([x, 36, x - sway * 0.2, 28, x + sway * 0.5, (top + 34) / 2, x + sway, top], { w: 3, color: &quot;#0f7a58&quot; })
+        pen.wash([x + sway * 0.2, 26, x + 6, 19, x + 10, 21, x + 5, 27], &quot;#0f7a58&quot;, { slip: 0.3 })
+        pen.line([x + sway * 0.2, 26, x + 6, 19, x + 10, 21, x + 5, 27], { closed: true, w: 1.6 })
+        moved(c, x + sway, top, Math.sin(t * 0.8 + shift) * 0.3 + t * wild * 0.2, () =&gt; {
+          for (let k = 0; k &lt; 6; k++) {
+            const a = (k / 6) * tau
+            const [px, py] = [Math.cos(a) * 6.2, Math.sin(a) * 6.2]
+            const petal: Points = [px * 0.35, py * 0.35, px - py * 0.42, py + px * 0.42, px * 1.62, py * 1.62, px + py * 0.42, py - px * 0.42]
+            pen.wash(petal, color, { slip: 0.3, marks: false })
+            pen.line(petal, { closed: true, w: 1.7, shake: 0.5 })
+          }
+          pen.dot(0, 0, 4.2)
+          pen.dot(0, 0, 2.9, &quot;#ffcf33&quot;)
+        }, i === 1 ? 1.1 : 0.92)
+      }
+      const half = wide + 1
+      const grass: Points = []
+      for (let i = 0; i &lt;= 12; i++) {
+        const x = 50 - half + (i / 12) * half * 2
+        grass.push(x, 37 - (i % 2 ? 9 + ((i * 7) % 5) : 0) * (0.7 + 0.3 * Math.sin((i / 12) * Math.PI)) + Math.sin(t * 2 + i) * 0.7)
+      }
+      pen.part(70)
+      pen.wash([...grass, 50 + half - 2, 46, 50, 42, 50 - half + 2, 46], &quot;#74c93f&quot;, { sharp: true })
+      pen.line([50 - half + 1, 46, ...grass, 50 + half - 1, 46], { sharp: true, w: 2.2 })
+      // A bee in a hurry.
+      const bee = t * 1.25
+      const [bx, by] = [50 + Math.sin(bee) * 34, 4 + Math.sin(bee * 2) * 12]
+      moved(c, bx, by, Math.cos(bee * 2) * 0.35 * Math.sign(Math.cos(bee)), () =&gt; {
+        pen.part(90)
+        const flap = Math.sin(t * 40) * 1.6
+        pen.wash([0, -2, -4, -8 + flap, 1, -9 + flap, 2.6, -3], &quot;#fffaf0&quot;, { slip: 0, marks: false })
+        pen.line([0, -2, -4, -8 + flap, 1, -9 + flap, 2.6, -3], { closed: true, w: 1.4 })
+        pen.wash([-5.4, 0, -1, -3.8, 4, -3, 6, 0.4, 3, 3.6, -2, 3.6], &quot;#ffcf33&quot;, { slip: 0.3, marks: false })
+        pen.line([-5.4, 0, -1, -3.8, 4, -3, 6, 0.4, 3, 3.6, -2, 3.6], { closed: true, w: 1.8 })
+        pen.line([-1.4, -3.2, -1, 3], { w: 1.8 })
+        pen.line([1.8, -3, 2, 3], { w: 1.8 })
+      }, Math.cos(bee) &gt; 0 ? 1 : -1, 1)
+    },
+  },
+  {
+    name: &quot;planets&quot;,
+    behind: (s) =&gt; orbit(s, -1),
+    above: (s) =&gt; {
+      const { pen, hair, wide, t, m } = s
+      pen.part(1)
+      tufts({ pen, hair, wide }, Math.sin(t * 1.4))
+      orbit(s, 1)
+      for (let i = 0; i &lt; 4; i++) {
+        const glow = 0.5 + 0.5 * Math.sin(t * 2.4 + i * 1.8)
+        const [x, y, r] = [[19, 6, 4.4], [80, -4, 5], [50, -14, 3.4], [88, 26, 3.4]][i]
+        moved(m.c, x, y, t * 0.4 * (i % 2 ? 1 : -1), () =&gt; {
+          pen.part(60 + i)
+          pen.line([-r, 0, r, 0], { w: 1.8, color: &quot;#fffaf0&quot;, shake: 0.2 })
+          pen.line([0, -r, 0, r], { w: 1.8, color: &quot;#fffaf0&quot;, shake: 0.2 })
+        }, 0.35 + glow * 0.75)
+      }
+    },
+  },
+  {
+    name: &quot;nest&quot;,
+    above: ({ pen, m, t, wild, wide }) =&gt; {
+      const c = m.c
+      for (const [i, x] of [39, 60].entries()) {
+        const call = Math.max(Math.max(0, Math.sin(t * 2.1 + i * 2.4)) ** 2, wild * (0.6 + 0.4 * Math.sin(t * 14 + i * 2)))
+        moved(c, x, 25 - call * 6 + i * 2, Math.sin(t * 1.7 + i * 2) * 0.14 + m.look.x * 0.2, () =&gt; {
+          pen.part(1 + i * 30)
+          const body: Points = [-9.4, 10, -9.6, -4, -4, -12, 4, -12, 9.6, -4, 9.4, 10]
+          pen.wash(body, i ? &quot;#86c8ff&quot; : &quot;#ffdf52&quot;)
+          pen.line(body)
+          pen.line([-1.6, -12, -3, -17, 0.4, -15.4, 2, -18.4, 2, -12], { w: 1.7 })
+          pen.dot(-4.4, -4.6, 1.6)
+          pen.dot(4.8, -4.8, 1.6)
+          const gape = call * 5.6
+          pen.wash([-4.6, 0, 0, -3 - gape * 0.7, 4.6, 0, 0, 3 + gape], &quot;#ff7a1c&quot;, { sharp: true, slip: 0.2, marks: false })
+          pen.line([-4.6, 0, 0, -3 - gape * 0.7, 4.6, 0, 0, 3 + gape], { sharp: true, closed: true, w: 1.8 })
+          if (gape &gt; 1.5) pen.wash([-3, 0, 0, -gape * 0.6, 3, 0, 0, gape * 0.8], &quot;#a81238&quot;, { sharp: true, slip: 0, marks: false })
+        }, 1, 1 + call * 0.12)
+      }
+      const half = wide + 4
+      const nest: Points = [50 - half, 25, 50 - half * 0.5, 30, 50, 31, 50 + half * 0.5, 30, 50 + half, 25, 50 + half - 1, 36, 50 + half - 6, 45, 50, 45, 50 - half + 6, 45, 50 - half + 1, 36]
+      pen.part(70)
+      pen.wash(nest, &quot;#a4693a&quot;)
+      for (let i = 0; i &lt; 9; i++) {
+        const y = 28 + ((i * 5) % 14)
+        const from = 50 - half - 3 + ((i * 11) % 16)
+        const to = 50 + half + 3 - ((i * 7) % 18)
+        pen.line([from, y - 2 + (i % 3) * 2, 40, y + 5 - (i % 4), 58, y + 5 - (i % 3) * 2, to, y - 3 + ((i * 3) % 6)], { w: i % 3 ? 2.1 : 2.5, color: i % 4 === 1 ? &quot;#e6b479&quot; : INK })
+      }
+      if (wild &gt; 0.4) for (const [i, x] of [22, 78].entries()) {
+        const rise = loop(t * 0.9 + i * 0.5)
+        pen.part(90 + i * 4)
+        pen.dot(x, 10 - rise * 18, 2.4)
+        pen.line([x + 2, 10 - rise * 18, x + 2.4, 0 - rise * 18, x + 6, 3 - rise * 18], { w: 1.8 })
+      }
+    },
+  },
+  {
+    name: &quot;toast&quot;,
+    above: ({ pen, m, t, wild, hair, wide }) =&gt; {
+      const c = m.c
+      const cycle = loop(t / 2.6)
+      const jump = cycle &lt; 0.62 ? 4 * (cycle / 0.62) * (1 - cycle / 0.62) : 0
+      const half = wide - 1
+      pen.part(1)
+      pen.wash([50 - half * 0.8, 34, 50, 31, 50 + half * 0.8, 34, 50, 38], &quot;#2a2320&quot;, { slip: 0.2, marks: false })
+      for (const i of [0, 1]) {
+        const high = jump * (i ? 27 : 34) * (1 + wild * 0.2)
+        const turn = (i ? -1 : 1) * (cycle &lt; 0.62 ? smooth(0, 0.62, cycle) * tau * (wild &gt; 0.4 ? 1 : 0) + Math.sin(cycle * 10) * 0.12 * jump : 0)
+        c.save()
+        c.beginPath()
+        c.rect(-20, -60, 140, 96)
+        c.clip()
+        moved(c, 41 + i * 18 + (i ? 1 : -1) * jump * 5, 31 - high - (cycle &gt;= 0.62 ? Math.sin(clamp((cycle - 0.62) / 0.12) * Math.PI) * -3 : 0), turn, () =&gt; {
+          pen.part(10 + i * 20)
+          const slice: Points = [-7, 9, -7.4, -2, -9.4, -6, -7, -11, 0, -12, 7, -11, 9.4, -6, 7.4, -2, 7, 9]
+          pen.wash(slice, &quot;#c97a35&quot;)
+          pen.wash(slice.map((n) =&gt; n * 0.72), &quot;#ffe0a3&quot;, { slip: 0.3, marks: false })
+          pen.line(slice, { closed: true })
+          pen.dot(-2.6, -3.6, 1.2)
+          pen.dot(3, -3.8, 1.2)
+          pen.line(jump &gt; 0.35 ? [-2.4, 0.4, 0, 4, 2.6, 0.2] : [-2.4, 0.6, 0, 1.6, 2.6, 0.4], { w: 1.6, closed: jump &gt; 0.35 })
+        })
+        c.restore()
+      }
+      pen.part(60)
+      const front: Points = [50 - half - 2, 44, 50 - half, 35, 50 - half * 0.5, 37.6, 50, 38.6, 50 + half * 0.5, 37.6, 50 + half, 35, 50 + half + 2, 44, 50 + half - 4, 49, 50 + 12, 45, 50 - 6, 47, 50 - half + 4, 49]
+      pen.wash(front, hair)
+      pen.line(front, { closed: true })
+      pen.line([50 - half, 35, 50 - half * 0.5, 31.6, 50, 30.4, 50 + half * 0.5, 31.6, 50 + half, 35], { w: 2 })
+    },
+  },
+]
+
+/** Hair combed flat, for heads with something hanging over them. */
+function flat({ pen, hair, wide }: Pick&lt;Stage, &quot;pen&quot; | &quot;hair&quot; | &quot;wide&quot;&gt;) {
+  const h = wide + 1
+  const p: Points = [50 - h, 55, 50 - h - 0.6, 42, 50 - h * 0.6, 33, 50, 31, 50 + h * 0.6, 33, 50 + h + 0.6, 42, 50 + h, 54, 50 + h - 5, 46, 50 + 8, 41.6, 50 - 4, 44, 50 - h + 7, 45]
+  pen.wash(p, hair)
+  pen.line(p, { closed: true })
+}
+function tufts({ pen, hair, wide }: Pick&lt;Stage, &quot;pen&quot; | &quot;hair&quot; | &quot;wide&quot;&gt;, lean: number) {
+  const h = wide + 1
+  const p: Points = [50 - h, 52]
+  for (let i = 0; i &lt;= 10; i++) {
+    const a = Math.PI + (i / 10) * Math.PI
+    const far = i % 2 ? 1.3 : 0.98
+    p.push(50 + Math.cos(a) * h * far + (i % 2 ? lean * 1.6 : 0), 45 + Math.sin(a) * 15 * far)
+  }
+  p.push(50 + h, 52, 50 + h - 5, 45, 50 + 10, 43, 50 + 2, 46, 50 - 8, 42, 50 - h + 6, 45)
+  pen.wash(p, hair, { sharp: true })
+  pen.line(p, { closed: true, sharp: true })
+}
+function orbit({ pen, m, t, wild, wide }: Stage, side: number) {
+  const c = m.c
+  const [rx, ry] = [wide + 21, 11]
+  moved(c, 50, 29, -0.3 + Math.sin(t * 0.6) * 0.08, () =&gt; {
+    pen.part(side &gt; 0 ? 20 : 120)
+    const ring: Points = []
+    for (let i = 0; i &lt;= 8; i++) ring.push(Math.cos((i / 8) * Math.PI) * rx, Math.sin((i / 8) * Math.PI) * ry * side)
+    pen.line(ring, { w: 1.7 })
+    for (let i = 0; i &lt; 3; i++) {
+      const a = t * (1.1 + wild * 0.1) + (i / 3) * tau
+      if (Math.sign(Math.sin(a) || 1) !== side) continue
+      const [x, y] = [Math.cos(a) * rx, Math.sin(a) * ry]
+      const size = 1 + Math.sin(a) * 0.22
+      pen.part((side &gt; 0 ? 30 : 130) + i * 8)
+      if (i === 0) {
+        pen.dot(x, y, 8.6 * size)
+        pen.dot(x, y, 6.9 * size, &quot;#ff4b2b&quot;)
+        pen.line([x - 4.4, y - 1.6, x + 1, y + 0.6, x + 5.4, y - 1.4], { w: 1.6 })
+        pen.line([x - 3.6, y + 2.6, x + 1, y + 3.8, x + 4, y + 2.6], { w: 1.5 })
+      } else if (i === 1) {
+        pen.dot(x, y, 7 * size)
+        pen.dot(x, y, 5.4 * size, &quot;#7fd0ff&quot;)
+        pen.line([x - 12.5, y + 4, x, y + 2.4, x + 12.5, y - 3.6], { w: 2.2 })
+      } else {
+        pen.dot(x, y, 5 * size)
+        pen.dot(x, y, 3.5 * size, &quot;#fffaf0&quot;)
+      }
+    }
+  })
+}
+
+function face(s: Stage) {
+  const { pen, m, t, skin, head, wide, high, eyes, nose, mouth, sides, beard, hair, extra, brows, seed, wild } = s
+  const [ox, oy] = [m.look.x * 3.2, m.look.y * 2]
+  const outline = head.map((n, i) =&gt; (i % 2 ? 60 + n * high : 50 + n * wide))
+  const paper = &quot;#fffdf6&quot;
+
+  // Ears, then the head over them.
+  pen.part(1)
+  for (const k of [-1, 1]) {
+    const x = 50 + k * (wide - 0.6) - ox * 0.4
+    const ear: Points = [x - k * 2, 54, x + k * 4.4, 53, x + k * 5, 60, x - k * 1.6, 63]
+    pen.wash(ear, skin, { slip: 0.5, marks: false })
+    pen.line(ear, { w: 2.1 })
+  }
+  pen.part(10)
+  pen.wash(outline, skin)
+  pen.line(outline, { closed: true })
+
+  pen.part(20)
+  if (sides === 1) for (const k of [-1, 1]) for (let i = 0; i &lt; 4; i++) {
+    const x = 50 + k * (wide + 2 - i * 1.7)
+    const lock: Points = [x - k * 3, 41, x + k * 1.6, 52, x + k * (1 + Math.sin(t * 1.3 + i) * 0.6), 68, x + k * (3 - i * 0.6) + Math.sin(t * 1.3 + i) * 1.4, 84 - ((i * 5) % 7)]
+    pen.line(lock, { w: 5.4 })
+    pen.line(lock, { w: 2.9, color: hair })
+  }
+  if (sides === 2) for (const k of [-1, 1]) for (let i = 0; i &lt; 4; i++) {
+    const [x, y] = [50 + k * (wide + 2.4 - (i % 2)), 46 + i * 7.4]
+    pen.dot(x, y, 5.4)
+    pen.dot(x, y, 3.8, hair)
+  }
+  if (sides === 3) for (const k of [-1, 1]) {
+    const swing = Math.sin(t * 2 + k) * 1.6 - ox * 0.5
+    const tail: Points = [50 + k * wide, 50, 50 + k * (wide + 9), 50, 50 + k * (wide + 13) + swing, 62, 50 + k * (wide + 9) + swing * 1.6, 75, 50 + k * (wide + 5) + swing, 63]
+    pen.wash(tail, hair)
+    pen.line(tail, { closed: true })
+    pen.line([50 + k * (wide + 1.6), 48, 50 + k * (wide + 3), 55], { w: 3, color: &quot;#ff4b2b&quot; })
+  }
+
+  // The chin, before the mouth.
+  pen.part(50)
+  if (beard === 1) {
+    const b: Points = [50 - wide * 0.94, 62, 50 - wide * 0.5, 68, 50, 66.5, 50 + wide * 0.5, 68, 50 + wide * 0.94, 62, 50 + wide * 0.8, 80, 50 + 7, 91, 50 - 6, 92, 50 - wide * 0.82, 80]
+    pen.wash(b, hair)
+    pen.line(b, { closed: true })
+    for (let i = 0; i &lt; 5; i++) pen.line([36 + i * 7, 81 + (i % 2) * 3, 37 + i * 6.6, 87 + (i % 2) * 2], { w: 1.6, color: hair === &quot;#2a2320&quot; ? &quot;#8a7a6c&quot; : INK })
+  } else if (beard === 2 &amp;&amp; m.px &gt; 0.45) for (let i = 0; i &lt; 13; i++) {
+    const a = 0.35 + (i / 12) * (Math.PI - 0.7)
+    const far = 0.8 - (i % 2) * 0.16
+    const [x, y] = [50 + Math.cos(a) * wide * far, 63 + Math.sin(a) * (high - 4) * far]
+    pen.line([x, y, x + 0.5, y + 2.4], { w: 1.4, shake: 0.1 })
+  }
+
+  // Eyes.
+  const blinkAt = loop((t + (seed % 40) / 10) / 3.7)
+  const shut = m.calm ? 0 : Math.max(0, 1 - Math.abs(blinkAt - 0.96) / 0.028)
+  const gap = 9.6 + (seed % 3) * 0.7
+  const y = 57 + oy
+  const wow = wild * 0.22
+  for (const k of [-1, 1]) {
+    const x = 50 + k * gap + ox
+    pen.part(80 + (k + 1) * 10)
+    moved(m.c, x, y, 0, () =&gt; {
+      const [lx, ly] = [m.look.x * 2.2, m.look.y * 2]
+      if (eyes === 0) {
+        const r = k &lt; 0 ? 6.8 : 5.8
+        pen.dot(0, 0, r + 1.3)
+        pen.dot(0, 0, r - 0.6, paper)
+        pen.dot(lx, ly, 2.7)
+      } else if (eyes === 1) pen.dot(lx * 0.5, ly * 0.5, 2.9)
+      else if (eyes === 2) {
+        pen.dot(0, 0, 7)
+        pen.dot(0, 0, 5, paper)
+        pen.dot(lx, 1 + ly * 0.7, 2.6)
+        const lid: Points = [-6.4, 0.4, -5, -5.4, 0, -7, 5, -5.4, 6.4, 0]
+        pen.wash(lid, skin, { slip: 0, marks: false })
+        pen.line([-6.8, 0.4 - wild * 3, 0, -0.2 - wild * 4, 6.8, 0 - wild * 3], { w: 2.3 })
+      } else if (eyes === 3) {
+        pen.dot(0, 0, 7.2, &quot;#fffdf6&quot;)
+        pen.line([0, -7.6, 7.8, 0, 0, 7.8, -7.8, 0], { closed: true, w: 2.4 })
+        pen.dot(lx, ly, 2.8)
+        pen.line(k &lt; 0 ? [7.8, -1, gap, -2.4, gap * 2 - 7.8, -1] : [7.8, -1, 14, -2.6], { w: 2.1 })
+      } else if (eyes === 4) {
+        pen.dot(lx * 0.6, ly * 0.5, 3.1)
+        for (const a of [-0.75, 0, 0.75]) pen.line([k * 1 + Math.sin(a) * 3.4 + k, -3.4, k * 2.4 + Math.sin(a) * 6.4 + k, -7.4 + Math.abs(a) * 1.6], { w: 1.7, shake: 0.2 })
+      } else pen.line([-4.8, 1.6, 0, -3.4, 4.8, 1.4], { w: 2.7 })
+    }, 1 + wow, (1 + wow) * (eyes === 5 ? 1 : 1 - shut * 0.88))
+    pen.part(120 + k * 4)
+    const lift = -10.6 - wild * 3.4 + oy * 0.5 + (eyes === 1 || eyes === 5 ? 3.4 : 0)
+    if (brows === 1) pen.line([x - 5.4, 57 + lift + (k &gt; 0 ? -0.6 : 1.4), x, 57 + lift - 2, x + 5.4, 57 + lift + (k &gt; 0 ? 1.4 : -0.6)], { w: 3.1 })
+    if (brows === 2) pen.line([x - 5, 57 + lift + k * 1.8, x + 5, 57 + lift - k * 1.8], { w: 4.2, color: hair === &quot;#efe6d8&quot; ? INK : hair })
+  }
+
+  // Nose, a little closer to us than the rest of the face.
+  const [nx, ny] = [50 + ox * 1.45, 64 + oy * 1.25]
+  pen.part(140)
+  if (nose === 0) pen.line([nx - 1, ny - 6, nx + 5, ny + 2, nx - 1.4, ny + 3])
+  if (nose === 1) {
+    const big: Points = [nx - 2.6, ny - 5, nx - 5.6, ny + 1.6, nx, ny + 5, nx + 5.8, ny + 1.4, nx + 2.6, ny - 5]
+    pen.wash(big, &quot;#ff8f80&quot;, { slip: 0.7 })
+    pen.line(big)
+  }
+  if (nose === 2) pen.line([nx - 3.8, ny - 1, nx - 3, ny + 3, nx, ny + 2, nx + 3.4, ny + 3.2, nx + 4, ny - 1])
+  if (nose === 3) pen.line([nx + 1, ny - 7, nx - 5.4, ny + 3, nx + 2.6, ny + 3], { sharp: true })
+  if (nose === 4) {
+    pen.dot(nx - 2.2, ny + 1, 1.2)
+    pen.dot(nx + 2.2, ny + 0.8, 1.2)
+  }
+
+  pen.part(160)
+  if (extra === 1) for (const k of [-1, 1]) for (let i = 0; i &lt; 3; i++) pen.line([50 + ox + k * 14.6 + i * 2.4 - 4.4, 69 + oy, 50 + ox + k * 14.6 + i * 2.4 - 1.8, 65.6 + oy], { w: 1.7, color: &quot;#ff5a6e&quot;, shake: 0.3 })
+  if (extra === 2 &amp;&amp; m.px &gt; 0.45) for (const k of [-1, 1]) for (let i = 0; i &lt; 4; i++) pen.dot(50 + ox + k * (11 + (i % 2) * 4), 65 + oy + Math.floor(i / 2) * 3 + (i % 2), 0.9, &quot;#a5532a&quot;)
+  if (extra === 3) for (const k of [-1, 1]) {
+    pen.dot(50 + k * (wide + 2.6) - ox * 0.4, 67 + Math.sin(t * 3 + k) * 0.6, 3.2)
+    pen.dot(50 + k * (wide + 2.6) - ox * 0.4, 67 + Math.sin(t * 3 + k) * 0.6, 1.9, &quot;#ffcf33&quot;)
+  }
+
+  // Mouth. Any of them falls open when things get wild.
+  const [mx, my] = [50 + ox * 1.1, 74.5 + oy]
+  const say = &quot;#8f1430&quot;
+  pen.part(180)
+  if (wild &gt; 0.35 || mouth === 3) {
+    const open = mouth === 3 ? 0.7 + wild * 0.6 : wild
+    const laugh: Points = [mx - 8, my - 2.4, mx, my - 1.4, mx + 8, my - 2.8, mx + 5, my + 2 + open * 4, mx, my + 3.4 + open * 5, mx - 5, my + 2 + open * 4]
+    pen.wash(laugh, say, { slip: 0.3, marks: false })
+    pen.wash([mx - 4, my + 2.6 + open * 3, mx, my + 1 + open * 3, mx + 4, my + 2.6 + open * 3, mx, my + 3 + open * 5], &quot;#ff7a8c&quot;, { slip: 0.2, marks: false })
+    pen.line(laugh, { closed: true })
+  } else if (mouth === 0) pen.line([mx - 8, my - 1.4, mx - 3, my + 2.6, mx + 3, my + 2.4, mx + 8.4, my - 2.4])
+  else if (mouth === 1) {
+    const grin: Points = [mx - 9, my - 2.6, mx, my - 2, mx + 9, my - 3, mx + 7, my + 4, mx, my + 5.4, mx - 7, my + 4]
+    pen.wash(grin, paper, { slip: 0.3, marks: false })
+    pen.line(grin, { closed: true })
+    pen.line([mx - 8, my + 1.2, mx + 8, my + 1], { w: 1.6 })
+    for (const x of [-4.4, 0, 4.4]) pen.line([mx + x, my - 2, mx + x + 0.3, my + 4.6], { w: 1.6 })
+  } else if (mouth === 2) {
+    pen.line([mx - 6.4, my, mx - 1, my + 1.6, mx + 7, my - 3.2])
+    pen.line([mx + 6, my - 5, mx + 8.4, my - 1.6], { w: 1.8 })
+  } else if (mouth === 4) {
+    pen.wash([mx - 1, my + 0.8, mx + 5, my + 0.4, mx + 5.4, my + 6.4, mx + 2, my + 8.4, mx - 1, my + 6], &quot;#ff6f86&quot;, { slip: 0.3, marks: false })
+    pen.line([mx - 1, my + 0.8, mx - 1, my + 6, mx + 2, my + 8.4, mx + 5.4, my + 6.4, mx + 5, my + 0.4], { w: 2 })
+    pen.line([mx - 8, my - 1, mx, my + 1, mx + 8, my - 1.6])
+  } else pen.line([mx - 8, my, mx - 4.6, my - 2, mx - 1.6, my + 1.4, mx + 1.6, my - 1.6, mx + 4.6, my + 1.2, mx + 8, my - 1], { w: 2.4 })
+}
+
+function body({ pen, skin, cloth, shirt }: Stage) {
+  pen.part(1)
+  const neck: Points = [42, 78, 41.6, 92, 58.4, 92, 58, 78]
+  pen.wash(neck, skin, { sharp: true, slip: 0.4 })
+  pen.line([42, 78, 41.4, 92])
+  pen.line([58, 78, 58.8, 92])
+  const top: Points = [14, 112, 18, 98, 32, 92, 42, 89.5, 50, 94, 58, 89.5, 68, 92, 82, 98, 86, 112]
+  pen.wash(top, cloth)
+  const mark = cloth === &quot;#2a2320&quot; || cloth === &quot;#1f49ff&quot; || cloth === &quot;#0f7a58&quot; ? &quot;#fff4e2&quot; : INK
+  if (shirt === 0) for (const y of [96, 102]) pen.line([16, y + 5, 34, y + 1, 50, y + 2, 66, y + 1, 84, y + 5], { w: 2.8, color: mark })
+  if (shirt === 1) for (let i = 0; i &lt; 7; i++) pen.dot(22 + i * 9.4, 99 + (i % 2) * 3.4, 1.7, mark)
+  pen.line(top)
+  if (shirt === 2) {
+    const roll: Points = [39.6, 85, 50, 88, 60.4, 85, 61, 92, 50, 95.6, 39, 92]
+    pen.wash(roll, cloth, { slip: 0.4 })
+    pen.line(roll, { closed: true })
+  }
+  if (shirt === 3) {
+    pen.line([44, 93, 43, 99], { w: 1.8, color: mark })
+    pen.line([56, 93, 57, 99], { w: 1.8, color: mark })
+  }
+}
+
+/** Which of the ideas belongs to a name, and the person under it. */
+function meet(name: string, mind?: DoodleMind) {
+  const { next, from } = chooser(name, &quot;doodle&quot;)
+  const idea = ideas.find((i) =&gt; i.name === mind) ?? from(ideas)
+  const ground = from(grounds)
+  const beard = next() &lt; 0.3 ? 1 + Math.floor(next() * 2) : 0
+  const person: Person = {
+    seed: hash(name) % 9973,
+    skin: from(skins.filter((s) =&gt; s !== ground)),
+    cloth: from(cloths),
+    hair: from(hairs),
+    head: from(heads),
+    wide: 22 + next() * 4,
+    high: 23.5 + next() * 2.5,
+    eyes: Math.floor(next() * 6),
+    nose: Math.floor(next() * 5),
+    mouth: Math.floor(next() * 6),
+    sides: beard ? 0 : Math.floor(next() * 5),
+    beard,
+    shirt: Math.floor(next() * 4),
+    extra: Math.floor(next() * 5),
+    brows: Math.floor(next() * 3),
+  }
+  // Their own hair and things made of hair would fight.
+  if ([&quot;sea&quot;, &quot;noodles&quot;, &quot;cake&quot;].includes(idea.name)) person.sides = 0
+  return { idea, ground, person }
+}
+
+function scene(name: string, mind?: DoodleMind): Scene {
+  const { idea, person } = meet(name, mind)
+  const pen = new Pen(person.seed)
+  return (m) =&gt; {
+    const { c, t, tap, look, near } = m
+    // Pressed, it goes wild for a moment.
+    const wild = clamp(Math.max(near, tap &lt; 1.6 ? 1 - smooth(1.1, 1.6, tap) : 0))
+    const stage: Stage = { ...person, pen, m, t, wild }
+    const jump = tap &lt; 0.6 ? Math.sin((tap / 0.6) * Math.PI) : 0
+    pen.begin(c, m.px, m.calm ? 0 : Math.floor(t * 7) % 4, clamp(m.age / 0.9))
+    c.save()
+    pen.part(0)
+    // Everything hangs on the shoulders: the head tips over them, and the thing on top a little more.
+    const zoom = m.px &lt; 0.6 ? 1.1 : 1
+    c.translate(50, 100)
+    c.scale(zoom, zoom)
+    c.translate(-50, -98 + Math.sin(t * 1.5) * 0.7)
+    body(stage)
+    c.translate(50, 88)
+    c.rotate(Math.sin(t * 0.9) * 0.035 + look.x * 0.07)
+    c.scale(1 + jump * 0.05, 1 - jump * 0.08 + Math.sin(t * 1.5) * 0.006)
+    c.translate(-50, -88)
+    pen.start(1)
+    idea.behind?.(stage)
+    pen.start(2)
+    face(stage)
+    c.translate(50, 38)
+    c.rotate(Math.sin(t * 0.9 - 0.7) * 0.03 + look.x * 0.03)
+    c.translate(-50, -38)
+    pen.start(3)
+    idea.above(stage)
+    c.restore()
+  }
+}
+
+export const doodleMinds = [&quot;sea&quot;, &quot;fishbowl&quot;, &quot;volcano&quot;, &quot;cloud&quot;, &quot;cat&quot;, &quot;cake&quot;, &quot;noodles&quot;, &quot;lid&quot;, &quot;garden&quot;, &quot;planets&quot;, &quot;nest&quot;, &quot;toast&quot;] as const
+export type DoodleMind = (typeof doodleMinds)[number]
+
+export interface DoodleAvatarProps extends AvatarProps {
+  /** What goes on above the head. Without it, the name decides. */
+  mind?: DoodleMind
+}
+
+/** A person drawn with a pen, with something going on above their head. The drawing never sits still, and gets wild when you come near. */
+export function DoodleAvatar({ name, label = name, motion = &quot;always&quot;, contained = false, mind, className, style, ...props }: DoodleAvatarProps) {
+  const { box, canvas } = useAvatar({ id: `${name}/${mind ?? &quot;&quot;}`, make: () =&gt; scene(name, mind), label, motion, contained })
+  const { ground } = React.useMemo(() =&gt; meet(name, mind), [name, mind])
+  return (
+    &lt;span data-slot=&quot;doodle-avatar&quot; {...box} style={{ backgroundColor: ground, ...style }} className={cn(&quot;relative inline-block size-12 shrink-0 rounded-full align-middle&quot;, className)} {...props}&gt;
+      &lt;canvas {...canvas} /&gt;
+    &lt;/span&gt;
+  )
+}
+</code></pre></div><div class="flex shrink-0 gap-2 border-t border-border px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"><button type="button" data-slot="site-button" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium outline-none transition-[background-color,scale] duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:active:scale-100 pointer-coarse:min-h-11 [&amp;_svg]:size-4 bg-primary text-primary-foreground shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] hover:bg-primary/90 flex-1"><span aria-live="polite">Copy code</span></button></div></dialog></main><footer class="mt-8 overflow-hidden rounded-t-[2.5rem] bg-signal-solid text-white lg:rounded-t-[4rem]"><div class="mx-auto grid max-w-[84rem] gap-x-10 gap-y-14 px-4 pb-12 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-12 lg:pb-20 lg:pt-28"><div class="lg:col-span-7"><h2 class="max-w-[11ch] font-display text-[3.5rem] font-semibold leading-[0.95] tracking-[-0.04em] sm:text-[5.5rem] lg:text-[6rem]">Make the web fun again</h2><p class="mt-5 max-w-[30ch] text-balance text-lg leading-snug sm:text-xl sm:leading-snug">Every component is free, and the code is yours to keep.</p><a href="../../components/" class="group mt-8 inline-flex min-h-14 items-center gap-2.5 whitespace-nowrap max-[340px]:px-5 rounded-full bg-white px-7 text-[17px] font-semibold text-neutral-950 outline-none transition-[scale] duration-500 ease-bounce active:scale-95 active:duration-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-signal-solid motion-reduce:transition-none">Browse all <!-- -->190+<!-- --> components<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-5 lg:pt-4"><ul aria-label="Packages"><li><a href="../../mobile/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Mobile</a></li><li><a href="../../buttons/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Buttons</a></li><li><a href="../../inputs/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Inputs</a></li><li><a href="../../cards/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Cards and carousels</a></li><li><a href="../../charts/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Charts and data</a></li><li><a href="../../loaders/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Loaders</a></li><li><a href="../../menus/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Menus and pop-ups</a></li><li><a href="../../avatars/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Avatars</a></li><li><a href="../../empty/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Empty states</a></li><li><a href="../../illustrations/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Illustrations</a></li><li><a href="../../chat/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Chat</a></li><li><a href="../../agentic/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Agentic components</a></li><li><a href="../../community/" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Community</a></li></ul><ul aria-label="More"><li><a href="../../" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9"><svg viewBox="0 0 7 7" aria-hidden="true" class="mr-2.5 size-6"><circle cx="0.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="0.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="1.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="1.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="2.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="2.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="3.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="2.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="4.5" r="0.46" fill="currentColor"></circle><circle cx="6.5" cy="4.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="3.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="4.5" cy="5.5" r="0.46" fill="currentColor"></circle><circle cx="5.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="5.5" r="0.13" fill="currentColor"></circle><circle cx="0.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="1.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="2.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="3.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="4.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="5.5" cy="6.5" r="0.13" fill="currentColor"></circle><circle cx="6.5" cy="6.5" r="0.13" fill="currentColor"></circle></svg>Home</a></li><li><a href="../../community/#community-submit" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Submit a component</a></li><li><a href="../../mobile/#mobile-request" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Ask for a component</a></li><li><a href="https://github.com/prathameshxd/Mottl" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Code on GitHub</a></li><li><a href="https://github.com/prathameshxd/Mottl/blob/main/LICENSE" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Free, MIT licence</a></li><li><a href="https://github.com/prathameshxd/Mottl/blob/main/cards-carousels/src/photos/CREDITS.md" class="inline-flex min-h-11 items-center rounded-lg py-1 text-[17px] leading-tight font-medium text-white underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white lg:min-h-9">Photo credits</a></li></ul></nav></div><div class="mx-auto max-w-[96rem] px-4 sm:px-6"><div class="w-full"><canvas aria-hidden="true" class="block w-full touch-pan-y"></canvas></div></div></footer><div role="status" class="sr-only"></div><dialog aria-label="Search Mottl" class="fixed inset-x-0 top-0 m-0 mx-auto h-dvh max-h-none w-full max-w-none flex-col overflow-hidden bg-popover text-popover-foreground outline-none backdrop:bg-black/60 open:flex sm:top-[12vh] sm:bottom-auto sm:h-fit sm:max-h-[min(38rem,76vh)] sm:max-w-[40rem] sm:rounded-[1.75rem] sm:border sm:border-border sm:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] sm:open:[animation:ui-rise_240ms_var(--ease-agent)] motion-reduce:open:[animation:none]"><div class="flex shrink-0 items-center gap-3 border-b border-border px-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-5 shrink-0 text-muted-foreground" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input role="combobox" aria-expanded="true" aria-controls="_R_5_-list" aria-activedescendant="_R_5_-0" aria-label="Search the components" autoComplete="off" spellCheck="false" placeholder="Try “delete”, “refresh” or “photo”" class="h-16 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted-foreground" value=""/><button type="button" aria-label="Close search" class="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x size-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><ul id="_R_5_-list" role="listbox" aria-label="Results" class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2"><li id="_R_5_-0" role="option" aria-selected="true" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Mobile</span><span class="block truncate text-[15px] text-muted-foreground">16 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-1" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Buttons</span><span class="block truncate text-[15px] text-muted-foreground">39 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-2" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Inputs</span><span class="block truncate text-[15px] text-muted-foreground">21 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-3" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Cards and carousels</span><span class="block truncate text-[15px] text-muted-foreground">26 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-4" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Charts and data</span><span class="block truncate text-[15px] text-muted-foreground">18 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-5" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Loaders</span><span class="block truncate text-[15px] text-muted-foreground">16 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-6" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Menus and pop-ups</span><span class="block truncate text-[15px] text-muted-foreground">11 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-7" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Avatars</span><span class="block truncate text-[15px] text-muted-foreground">4 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-8" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Empty states</span><span class="block truncate text-[15px] text-muted-foreground">9 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-9" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Illustrations</span><span class="block truncate text-[15px] text-muted-foreground">2 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-10" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Chat</span><span class="block truncate text-[15px] text-muted-foreground">10 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li><li id="_R_5_-11" role="option" aria-selected="false" class="flex min-h-16 cursor-pointer items-center gap-4 rounded-[1.1rem] px-4 py-2.5 aria-selected:bg-muted"><span class="min-w-0 flex-1"><span class="block font-semibold text-xl tracking-[-0.03em]">Agentic components</span><span class="block truncate text-[15px] text-muted-foreground">23 components</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-4 shrink-0 opacity-0" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></li></ul><span role="status" class="sr-only">12<!-- --> results</span></dialog></div>
+  </body>
+</html>
