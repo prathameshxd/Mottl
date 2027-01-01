@@ -29,6 +29,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** Connect an account. Push the plug in and the button powers up. Pull it out to disconnect. */
 export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, icon, className, ...props }: PlugButtonProps) {
+  const id = React.useId()
   const root = React.useRef<HTMLSpanElement>(null)
   const shown = React.useRef(connected)
   const act = React.useRef({ go: (_: boolean) => {}, hold: (_x: number, _y: number) => {}, settle: () => {} })
@@ -46,7 +47,8 @@ export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, ic
     // spark: how wild. flow: where the pulse is on the cable. shut: how far the light has closed, first down, then in.
     const power = { spark: 0, flow: 0, shut: 0 }
     const on = one<HTMLElement>("on")
-    const pulse = one<SVGPathElement>("pulse")
+    const pulse = one<SVGGElement>("pulse")
+    const glow = one<HTMLElement>("glow")
     const close = () => void (on.style.clipPath = `inset(${Math.min(1, power.shut) * 48}% ${Math.max(0, power.shut - 1) * 50}% round 2px)`)
     // The cable is a real rope: points that fall, held together at a fixed distance.
     const rope = Array.from({ length: LINKS }, (_, i) => {
@@ -168,6 +170,7 @@ export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, ic
               // The current arrives in pulses, and the light stutters before it stays on.
               .fromTo(power, { flow: 0 }, { flow: 1, duration: 0.34, ease: "power1.in", repeat: 2 }, hit + 0.06)
               .fromTo("[data-on]", { clipPath: "circle(14% at 0% 50%)" }, { clipPath: "circle(160% at 0% 50%)", duration: 0.7, ease: "power3.inOut" }, hit + 0.2)
+              .to(glow, { opacity: 0.55, duration: 0.5, ease: "power2.out" }, hit + 0.6)
               .fromTo("[data-app]", { scale: 1 }, { scale: 1.14, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, hit + 0.1)
             for (const [at, opacity] of [[0.2, 1], [0.27, 0], [0.33, 1], [0.44, 0], [0.48, 1], [0.57, 0], [0.6, 1]]) tl.set("[data-on]", { opacity }, hit + at)
           } else {
@@ -184,6 +187,7 @@ export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, ic
               // The light goes the way an old screen does: to a line, then out.
               .fromTo(power, { shut: 0 }, { shut: 1, duration: 0.13, ease: "power3.in", onUpdate: close }, 0.16)
               .to(power, { shut: 2, duration: 0.15, ease: "power3.in", onUpdate: close }, 0.31)
+              .to(glow, { opacity: 0, duration: 0.25, ease: "power2.in" }, 0.14)
               .set("[data-on]", { opacity: 0 }, 0.47)
           }
         }),
@@ -201,6 +205,7 @@ export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, ic
       settle: () => run((tl) => tl.to(p, { ...(shown.current ? IN : REST), duration: 0.7, ease: "elastic.out(1, 0.5)" }, 0)),
     }
     gsap.set(on, { opacity: shown.current ? 1 : 0 })
+    gsap.set(glow, { opacity: shown.current ? 0.55 : 0 })
     for (let i = 0; i < 300; i++) step()
     draw()
     gsap.ticker.add(tick)
@@ -224,16 +229,40 @@ export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, ic
   }
   return (
     <span ref={root} data-slot="plug-button" style={{ width: W, height: H }} className="relative isolate mb-7 inline-block select-none">
-      <span data-app="" aria-hidden="true" className="absolute left-0 top-1/2 -mt-[27px] grid size-[54px] place-items-center rounded-2xl bg-card text-foreground shadow-[0_0_0_1px_var(--border),0_8px_18px_-10px_rgb(0_0_0/0.4)] dark:bg-accent [&_svg]:size-6">{icon}</span>
-      <svg aria-hidden="true" style={{ left: -ROOM, top: -ROOM, width: W + ROOM * 2, height: H + ROOM * 2 }} className="pointer-events-none absolute max-w-none text-foreground">
+      <span data-app="" aria-hidden="true" className="absolute left-0 top-1/2 -mt-[27px] grid size-[54px] place-items-center rounded-2xl bg-[linear-gradient(180deg,#ffffff,#efedea)] text-[#2b2a29] shadow-[inset_0_1px_1px_#fff,inset_0_-3px_5px_rgb(60_50_40/0.12),0_1px_2px_rgb(40_30_20/0.22),0_12px_20px_-8px_rgb(40_30_20/0.35)] [&_svg]:size-6">{icon}</span>
+      <svg aria-hidden="true" style={{ left: -ROOM, top: -ROOM, width: W + ROOM * 2, height: H + ROOM * 2 }} className="pointer-events-none absolute max-w-none text-[#2a2a2c] dark:text-[#e4e1dc]">
+        <defs>
+          <linearGradient id={`${id}-steel`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#8f8e8b" /><stop offset="0.3" stopColor="#ffffff" /><stop offset="0.6" stopColor="#b9b8b5" /><stop offset="1" stopColor="#6c6b69" /></linearGradient>
+          {/* Soft rubber: lit along the top, darker where it turns under. */}
+          <linearGradient id={`${id}-rubber`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity="0.42" /><stop offset="0.16" stopColor="#fff" stopOpacity="0.2" /><stop offset="0.45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient>
+          <filter id={`${id}-soft`} x="-30%" y="-60%" width="160%" height="260%"><feGaussianBlur stdDeviation="3" /></filter>
+        </defs>
         <g transform={`translate(${ROOM} ${ROOM})`} fill="none">
-          <path data-cable="" d="M0 0" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <path data-cable="" data-pulse="" d="M0 0" pathLength="1" stroke="#c6ff3d" strokeWidth="5" strokeLinecap="round" strokeDasharray="0.22 2" opacity="0" />
-          <g data-plug="">
-            <path d="M12 -5.5H24M12 5.5H24" stroke="#a9a9a5" strokeWidth="4" strokeLinecap="round" />
-            <path d="M-13 -4.5H-8V4.5H-13Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-            <rect x="-8" y="-13" width="21" height="26" rx="6.5" fill="currentColor" />
-            <path d="M-2.5 -6V6M2.5 -6V6" className="stroke-background" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
+          <path data-cable="" d="M0 0" stroke="#000" strokeWidth="6" strokeLinecap="round" opacity="0.28" transform="translate(0 7)" filter={`url(#${id}-soft)`} />
+          <g strokeLinecap="round">
+            <path data-cable="" d="M0 0" stroke="currentColor" strokeWidth="6" />
+            <path data-cable="" d="M0 0" stroke="#000" strokeWidth="2.4" opacity="0.26" transform="translate(0.3 1.6)" />
+            <path data-cable="" d="M0 0" stroke="#fff" strokeWidth="1.2" opacity="0.24" transform="translate(-0.2 -1.5)" />
+          </g>
+          <g data-pulse="" strokeLinecap="round" strokeDasharray="0.22 2" opacity="0">
+            <path data-cable="" d="M0 0" pathLength="1" stroke="#b4f02a" strokeWidth="11" opacity="0.32" filter={`url(#${id}-soft)`} />
+            <path data-cable="" d="M0 0" pathLength="1" stroke="#c6f94a" strokeWidth="5" />
+            <path data-cable="" d="M0 0" pathLength="1" stroke="#f6ffd9" strokeWidth="1.8" />
+          </g>
+          {/* Where the cable comes out. */}
+          {["currentColor", `url(#${id}-rubber)`].map((fill) => <rect key={fill} x="50" y={H / 2 - 5.5} width="7" height="11" rx="2.6" fill={fill} />)}
+          <g data-plug="" className="[filter:drop-shadow(0_6px_6px_rgb(0_0_0/0.32))]">
+            {[-7.6, 3.4].map((y) => <React.Fragment key={y}><rect x="10" y={y} width="16" height="4.2" rx="1.6" fill={`url(#${id}-steel)`} /><circle cx="21.5" cy={y + 2.1} r="0.9" fill="#4b4a48" /></React.Fragment>)}
+            {["currentColor", `url(#${id}-rubber)`].map((fill) => (
+              <g key={fill} fill={fill}>
+                {/* The sleeve that stops the cable from breaking gets thinner towards it. */}
+                <rect x="-16" y="-4" width="2.6" height="8" rx="1.2" />
+                <rect x="-13" y="-4.8" width="2.6" height="9.6" rx="1.2" />
+                <rect x="-10" y="-5.6" width="3.4" height="11.2" rx="1.4" />
+                <path d="M-1 -13H8.5A4.5 4.5 0 0 1 13 -8.5V8.5A4.5 4.5 0 0 1 8.5 13H-1C-5 13 -8 10 -8 6V-6C-8 -10 -5 -13 -1 -13Z" />
+              </g>
+            ))}
+            {[-1.5, 2, 5.5].map((x) => <g key={x} strokeWidth="1.3" strokeLinecap="round"><path d={`M${x} -6V6`} stroke="#000" opacity="0.5" /><path d={`M${x + 1} -6V6`} stroke="#fff" opacity="0.2" /></g>)}
           </g>
         </g>
       </svg>
@@ -246,14 +275,17 @@ export function PlugButton({ connected, onConnectedChange, offLabel, onLabel, ic
         className={cn("absolute inset-y-0 right-0 rounded-l-[1.1rem] rounded-r-[2rem] text-[17px] font-medium outline-none transition-[scale] duration-500 ease-bounce active:scale-[0.97] active:duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none", className)}
         {...props}
       >
-        <span data-body="" className="absolute inset-0 block overflow-hidden rounded-[inherit] bg-primary text-primary-foreground">
-          <span className="absolute inset-y-0 left-3 right-0 grid place-items-center">{offLabel}</span>
-          <span data-on="" className="absolute inset-0 bg-[#c6ff3d] text-[#131a00] opacity-0"><span className="absolute inset-y-0 left-3 right-0 grid place-items-center">{onLabel}</span></span>
-          <span className="absolute left-1.5 top-1/2 -mt-3 flex h-6 w-3 flex-col items-center justify-between rounded-[5px] bg-black/85 py-[5px] shadow-[0_0_0_1.5px_rgb(128_128_124/0.55)]"><span className="h-1 w-1.5 rounded-full bg-[#77776f]" /><span className="h-1 w-1.5 rounded-full bg-[#77776f]" /></span>
+        {/* Once it is on, it lights what is around it. */}
+        <span data-glow="" className="absolute -inset-1 top-3 block rounded-[2rem] bg-[#a8e81c] opacity-0 blur-xl" />
+        <span data-body="" className="absolute inset-0 block overflow-hidden rounded-[inherit] bg-[#2b2b2d] text-[#f7f5f2] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_16px_24px_-10px_rgb(0_0_0/0.45)] dark:bg-[#edeae5] dark:text-[#1f1e1d]">
+          <span className="absolute inset-y-0 left-4 right-0 grid place-items-center">{offLabel}</span>
+          <span data-on="" className="absolute inset-0 bg-[radial-gradient(115%_170%_at_12%_45%,#efffb8,#ccf556_38%,#a9df27_100%)] text-[#1b2400] opacity-0"><span className="absolute inset-y-0 left-4 right-0 grid place-items-center">{onLabel}</span></span>
+          <span className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(180deg,rgb(255_255_255/0.2),rgb(255_255_255/0.03)_36%,transparent_60%,rgb(0_0_0/0.16))] shadow-[inset_0_1.5px_1.5px_rgb(255_255_255/0.32),inset_0_-7px_12px_-3px_rgb(0_0_0/0.3)]" />
+          <span className="absolute left-[7px] top-1/2 -mt-[15px] flex h-[30px] w-[15px] flex-col items-center justify-between rounded-[7px] bg-[linear-gradient(180deg,#0c0c0d,#2e2e30)] py-[7px] shadow-[inset_0_2px_3px_#000,0_1px_0.5px_rgb(255_255_255/0.3)]">{[0, 1].map((i) => <span key={i} className="h-[5px] w-2 rounded-[2px] bg-black shadow-[inset_0_1px_1px_#000,0_0.5px_0.5px_rgb(255_255_255/0.4)]" />)}</span>
         </span>
       </button>
-      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none" stroke="#c6ff3d" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-        {[0, 1, 2, 3].map((i) => <path key={i} data-arc="" d="M0 0" opacity="0" className="[filter:drop-shadow(0_0_3px_#c6ff3d)]" />)}
+      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full overflow-visible" fill="none" stroke="#f8ffdf" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
+        {[0, 1, 2, 3].map((i) => <path key={i} data-arc="" d="M0 0" opacity="0" className="[filter:drop-shadow(0_0_2px_#c6ff3d)_drop-shadow(0_0_7px_#a4e81a)]" />)}
       </svg>
       {/* The plug can be taken by hand. The button does the same for everyone else. */}
       <span

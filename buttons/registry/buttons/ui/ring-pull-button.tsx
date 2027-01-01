@@ -26,6 +26,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** Claim a reward. Pull the ring and the lid rolls back like a tin, with your code inside. */
 export function RingPullButton({ label, code, copiedLabel = "Copied", onOpen, onCopied, className, ...props }: RingPullButtonProps) {
+  const id = React.useId()
   const [open, setOpen] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
   const root = React.useRef<HTMLButtonElement>(null)
@@ -131,7 +132,9 @@ export function RingPullButton({ label, code, copiedLabel = "Copied", onOpen, on
     if (!h?.moved || h.done) return
     act.current.settle()
   }
-  const metal = "bg-[linear-gradient(180deg,#f3f3f1,#c9c9c6_48%,#b3b3b0_52%,#dededc)]"
+  // A room reflected in soft metal: a window above, the floor below, and broad patches of light between.
+  const metal = "bg-[linear-gradient(180deg,rgb(255_255_255/0.75),rgb(255_255_255/0.1)_32%,rgb(40_38_35/0.1)_68%,rgb(40_38_35/0.26)),linear-gradient(101deg,#d3d2cf,#f5f4f2_17%,#c5c4c1_34%,#e9e8e6_52%,#bfbebb_69%,#efeeec_86%,#cccbc8)]"
+  const brushed = "pointer-events-none absolute inset-0 rounded-[inherit] opacity-20 mix-blend-multiply ui-brushed"
   return (
     <button
       ref={root}
@@ -177,31 +180,41 @@ export function RingPullButton({ label, code, copiedLabel = "Copied", onOpen, on
         }
       }}
       style={{ width: W, height: H }}
-      className={cn("relative isolate inline-block touch-pan-y select-none rounded-full text-lg font-semibold outline-none shadow-[0_16px_26px_-18px_rgb(0_0_0/0.7)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background", metal, className)}
+      className={cn("relative isolate inline-block touch-pan-y select-none rounded-full text-lg font-semibold outline-none shadow-[inset_0_1.5px_1px_#fff,inset_0_-2px_2px_rgb(40_38_35/0.45),0_0_0_0.5px_rgb(40_38_35/0.3),0_2px_3px_rgb(40_34_28/0.25),0_18px_26px_-12px_rgb(40_34_28/0.5)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background", metal, className)}
       {...props}
     >
       {/* Inside: gold lacquer, like a real tin. */}
-      <span style={{ inset: RIM }} className="absolute grid place-items-center overflow-hidden rounded-full bg-[#f2b92d] text-[#2b1c00] shadow-[inset_0_5px_10px_rgb(90_50_0/0.55),inset_0_-1px_0_rgb(255_255_255/0.5)]">
-        <span data-code="" aria-hidden={!open} className="flex items-baseline text-[26px] font-bold tracking-[0.04em]">
+      <span style={{ inset: RIM }} className="absolute grid place-items-center overflow-hidden rounded-full bg-[radial-gradient(70%_110%_at_50%_95%,#ffe9a6,transparent),linear-gradient(180deg,#b87d16,#dca336_32%,#eec05a_70%,#f6d27c)] text-[#3d2700] shadow-[inset_0_7px_11px_-1px_rgb(80_44_0/0.6),inset_0_0_3px_rgb(80_44_0/0.55),inset_0_-1px_1px_rgb(255_250_225/0.8)]">
+        <span data-code="" aria-hidden={!open} className="flex items-baseline text-[26px] font-bold tracking-[0.04em] [text-shadow:0_1px_0_rgb(255_244_205/0.7)]">
           {copied ? copiedLabel : [...code].map((letter, i) => <span key={i} data-letter="" className="inline-block whitespace-pre opacity-0">{letter}</span>)}
         </span>
-        <span data-gleam="" className="absolute inset-y-0 left-0 w-16 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.75),transparent)] opacity-0" />
+        <span data-gleam="" className="absolute inset-y-0 left-0 w-24 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgb(255_252_235/0.7),transparent)] opacity-0 blur-[3px]" />
       </span>
-      <span data-shade="" aria-hidden="true" style={{ top: RIM, bottom: RIM }} className="absolute left-0 w-6 bg-[linear-gradient(90deg,transparent,rgb(70_35_0/0.5))] opacity-0 [margin-left:-24px]" />
-      <span data-lid="" aria-hidden={open} style={{ inset: RIM - 0.75 }} className={cn("absolute overflow-hidden rounded-full text-[#3d3d3a] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.16)]", metal)}>
-        <span className="absolute inset-0 mix-blend-multiply opacity-25 before:ui-brushed before:absolute before:inset-0" />
+      <span data-shade="" aria-hidden="true" style={{ top: RIM, bottom: RIM }} className="absolute left-0 w-10 bg-[linear-gradient(90deg,transparent,rgb(70_35_0/0.2)_45%,rgb(70_35_0/0.6))] opacity-0 [margin-left:-40px]" />
+      <span data-lid="" aria-hidden={open} style={{ inset: RIM - 0.75 }} className={cn("absolute overflow-hidden rounded-full text-[#4a4845] shadow-[inset_0_0_0_0.75px_rgb(40_38_35/0.35),inset_0_2px_2px_rgb(40_38_35/0.2)]", metal)}>
+        <span className={brushed} />
         {/* The line it tears along. */}
-        <span className="absolute inset-[4px] rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.2),0_1px_0_rgb(255_255_255/0.8),inset_0_2px_0_rgb(255_255_255/0.55)]" />
-        <span className="absolute inset-y-0 left-16 right-5 grid place-items-center [text-shadow:0_1px_0_rgb(255_255_255/0.85)]">{label}</span>
+        <span className="absolute inset-[5px] rounded-full bg-[linear-gradient(180deg,rgb(40_38_35/0.07),transparent_40%,rgb(255_255_255/0.28))] shadow-[inset_0_1.5px_2px_rgb(40_38_35/0.42),inset_0_-1px_1px_rgb(255_255_255/0.9),0_1px_1px_rgb(255_255_255/0.95),0_-1px_1px_rgb(40_38_35/0.14)]" />
+        <span className="absolute inset-y-0 left-16 right-5 grid place-items-center [text-shadow:0_1px_0.5px_rgb(255_255_255/0.95),0_-0.5px_0.5px_rgb(30_28_25/0.45)]">{label}</span>
       </span>
-      <span data-roll="" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 overflow-hidden rounded-[5px] bg-[repeating-linear-gradient(90deg,rgb(0_0_0/0.2)_0_1px,transparent_1px_13px)] opacity-0 shadow-[0_8px_12px_-3px_rgb(0_0_0/0.55)] [background-color:#cfcfcc]">
-        <span className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.42),rgb(255_255_255/0.85)_34%,rgb(255_255_255/0.1)_58%,rgb(0_0_0/0.5))]" />
+      <span data-roll="" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 overflow-hidden rounded-[5px] bg-[repeating-linear-gradient(90deg,rgb(40_38_35/0.14)_0_1px,rgb(255_255_255/0.2)_1px_2px,transparent_2px_15px)] opacity-0 shadow-[5px_8px_14px_-2px_rgb(50_28_0/0.55),inset_0_0_0_0.5px_rgb(40_38_35/0.3)] [background-color:#d2d1ce]">
+        <span className="absolute inset-0 bg-[linear-gradient(90deg,rgb(40_36_32/0.5),rgb(40_36_32/0.1)_14%,rgb(255_255_255/0.95)_34%,rgb(255_255_255/0.25)_50%,rgb(40_36_32/0.3)_78%,rgb(40_36_32/0.62)_94%,rgb(255_255_255/0.3))]" />
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(40_36_32/0.28),transparent_16%,transparent_84%,rgb(40_36_32/0.35))]" />
       </span>
       <span data-ring="" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-20 size-0">
-        <svg width="52" height="34" viewBox="-26 -17 52 34" className="absolute -left-[26px] -top-[17px] overflow-visible [filter:drop-shadow(0_2px_2px_rgb(0_0_0/0.35))]">
-          <path fillRule="evenodd" d="M-8 -14H10A14 14 0 0 1 10 14H-8A14 14 0 0 1 -8 -14ZM-9 -7.5A7.5 7.5 0 0 0 -9 7.5H-3.5Q-1.5 7.5 -1.5 5.5V-5.5Q-1.5 -7.5 -3.5 -7.5Z" fill="#dcdcd9" stroke="#8b8b87" strokeWidth="1" />
-          <circle cx="10" r="5.5" fill="#c2c2bf" stroke="#8b8b87" strokeWidth="1" />
-          <path d="M6.8 -2.6A4 4 0 0 1 12 -3.4" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
+        <svg width="52" height="34" viewBox="-26 -17 52 34" className="absolute -left-[26px] -top-[17px] overflow-visible [filter:drop-shadow(0_1px_1px_rgb(40_34_28/0.45))_drop-shadow(0_5px_5px_rgb(40_34_28/0.32))]">
+          <defs>
+            <linearGradient id={`${id}-tab`} x1="0" y1="0" x2="0.15" y2="1"><stop stopColor="#ffffff" /><stop offset="0.3" stopColor="#dddcd9" /><stop offset="0.55" stopColor="#f4f3f1" /><stop offset="0.8" stopColor="#b5b4b1" /><stop offset="1" stopColor="#8f8e8b" /></linearGradient>
+            <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffffff" /><stop offset="1" stopColor="#6f6e6b" /></linearGradient>
+            <radialGradient id={`${id}-rivet`} cx="0.36" cy="0.28" r="0.85"><stop stopColor="#ffffff" /><stop offset="0.4" stopColor="#cfcecb" /><stop offset="1" stopColor="#7c7b78" /></radialGradient>
+          </defs>
+          <path fillRule="evenodd" d="M-9 -15C-0.5 -15 3 -9.5 12 -9.5A9.5 9.5 0 0 1 12 9.5C3 9.5 -0.5 15 -9 15A15 15 0 0 1 -9 -15ZM-9.5 -9.5A9.5 9.5 0 0 0 -9.5 9.5C-3 9.5 -0.5 5 -0.5 0S-3 -9.5 -9.5 -9.5Z" fill={`url(#${id}-tab)`} stroke={`url(#${id}-edge)`} strokeWidth="0.9" />
+          {/* The rolled edge: bright along the top, dark under the hole. */}
+          <path d="M-9.5 -10.9A10.9 10.9 0 0 0 -9.5 10.9C-2 10.9 0.9 5.6 0.9 0S-2 -10.9 -9.5 -10.9Z" fill="none" stroke="#fff" strokeWidth="1.1" opacity="0.7" />
+          <path d="M-9.5 -9.5A9.5 9.5 0 0 0 -9.5 9.5C-3 9.5 -0.5 5 -0.5 0S-3 -9.5 -9.5 -9.5Z" fill="none" stroke="#5f5e5b" strokeWidth="0.9" opacity="0.75" />
+          <path d="M-15 -11.8A13.4 13.4 0 0 1 -8 -13.6C-1 -13.4 3 -8.3 11.5 -8.2A8.2 8.2 0 0 1 18 -5" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity="0.9" />
+          <circle cx="11.5" r="5.9" fill="#55534f" opacity="0.22" />
+          <circle cx="11.5" r="4.7" fill={`url(#${id}-rivet)`} stroke="#8b8a87" strokeWidth="0.5" />
         </svg>
       </span>
       <span role="status" className="sr-only">{copied ? copiedLabel : open ? code : ""}</span>

@@ -23,8 +23,9 @@ export interface SnapButtonProps extends Omit<React.ComponentProps<"button">, "c
 const W = 272
 const H = 76
 const MOST = 8
+const BITS = 18
 /** How far each break wanders from a straight line, from top to bottom. */
-const JAGS = Array.from({ length: MOST + 1 }, (_, i) => Array.from({ length: 9 }, (_, k) => Math.sin(i * 7.3 + k * 2.9) * 2.6 + (k % 2 ? 1.7 : -1.7)))
+const JAGS = Array.from({ length: MOST + 1 }, (_, i) => Array.from({ length: BITS + 1 }, (_, k) => Math.sin(i * 7.3 + k * 0.9) * 2.4 + Math.sin(i * 3.1 + k * 2.3) * 1))
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** Fair shares in whole coins. What is left over goes to the first people, one coin each. */
@@ -52,8 +53,8 @@ export function SnapButton({ total, people, onPeopleChange, min = 2, max = 6, la
     const pick = gsap.utils.selector(art)
     const pieces = pick<SVGGElement>("[data-piece]")
     const outlines = pick<SVGPathElement>("[data-outline]")
-    const raw = pick<SVGPathElement>("[data-raw]")
-    const squares = pick<SVGRectElement>("[data-square]")
+    const raw = pieces.map((piece) => [...piece.querySelectorAll<SVGPathElement>("[data-raw]")])
+    const squares = pieces.map((piece) => [...piece.querySelectorAll<SVGRectElement>("[data-square]")])
     const amounts = pick<SVGTextElement>("[data-amount]")
     const words = pick<SVGTextElement>("[data-word]")
     const crumbs = pick<SVGRectElement>("[data-crumb]")
@@ -75,14 +76,21 @@ export function SnapButton({ total, people, onPeopleChange, min = 2, max = 6, la
         const first = i === 0
         const last = b > W - 0.5
         const r = 16
+        // While it is whole, every piece reaches a little under the next, so no seam shows.
+        const lap = bar.open ? 0 : 1
         // Break lines only wander where there is a break.
         const side = (at: number, k: number, edge: boolean) => `${(at + (edge ? 0 : JAGS[k][0])).toFixed(1)}`
-        const down = (at: number, k: number) => JAGS[k].map((j, t) => `${(at + j).toFixed(1)} ${((H * t) / 8).toFixed(1)}`)
-        const right = last ? `H${b - r}Q${b} 0 ${b} ${r}V${H - r}Q${b} ${H} ${b - r} ${H}` : `H${side(b, i + 1, false)}L${down(b, i + 1).join("L")}`
+        const down = (at: number, k: number) => JAGS[k].map((j, t) => `${(at + j).toFixed(1)} ${((H * t) / BITS).toFixed(1)}`)
+        const right = last ? `H${b - r}Q${b} 0 ${b} ${r}V${H - r}Q${b} ${H} ${b - r} ${H}` : `H${side(b + lap, i + 1, false)}L${down(b + lap, i + 1).join("L")}`
         const left = first ? `H${r}Q0 ${H} 0 ${H - r}V${r}Q0 0 ${r} 0Z` : `L${down(a, i).reverse().join("L")}Z`
         outlines[i].setAttribute("d", `M${first ? r : side(a, i, false)} 0${right}${left}`)
-        raw[i].setAttribute("d", `${first ? "" : `M${down(a, i).join("L")}`}${last ? "" : `M${down(b, i + 1).join("L")}`}` || "M0 0")
-        for (const [k, v] of Object.entries({ x: a + 7, width: Math.max(0, wide - 14) })) squares[i].setAttribute(k, v.toFixed(1))
+        const edges = `${first ? "" : `M${down(a, i).join("L")}`}${last ? "" : `M${down(b, i + 1).join("L")}`}` || "M0 0"
+        for (const path of raw[i]) path.setAttribute("d", edges)
+        for (const square of squares[i]) {
+          const edge = Number(square.dataset.square)
+          square.setAttribute("x", (a + edge).toFixed(1))
+          square.setAttribute("width", Math.max(0, wide - edge * 2).toFixed(1))
+        }
         amounts[i].setAttribute("x", ((a + b) / 2).toFixed(1))
         // The bar bows up in the middle. Every piece sits on that curve, so the breaks start to gape at the top.
         const u = (a + b) / 2 / (W / 2) - 1
@@ -92,7 +100,7 @@ export function SnapButton({ total, people, onPeopleChange, min = 2, max = 6, la
         const turn = loose[i].turn + u * 12 * bar.bend
         pieces[i].setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turn.toFixed(2)} ${((a + b) / 2).toFixed(1)} ${H / 2})`)
       }
-      for (const path of raw) path.style.opacity = String(bar.open)
+      for (const path of raw.flat()) path.style.opacity = String(bar.open)
       // Hides the hairlines between the pieces for as long as they are one.
       back.style.opacity = bar.open || bar.bend > 0.02 ? "0" : "1"
     }
@@ -215,22 +223,38 @@ export function SnapButton({ total, people, onPeopleChange, min = 2, max = 6, la
         className={cn("group relative block touch-manipulation select-none rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background", className)}
         {...props}
       >
-        <svg ref={svg} aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full overflow-visible [filter:drop-shadow(0_10px_10px_rgb(50_20_5/0.25))]">
-          <rect data-back="" width={W} height={H} rx="16" fill="#532c1c" />
+        <svg ref={svg} aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full overflow-visible [filter:drop-shadow(0_2px_2px_rgb(45_18_6/0.28))_drop-shadow(0_16px_16px_rgb(70_32_12/0.28))]">
+          <defs>
+            <linearGradient id={`${id}-base`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#7a4630" /><stop offset="0.12" stopColor="#5c3020" /><stop offset="0.85" stopColor="#4a2417" /><stop offset="1" stopColor="#35170d" /></linearGradient>
+            {/* The slopes of a square: lit from above, dark underneath. */}
+            <linearGradient id={`${id}-slope`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b07a5c" /><stop offset="0.2" stopColor="#82513a" /><stop offset="0.75" stopColor="#56301f" /><stop offset="1" stopColor="#3c1c10" /></linearGradient>
+            <linearGradient id={`${id}-face`} x1="0" y1="0" x2="0.25" y2="1"><stop stopColor="#895540" /><stop offset="0.5" stopColor="#744330" /><stop offset="1" stopColor="#643826" /></linearGradient>
+            <linearGradient id={`${id}-sheen`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="110"><stop offset="0.08" stopColor="#ffe9dc" stopOpacity="0" /><stop offset="0.27" stopColor="#ffe9dc" stopOpacity="0.2" /><stop offset="0.42" stopColor="#ffe9dc" stopOpacity="0" /><stop offset="0.66" stopColor="#ffe9dc" stopOpacity="0" /><stop offset="0.8" stopColor="#ffe9dc" stopOpacity="0.11" /><stop offset="0.94" stopColor="#ffe9dc" stopOpacity="0" /></linearGradient>
+            <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" /></filter>
+            <filter id={`${id}-crumb`} x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="0.8" /></filter>
+          </defs>
+          <rect data-back="" width={W} height={H} rx="16" fill="#4f281a" />
           {Array.from({ length: MOST }, (_, i) => (
             <g key={i} data-piece="">
               <clipPath id={`${id}-${i}`}><path data-outline="" d="M0 0" /></clipPath>
               <g clipPath={`url(#${id}-${i})`}>
-                <rect x="-10" y="-2" width={W + 20} height={H + 4} fill="#532c1c" />
-                <rect data-square="" y="7" height={H - 14} rx="9" fill="#6f3f29" />
+                <rect x="-10" width={W + 20} height={H} fill={`url(#${id}-base)`} />
+                <rect data-square="5" y="8" height={H - 12} rx="10" fill="#2a1008" opacity="0.6" filter={`url(#${id}-soft)`} />
+                <rect data-square="6" y="6" height={H - 12} rx="9" fill={`url(#${id}-slope)`} />
+                <rect data-square="11.5" y="11" height={H - 23} rx="6.5" fill={`url(#${id}-face)`} filter={`url(#${id}-soft)`} />
+                <rect width={W} height={H} fill={`url(#${id}-sheen)`} />
+                <text data-word="" x={W / 2} y={H / 2 - 1.2} dy="0.35em" textAnchor="middle" fill="#2c1108" fillOpacity="0.6" className="text-[21px] font-semibold tracking-[-0.01em]">{label} {money.format(total)}</text>
                 <text data-word="" x={W / 2} y={H / 2} dy="0.35em" textAnchor="middle" fill="#ffeeda" className="text-[21px] font-semibold tracking-[-0.01em]">{label} {money.format(total)}</text>
                 {/* Where it broke, you see the paler inside. */}
-                <path data-raw="" d="M0 0" fill="none" stroke="#b9805c" strokeWidth="5" strokeLinejoin="round" opacity="0" />
+                <path data-raw="" d="M0 0" fill="none" stroke="#8d5a41" strokeWidth="7" strokeLinejoin="round" opacity="0" filter={`url(#${id}-crumb)`} />
+                <path data-raw="" d="M0 0" fill="none" stroke="#a87357" strokeWidth="2.6" strokeLinejoin="round" opacity="0" filter={`url(#${id}-crumb)`} />
+                <path data-raw="" d="M0 0" fill="none" stroke="#c4957a" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="0.1 3.7 0.4 5.9 0.1 4.6" opacity="0" />
+                <path data-raw="" d="M0 0" fill="none" stroke="#5a2f1e" strokeWidth="1.9" strokeLinecap="round" strokeDasharray="0.1 5.3 0.5 7.1" opacity="0" />
               </g>
               <text data-amount="" y={H / 2} dy="0.35em" textAnchor="middle" fill="#ffeeda" style={{ fontSize: size, visibility: "hidden" }} className="font-semibold tabular-nums">{shares[i] === undefined ? "" : money.format(shares[i])}</text>
             </g>
           ))}
-          {Array.from({ length: 18 }, (_, i) => <rect key={i} data-crumb="" x="-2" y="-2" width={2.5 + (i % 3) * 1.3} height={2.5 + (i % 2) * 1.8} rx="0.8" fill={i % 3 ? "#6f3f29" : "#b9805c"} opacity="0" />)}
+          {Array.from({ length: 18 }, (_, i) => <rect key={i} data-crumb="" x="-2" y="-2" width={2.5 + (i % 3) * 1.3} height={2.5 + (i % 2) * 1.8} rx="0.8" fill={i % 3 ? "#744330" : "#b98262"} opacity="0" />)}
         </svg>
       </button>
       <span role="group" aria-label="People" className="flex items-center gap-2">

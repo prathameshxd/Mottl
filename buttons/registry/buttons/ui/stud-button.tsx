@@ -19,6 +19,8 @@ export interface StudButtonProps extends Omit<React.ComponentProps<"button">, "c
 const APART = 56
 /** Pull further than this and it gives. */
 const GIVES = 54
+/** Pores and creases, lit from above. */
+const GRAIN = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.38' numOctaves='3' stitchTiles='stitch'/><feDiffuseLighting lighting-color='#fff' surfaceScale='1.5'><feDistantLight azimuth='250' elevation='52'/></feDiffuseLighting></filter><rect width='180' height='180' filter='url(#g)'/></svg>")}")`
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** Two straps and a press stud. Press to click them shut, pull them apart to undo it. */
@@ -106,10 +108,9 @@ export function StudButton({ on, onChange, offLabel, onLabel, icon, className, .
     act.current.go(on)
   }, [on])
 
-  const strap = "absolute inset-y-0 overflow-hidden bg-primary text-primary-foreground [backface-visibility:hidden]"
-  const flood = "absolute inset-0 bg-[#2747f0] text-white"
-  const stitches = "pointer-events-none absolute inset-[5px] border-[1.5px] border-dashed border-current opacity-25"
-  const words = "absolute inset-y-0 left-0 right-12 grid place-items-center"
+  const strap = "absolute inset-y-0 overflow-hidden bg-[#343231] text-[#f6f1ea] [backface-visibility:hidden] dark:bg-[#4b4846]"
+  const flood = "absolute inset-0 bg-[#2a49c6] text-white"
+  const words = "absolute inset-y-0 left-0 right-12 grid place-items-center [text-shadow:0_-1px_1px_rgb(0_0_0/0.35)]"
   return (
     <button
       ref={root}
@@ -150,37 +151,56 @@ export function StudButton({ on, onChange, offLabel, onLabel, icon, className, .
       className={cn("relative isolate inline-block h-16 w-[290px] touch-pan-y select-none rounded-full text-[17px] font-medium outline-none [perspective:700px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background", className)}
       {...props}
     >
-      <span data-left="" className={cn(strap, "left-0 w-[11rem] origin-left rounded-l-[2rem] rounded-r-[1.4rem]")}>
-        <span className={cn(stitches, "rounded-l-[27px] rounded-r-[1.1rem]")} />
+      <span data-left="" className={cn(strap, "left-0 w-[11rem] origin-left rounded-l-[2rem] rounded-r-[1.4rem] shadow-[0_2px_3px_rgb(0_0_0/0.25),0_14px_22px_-10px_rgb(0_0_0/0.45)]")}>
+        <Hide wide={176} left={27} right={17} />
         <span className={words}>{offLabel}</span>
         <Socket />
         <span data-flood="calc(100% - 23px) 50%" className={flood}>
-          <span className={cn(stitches, "rounded-l-[27px] rounded-r-[1.1rem]")} />
+          <Hide wide={176} left={27} right={17} />
           <span className={words}>{onLabel}</span>
         </span>
       </span>
-      <span data-right="" className={cn(strap, "right-0 w-[6.5rem] origin-right rounded-l-[1.4rem] rounded-r-[2rem] shadow-[-5px_0_10px_-5px_rgb(0_0_0/0.45)]")}>
-        <span className={cn(stitches, "rounded-l-[1.1rem] rounded-r-[27px]")} />
+      <span data-right="" className={cn(strap, "right-0 w-[6.5rem] origin-right rounded-l-[1.4rem] rounded-r-[2rem] shadow-[-7px_2px_12px_-3px_rgb(0_0_0/0.5),0_14px_22px_-10px_rgb(0_0_0/0.45)]")}>
+        <Hide wide={104} left={17} right={27} />
         <span className="absolute inset-y-0 left-12 right-3 grid place-items-center [&_svg]:size-5">{icon}</span>
         <span data-flood="23px 50%" className={flood}>
-          <span className={cn(stitches, "rounded-l-[1.1rem] rounded-r-[27px]")} />
+          <Hide wide={104} left={17} right={27} />
           <span className="absolute inset-y-0 left-12 right-3 grid place-items-center [&_svg]:size-5">{icon}</span>
         </span>
-        <span data-cap="" className="absolute left-[9px] top-1/2 -mt-3.5 size-7 rounded-full bg-[conic-gradient(from_35deg,#f4f4f2,#a6a6a3,#fbfbfa,#8f8f8c,#ececea,#a0a09d,#f4f4f2)] shadow-[0_2px_4px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(0_0_0/0.15)]">
-          <span className="absolute inset-[5px] rounded-full bg-[linear-gradient(145deg,#fdfdfc,#b4b4b1)] shadow-[0_0_0_1px_rgb(0_0_0/0.16)]" />
+        <span data-cap="" className="absolute left-[9px] top-1/2 -mt-3.5 size-7 rounded-full bg-[radial-gradient(circle_at_36%_26%,#ffffff,#e4e3e0_26%,#a9a8a5_62%,#6d6c6a_96%)] shadow-[0_1px_1px_rgb(0_0_0/0.5),0_5px_7px_rgb(0_0_0/0.45),0_0_0_2.5px_rgb(0_0_0/0.14),inset_0_-1px_1px_rgb(255_255_255/0.4)]">
+          <span className="absolute inset-[6px] rounded-full bg-[radial-gradient(circle_at_60%_78%,#fbfbfa,#c9c8c5_45%,#9b9a97)] shadow-[inset_0_1.5px_2px_rgb(0_0_0/0.35),0_1px_0.5px_rgb(255_255_255/0.75)]" />
         </span>
       </span>
       <span aria-hidden="true" className="pointer-events-none absolute right-[109px] top-1/2 size-0">
-        {[0, 1].map((i) => <span key={i} data-ring="" className="absolute -left-4 -top-4 size-8 rounded-full border-2 border-[#2747f0] opacity-0" />)}
+        {[0, 1].map((i) => <span key={i} data-ring="" className="absolute -left-4 -top-4 size-8 rounded-full border-2 border-[#2a49c6] opacity-0 blur-[1px]" />)}
       </span>
     </button>
   )
 }
 
+/** One strap: soft, filled leather with a real seam round it. Its corners have the radii given here. */
+function Hide({ wide, left, right }: { wide: number; left: number; right: number }) {
+  const [x, y, r, b] = [6, 6, wide - 6, 58]
+  const seam = `M${x + left} ${y}H${r - right}A${right} ${right} 0 0 1 ${r} ${y + right}V${b - right}A${right} ${right} 0 0 1 ${r - right} ${b}H${x + left}A${left} ${left} 0 0 1 ${x} ${b - left}V${y + left}A${left} ${left} 0 0 1 ${x + left} ${y}Z`
+  return (
+    <>
+      <span style={{ backgroundImage: GRAIN }} className="absolute inset-0 opacity-45 mix-blend-soft-light" />
+      <span className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(90%_70%_at_50%_18%,rgb(255_255_255/0.2),transparent)] shadow-[inset_0_1.5px_2px_rgb(255_255_255/0.3),inset_0_-9px_14px_-2px_rgb(0_0_0/0.42),inset_0_0_9px_rgb(0_0_0/0.25)]" />
+      <svg width={wide} height="64" className="absolute inset-0" fill="none" strokeLinecap="round">
+        {/* The thread pulls the leather down, so it lies in a groove. */}
+        <path d={seam} stroke="#000" strokeWidth="4.5" opacity="0.16" />
+        <path d={seam} stroke="#000" strokeWidth="2.2" strokeDasharray="5 4.4" opacity="0.5" transform="translate(0 1)" />
+        <path d={seam} stroke="#e9dfd0" strokeWidth="1.7" strokeDasharray="5 4.4" opacity="0.9" />
+        <path d={seam} stroke="#fff" strokeWidth="0.6" strokeDasharray="3.4 6" opacity="0.8" transform="translate(0 -0.4)" />
+      </svg>
+    </>
+  )
+}
+
 function Socket() {
   return (
-    <span className="absolute right-[10px] top-1/2 -mt-[13px] size-[26px] rounded-full bg-[conic-gradient(from_200deg,#ececea,#9a9a97,#f6f6f4,#8f8f8c,#ececea)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.2)]">
-      <span className="absolute inset-[6px] rounded-full bg-[#2c2c2a] shadow-[inset_0_2px_2px_rgb(0_0_0/0.8),0_1px_0_rgb(255_255_255/0.5)]" />
+    <span className="absolute right-[10px] top-1/2 -mt-[13px] size-[26px] rounded-full bg-[radial-gradient(circle_at_38%_28%,#f7f7f5,#bdbcb9_45%,#7b7a77)] shadow-[0_1px_2px_rgb(0_0_0/0.5),0_0_0_2px_rgb(0_0_0/0.14)]">
+      <span className="absolute inset-[6px] rounded-full bg-[radial-gradient(circle_at_50%_85%,#5c5b58,#1d1c1b_70%)] shadow-[inset_0_2px_3px_rgb(0_0_0/0.85),0_1px_0.5px_rgb(255_255_255/0.65)]" />
     </span>
   )
 }
