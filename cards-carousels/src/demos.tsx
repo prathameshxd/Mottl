@@ -79,11 +79,20 @@ export function StormCardDemo() {
 export function BurningOfferDemo() {
   const [lit, setLit] = React.useState<number | null>(null)
   const [state, setState] = React.useState<"burning" | "kept" | "gone">("burning")
-  // It is lit once the page runs, a few seconds into its minute, so there is something to see.
-  React.useEffect(() => setLit(Date.now() - 5000), [])
+  const place = React.useRef<HTMLDivElement>(null)
+  // It is lit when you get to it, a few seconds into its minute, so nobody finds only the ash.
+  React.useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      setLit(Date.now() - 5000)
+      watch.disconnect()
+    }, { threshold: 0.35 })
+    watch.observe(place.current!)
+    return () => watch.disconnect()
+  }, [])
   return (
     <Stage className="min-h-[38rem]">
-      <div className="w-full max-w-[25rem]" style={{ aspectRatio: "4 / 5" }}>
+      <div ref={place} className="w-full max-w-[25rem] rounded-[2.25rem] bg-[#161413]" style={{ aspectRatio: "4 / 5" }}>
         {lit && (
           <React.Suspense>
             <BurningOffer
