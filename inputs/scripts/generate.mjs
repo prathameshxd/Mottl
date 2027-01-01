@@ -72,7 +72,6 @@ const items = [
   ui("switch", "Switch", "Rubber, day and night, or a rocker with a lamp."),
   ui("text-area", "Text area", "Grows with the text and marks what is over the limit.", { needs: ["text-field"] }),
   ui("glass-slider", "Glass slider", "A glass loupe on a printed scale.", { hooks: ["use-glass", "shader"] }),
-  ui("ferro-slider", "Ferro slider", "Magnetic liquid that grows spikes as the value rises."),
   ui("glass-switch", "Glass switch", "A glass pebble that lights up from inside.", { hooks: ["use-glass", "shader"] }),
   ui("signature", "Signature", "Sign with ink that thins as you speed up.", { icons: true }),
   ui("checkbox", "Checkbox", "A tick drawn in ink, with a line through finished things."),

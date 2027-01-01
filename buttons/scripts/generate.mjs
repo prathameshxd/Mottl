@@ -87,7 +87,6 @@ const items = [
   ui("flame-button", "Flame button", "One match lights another, and the button becomes two.", { gsap: true }),
   ui("snap-button", "Snap button", "A bar that snaps into one share for each person.", { gsap: true }),
   ui("stud-button", "Stud button", "Two straps that click shut with a press stud.", { gsap: true }),
-  ui("plug-button", "Plug button", "A plug on a real cable that powers the button up.", { gsap: true }),
   ui("bow-button", "Bow button", "A present with a bow that comes undone.", { gsap: true }),
   ui("ring-pull-button", "Ring pull button", "A tin lid that rolls back from a code.", { gsap: true }),
   ui("freeze-button", "Freeze button", "Frost that grows over a card, for you to rub off.", { gsap: true }),
@@ -95,9 +94,6 @@ const items = [
   ui("tea-button", "Tea button", "A tea bag that colours a glass of water.", { gsap: true }),
   ui("wishbone-button", "Wishbone button", "A wishbone that cracks when you pull it.", { gsap: true }),
   ui("sand-button", "Sand button", "An hourglass with real grains that keeps the time.", { gsap: true }),
-  ui("crush-button", "Crush button", "A hydraulic press that folds a block to its new size.", { gsap: true }),
-  ui("blister-pack", "Blister pack", "A few of something, to push through the foil one by one.", { gsap: true }),
-  ui("bubble-wrap", "Bubble wrap", "Small things to clear, each under a bubble to pop.", { gsap: true }),
 ]
 items.push({
   name: "buttons",

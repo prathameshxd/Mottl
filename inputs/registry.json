@@ -568,23 +568,6 @@
       ]
     },
     {
-      "name": "ferro-slider",
-      "type": "registry:ui",
-      "title": "Ferro slider",
-      "description": "Magnetic liquid that grows spikes as the value rises.",
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "@mottl/base"
-      ],
-      "files": [
-        {
-          "path": "registry/inputs/ui/ferro-slider.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "glass-switch",
       "type": "registry:ui",
       "title": "Glass switch",
@@ -669,7 +652,6 @@
         "@mottl/switch",
         "@mottl/text-area",
         "@mottl/glass-slider",
-        "@mottl/ferro-slider",
         "@mottl/glass-switch",
         "@mottl/signature",
         "@mottl/checkbox"

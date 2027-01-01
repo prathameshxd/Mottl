@@ -1,16 +1,12 @@
 // These use GSAP. They sit in a file of their own, so the site only loads it where one of them is shown.
 import * as React from "react"
-import { AtSign, CalendarDays, Gift, Heart, MessageCircle, Package, Phone, Star, UserPlus, UserRound } from "lucide-react"
+import { Gift, UserRound } from "lucide-react"
 
 import { BellButton } from "@/registry/buttons/ui/bell-button"
-import { BlisterPack } from "@/registry/buttons/ui/blister-pack"
 import { BowButton } from "@/registry/buttons/ui/bow-button"
-import { BubbleWrap } from "@/registry/buttons/ui/bubble-wrap"
 import { Button } from "@/registry/buttons/ui/button"
-import { CrushButton } from "@/registry/buttons/ui/crush-button"
 import { FlameButton } from "@/registry/buttons/ui/flame-button"
 import { FreezeButton } from "@/registry/buttons/ui/freeze-button"
-import { PlugButton } from "@/registry/buttons/ui/plug-button"
 import { RingPullButton } from "@/registry/buttons/ui/ring-pull-button"
 import { SandButton } from "@/registry/buttons/ui/sand-button"
 import { SnapButton } from "@/registry/buttons/ui/snap-button"
@@ -29,11 +25,6 @@ export function Snap() {
 export function Stud() {
   const [on, setOn] = React.useState(false)
   return <StudButton on={on} onChange={setOn} offLabel="Follow" onLabel="Following" icon={<UserRound aria-hidden="true" />} />
-}
-
-export function Plug() {
-  const [on, setOn] = React.useState(false)
-  return <PlugButton connected={on} onConnectedChange={setOn} offLabel="Connect" onLabel="Connected" icon={<CalendarDays aria-hidden="true" />} />
 }
 
 export function Bow() {
@@ -69,39 +60,4 @@ export const Wishbone = () => <WishboneButton label="Make a wish" prize="25% off
 export function Freeze() {
   const [frozen, setFrozen] = React.useState(false)
   return <FreezeButton frozen={frozen} onFrozenChange={setFrozen} offLabel="Freeze card" onLabel="Card frozen" />
-}
-
-export function Crush() {
-  const [crushed, setCrushed] = React.useState(false)
-  return <CrushButton crushed={crushed} onCrushedChange={setCrushed} offLabel="Compress file" onLabel="75% smaller" from={24.6} to={6.1} />
-}
-
-/** Comes back once there is nothing left, in a place that is kept for it. */
-const Again = ({ show, onClick, children }: { show: boolean; onClick: () => void; children: string }) => (
-  <Button variant="ghost" size="sm" onClick={onClick} inert={!show} className={`mt-6 transition-opacity duration-500 ${show ? "delay-700" : "opacity-0"}`}>{children}</Button>
-)
-
-export function Blister() {
-  const [popped, setPopped] = React.useState<number[]>([])
-  return (
-    <>
-      <BlisterPack aria-label="Your invites" popped={popped} onPoppedChange={setPopped} itemLabel={(n) => `Use invite ${n}`} className="mt-12">
-        {(left) => (left ? `${left} ${left === 1 ? "invite" : "invites"} left` : "No invites left")}
-      </BlisterPack>
-      <Again show={popped.length === 5} onClick={() => setPopped([])}>New pack</Again>
-    </>
-  )
-}
-
-const news = [["message", "Clear 1 message", MessageCircle], ["like", "Clear 1 like", Heart], ["call", "Clear 1 missed call", Phone], ["follow", "Clear 1 follower", UserPlus], ["mention", "Clear 1 mention", AtSign], ["parcel", "Clear 1 delivery", Package], ["review", "Clear 1 review", Star]] as const
-const wrapped = news.map(([id, label, Icon]) => ({ id, label, icon: <Icon className="size-6" strokeWidth={2.2} /> }))
-
-export function Wrap() {
-  const [popped, setPopped] = React.useState<string[]>([])
-  return (
-    <>
-      <BubbleWrap aria-label="Notifications" items={wrapped} popped={popped} onPoppedChange={setPopped} className="mt-12">All caught up</BubbleWrap>
-      <Again show={popped.length === wrapped.length} onClick={() => setPopped([])}>Wrap it again</Again>
-    </>
-  )
 }
