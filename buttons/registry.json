@@ -756,6 +756,120 @@
       ]
     },
     {
+      "name": "flame-button",
+      "type": "registry:ui",
+      "title": "Flame button",
+      "description": "One match lights another, and the button becomes two.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/flame-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "snap-button",
+      "type": "registry:ui",
+      "title": "Snap button",
+      "description": "A bar that snaps into one share for each person.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/snap-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stud-button",
+      "type": "registry:ui",
+      "title": "Stud button",
+      "description": "Two straps that click shut with a press stud.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/stud-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plug-button",
+      "type": "registry:ui",
+      "title": "Plug button",
+      "description": "A plug on a real cable that powers the button up.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/plug-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bow-button",
+      "type": "registry:ui",
+      "title": "Bow button",
+      "description": "A present with a bow that comes undone.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/bow-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ring-pull-button",
+      "type": "registry:ui",
+      "title": "Ring pull button",
+      "description": "A tin lid that rolls back from a code.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/buttons/ui/ring-pull-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "buttons",
       "type": "registry:block",
       "title": "Buttons",
@@ -790,7 +904,13 @@
         "@mottl/shutter-button",
         "@mottl/coin-button",
         "@mottl/scratch-button",
-        "@mottl/flip-button"
+        "@mottl/flip-button",
+        "@mottl/flame-button",
+        "@mottl/snap-button",
+        "@mottl/stud-button",
+        "@mottl/plug-button",
+        "@mottl/bow-button",
+        "@mottl/ring-pull-button"
       ]
     }
   ]

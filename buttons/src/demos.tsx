@@ -33,6 +33,10 @@ import { CoinButton } from "@/registry/buttons/ui/coin-button"
 import { ScratchButton } from "@/registry/buttons/ui/scratch-button"
 import { Choice } from "./site"
 
+/** GSAP loads with the first of these that is on the page, and not before. */
+const story = (name: keyof typeof import("./story-demos")) => React.lazy(() => import("./story-demos").then((m) => ({ default: m[name] as React.ComponentType })))
+const [Flame, Snap, Stud, Plug, Bow, RingPull] = (["Flame", "Snap", "Stud", "Plug", "Bow", "RingPull"] as const).map(story)
+
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
 
 function Stage({ children, note, className }: { children: React.ReactNode; note?: React.ReactNode; className?: string }) {
@@ -287,4 +291,28 @@ export function CoinButtonDemo() {
       <CoinButton label="Leave a tip" onLand={() => setN((x) => x + 1)} />
     </Stage>
   )
+}
+
+export function FlameButtonDemo() {
+  return <Stage className="min-h-[24rem]"><React.Suspense><Flame /></React.Suspense></Stage>
+}
+
+export function SnapButtonDemo() {
+  return <Stage className="min-h-[24rem]"><React.Suspense><Snap /></React.Suspense></Stage>
+}
+
+export function StudButtonDemo() {
+  return <Stage className="min-h-[24rem]"><React.Suspense><Stud /></React.Suspense></Stage>
+}
+
+export function PlugButtonDemo() {
+  return <Stage className="min-h-[24rem]"><React.Suspense><Plug /></React.Suspense></Stage>
+}
+
+export function BowButtonDemo() {
+  return <Stage className="min-h-[24rem]"><React.Suspense><Bow /></React.Suspense></Stage>
+}
+
+export function RingPullButtonDemo() {
+  return <Stage className="min-h-[24rem] gap-6 pt-16"><React.Suspense><RingPull /></React.Suspense></Stage>
 }

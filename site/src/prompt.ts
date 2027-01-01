@@ -38,7 +38,7 @@ export function needs(pack: Package, src: string) {
 /** What has to be installed from npm for this code to run, and to check its types. */
 export function packagesFor(code: string) {
   const three = /["']three["'/]/.test(code)
-  return { dependencies: [...(code.includes('"lucide-react"') ? ["lucide-react"] : []), ...(three ? ["three"] : [])], devDependencies: three ? ["@types/three"] : [] }
+  return { dependencies: [...(code.includes('"lucide-react"') ? ["lucide-react"] : []), ...(three ? ["three"] : []), ...(/from "gsap["/]/.test(code) ? ["gsap"] : [])], devDependencies: three ? ["@types/three"] : [] }
 }
 
 /** Where `npx shadcn add` finds a component. The whole address works in every project, also where nobody has set up "@mottl". */

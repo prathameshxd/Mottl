@@ -7,6 +7,7 @@ import { countOf, packages, type Package } from "./packages"
 
 /** Words people search with that a component's own text doesn't use. */
 export const uses: Record<string, string> = {
+  "flame-button": "refer referral invite friend match fire share reward gsap", "snap-button": "split bill share pay people chocolate break divide expense gsap", "stud-button": "follow subscribe toggle press stud snap fastener popper drag gsap", "plug-button": "connect disconnect integration account cable socket toggle power drag gsap", "bow-button": "gift present ribbon unwrap voucher surprise gsap", "ring-pull-button": "claim reward code coupon voucher tin can copy gsap",
   "jelly-button": "blob soft fun squishy", "shred-button": "remove trash danger", "flap-button": "airport split flap text", "dust-button": "particles save scatter", "ripple-button": "wave", "magnetic-button": "hover cursor",
   "flip-button": "toggle follow subscribe 3d", "roll-button": "text hover cta link", "split-button": "share menu expand", "like-button": "favourite favorite love save", "action-button": "submit send loading spinner async", "quantity-button": "cart shop stepper add number",
   "hold-button": "delete confirm danger publish", "plane-button": "send message email submit paper fly", "fingerprint-button": "hold confirm pay biometric touch id unlock secure", "receipt-button": "pay checkout order bill print", "glass-button": "emergency danger crack shatter smash", "pour-button": "download upload progress loading water liquid fill", "zip-button": "toggle open unlock drag slide bag",

@@ -28,12 +28,12 @@ ${rules(css)}
 )
 
 const hook = (name) => ({ path: `registry/buttons/hooks/${name}.ts`, type: "registry:hook" })
-const ui = (name, title, description, { needs = [], hooks = [], icons = false } = {}) => ({
+const ui = (name, title, description, { needs = [], hooks = [], icons = false, gsap = false } = {}) => ({
   name,
   type: "registry:ui",
   title,
   description,
-  dependencies: icons ? ["lucide-react"] : [],
+  dependencies: [...(icons ? ["lucide-react"] : []), ...(gsap ? ["gsap"] : [])],
   registryDependencies: ["utils", `${NS}/base`, ...needs.map((d) => `${NS}/${d}`)],
   files: [{ path: `registry/buttons/ui/${name}.tsx`, type: "registry:ui" }, ...hooks.map(hook)],
 })
@@ -84,6 +84,12 @@ const items = [
   ui("coin-button", "Coin button", "Flips a coin into its slot."),
   ui("scratch-button", "Scratch button", "Silver foil you scratch off."),
   ui("flip-button", "Flip button", "A block that rolls over to its other answer.", { hooks: ["use-width"] }),
+  ui("flame-button", "Flame button", "One match lights another, and the button becomes two.", { gsap: true }),
+  ui("snap-button", "Snap button", "A bar that snaps into one share for each person.", { gsap: true }),
+  ui("stud-button", "Stud button", "Two straps that click shut with a press stud.", { gsap: true }),
+  ui("plug-button", "Plug button", "A plug on a real cable that powers the button up.", { gsap: true }),
+  ui("bow-button", "Bow button", "A present with a bow that comes undone.", { gsap: true }),
+  ui("ring-pull-button", "Ring pull button", "A tin lid that rolls back from a code.", { gsap: true }),
 ]
 items.push({
   name: "buttons",

@@ -29,6 +29,12 @@ import peelbuttonSrc from "@/registry/buttons/ui/peel-button.tsx?raw"
 import shutterbuttonSrc from "@/registry/buttons/ui/shutter-button.tsx?raw"
 import coinbuttonSrc from "@/registry/buttons/ui/coin-button.tsx?raw"
 import scratchbuttonSrc from "@/registry/buttons/ui/scratch-button.tsx?raw"
+import snapbuttonSrc from "@/registry/buttons/ui/snap-button.tsx?raw"
+import flamebuttonSrc from "@/registry/buttons/ui/flame-button.tsx?raw"
+import studbuttonSrc from "@/registry/buttons/ui/stud-button.tsx?raw"
+import plugbuttonSrc from "@/registry/buttons/ui/plug-button.tsx?raw"
+import bowbuttonSrc from "@/registry/buttons/ui/bow-button.tsx?raw"
+import ringpullbuttonSrc from "@/registry/buttons/ui/ring-pull-button.tsx?raw"
 import * as Demo from "./demos"
 
 export interface CatalogItem {
@@ -45,6 +51,12 @@ export interface CatalogItem {
 const installed = (src: string) => src.replaceAll("@/registry/buttons/ui/", "@/components/ui/").replaceAll("@/registry/buttons/hooks/", "@/hooks/")
 
 export const items: CatalogItem[] = [
+  { id: "snap-button", name: "Snap button", text: "Split the bill. Say how many people, press, and the bar bends and snaps into that many shares.", src: installed(snapbuttonSrc), span: "lg:col-span-7", Demo: Demo.SnapButtonDemo },
+  { id: "flame-button", name: "Flame button", text: "Refer a friend. Your match lights theirs, yours keeps burning, and one button becomes two.", src: installed(flamebuttonSrc), span: "lg:col-span-5", Demo: Demo.FlameButtonDemo },
+  { id: "stud-button", name: "Stud button", text: "Follow with a press stud. Press to click it shut, pull the straps apart to undo it.", src: installed(studbuttonSrc), span: "lg:col-span-5", Demo: Demo.StudButtonDemo },
+  { id: "plug-button", name: "Plug button", text: "Connect an account. Push the plug in and the button powers up. Pull it out and the cable whips back.", src: installed(plugbuttonSrc), span: "lg:col-span-7", Demo: Demo.PlugButtonDemo },
+  { id: "bow-button", name: "Bow button", text: "A present to press. Tug the ribbon, the bow comes undone and the wrapping opens. Press again to wrap it up.", src: installed(bowbuttonSrc), span: "lg:col-span-7", Demo: Demo.BowButtonDemo },
+  { id: "ring-pull-button", name: "Ring pull button", text: "Claim a reward. Pull the ring and the lid rolls back like a tin. The code is inside, and a press copies it.", src: installed(ringpullbuttonSrc), span: "lg:col-span-5", Demo: Demo.RingPullButtonDemo },
   { id: "jelly-button", name: "Jelly button", text: "A soft skin that bulges towards your pointer and wobbles when you poke it.", src: installed(jellybuttonSrc), span: "lg:col-span-7", Demo: Demo.JellyButtonDemo },
   { id: "shred-button", name: "Shred button", text: "Delete that feels like deleting. The button goes through a shredder.", src: installed(shredbuttonSrc), span: "lg:col-span-5", Demo: Demo.ShredButtonDemo },
   { id: "flap-button", name: "Flap button", text: "An old departure board you can press. Letters rattle past until the right one lands.", src: installed(flapbuttonSrc), span: "lg:col-span-7", Demo: Demo.FlapButtonDemo },
