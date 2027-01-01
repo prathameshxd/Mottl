@@ -364,7 +364,7 @@
       "name": "foil-pack",
       "type": "registry:ui",
       "title": "Foil pack",
-      "description": "A foil pack you rip open, with one shiny card for everything you have left.",
+      "description": "A foil pack you tear open by hand, with one shiny card for everything you have left.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
