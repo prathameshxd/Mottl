@@ -1,11 +1,11 @@
 # Mottl cards and carousels
 
-Twenty-six React components.
+Twenty-seven React components.
 
 - Carousels: Coaster, Slinky, Juggle, Magazine, Darkroom, Helix, Halftone, Billboard and Spread
 - Carousels that are real 3D scenes: Cube wall, Pillows and Ribbon
 - Cards for real pages: Profile, Pricing, Event, Folder, Before and after
-- Cards drawn live on a canvas: Foil pack, Storm card and Disc player
+- Cards drawn live on a canvas: Foil pack, Storm card, Burning offer and Disc player
 - Cards that copy an object: Pop-up, Letter, Badge, Wallet, Card and Expand card
 
 React 19, Tailwind 4, no animation library. The three 3D carousels need `three`, and nothing else here may import it.
