@@ -395,6 +395,91 @@
       ]
     },
     {
+      "name": "burning-offer",
+      "type": "registry:ui",
+      "title": "Burning offer",
+      "description": "An offer on paper that burns away as its time runs out. Wipe the fire out to keep it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/burning-offer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loose-thread",
+      "type": "registry:ui",
+      "title": "Loose thread",
+      "description": "A knitted cover with one thread hanging out. Pull it, and the cover comes undone row by row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/loose-thread.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "folding-parcel",
+      "type": "registry:ui",
+      "title": "Folding parcel",
+      "description": "Pull the tape across to order, and a flat sheet of cardboard folds itself into the parcel.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/folding-parcel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "geode",
+      "type": "registry:ui",
+      "title": "Geode",
+      "description": "A plain rock. Tap it until it breaks, and crystals light up around the reward inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/geode.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scissor-strip",
+      "type": "registry:ui",
+      "title": "Scissor strip",
+      "description": "What you pay for every month on a strip of paper. Cut one off, and the total drops.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@mottl/base"
+      ],
+      "files": [
+        {
+          "path": "registry/cards/ui/scissor-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "disc-player",
       "type": "registry:ui",
       "title": "Disc player",
@@ -904,6 +989,11 @@
         "@mottl/juggle",
         "@mottl/foil-pack",
         "@mottl/storm-card",
+        "@mottl/burning-offer",
+        "@mottl/loose-thread",
+        "@mottl/folding-parcel",
+        "@mottl/geode",
+        "@mottl/scissor-strip",
         "@mottl/disc-player",
         "@mottl/profile-card",
         "@mottl/pricing-card",

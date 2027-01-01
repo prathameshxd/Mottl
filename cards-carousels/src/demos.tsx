@@ -34,6 +34,11 @@ import { Choice } from "./site"
 // These paint their own light and water, so the website loads them only on a page that shows them.
 const FoilPack = React.lazy(() => import("@/registry/cards/ui/foil-pack").then((m) => ({ default: m.FoilPack })))
 const StormCard = React.lazy(() => import("@/registry/cards/ui/storm-card").then((m) => ({ default: m.StormCard })))
+const BurningOffer = React.lazy(() => import("@/registry/cards/ui/burning-offer").then((m) => ({ default: m.BurningOffer })))
+const LooseThread = React.lazy(() => import("@/registry/cards/ui/loose-thread").then((m) => ({ default: m.LooseThread })))
+const FoldingParcel = React.lazy(() => import("@/registry/cards/ui/folding-parcel").then((m) => ({ default: m.FoldingParcel })))
+const Geode = React.lazy(() => import("@/registry/cards/ui/geode").then((m) => ({ default: m.Geode })))
+const ScissorStrip = React.lazy(() => import("@/registry/cards/ui/scissor-strip").then((m) => ({ default: m.ScissorStrip })))
 const DiscPlayer = React.lazy(() => import("@/registry/cards/ui/disc-player").then((m) => ({ default: m.DiscPlayer })))
 
 const rupees = { style: "currency", currency: "INR", maximumFractionDigits: 0 } as const
@@ -71,6 +76,140 @@ export function StormCardDemo() {
   return (
     <Stage className="min-h-[38rem]">
       <React.Suspense><StormCard place="Kalyan" hours={julyDay} value={hour} onValueChange={setHour} /></React.Suspense>
+    </Stage>
+  )
+}
+
+export function BurningOfferDemo() {
+  const [lit, setLit] = React.useState<number | null>(null)
+  const [state, setState] = React.useState<"burning" | "kept" | "gone">("burning")
+  const place = React.useRef<HTMLDivElement>(null)
+  // It is lit when you get to it, a few seconds into its minute, so nobody finds only the ash.
+  React.useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      setLit(Date.now() - 5000)
+      watch.disconnect()
+    }, { threshold: 0.35 })
+    watch.observe(place.current!)
+    return () => watch.disconnect()
+  }, [])
+  return (
+    <Stage className="min-h-[38rem]">
+      <div ref={place} className="w-full max-w-[25rem] rounded-[2.25rem] bg-[#161413]" style={{ aspectRatio: "4 / 5" }}>
+        {lit && (
+          <React.Suspense>
+            <BurningOffer
+              key={lit}
+              name="Three nights by the sea"
+              price="₹8,900"
+              was="₹14,500"
+              image={photo("one-swimmer").src}
+              startsAt={lit}
+              endsAt={lit + 60000}
+              kept={state === "kept"}
+              onKeep={() => setState("kept")}
+              onEnd={() => setState("gone")}
+            />
+          </React.Suspense>
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={() => { setLit(Date.now() - 3000); setState("burning") }}
+        className={cn(buttonLook({ variant: "soft" }), "mt-5 transition-opacity", state === "burning" && "invisible opacity-0")}
+      >
+        Light it again
+      </button>
+    </Stage>
+  )
+}
+
+/** The button that starts a demo again. It keeps its place, so nothing moves when it comes. */
+function Again({ show, onClick, children }: { show: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className={cn(buttonLook({ variant: "soft" }), "relative z-10 mt-5 transition-opacity", !show && "invisible opacity-0")}>
+      {children}
+    </button>
+  )
+}
+
+export function LooseThreadDemo() {
+  const [round, setRound] = React.useState(0)
+  const [open, setOpen] = React.useState(false)
+  const [claimed, setClaimed] = React.useState(false)
+  return (
+    <Stage className="min-h-[40rem]">
+      <div className="w-full max-w-[22rem]" style={{ aspectRatio: "380 / 470" }}>
+        <React.Suspense>
+          <LooseThread key={round} onOpen={() => setOpen(true)}>
+            <div className="flex size-full flex-col justify-between bg-[#1f3fd6] p-7 text-white">
+              <p className="text-lg font-semibold">For your first order</p>
+              <div>
+                <p className="text-[4.5rem] font-semibold leading-none tracking-tighter">₹500</p>
+                <p className="mt-1 text-2xl font-semibold">off, just for you</p>
+                <button type="button" onClick={() => setClaimed(true)} className="mt-6 min-h-12 w-full rounded-full bg-white font-semibold text-[#1733b8] outline-none transition-[scale] duration-200 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1f3fd6] active:scale-[0.97] motion-reduce:transition-none">
+                  {claimed ? "Added to your basket" : "Use it now"}
+                </button>
+              </div>
+            </div>
+          </LooseThread>
+        </React.Suspense>
+      </div>
+      <Again show={open} onClick={() => { setRound(round + 1); setOpen(false); setClaimed(false) }}>Knit it again</Again>
+    </Stage>
+  )
+}
+
+export function FoldingParcelDemo() {
+  const [placed, setPlaced] = React.useState(false)
+  return (
+    <Stage className="min-h-[36rem]">
+      <div className="w-full max-w-[25rem]" style={{ aspectRatio: "400 / 426" }}>
+        <React.Suspense>
+          <FoldingParcel total="₹3,480" name="Asha Rao" address={["14 Lake View Road", "Kalyan 421301"]} code="MTL 2048 7716" placed={placed} onPlace={() => setPlaced(true)} />
+        </React.Suspense>
+      </div>
+      <Again show={placed} onClick={() => setPlaced(false)}>Unfold it</Again>
+    </Stage>
+  )
+}
+
+export function GeodeDemo() {
+  const [round, setRound] = React.useState(0)
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Stage className="min-h-[36rem]">
+      <div className="w-full max-w-[25rem]" style={{ aspectRatio: "400 / 440" }}>
+        <React.Suspense>
+          <Geode key={round} onOpen={() => setOpen(true)}>
+            <p className="text-[3.25rem] font-semibold leading-none tracking-tighter [text-shadow:0_2px_16px_rgb(0_20_16/0.9),0_0_3px_rgb(0_20_16/0.6)]">365 days</p>
+            <p className="mt-2 text-lg font-semibold [text-shadow:0_1px_10px_rgb(0_20_16/1),0_0_3px_rgb(0_20_16/0.8)]">You never missed one</p>
+          </Geode>
+        </React.Suspense>
+      </div>
+      <Again show={open} onClick={() => { setRound(round + 1); setOpen(false) }}>Another rock</Again>
+    </Stage>
+  )
+}
+
+const monthly = [
+  { id: "film", name: "Film club", price: 649, note: "Renews 4 Jan" },
+  { id: "gym", name: "Gym", price: 1499, note: "Renews 9 Jan" },
+  { id: "cloud", name: "Cloud box", price: 130, note: "Renews 12 Jan" },
+  { id: "music", name: "Music", price: 119, note: "Renews 15 Jan" },
+  { id: "news", name: "Daily news", price: 299, note: "Renews 21 Jan" },
+]
+const inRupees = (amount: number) => amount.toLocaleString("en-IN", rupees)
+export function ScissorStripDemo() {
+  const [cut, setCut] = React.useState<string[]>([])
+  return (
+    <Stage className="min-h-[36rem]">
+      <div className="w-full max-w-[25rem] rounded-[2.25rem] bg-[#23477f]" style={{ aspectRatio: "4 / 5" }}>
+        <React.Suspense>
+          <ScissorStrip items={monthly} cut={cut} onCutChange={setCut} format={inRupees} />
+        </React.Suspense>
+      </div>
     </Stage>
   )
 }
