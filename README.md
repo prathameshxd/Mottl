@@ -46,6 +46,7 @@ Every component's page has its own command. It adds the component, the files it 
 | [Menus and pop-ups](menus-popups) | 11 components, among them Command search, Dropdown, Site menu, Glass tabs, Dock, Dialog, Toast and Cookie notice |
 | [Avatars](avatars) | Four sets of living profile pictures: Doodle, Slot, Engraved and Noodle. The same name always gets the same face |
 | [Empty states](empty-states) | Nine moving pictures for when there is nothing to show, among them Falling word, Loose signal and Domino bars |
+| [Illustrations](illustrations) | Two pictures you can touch: Stepwell, where you move the sun, and Dust moth |
 | [Chat](chat) | Ten parts for chats between people: Honest typing, Last drop, Tied reply, Carbon copy, Squeeze note, Heavy stamp, Waiting pile, Bounced back, Send later and Queue poll |
 | [Agentic](agentic-components) | 23 components for AI agents, among them Voice pill, Agent island, Approval, Plan and Tool call |
 

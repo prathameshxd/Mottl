@@ -7,6 +7,7 @@
       "@/registry/agentic/*": ["../agentic-components/registry/agentic/*"],
       "@/registry/avatars/*": ["../avatars/registry/avatars/*"],
       "@/registry/empty/*": ["../empty-states/registry/empty/*"],
+      "@/registry/illustrations/*": ["../illustrations/registry/illustrations/*"],
       "@/registry/chat/*": ["../chat/registry/chat/*"],
       "@/registry/buttons/*": ["../buttons/registry/buttons/*"],
       "@/registry/cards/*": ["../cards-carousels/registry/cards/*"],

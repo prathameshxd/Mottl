@@ -25,6 +25,7 @@ import { Phone } from "../../mobile-components/src/phone"
 import { JuggleDemo } from "../../cards-carousels/src/demos"
 import { HonestTypingDemo, QueuePollDemo, SqueezeNoteDemo } from "../../chat/src/demos"
 import { DayClockDemo, LineChartDemo, LiveLineDemo } from "../../charts-data/src/demos"
+import { DustMothDemo, StepwellDemo } from "../../illustrations/src/demos"
 import { UncurlDemo, WordGhostsDemo } from "../../loaders/src/demos"
 import { DockDemo, FolderTabsDemo } from "../../menus-popups/src/demos"
 import { community, contributors } from "./community"
@@ -46,6 +47,7 @@ const covers: { id: string; className: string; Cover: React.ComponentType }[] = 
   { id: "menus", className: "lg:col-span-12", Cover: Around },
   { id: "avatars", className: "lg:col-span-12", Cover: Crowd },
   { id: "empty", className: "lg:col-span-12", Cover: Nothing },
+  { id: "illustrations", className: "lg:col-span-12", Cover: Scenes },
   { id: "chat", className: "lg:col-span-12", Cover: Talk },
   { id: "agentic", className: "lg:col-span-12", Cover: Team },
 ]
@@ -70,7 +72,7 @@ function Door({ id, className, children }: { id: string; className: string; chil
           <span className="mt-2.5 block max-w-[46ch] text-pretty text-[17px] leading-snug text-muted-foreground">{pack.text}</span>
         </span>
         <span className="inline-flex h-13 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-primary px-6 text-[17px] font-semibold text-primary-foreground transition-[scale] duration-500 ease-bounce group-hover:scale-[1.04] group-active:scale-95 motion-reduce:transition-none">
-          Open all {pack.items.length}
+          {pack.items.length === 2 ? "Open both" : `Open all ${pack.items.length}`}
           <ArrowRight aria-hidden="true" className="size-[18px] transition-transform duration-500 ease-spring group-hover:translate-x-1 motion-reduce:transition-none" />
         </span>
       </a>
@@ -169,6 +171,16 @@ function Nothing() {
       <LightCart currency="₹" />
       <DominoBars />
       <LoosePage path="/not-here" className="max-lg:hidden" />
+    </div>
+  )
+}
+
+/** Both pictures. Phones get the first. */
+function Scenes() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <div className="flex min-w-0"><StepwellDemo /></div>
+      <div className="flex min-w-0 max-lg:hidden"><DustMothDemo /></div>
     </div>
   )
 }

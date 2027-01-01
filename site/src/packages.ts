@@ -14,6 +14,8 @@ import { items as empty } from "../../empty-states/src/catalog"
 import emptyCss from "../../empty-states/src/tokens.css?raw"
 import { items as chat } from "../../chat/src/catalog"
 import chatCss from "../../chat/src/tokens.css?raw"
+import { items as illustrations } from "../../illustrations/src/catalog"
+import illustrationsCss from "../../illustrations/src/tokens.css?raw"
 import { items as inputs } from "../../inputs/src/catalog"
 import inputsCss from "../../inputs/src/tokens.css?raw"
 import { items as loaders } from "../../loaders/src/catalog"
@@ -148,6 +150,16 @@ export const packages: Package[] = [
     items: own(empty),
     css: emptyCss,
     hooks: raw(import.meta.glob("../../empty-states/registry/empty/hooks/*", { query: "?raw", import: "default", eager: true })),
+  },
+  {
+    id: "illustrations",
+    name: "Illustrations",
+    short: "Illustrations",
+    text: "Pictures with something going on in them. Move the sun, blow the dust away. For the top of a page, or any quiet corner of it.",
+    cover: "stepwell",
+    items: own(illustrations),
+    css: illustrationsCss,
+    hooks: raw(import.meta.glob("../../illustrations/registry/illustrations/hooks/*", { query: "?raw", import: "default", eager: true })),
   },
   {
     id: "chat",
