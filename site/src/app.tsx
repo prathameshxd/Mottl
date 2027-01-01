@@ -14,6 +14,7 @@ import { ComponentPage } from "./component-page"
 import { readRoute, stay, to, type Route } from "./go"
 import { PackageMenu } from "./package-menu"
 import { PackagePage } from "./package-page"
+import { PackagePills } from "./package-pills"
 import { SearchBox } from "./search"
 import { count } from "./site"
 import { REPO } from "./star"
@@ -137,7 +138,7 @@ export function App({ at }: { at?: Route }) {
           </button>
         </div>
       </header>
-      <main>{route.pack && route.item ? <ComponentPage key={route.item.id} pack={route.pack} item={route.item} /> : route.pack === community ? <CommunityPage /> : route.pack ? <PackagePage key={route.pack.id} pack={route.pack} /> : route.page === "components" ? <Browse onSearch={search} /> : <Home />}</main>
+      <main>{route.pack ? <PackagePills pack={route.pack} at={route.item ? "true" : "page"} /> : null}{route.pack && route.item ? <ComponentPage key={route.item.id} pack={route.pack} item={route.item} /> : route.pack === community ? <CommunityPage /> : route.pack ? <PackagePage key={route.pack.id} pack={route.pack} /> : route.page === "components" ? <Browse onSearch={search} /> : <Home />}</main>
       <Footer />
       <Ask />
       <SearchBox open={searching} onOpenChange={setSearching} />

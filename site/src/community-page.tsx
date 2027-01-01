@@ -1,11 +1,10 @@
 import * as React from "react"
-import { ArrowLeft, ArrowUpRight, Download } from "lucide-react"
+import { ArrowUpRight, Download } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { community, FORK, GUIDE, submitPrompt } from "./community"
 import { ComponentCode } from "./component-code"
 import { Contributors, SubmitLink } from "./contributors"
-import { to } from "./go"
 import { Shelf, Step } from "./package-page"
 import type { Item } from "./packages"
 import { Choice, SmallButton } from "./site"
@@ -23,9 +22,8 @@ export function CommunityPage() {
   const [way, setWay] = React.useState<(typeof ways)[number]>("With an agent")
   return (
     <>
-      <div className="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12">
-        <a href={to("components")} className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground", ring)}><ArrowLeft aria-hidden="true" className="size-4" />All packages</a>
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-10 pt-3 lg:pb-14">
+      <div className="mx-auto max-w-[84rem] px-4 pt-5 sm:px-6 lg:pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-10 lg:pb-14">
           <h1 className="text-[3rem] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-7xl xl:text-[5.5rem]">{community.name}</h1>
           <div className="max-w-[38ch]">
             <p className="text-pretty text-lg leading-snug text-muted-foreground sm:text-xl">{community.items.length ? community.text : "Components made by people who use Mottl. Each one is tried and read before it goes in."}</p>

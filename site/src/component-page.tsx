@@ -19,7 +19,7 @@ export function ComponentPage({ pack, item }: { pack: Package; item: Item }) {
   const files = [`components/ui/${item.id}.tsx`, ...needs(pack, item.src).map((f) => f.path), "lib/utils.ts", "mottl.css"]
   return (
     <>
-      <div className="mx-auto max-w-[84rem] px-4 pt-6 sm:px-6 lg:pt-12">
+      <div className="mx-auto max-w-[84rem] px-4 pt-1 sm:px-6 lg:pt-5">
         <a href={to(pack.id)} className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg font-medium text-muted-foreground transition-colors hover:text-foreground", ring)}><ArrowLeft aria-hidden="true" className="size-4" />{pack.name}</a>
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-8 pt-3 lg:pb-10">
           <div>
