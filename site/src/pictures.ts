@@ -83,6 +83,13 @@ const drawings: Record<string, Draw> = {
     })
     return Math.max(ink(line(box(x, y + 2, 7.2, 4, 3), 0.45)), ...dots)
   },
+  // The sun goes over the hills and comes up again on the other side.
+  illustrations: (x, y, t) => {
+    const at = (((t + 0.68) % 1) - 0.5) * 2
+    const sun = disc(x - at * 9, y + 2.2 - at * at * 6, 2.1)
+    const hill = Math.min(4.2 - y - 3.4 * Math.exp(-(((x + 3.5) / 3.6) ** 2)) + 0.6, 3.8 - y - 2.2 * Math.exp(-(((x - 5) / 3) ** 2)) + 0.8)
+    return hill < 0.5 ? ink(hill) : ink(sun)
+  },
   // Two bubbles. The upper one gets longer and shorter, like somebody who can't decide what to say.
   chat: (x, y, t) => {
     const wide = 5.4 - sway(t) * 3.2

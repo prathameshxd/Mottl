@@ -35,6 +35,8 @@ export const called: Record<string, string> = {
 
   "falling-word": "no results empty state", "loose-signal": "offline empty state", "light-cart": "empty cart animation", "almost-typing": "no messages empty state", "domino-bars": "no data empty state", "open-hours": "empty calendar", "photo-corners": "no photos empty state", "compass-edge": "no files empty state", "loose-page": "animated 404 page",
 
+  "stepwell": "interactive day and night illustration", "dust-moth": "particle moth animation",
+
   "honest-typing": "typing indicator", "last-drop": "undo send message field", "tied-reply": "chat replies with a connecting line", "carbon-copy": "edited message history", "squeeze-note": "voice message player", "heavy-stamp": "message reactions", "waiting-pile": "new messages button", "bounced-back": "failed message with retry", "send-later": "schedule message button", "queue-poll": "chat poll",
 
   "voice-pill": "voice input for AI apps", "agent-island": "AI agent status island", "plus-menu": "floating action menu", "effort-switch": "AI reasoning effort switch", "update-stack": "stacked notifications", "morph": "shape morph animation", "dot-field": "AI agent orb made of dots", "approval": "AI agent approval card", "crew": "multi-agent status list", "slide-to-approve": "slide to confirm",
@@ -53,6 +55,7 @@ export const packageCalled: Record<string, string> = {
   menus: "React menus, dialogs and toasts",
   avatars: "Animated React avatars and profile pictures",
   empty: "Animated React empty states",
+  illustrations: "Interactive React illustrations",
   chat: "React chat and messaging components",
   agentic: "React components for AI agents and chat",
   community: "React components from the community",

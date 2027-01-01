@@ -7,6 +7,7 @@
 @import "../../loaders/src/tokens.css";
 @import "../../avatars/src/tokens.css";
 @import "../../empty-states/src/tokens.css";
+@import "../../illustrations/src/tokens.css";
 @import "../../chat/src/tokens.css";
 @import "../../menus-popups/src/tokens.css";
 @import "../../mobile-components/src/tokens.css";
@@ -26,6 +27,8 @@
 @source "../../avatars/src";
 @source "../../empty-states/registry";
 @source "../../empty-states/src";
+@source "../../illustrations/registry";
+@source "../../illustrations/src";
 @source "../../chat/registry";
 @source "../../chat/src";
 @source "../../menus-popups/registry";
