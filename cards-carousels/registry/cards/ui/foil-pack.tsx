@@ -26,6 +26,10 @@ const PACK = { x: 34, y: 170, w: 232, h: 296 }
 const CARD = { w: 198, h: 268 }
 /** Where it tears, from the top of the pack. */
 const TEAR = 36
+/** A sealed pack has one corner started, so a finger knows where to pull. */
+const NICK = 34
+/** How much the loose end curls when nobody holds it. */
+const CURL = 1.35
 /** How far a card comes out. */
 const OUT = 186
 const SHARP = 1.5
@@ -267,7 +271,7 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
   const total = codes.length
   const words = (n: number) => `${n || "No"} ${n === 1 ? unit[0] : unit[1]}`
   const root = React.useRef<HTMLDivElement>(null)
-  const act = React.useRef({ take: () => {}, seal: () => {}, grab: (_x: number, _y: number) => {}, pull: (_x: number, _y: number) => {}, drop: (): boolean => false, look: (_x: number, _y: number) => {} })
+  const act = React.useRef({ take: (_byKey: boolean) => {}, seal: () => {}, grab: (_x: number, _y: number) => {}, pull: (_x: number, _y: number) => {}, drop: (): boolean => false, look: (_x: number, _y: number) => {} })
   const [shown, setShown] = React.useState<{ code: string; n: number } | null>(left < total ? { code: codes[total - left - 1], n: total - left } : null)
   const [copied, setCopied] = React.useState(false)
   const now = React.useRef({ left, onLeftChange })
@@ -299,15 +303,19 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
     const open = begun.left < begun.total
     const s = {
       // How far it is torn, in pixels, and how far the mouth gapes.
-      tear: open ? PACK.w + 20 : 0, mouth: open ? 1 : 0,
+      tear: open ? PACK.w + 20 : NICK, want: NICK, bend: CURL, mouth: open ? 1 : 0,
       rise: open ? OUT : 0, speed: 0, turn: open ? -3 : 0, turnSpeed: 0, fly: 0, flying: false,
       full: begun.left / begun.total, lx: -0.25, ly: -0.2, tx: -0.25, ty: -0.2, sweep: 0,
       shake: 0, land: 1, busy: false,
     }
     /** The strip after it has come off. */
     let strip: { x: number; y: number; vx: number; vy: number; turn: number; spin: number; age: number } | null = null
+    /** Torn off by hand, the strip stays in the fingers until they let go. */
+    let held: { x: number; y: number; toX: number; toY: number } | null = null
+    let finger = { x: 0, y: 0 }
     let flakes: Flake[] = []
-    let hand: { mode: "tear" | "card" | "wait"; x: number; y: number; from: number } | null = null
+    let hand: { mode: "tear" | "card" | "wait"; x: number; y: number; from: number; lift: number } | null = null
+    let felt = 0
     let ripping = false
     let wait = 0
     let frame = 0
@@ -421,7 +429,7 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
           airInk.restore()
         }
       }
-      if (s.tear > 0 && s.tear < PACK.w) ribbon(s.tear, 1)
+      if (s.tear > 0 && s.tear < PACK.w) ribbon(s.tear, s.bend)
       if (strip) {
         airInk.save()
         airInk.globalAlpha = clamp(1.5 - strip.age * 1.3)
@@ -460,9 +468,12 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
     const off = () => {
       // The strip is free.
       strip = { x: PACK.x + PACK.w / 2, y: PACK.y + TEAR / 2, vx: -90, vy: -400, turn: 0, spin: 3.4, age: 0 }
+      if (hand?.mode === "tear") held = { ...finger, toX: strip.x, toY: strip.y }
       s.tear = PACK.w + 20
       ripping = false
+      hand = null
       s.shake = 1
+      navigator.vibrate?.(22)
       burst(PACK.x + PACK.w - 8, PACK.y + TEAR, 14)
     }
     /** The next card leaves the pack. */
@@ -487,6 +498,26 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
         if (Math.random() < 0.6) burst(PACK.x + Math.min(s.tear, PACK.w), PACK.y + TEAR, 1)
         s.shake = Math.max(s.shake, 0.34)
         if (before < PACK.w && s.tear >= PACK.w) off()
+      }
+      else if (s.tear < PACK.w) {
+        // The tear goes where the finger has been and no further. Foil gives way in little jerks.
+        const gap = s.want - s.tear
+        if (gap > 0.1) {
+          const step = Math.min(gap, gap * Math.min(1, dt * 30 * (0.35 + 1.3 * noise(s.tear * 0.16, 3))) + dt * 10)
+          s.tear += step
+          felt += step
+          if (Math.random() < step * 0.07) burst(PACK.x + s.tear, PACK.y + TEAR, 1)
+          s.shake = Math.max(s.shake, Math.min(0.24, step * 0.03))
+          if (felt > 15) {
+            felt = 0
+            navigator.vibrate?.(5)
+          }
+          if (s.tear > PACK.w - 5) {
+            off()
+            wait = 0.12
+          }
+        }
+        s.bend += ((hand?.mode === "tear" ? 1.15 + hand.lift : CURL) - s.bend) * Math.min(1, dt * 12)
       }
       if (s.land < 1) s.land = Math.min(1, s.land + dt * 2.1)
       if (wait > 0 && s.tear > PACK.w && s.land === 1 && (wait -= dt) <= 0) out()
@@ -515,7 +546,13 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
       s.sweep += (0 - s.sweep) * Math.min(1, dt * 2.4)
       s.lx += (s.tx - s.lx) * Math.min(1, dt * 8)
       s.ly += (s.ty - s.ly) * Math.min(1, dt * 8)
-      if (strip) {
+      if (strip && held) {
+        // It swings a little as it is carried.
+        const [dx, dy] = [held.toX - strip.x, held.toY - 12 - strip.y]
+        strip.x += dx * Math.min(1, dt * 18)
+        strip.y += dy * Math.min(1, dt * 18)
+        strip.turn += (clamp(dx * 0.02, -0.5, 0.5) + 0.14 - strip.turn) * Math.min(1, dt * 9)
+      } else if (strip) {
         strip.vy += 1150 * dt
         strip.x += strip.vx * dt
         strip.y += strip.vy * dt
@@ -540,7 +577,7 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
       paintFront()
       paintAir()
       place()
-      const still = !ripping && !hand && !strip && !flakes.length && !s.flying && wait <= 0 && s.land === 1 && s.shake === 0 && Math.abs(s.speed) + Math.abs(s.turnSpeed) < 0.4 && Math.abs(s.full - full) < 0.004 && Math.abs(s.tx - s.lx) + Math.abs(s.ty - s.ly) + Math.abs(s.sweep) < 0.008
+      const still = !ripping && !hand && (s.tear > PACK.w || (s.want - s.tear < 0.2 && Math.abs(s.bend - CURL) < 0.01)) && !strip && !flakes.length && !s.flying && wait <= 0 && s.land === 1 && s.shake === 0 && Math.abs(s.speed) + Math.abs(s.turnSpeed) < 0.4 && Math.abs(s.full - full) < 0.004 && Math.abs(s.tx - s.lx) + Math.abs(s.ty - s.ly) + Math.abs(s.sweep) < 0.008
       frame = still ? 0 : requestAnimationFrame(loop)
     }
     const wake = () => {
@@ -556,8 +593,21 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
       place()
     }
     act.current = {
-      take: () => {
+      take: (byKey) => {
         if (ripping || s.flying || wait > 0 || (!now.current.left && !s.busy)) return
+        if (s.tear < PACK.w && !byKey) {
+          // The pack is torn by hand. A press only starts the corner a little more, to show where.
+          s.want = Math.max(s.want, Math.min(NICK * 2, s.want + 12))
+          s.bend = 2.6
+          s.shake = 0.5
+          if (calm()) {
+            s.tear = s.want
+            s.shake = 0
+            s.bend = CURL
+            all()
+          } else wake()
+          return
+        }
         if (calm()) {
           s.tear = PACK.w + 20
           s.mouth = 0.65
@@ -579,8 +629,8 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
         wake()
       },
       seal: () => {
-        Object.assign(s, { tear: 0, mouth: 0, rise: 0, speed: 0, turn: 0, turnSpeed: 0, fly: 0, flying: false, full: 1, busy: false, sweep: 0, land: calm() ? 1 : 0 })
-        strip = null
+        Object.assign(s, { tear: NICK, want: NICK, bend: CURL, mouth: 0, rise: 0, speed: 0, turn: 0, turnSpeed: 0, fly: 0, flying: false, full: 1, busy: false, sweep: 0, land: calm() ? 1 : 0 })
+        strip = held = null
         wait = 0
         ripping = false
         setShown(null)
@@ -588,24 +638,37 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
         else wake()
       },
       grab: (x, y) => {
-        if (ripping || s.flying || calm()) return
         const sealed = s.tear < PACK.w
-        hand = { mode: sealed && y < PACK.y + 74 ? "tear" : "wait", x, y, from: sealed ? s.tear : s.rise }
+        if (ripping || s.flying || (calm() && !sealed)) return
+        hand = { mode: sealed ? "tear" : "wait", x, y, from: sealed ? s.want : s.rise, lift: 0 }
       },
       pull: (x, y) => {
+        finger = { x, y }
+        if (held) {
+          held.toX = PACK.x + PACK.w / 2 + clamp(x - held.x, -150, 16)
+          held.toY = PACK.y + TEAR / 2 + clamp(y - held.y, -70, 220)
+          wake()
+          return
+        }
         if (!hand) return
         if (hand.mode === "tear") {
-          const to = clamp(hand.from + Math.abs(x - hand.x) * 1.05, s.tear, PACK.w)
-          if (to > s.tear + 1) burst(PACK.x + to, PACK.y + TEAR, Math.random() < 0.4 ? 1 : 0)
-          s.tear = to
-          if (to >= PACK.w) {
-            off()
-            hand = null
-            wait = 0.12
+          // From wherever it is taken hold of, pulling to the edge of the pack is a whole tear.
+          const by = x - hand.x
+          const room = by > 0 ? PACK.x + PACK.w - hand.x : hand.x - PACK.x
+          const reach = clamp((PACK.w - hand.from) / Math.max(60, room - 8), 1, 2.6)
+          s.want = clamp(hand.from + (Math.abs(by) + Math.max(0, hand.y - y) * 0.35) * reach, s.want, PACK.w)
+          hand.lift = clamp((hand.y - y) / 80, -0.35, 0.8)
+          if (calm()) {
+            s.tear = s.want
+            if (s.tear > PACK.w - 5) {
+              hand = null
+              act.current.take(true)
+            } else all()
+            return
           }
         } else if (hand.mode === "wait" && s.tear > PACK.w && hand.y - y > 7 && (s.busy || now.current.left > 0)) {
           if (!s.busy) out()
-          hand = { mode: "card", x, y, from: s.rise }
+          hand = { mode: "card", x, y, from: s.rise, lift: 0 }
         } else if (hand.mode === "card") {
           const to = Math.max(0, hand.from + hand.y - y)
           s.speed = clamp((to - s.rise) * 30, -900, 900)
@@ -614,20 +677,17 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
         wake()
       },
       drop: () => {
-        const held = hand
+        if (held && strip) Object.assign(strip, { vx: -40, vy: -130, spin: 1.6 })
+        held = null
+        const was = hand
         hand = null
-        wake()
-        if (!held) return true
-        if (held.mode === "tear") {
-          // Past the middle it goes the rest of the way by itself.
-          const moved = s.tear > held.from + 4
-          if (s.tear > PACK.w * 0.45) {
-            ripping = true
-            wait = 0.12
-          }
-          return moved
+        if (!calm()) wake()
+        if (!was) return true
+        if (was.mode === "tear") {
+          // It stays as far open as it was pulled. Take hold again to go on.
+          return s.want > was.from + 4
         }
-        if (held.mode === "card") {
+        if (was.mode === "card") {
           if (s.rise > OUT + 46 && now.current.left > 0) s.flying = true
           return true
         }
@@ -703,13 +763,16 @@ export function FoilPack({ codes, left, onLeftChange, name, unit = ["invite", "i
             }}
             onPointerUp={() => (moved.current = act.current.drop())}
             onPointerCancel={() => act.current.drop()}
-            onClick={() => {
-              if (!moved.current) act.current.take()
+            onClick={(e) => {
+              if (!moved.current) act.current.take(e.detail === 0)
               moved.current = false
             }}
             className="absolute rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             style={{ left: PACK.x, top: PACK.y, width: PACK.w, height: PACK.h, touchAction: left === total ? "pan-y" : "none" }}
-          />
+          >
+            {/* The strip to pull. A finger on it tears, and doesn't scroll the page. */}
+            {left === total ? <span aria-hidden="true" className="absolute -inset-x-6 -top-8 h-[7.5rem] cursor-grab touch-none active:cursor-grabbing" /> : null}
+          </button>
         </div>
         <canvas data-part="air" aria-hidden="true" className="pointer-events-none absolute inset-0 size-full [mask-image:linear-gradient(90deg,transparent,#000_1rem,#000_calc(100%_-_1rem),transparent)]" />
       </div>
