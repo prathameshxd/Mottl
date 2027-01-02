@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nothing here: Mottl</title>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      @font-face { font-family: "Funnel"; src: url("https://mottl.js.org/FUNNEL") format("woff2"); font-weight: 300 800; font-display: swap; }
+      @font-face { font-family: "Hanken"; src: url("https://mottl.js.org/HANKEN") format("woff2"); font-weight: 100 900; font-display: swap; }
+      *, ::before, ::after { box-sizing: border-box; margin: 0; }
+      html { height: 100%; -webkit-text-size-adjust: 100%; }
+      body { min-height: 100svh; font: 500 17px/1.35 Hanken, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: var(--ink); background: var(--paper); overflow-x: clip; }
+      h1 { font: 600 clamp(1.6rem, 3.1vw, 2.75rem)/1.04 Funnel, Hanken, system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: anywhere; }
+      a { color: inherit; }
+      a, button { -webkit-tap-highlight-color: transparent; }
+      :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+      .home { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font: 700 1.25rem/1 Funnel, Hanken, system-ui, sans-serif; letter-spacing: -0.03em; text-decoration: none; border-radius: 10px; }
+      .home svg { width: 1.9rem; height: 1.9rem; fill: currentColor; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.6rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--paper); font: 600 1.0625rem/1 Hanken, system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+      .btn:active { scale: 0.95; transition-duration: 0.08s; }
+      .btn:focus-visible { outline-color: var(--ink); }
+      @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }
+      :root { --ink: #fff; --paper: #1b3df5; }
+      body { display: grid; grid-template-rows: auto minmax(9rem, 1fr) auto; overflow: hidden; }
+      body.glad { --ink: #141312; --paper: #fbfbf9; }
+      header, footer { position: relative; z-index: 2; transition: color 0.4s; }
+      header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 2rem; justify-content: space-between; padding: 1.1rem clamp(1rem, 3vw, 2.5rem); }
+      footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1rem clamp(1rem, 3vw, 2.5rem) 1.5rem; }
+      #ground { position: fixed; inset: 0; width: 100%; height: 100%; }
+      #face { position: relative; z-index: 1; }
+      #face a { position: absolute; left: 0; top: 0; display: grid; place-items: center; border-radius: 50%; text-decoration: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; cursor: grab; will-change: transform; background: #fff; color: transparent; font-weight: 650; line-height: 1; transition: background-color 0.45s, color 0.45s; transition-delay: var(--wait, 0s); }
+      #face a:active { cursor: grabbing; }
+      .glad #face a { background: var(--dot); color: var(--on); }
+      .small #face a { font-size: 0; }
+      .small.glad #face a.last { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+      #face a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="ground" aria-hidden="true"></canvas>
+    <header>
+      <a class="home" href="https://mottl.js.org/" aria-label="Mottl home"><!--MARK-->Mottl</a>
+      <h1 id="said">This page isn’t here</h1>
+    </header>
+    <main id="face"></main>
+    <footer>
+      <p id="line" aria-live="polite"></p>
+      <a class="btn" id="go" href="https://mottl.js.org/components/">See every component</a>
+    </footer>
+    <script>
+{
+/* The face from the logo, as big as the page, with one dot for each package, strung on springs. It is sad,
+   because it has no page for you. Pull its mouth up and every dot turns out to be a way in.
+   pages.mjs fills in the words in capitals. */
+
+/** Each package: its address, its name, its colour and the colour of the words on it. */
+const packs = /*PACKS*/ []
+const SITE = "https://mottl.js.org/"
+const $ = (id) => document.getElementById(id)
+const calm = matchMedia("(prefers-reduced-motion: reduce)")
+const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n))
+
+/** Calls `step` once a frame, until it says it has come to rest. */
+function runner(step) {
+  let frame = 0, last = 0
+  const tick = (now) => {
+    const dt = last ? Math.min(0.033, (now - last) / 1000) : 1 / 60
+    last = now
+    frame = 0
+    if (step(dt, now / 1000) === false) last = 0
+    else frame = requestAnimationFrame(tick)
+  }
+  return () => { frame ||= requestAnimationFrame(tick) }
+}
+
+const el = $("face"), ground = $("ground"), pen = ground.getContext("2d")
+const SAD = "#1b3df5", GLAD = "#fbfbf9"
+/** How many dots the mouth has. The rest are eyes. */
+let inMouth = packs.length - 4, eye = 2
+let W = 0, H = 0, sharp = 1, gap = 0, r = 0, mid = [0, 0], deep = 0
+let mood = -1, moodSpeed = 0, want = -1, hold = null, look = [0, 0], wipe = null, blink = 2, top = 0, quiet = 0
+
+const dots = packs.map(([id, name, paper, ink], i) => {
+  const a = document.createElement("a")
+  a.href = `${SITE}${id}/`
+  a.textContent = name
+  a.draggable = false
+  a.style.setProperty("--dot", paper)
+  a.style.setProperty("--on", ink)
+  el.append(a)
+  return { a, i, x: 0, y: 0, vx: 0, vy: 0, big: 1 }
+})
+
+/** Where a dot belongs just now. */
+function home(d) {
+  if (d.mouth) return [mid[0] + d.t * gap * (inMouth - 1) * 0.5, mid[1] + mood * deep * (0.42 - d.t * d.t)]
+  const k = d.i - inMouth
+  const side = k < eye ? -1 : 1
+  return [mid[0] + side * gap * (inMouth - 1) * 0.27 + look[0] * gap * 0.5, top + (k % eye) * gap + look[1] * gap * 0.35]
+}
+
+function measure() {
+  W = el.clientWidth
+  H = el.clientHeight
+  if (!W || !H) return
+  // On a phone the mouth is shorter and the eyes are taller, so every dot is big enough for a thumb.
+  eye = W < 640 ? 3 : 2
+  inMouth = packs.length - eye * 2
+  for (const d of dots) {
+    d.mouth = d.i < inMouth
+    d.t = d.mouth ? (d.i / (inMouth - 1)) * 2 - 1 : 0
+  }
+  const wide = Math.min(W - 24, H * 1.55, 1240)
+  gap = wide / inMouth
+  r = gap * 0.47
+  deep = Math.min(H * 0.26, wide * 0.24)
+  const tall = gap * (eye + 0.6) + deep * 1.5 + r
+  top = Math.max(r + 4, (H - tall) / 2 + r * 0.6)
+  mid = [W / 2, top + gap * (eye - 0.4) + r + deep * 0.75]
+  document.body.classList.toggle("small", r < 34)
+  for (const d of dots) {
+    d.a.style.width = d.a.style.height = `${r * 2}px`
+    d.a.style.fontSize = r < 34 ? "" : `${Math.min(19, (r * 1.72) / (d.a.textContent.length * 0.54))}px`
+  }
+  sharp = Math.min(2, devicePixelRatio || 1)
+  ground.width = Math.round(innerWidth * sharp)
+  ground.height = Math.round(innerHeight * sharp)
+}
+
+/** The small dots of the logo, over the whole page. They make room for the big ones. */
+function paint(sky) {
+  const [w, h] = [innerWidth, innerHeight]
+  pen.setTransform(sharp, 0, 0, sharp, 0, 0)
+  const glad = mood > 0
+  pen.fillStyle = wipe ? (wipe.glad ? SAD : GLAD) : glad ? GLAD : SAD
+  pen.fillRect(0, 0, w, h)
+  if (wipe) {
+    pen.fillStyle = wipe.glad ? GLAD : SAD
+    pen.beginPath()
+    pen.arc(wipe.x, wipe.y + sky, wipe.r, 0, 7)
+    pen.fill()
+  }
+  const step = Math.max(26, gap / 2)
+  const [left, over] = [(w / 2) % step, (mid[1] + sky) % step]
+  const reach = r * 2.1
+  for (const light of [true, false]) {
+    pen.fillStyle = light ? "rgb(255 255 255 / 0.5)" : "rgb(20 19 18 / 0.22)"
+    pen.beginPath()
+    for (let gx = left; gx < w; gx += step)
+      for (let gy = over; gy < h; gy += step) {
+        let [x, y] = [gx, gy]
+        for (const d of dots) {
+          const [dx, dy] = [gx - d.x, gy - sky - d.y]
+          const far = Math.hypot(dx, dy) || 1
+          if (far > reach) continue
+          const push = ((reach - far) / reach) ** 2 * r * 1.25
+          x += (dx / far) * push
+          y += (dy / far) * push
+        }
+        const inside = wipe ? Math.hypot(x - wipe.x, y - wipe.y - sky) < wipe.r === wipe.glad : glad
+        if (inside === light) continue
+        pen.moveTo(x + step * 0.065, y)
+        pen.arc(x, y, step * 0.065, 0, 7)
+      }
+    pen.fill()
+  }
+}
+
+function feel(next, from) {
+  if (want === next) return
+  want = next
+  const glad = next > 0
+  for (const d of dots) d.a.style.setProperty("--wait", calm.matches ? "0s" : `${(Math.hypot(d.x - from.x, d.y - from.y) / Math.max(W, 1)) * 0.5}s`)
+  document.body.classList.toggle("glad", glad)
+  wipe = calm.matches ? null : { glad, x: from.x, y: from.y, r: 0, v: 400 }
+  say()
+}
+
+function say() {
+  const glad = want > 0
+  $("said").textContent = glad ? "Every dot is a way in" : "This page isn’t here"
+  $("line").textContent = glad ? "Pick one, or throw one." : "Pull its mouth up."
+}
+
+const wake = runner((dt) => {
+  if (!W) return false
+  let busy = !!hold || !!wipe
+  quiet += dt
+  blink -= dt
+  if (blink < 0) blink = 2.5 + Math.random() * 3
+  if (calm.matches) { mood = want; moodSpeed = 0 }
+  else {
+    moodSpeed += ((want - mood) * 150 - moodSpeed * 13) * dt
+    mood += moodSpeed * dt
+  }
+  const parts = 3
+  for (let n = 0; n < parts; n++) {
+    const s = dt / parts
+    for (const d of dots) {
+      if (hold?.d === d) {
+        d.vx = (hold.x - d.x) * 30
+        d.vy = (hold.y - d.y) * 30
+      } else {
+        const [hx, hy] = home(d)
+        let [fx, fy] = [(hx - d.x) * 130, (hy - d.y) * 130]
+        // The mouth is one string: pull one dot and its neighbours come along.
+        if (d.mouth && hold?.d.mouth) for (const o of dots) {
+          const apart = Math.abs(o.i - d.i)
+          if (o.mouth && apart === 1) {
+            const [ox, oy] = home(o)
+            fx += (o.x - ox - (d.x - hx)) * 210
+            fy += (o.y - oy - (d.y - hy)) * 210
+          }
+        }
+        d.vx += (fx - d.vx * 10) * s
+        d.vy += (fy - d.vy * 10) * s
+      }
+      d.x += d.vx * s
+      d.y += d.vy * s
+    }
+    for (const d of dots) {
+      const [hx, hy] = home(d)
+      d.lost = hold?.d !== d && !hold && Math.hypot(d.vx, d.vy) < gap * 12 && Math.hypot(d.x - hx, d.y - hy) > gap * 0.3
+    }
+    // They are solid, so a thrown one knocks the others about.
+    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
+      const [a, b] = [dots[i], dots[j]]
+      const [dx, dy] = [b.x - a.x, b.y - a.y]
+      const far = Math.hypot(dx, dy) || 1
+      const need = r * 2 * 0.98
+      // One that is a long way from home may slip past, or two could end up in each other's place.
+      if (far >= need || a.lost || b.lost) continue
+      const [nx, ny, push] = [dx / far, dy / far, (need - far) / 2]
+      const hit = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny
+      for (const [d, k] of [[a, -1], [b, 1]]) {
+        if (hold?.d === d) continue
+        d.x += nx * push * k
+        d.y += ny * push * k
+        if (hit < 0) { d.vx -= nx * hit * 0.85 * k; d.vy -= ny * hit * 0.85 * k }
+      }
+    }
+  }
+  for (const d of dots) {
+    if (calm.matches && hold?.d !== d) { [d.x, d.y] = home(d); d.vx = d.vy = 0 }
+    const v = Math.hypot(d.vx, d.vy)
+    if (v > 2) busy = true
+    d.big += ((d.over ? 1.1 : 1) - d.big) * 0.25
+    // Fast ones stretch the way they go.
+    const long = calm.matches ? 0 : Math.min(0.28, v / 9000)
+    const way = Math.atan2(d.vy, d.vx)
+    const flat = !d.mouth && blink < 0.12 && !calm.matches ? 0.35 : 1
+    d.a.style.transform = `translate(${(d.x - r).toFixed(2)}px, ${(d.y - r).toFixed(2)}px) rotate(${way.toFixed(3)}rad) scale(${(d.big * (1 + long)).toFixed(3)}, ${(d.big * (1 - long)).toFixed(3)}) rotate(${(-way).toFixed(3)}rad) scaleY(${flat})`
+  }
+  if (wipe) {
+    wipe.v += 5200 * dt
+    wipe.r += wipe.v * dt
+    if (wipe.r > Math.hypot(innerWidth, innerHeight) * 1.1) wipe = null
+  }
+  paint(el.getBoundingClientRect().top)
+  // It blinks for a while. With nobody there it stops, and the next move of the pointer wakes it.
+  if (!busy && (calm.matches || (quiet > 30 && blink > 0.2))) return false
+})
+
+/** The button opens the dot you last pointed at. */
+let last
+function pick(d) {
+  if (want < 0 || last === d) return
+  if (last) last.a.classList.remove("last")
+  last = d
+  d.a.classList.add("last")
+  $("go").textContent = `Open ${packs[d.i][1]}`
+  $("go").href = `${SITE}${packs[d.i][0]}/`
+}
+const spot = (e) => { const b = el.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] }
+for (const d of dots) {
+  d.a.addEventListener("pointerdown", (e) => {
+    if (e.button) return
+    const [x, y] = spot(e)
+    hold = { d, id: e.pointerId, x: d.x, y: d.y, dx: d.x - x, dy: d.y - y, moved: 0, from: [x, y] }
+    d.a.setPointerCapture(e.pointerId)
+    wake()
+  })
+  d.a.addEventListener("pointermove", (e) => {
+    if (hold?.id !== e.pointerId) return
+    const [x, y] = spot(e)
+    hold.moved = Math.max(hold.moved, Math.hypot(x - hold.from[0], y - hold.from[1]))
+    hold.x = clamp(x + hold.dx, r, W - r)
+    hold.y = clamp(y + hold.dy, r - 60, H + 40)
+    if (!d.mouth) return
+    // The ends go up in a smile, the middle goes down.
+    const by = (hold.y - home(d)[1]) * (Math.abs(d.t) > 0.5 ? -1 : 1)
+    const up = (hold.y - mid[1]) * (Math.abs(d.t) > 0.5 ? -1 : 1)
+    if (Math.abs(up) > deep * 0.2 && Math.abs(by) > deep * 0.25) feel(up > 0 ? 1 : -1, d)
+  })
+  const drop = (e) => {
+    if (hold?.id !== e.pointerId) return
+    d.pulled = hold.moved > 6
+    if (calm.matches) d.vx = d.vy = 0
+    hold = null
+    wake()
+  }
+  d.a.addEventListener("pointerup", drop)
+  d.a.addEventListener("pointercancel", drop)
+  // Letting go after a pull is not a click.
+  d.a.addEventListener("click", (e) => {
+    // On a phone there is no room for names in the dots. The first tap puts the name on the button, the next one opens it.
+    const unread = document.body.classList.contains("small") && e.detail && last !== d
+    // A dot with no name yet opens nothing. It cheers up instead.
+    const sad = want < 0
+    if (d.pulled || unread || sad) e.preventDefault()
+    if (!d.pulled && sad) feel(1, d)
+    if (!d.pulled) pick(d)
+    d.pulled = false
+  })
+  const point = (on) => (e) => {
+    d.over = on
+    if (on && e.pointerType !== "touch") pick(d)
+    wake()
+  }
+  d.a.addEventListener("pointerenter", point(true))
+  // With the keyboard you can't pull, so getting to the first dot is enough.
+  d.a.addEventListener("focus", (e) => { if (!hold && d.a.matches(":focus-visible")) { feel(1, d); point(true)(e) } })
+  d.a.addEventListener("pointerleave", point(false))
+  d.a.addEventListener("blur", point(false))
+}
+addEventListener("pointermove", (e) => {
+  if (calm.matches) return
+  const [x, y] = spot(e)
+  const [dx, dy] = [x - mid[0], y - top]
+  const far = Math.max(W * 0.3, Math.hypot(dx, dy))
+  look = [dx / far, dy / far]
+  quiet = 0
+  wake()
+}, { passive: true })
+
+new ResizeObserver(() => { measure(); if (calm.matches) for (const d of dots) [d.x, d.y] = home(d); wake() }).observe(el)
+measure()
+say()
+// They drop in from above, the mouth last.
+for (const d of dots) { [d.x, d.y] = home(d); if (!calm.matches) d.y -= H * (0.5 + Math.random() * 0.8) }
+wake()
+}
+    </script>
+  </body>
+</html>

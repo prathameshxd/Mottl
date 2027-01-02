@@ -23,6 +23,7 @@ One site for every package. It imports the real components from the package fold
 - `src/prompt.ts`: builds the message people paste to their coding agent, with every file the component needs
 - `src/packages.ts`: the list of packages
 - `src/registry.ts`: what `npx shadcn add` installs, made from the same list. The build writes it to `dist/r`, and `node registry-check.mjs` checks it
+- `lost.html`: the page for an address that isn't there. It is a face made of one dot for each package. `pages.mjs` fills in the packages and writes it as `404.html`
 - `public/r`: install files of components that left the site, so a command somebody saved still works. Nothing else belongs there
 
 ## Add a package
