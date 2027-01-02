@@ -1,4 +1,5 @@
 // The last step of `npm run build`: gives every page its own HTML file, with its text already in it.
+import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -8,11 +9,11 @@ globalThis.matchMedia = () => ({ matches: false, addEventListener() {}, removeEv
 const blank = new Proxy(() => blank, { get: (_, key) => (key === Symbol.toPrimitive ? () => 0 : blank), set: () => true })
 globalThis.document = { documentElement: { dataset: {} }, createElement: () => ({ getContext: () => blank, toDataURL: () => "data:," }) }
 process.env.NODE_ENV = "production"
-const { pages, files, SITE } = await import(path.resolve(".pages/pages.js"))
+const { pages, files, lost, SITE } = await import(path.resolve(".pages/pages.js"))
 
 const safe = (s) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")
 const put = (page, find, text) => {
-  if (!find.test(page)) throw new Error(`index.html has no ${find}`)
+  if (!find.test(page)) throw new Error(`This page has no ${find}`)
   return page.replace(find, () => text)
 }
 // Counts visitors without cookies, and only on the real address. The id is public, it is not a password.
@@ -40,24 +41,17 @@ for (const { title, text, path: at, url, facts, html } of pages()) {
 for (const [file, text] of Object.entries(files())) write(file, text)
 write("theme.js", `document.documentElement.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches)\n`)
 // GitHub shows this for any address that isn't there, however deep, so it can't rely on files beside it.
-write("404.html", `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Nothing here: Mottl</title>
-    <meta name="robots" content="noindex" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      body { margin: 0; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 2rem; padding: 1.5rem; box-sizing: border-box; background: #155eef; color: #fff; font: 600 1.125rem/1.3 "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; text-align: center; }
-      h1 { margin: 0; font-size: clamp(2.75rem, 11vw, 6rem); line-height: 0.95; letter-spacing: -0.04em; max-width: 10ch; }
-      a { background: #fff; color: #0a0a0a; padding: 1rem 1.75rem; border-radius: 99px; text-decoration: none; }
-      a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-    </style>
-  </head>
-  <body>
-    <h1>This page wandered off</h1>
-    <a href="${SITE}components/">See every component</a>
-  </body>
-</html>
-`)
+{
+  const { packs, mark } = lost()
+  const font = (name) => `${SITE}assets/${fs.readdirSync(path.join(out, "assets")).find((file) => file.startsWith(name))}`
+  let page = fs.readFileSync("lost.html", "utf8")
+  page = put(page, /https:\/\/mottl\.js\.org\/FUNNEL/, font("funnel-display-latin-wght"))
+  page = put(page, /https:\/\/mottl\.js\.org\/HANKEN/, font("hanken-grotesk-latin-wght"))
+  page = put(page, /<!--MARK-->/, mark)
+  page = put(page, /\/\*PACKS\*\/ \[\]/, JSON.stringify(packs).replaceAll("<", "\\u003c"))
+  // The same rules as on the other pages. Its one script is in the page, so it is named here by its hash.
+  const hash = createHash("sha256").update(page.match(/<script>([\s\S]*?)<\/script>/)[1]).digest("base64")
+  const policy = `default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'`
+  write("404.html", put(page, /<meta charset="utf-8" \/>/, `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`))
+}
 fs.rmSync(".pages", { recursive: true })

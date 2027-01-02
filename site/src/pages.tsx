@@ -4,7 +4,9 @@ import { about, alias, SITE } from "./about"
 import { App } from "./app"
 import type { Route } from "./go"
 import { GUIDE } from "./community"
+import { Mark } from "./mark"
 import { packages, places, total } from "./packages"
+import { paintFor } from "./pictures"
 import { address, agentPrompt, install } from "./prompt"
 import { registry } from "./registry"
 
@@ -19,6 +21,9 @@ const routes: Route[] = [
 ]
 
 export { SITE }
+
+/** What lost.html, the page for an address that isn't there, needs to know: every package in its colours. */
+export const lost = () => ({ mark: renderToString(<Mark />), packs: packages.map((p, i) => [p.id, p.short, ...paintFor(i)]) })
 
 /** The same facts, in the form search engines read. */
 function facts(route: Route) {
